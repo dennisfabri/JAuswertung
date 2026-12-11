@@ -115,9 +115,6 @@ class LaufeinteilungKompaktPrinter implements Printer {
         return null;
     }
 
-    /**
-     * 
-     */
     void print() {
         PrintExecutor.print(() -> getPrintable(), I18n.get("HeatarrangementCompact"), controller.getWindow());
     }

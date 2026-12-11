@@ -73,9 +73,6 @@ public final class MLauflistePlugin extends ANullPlugin {
         buttons[0].addActionListener(new EditShowActionListener());
     }
 
-    /**
-     * 
-     */
     private void initMenues() {
         // Main
         neu = new JMenuItem(ITEM_NEW, IconManager.getSmallIcon("new"));

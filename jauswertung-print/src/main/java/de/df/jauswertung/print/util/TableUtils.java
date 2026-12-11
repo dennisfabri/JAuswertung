@@ -98,12 +98,6 @@ public final class TableUtils {
         return titles;
     }
 
-    /**
-     * @param <T>
-     * @param teilies
-     * @param ak
-     * @return
-     */
     private static TableModel buildGesamtwertungsergebnis(final GesamtwertungSchwimmer[] teilies, final Regelwerk aks,
             final Altersklasse ak, boolean nachkomma,
             String sexes[]) {

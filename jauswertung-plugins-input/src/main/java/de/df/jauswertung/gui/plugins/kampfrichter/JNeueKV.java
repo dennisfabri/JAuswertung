@@ -132,9 +132,6 @@ class JNeueKV extends JDialog {
         return c;
     }
 
-    /**
-     * 
-     */
     private JButtonBar getEinzelBar() {
         JButtonBar buttonBar = new JButtonBar();
         buttonBar.setBorder(BorderUtils.createLabeledBorder(I18n.get("RefereeDefinitions")));

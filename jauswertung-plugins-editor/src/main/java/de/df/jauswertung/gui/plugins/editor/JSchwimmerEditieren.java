@@ -363,16 +363,10 @@ class JSchwimmerEditieren<T extends ASchwimmer> extends JDialog {
         return buttonPanel;
     }
 
-    /**
-     *
-     */
     void close() {
         beenden();
     }
 
-    /**
-     *
-     */
     void doOk() {
         if (!validateData()) {
             return;
@@ -477,9 +471,6 @@ class JSchwimmerEditieren<T extends ASchwimmer> extends JDialog {
         };
     }
 
-    /**
-     *
-     */
     void delete() {
         EDTUtils.setVisible(this, false);
         if (core.remove(schwimmer)) {

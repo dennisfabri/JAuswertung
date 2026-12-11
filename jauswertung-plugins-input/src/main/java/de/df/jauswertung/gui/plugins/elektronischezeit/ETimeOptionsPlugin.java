@@ -54,9 +54,6 @@ class ETimeOptionsPlugin implements MOptionenPlugin.OptionsPlugin {
 
     final MElektronischeZeitPlugin parent;
 
-    /**
-     * @param httpServerPlugin
-     */
     ETimeOptionsPlugin(MElektronischeZeitPlugin ServerPlugin) {
         parent = ServerPlugin;
     }

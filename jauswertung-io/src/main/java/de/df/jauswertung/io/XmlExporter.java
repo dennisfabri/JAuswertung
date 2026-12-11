@@ -470,10 +470,6 @@ public class XmlExporter extends EmptyExporter {
 
     }
 
-    /**
-     * @param wk
-     * @param xmldoc
-     */
     private static <T extends ASchwimmer> Element createRegistrations(AWettkampf<T> wk, Document xmldoc) {
         @SuppressWarnings("rawtypes")
         AWettkampf w = wk;
@@ -544,10 +540,6 @@ public class XmlExporter extends EmptyExporter {
         return root;
     }
 
-    /**
-     * @param wk
-     * @param xmldoc
-     */
     @SuppressWarnings("deprecation")
     private static <T extends ASchwimmer> Element createIndex(AWettkampf<T> wk, Document xmldoc) {
 
@@ -695,9 +687,6 @@ public class XmlExporter extends EmptyExporter {
         return root;
     }
 
-    /**
-     * @param xmldoc
-     */
     private static <T extends ASchwimmer> Element addTitles(Document xmldoc, AWettkampf<T> wk) {
         // Spaltentitel eintragen
         Element e = xmldoc.createElementNS(null, "titles");
@@ -731,10 +720,6 @@ public class XmlExporter extends EmptyExporter {
         return e;
     }
 
-    /**
-     * @param xmldoc
-     * @param root
-     */
     private static Element addInfos(Document xmldoc) {
         // Spaltentitel eintragen
         Element e = xmldoc.createElementNS(null, "infos");
@@ -747,10 +732,6 @@ public class XmlExporter extends EmptyExporter {
         return e;
     }
 
-    /**
-     * @param xmldoc
-     * @param root
-     */
     @SuppressWarnings("rawtypes")
     private static Element addNames(Document xmldoc, AWettkampf wk) {
         // Spaltentitel eintragen

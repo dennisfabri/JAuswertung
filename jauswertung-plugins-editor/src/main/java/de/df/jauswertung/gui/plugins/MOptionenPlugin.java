@@ -42,9 +42,6 @@ public class MOptionenPlugin extends ANullPlugin {
         initGUI();
     }
 
-    /**
-     * @param c
-     */
     private void initGUI() {
         menu = new JMenuItem[1];
         menu[0] = new JMenuItem(ITEM_STRING);
@@ -171,9 +168,6 @@ public class MOptionenPlugin extends ANullPlugin {
         dialog.setOk(ok);
     }
 
-    /**
-     * 
-     */
     void displayDialog() {
         initDialog();
         Dimension size = dialog.getSize();

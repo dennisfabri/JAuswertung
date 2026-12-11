@@ -177,9 +177,6 @@ class LaufeinteilungPrinter implements Printer {
                 I18n.get("Heatarrangement"));
     }
 
-    /**
-     * 
-     */
     void print() {
         int selectedIndex = selection.getSelectedIndex();
         PrintExecutor.print(() -> getPrintable(selectedIndex), I18n.get("Heatarrangement"), controller.getWindow());

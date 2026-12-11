@@ -92,11 +92,6 @@ public class SchwimmerInfo implements Comparable<SchwimmerInfo> {
         return schwimmer.getStartnummer();
     }
 
-    /**
-     * @param s
-     * @param x
-     * @return
-     */
     public int getHeatDifference(SchwimmerInfo s, int x) {
         return parseHeatNumber(s.lauf[x]) - parseHeatNumber(s.lauf[x]);
     }

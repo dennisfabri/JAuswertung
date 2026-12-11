@@ -105,9 +105,6 @@ class JExportWizard extends JWizardFrame implements FinishListener, CancelListen
         WindowUtils.packWhenOpened(this);
     }
 
-    /**
-     *
-     */
     void browseFile() {
         SimpleFileFilter filter = new SimpleFileFilter(ExportManager.getName(FORMATS[format.getSelectedIndex()]),
                                                        ExportManager.getSuffixes(FORMATS[format.getSelectedIndex()]));
@@ -229,8 +226,6 @@ class JExportWizard extends JWizardFrame implements FinishListener, CancelListen
         private final ImportExportMode mode;
 
         /**
-         * @param wc
-         * @param title
          * @param options @param enabled
          */
         public JTypeChooser(ImportExportMode mode) {
@@ -256,8 +251,6 @@ class JExportWizard extends JWizardFrame implements FinishListener, CancelListen
     class JFormatChooser extends WizardOptionPage implements PageSwitchListener {
 
         /**
-         * @param wc
-         * @param title
          * @param options @param enabled
          */
         public JFormatChooser() {
@@ -406,9 +399,6 @@ class JExportWizard extends JWizardFrame implements FinishListener, CancelListen
 
     class JResultPanel extends WizardInfoPage implements UpdateListener, PageSwitchListener {
 
-        /**
-         * @param arg0
-         */
         public JResultPanel() {
             super(I18n.get("ExportInformation"), I18n.get("ExportInformation.Information"),
                   new String[]{I18n.get("ExportType"), I18n.get("FileFormat"), I18n.get("Filename")}, null);

@@ -256,9 +256,6 @@ public class PRegistrationInternalEinzelPlugin extends AFeature {
         updateButtons();
     }
 
-    /**
-     * 
-     */
     private void viewNextSN() {
         @SuppressWarnings("rawtypes")
         AWettkampf wk = core.getWettkampf();
@@ -309,9 +306,6 @@ public class PRegistrationInternalEinzelPlugin extends AFeature {
         return panel;
     }
 
-    /**
-     * 
-     */
     void add() {
         EinzelWettkampf ewk = core.getEinzelWettkampf();
 

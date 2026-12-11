@@ -205,12 +205,6 @@ class JZulassungWizard extends JWizardFrame implements FinishListener, CancelLis
             return limits;
         }
 
-        /**
-         * @param wc
-         * @param title
-         * @param options
-         * @param enabled
-         */
         @SuppressWarnings({ "unchecked", "rawtypes" })
         public JMuliIntPage(String title, String info, int[][] limits, int[][] amounts, String subtitle1,
                 String subtitle2) {
@@ -353,12 +347,6 @@ class JZulassungWizard extends JWizardFrame implements FinishListener, CancelLis
         private JCheckBox keep = new JCheckBox();
         private JPanel panel = new JPanel();
 
-        /**
-         * @param wc
-         * @param title
-         * @param options
-         * @param enabled
-         */
         public JKeepQualifiedPanel() {
             super(I18n.get("Zulassung.KeepQualified"), I18n.get("Zulassung.KeepQualified.Information"));
 
@@ -389,12 +377,6 @@ class JZulassungWizard extends JWizardFrame implements FinishListener, CancelLis
         private JCheckBox preferProtocol = new JCheckBox();
         private JPanel panel = new JPanel();
 
-        /**
-         * @param wc
-         * @param title
-         * @param options
-         * @param enabled
-         */
         public JPreferProtocolPanel() {
             super(I18n.get("Zulassung.PreferProtocol"), I18n.get("Zulassung.PreferProtocol.Information"));
 
@@ -431,9 +413,6 @@ class JZulassungWizard extends JWizardFrame implements FinishListener, CancelLis
         private JLabel[][] nichtzugelassen;
         private JLabel[][] nachruecker;
 
-        /**
-         * @param arg0
-         */
         @SuppressWarnings({ "unchecked" })
         public JResultPanel() {
             super(I18n.get("ZulassungInformation"), I18n.get("ZulassungInformation.Information"));

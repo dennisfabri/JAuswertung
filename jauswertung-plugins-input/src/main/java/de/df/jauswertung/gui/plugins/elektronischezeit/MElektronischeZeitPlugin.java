@@ -85,9 +85,6 @@ public class MElektronischeZeitPlugin extends ANullPlugin {
         ModalFrameUtil.showAsModal(jm, getController().getWindow());
     }
 
-    /**
-     * @param jm
-     */
     @SuppressWarnings("rawtypes")
     void notifyChange(JElektronischeZeit jm) {
         if (jm.hasChanged()) {

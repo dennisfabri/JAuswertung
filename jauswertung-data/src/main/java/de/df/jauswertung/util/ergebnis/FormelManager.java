@@ -17,9 +17,6 @@ public final class FormelManager {
     private LinkedList<Formel<ASchwimmer>> flist = new LinkedList<>();
     private LinkedList<Formel<ASchwimmer>> publicFlist = new LinkedList<>();
 
-    /**
-     * 
-     */
     private FormelManager() {
         add(new FormelDLRG<>(), false);
         add(new FormelDLRG2007<>());

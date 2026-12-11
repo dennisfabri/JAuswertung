@@ -279,9 +279,6 @@ public class JSelectionDialog {
         dialogOk.setEnabled(false);
     }
 
-    /**
-     * @param arg0
-     */
     void buttonPressed(ActionEvent arg0) {
         Object o = arg0.getSource();
         if (o instanceof JCheckBox) {
@@ -298,9 +295,6 @@ public class JSelectionDialog {
         minpoints = p;
     }
 
-    /**
-     * 
-     */
     void reallyPrint() {
         dialog.setVisible(false);
         boolean[][] selectedButtons = new boolean[buttons.length][buttons[0].length];

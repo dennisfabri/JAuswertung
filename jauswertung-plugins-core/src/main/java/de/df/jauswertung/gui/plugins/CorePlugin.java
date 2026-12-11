@@ -271,10 +271,6 @@ public class CorePlugin extends AFeature implements FileCore {
         return false;
     }
 
-    /**
-     * @param t
-     * @return
-     */
     private boolean removeI(Teilnehmer t) {
         return getEinzelWettkampf().removeSchwimmer(t);
     }
@@ -293,10 +289,6 @@ public class CorePlugin extends AFeature implements FileCore {
         return false;
     }
 
-    /**
-     * @param m
-     * @return
-     */
     private boolean removeI(Mannschaft m) {
         return getMannschaftWettkampf().removeSchwimmer(m);
     }

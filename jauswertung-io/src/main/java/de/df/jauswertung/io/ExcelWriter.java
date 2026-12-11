@@ -163,12 +163,6 @@ public class ExcelWriter {
         buildSheet(tmx, wb, styles, tmIndex, groupsize, repeatrows, repeatcols, null, competition);
     }
 
-    /**
-     * @param tms
-     * @param wb
-     * @param styles
-     * @param z
-     */
     private static void buildSheet(ExtendedTableModel[][] tms, Workbook wb, ExcelStyles styles, int tmIndex,
             int groupsize, int repeatrows, int repeatcols,
             String[] names, String competition) {
@@ -251,12 +245,6 @@ public class ExcelWriter {
         table.updateHeaders();
     }
 
-    /**
-     * @param styles
-     * @param tm
-     * @param sheet
-     * @param offset
-     */
     private static int buildSheetContent(ExcelStyles styles, ExtendedTableModel tm, Sheet sheet, int offset,
             int groupsize, boolean asTable) {
         // Write Table content
@@ -358,12 +346,6 @@ public class ExcelWriter {
         return value;
     }
 
-    /**
-     * @param styles
-     * @param tm
-     * @param sheet
-     * @return
-     */
     private static int buildSheetTitles(ExcelStyles styles, ExtendedTableModel tm, Sheet sheet, int offset,
             boolean grouping, boolean asTable) {
         // Create title

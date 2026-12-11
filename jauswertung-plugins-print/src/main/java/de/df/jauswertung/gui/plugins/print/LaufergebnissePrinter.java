@@ -37,9 +37,6 @@ class LaufergebnissePrinter implements Printer {
     private JButton print;
     private JButton preview;
 
-    /**
-     * 
-     */
     public LaufergebnissePrinter(IPluginManager window, CorePlugin plugin) {
         core = plugin;
         controller = window;

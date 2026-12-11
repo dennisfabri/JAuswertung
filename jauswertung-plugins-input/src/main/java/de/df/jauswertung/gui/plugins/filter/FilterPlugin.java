@@ -146,9 +146,6 @@ public class FilterPlugin extends ANullPlugin {
         ModalFrameUtil.showAsModal(jfd, getController().getWindow());
     }
 
-    /**
-     * @param jfd
-     */
     @SuppressWarnings("rawtypes")
     void internalCallback(JFilterFrame jfd) {
         if (jfd.hasChanged()) {

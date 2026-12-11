@@ -54,9 +54,6 @@ public abstract class AMSelectionPlugin extends ANullPlugin {
         return selection;
     }
 
-    /**
-     * 
-     */
     private JMenuItem[] getMenuItems() {
         JMenuItem[] items = new JMenuItem[2];
 

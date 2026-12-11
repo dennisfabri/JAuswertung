@@ -87,9 +87,6 @@ class LaufuebersichtPrinter implements Printer {
                 I18n.get("Heatoverview"));
     }
 
-    /**
-     * 
-     */
     void print() {
         PrintExecutor.print(() -> getPrintable(), I18n.get("Heatoverview"), controller.getWindow());
     }

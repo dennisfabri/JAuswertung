@@ -235,12 +235,6 @@ public final class PrintUtils {
         }
     }
 
-    /**
-     * @param selected
-     * @param wks
-     * @param ps
-     * @param cc
-     */
     public static <T extends ASchwimmer> LinkedList<Printable> getIntermediateResults(boolean[][] selected,
                                                                                       AWettkampf<T> wk,
                                                                                       int max,
@@ -265,12 +259,6 @@ public final class PrintUtils {
         return ps;
     }
 
-    /**
-     * @param selected
-     * @param wks
-     * @param ps
-     * @param cc
-     */
     public static <T extends ASchwimmer> LinkedList<Printable> getFullResultsPrintable(boolean[][] selected,
                                                                                        AWettkampf<T> wkx,
                                                                                        boolean reducedview,

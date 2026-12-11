@@ -37,9 +37,6 @@ class LauflistenPrinter implements Printer {
     private JButton print;
     private JButton preview;
 
-    /**
-     * 
-     */
     public LauflistenPrinter(IPluginManager window, CorePlugin plugin) {
         core = plugin;
         controller = window;

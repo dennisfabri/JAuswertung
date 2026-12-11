@@ -20,9 +20,6 @@ class HttpOptionsPlugin implements MOptionenPlugin.OptionsPlugin {
 
     final HttpServerPlugin parent;
 
-    /**
-     * @param httpServerPlugin
-     */
     HttpOptionsPlugin(HttpServerPlugin httpServerPlugin) {
         parent = httpServerPlugin;
     }

@@ -65,9 +65,6 @@ class JFontDialog extends JDialog {
         return fonts.getSelectedFont();
     }
 
-    /**
-     * 
-     */
     void doOk() {
         accepted = true;
         setVisible(false);

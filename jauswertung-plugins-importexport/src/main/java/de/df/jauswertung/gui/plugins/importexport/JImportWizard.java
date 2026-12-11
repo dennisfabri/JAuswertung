@@ -119,9 +119,6 @@ class JImportWizard extends JWizardFrame implements FinishListener, CancelListen
         super.setVisible(visible);
     }
 
-    /**
-     *
-     */
     void browseFile() {
         IImporter i = ImportManager.getImporter(format.getSelectedItemname());
         String[] names = null;

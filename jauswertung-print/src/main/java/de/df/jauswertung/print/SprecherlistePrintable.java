@@ -159,10 +159,6 @@ public final class SprecherlistePrintable<T extends ASchwimmer> extends Componen
         return l;
     }
 
-    /**
-     * @param lauf
-     * @return
-     */
     private static <T extends ASchwimmer> JPanel getTablePanel(Lauf<T> lauf,
                                                                boolean[] lanes,
                                                                boolean showDisciplines,

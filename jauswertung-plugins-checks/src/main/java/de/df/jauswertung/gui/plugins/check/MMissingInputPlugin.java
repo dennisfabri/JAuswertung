@@ -78,9 +78,6 @@ public class MMissingInputPlugin extends ANullPlugin {
         }
     }
 
-    /**
-     * @param frame
-     */
     void notifiyChange() {
         UpdateEvent ue = frame.getUpdateEvent(this);
         if (ue != null) {

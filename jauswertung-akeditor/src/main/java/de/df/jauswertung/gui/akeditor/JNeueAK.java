@@ -120,9 +120,6 @@ public class JNeueAK extends JDialog {
         return buttonBar;
     }
 
-    /**
-     * 
-     */
     private JButtonBar getEinzelBar() {
         JButtonBar buttonBar = new JButtonBar();
         buttonBar.setBorder(BorderUtils.createLabeledBorder(I18n.get("PersonalCompetitions")));

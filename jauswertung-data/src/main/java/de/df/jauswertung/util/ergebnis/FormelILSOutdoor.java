@@ -12,9 +12,6 @@ public class FormelILSOutdoor<T extends ASchwimmer> extends FormelILS<T> {
         return ID;
     }
 
-    /**
-     * 
-     */
     public FormelILSOutdoor() {
         super();
     }

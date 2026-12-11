@@ -280,12 +280,6 @@ class DataProvider {
         }
     }
 
-    /**
-     * @return
-     * @throws ParserConfigurationException
-     * @throws IOException
-     * @throws TransformerException
-     */
     @SuppressWarnings({})
     private static void getGroupEvaluationData(OutputStream out, AWettkampf<?> wk) throws IOException {
         try {

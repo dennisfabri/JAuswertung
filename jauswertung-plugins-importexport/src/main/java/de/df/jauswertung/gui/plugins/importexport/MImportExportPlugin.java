@@ -87,9 +87,6 @@ public class MImportExportPlugin extends ANullPlugin {
         return null;
     }
 
-    /**
-     * 
-     */
     private void initMenues() {
         // Main
         menu = new JMenuItem[3];
