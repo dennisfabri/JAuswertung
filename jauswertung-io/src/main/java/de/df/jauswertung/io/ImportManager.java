@@ -23,9 +23,6 @@ import java.io.InputStream;
 import java.util.*;
 import java.util.stream.Collectors;
 
-/**
- * @author Dennis Fabri @date 08.01.2005
- */
 @Slf4j
 public class ImportManager {
 

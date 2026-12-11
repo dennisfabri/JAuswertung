@@ -1,6 +1,3 @@
-/*
- * Created on 13.11.2003
- */
 package de.df.jauswertung.gui.akeditor;
 
 import java.awt.BorderLayout;
@@ -32,9 +29,6 @@ import de.df.jutils.gui.jlist.JListUtils;
 import de.df.jutils.gui.jlist.ModifiableListModel;
 import de.df.jutils.gui.util.DialogUtils;
 
-/**
- * @author Dennis Fabri
- */
 class AKsEditorPanel extends JPanel {
 
     private JPanel panel;

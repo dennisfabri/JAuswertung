@@ -4,10 +4,6 @@ import java.util.Objects;
 
 import com.thoughtworks.xstream.annotations.XStreamAsAttribute;
 
-/*
- * Strafe.java Created on 7. August 2001, 20:15
- * @author Dennis Fabri
- */
 public class Strafe {
 
     public static final Strafe NICHTS = new Strafe("", "", Strafarten.NICHTS, 0);
@@ -50,9 +46,6 @@ public class Strafe {
         }
     }
 
-    /**
-     * Creates new Strafe
-     */
     public Strafe(String strafenname, String kurzname, Strafarten strafenart, int strafenhoehe) {
         setName(strafenname);
         setShortname(kurzname);
@@ -239,11 +232,6 @@ public class Strafe {
         return new Strafe(n, s, a, p);
     }
 
-    /*
-     * (non-Javadoc)
-     *
-     * @see java.lang.Object#hashCode()
-     */
     @Override
     public int hashCode() {
         return name.hashCode();

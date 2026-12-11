@@ -1,6 +1,3 @@
-/*
- * Created on 03.02.2006
- */
 package de.df.jauswertung.print;
 
 import java.awt.Color;
@@ -67,9 +64,6 @@ import de.df.jutils.util.StringTools;
 
 public final class PrintUtils {
 
-    /**
-     * Ergebnisse sind im Protokoll hochkant
-     */
     public static boolean printProtocolResultsHorizontal = false;
 
     public static boolean printEmptyLanes = true;
@@ -238,12 +232,6 @@ public final class PrintUtils {
         }
     }
 
-    /**
-     * @param selected
-     * @param wks
-     * @param ps
-     * @param cc
-     */
     public static <T extends ASchwimmer> LinkedList<Printable> getIntermediateResults(boolean[][] selected,
                                                                                       AWettkampf<T> wk,
                                                                                       int max,
@@ -268,12 +256,6 @@ public final class PrintUtils {
         return ps;
     }
 
-    /**
-     * @param selected
-     * @param wks
-     * @param ps
-     * @param cc
-     */
     public static <T extends ASchwimmer> LinkedList<Printable> getFullResultsPrintable(boolean[][] selected,
                                                                                        AWettkampf<T> wkx,
                                                                                        boolean reducedview,

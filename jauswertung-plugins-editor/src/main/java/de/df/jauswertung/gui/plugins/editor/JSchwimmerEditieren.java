@@ -1,4 +1,3 @@
-
 package de.df.jauswertung.gui.plugins.editor;
 
 import com.jgoodies.forms.factories.CC;
@@ -31,11 +30,6 @@ import java.awt.*;
 import java.awt.event.*;
 import java.util.Arrays;
 
-/**
- * jTeilnehmerAendernLoeschen.java Created on 17. March 2001, 19:48
- *
- * @author Dennis Fabri
- */
 class JSchwimmerEditieren<T extends ASchwimmer> extends JDialog {
 
     private static final JWarningTextField.Validator validator50 = new Length50Validator();
@@ -369,16 +363,10 @@ class JSchwimmerEditieren<T extends ASchwimmer> extends JDialog {
         return buttonPanel;
     }
 
-    /**
-     *
-     */
     void close() {
         beenden();
     }
 
-    /**
-     *
-     */
     void doOk() {
         if (!validateData()) {
             return;
@@ -483,9 +471,6 @@ class JSchwimmerEditieren<T extends ASchwimmer> extends JDialog {
         };
     }
 
-    /**
-     *
-     */
     void delete() {
         EDTUtils.setVisible(this, false);
         if (core.remove(schwimmer)) {

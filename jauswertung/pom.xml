@@ -121,7 +121,7 @@
 				<artifactId>maven-compiler-plugin</artifactId>
 				<configuration>
 					<release>${java.version}</release>
-					<compilerArgs>
+					<compilerArgs combine.children="append">
 						<arg>-Xlint:deprecation</arg>
 						<arg>-Xlint:unchecked</arg>
 					</compilerArgs>

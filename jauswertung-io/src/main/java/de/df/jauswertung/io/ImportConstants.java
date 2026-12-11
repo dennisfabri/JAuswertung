@@ -1,6 +1,3 @@
-/*
- * Created on 24.01.2006
- */
 package de.df.jauswertung.io;
 
 public final class ImportConstants {

@@ -1,7 +1,3 @@
-/*
- * BahnenListe.java Created on 2. November 2001, 22:18
- */
-
 package de.df.jauswertung.gui.util;
 
 import static de.df.jauswertung.daten.PropertyConstants.HEATS_LANES;
@@ -36,10 +32,6 @@ public class BahnenListe<T extends ASchwimmer> {
     private final String[] titel = {I18n.get("Heat"), I18n.get("Name"), I18n.get("Organisation"),
             I18n.get("Discipline"), I18n.get("AgeGroup"),
             "        " + I18n.get("Time") + "        "};
-
-    /**
-     * Creates new BahnenListe
-     */
 
     public BahnenListe(AWettkampf<T> wettkampf) {
         wk = wettkampf;

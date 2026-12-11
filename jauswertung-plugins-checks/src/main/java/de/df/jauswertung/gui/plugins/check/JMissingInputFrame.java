@@ -1,6 +1,3 @@
-/*
- * Created on 18.02.2006
- */
 package de.df.jauswertung.gui.plugins.check;
 
 import java.util.function.Consumer;

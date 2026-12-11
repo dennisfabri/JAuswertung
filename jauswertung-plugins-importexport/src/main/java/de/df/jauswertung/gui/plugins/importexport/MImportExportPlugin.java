@@ -1,6 +1,3 @@
-/*
- * Created on 05.04.2004
- */
 package de.df.jauswertung.gui.plugins.importexport;
 
 import javax.swing.JCheckBoxMenuItem;
@@ -16,9 +13,6 @@ import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.MenuInfo;
 import de.df.jutils.plugin.UpdateEvent;
 
-/**
- * @author Dennis Fabri @date 05.04.2004
- */
 public class MImportExportPlugin extends ANullPlugin {
 
     private static final String ITEM_IMPORT = I18n.get("ImportDots");
@@ -93,9 +87,6 @@ public class MImportExportPlugin extends ANullPlugin {
         return null;
     }
 
-    /**
-     * 
-     */
     private void initMenues() {
         // Main
         menu = new JMenuItem[3];

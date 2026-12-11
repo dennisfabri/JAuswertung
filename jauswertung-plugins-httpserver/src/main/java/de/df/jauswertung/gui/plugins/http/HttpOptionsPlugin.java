@@ -1,6 +1,3 @@
-/**
- * 
- */
 package de.df.jauswertung.gui.plugins.http;
 
 import javax.swing.ButtonGroup;
@@ -23,9 +20,6 @@ class HttpOptionsPlugin implements MOptionenPlugin.OptionsPlugin {
 
     final HttpServerPlugin parent;
 
-    /**
-     * @param httpServerPlugin
-     */
     HttpOptionsPlugin(HttpServerPlugin httpServerPlugin) {
         parent = httpServerPlugin;
     }

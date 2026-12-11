@@ -1,6 +1,3 @@
-/**
- * 
- */
 package de.df.jauswertung.util.vergleicher;
 
 import java.util.Comparator;

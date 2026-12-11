@@ -1,6 +1,3 @@
-/*
- * Created on 15.02.2005
- */
 package de.df.jauswertung.util.ergebnis;
 
 import java.util.LinkedList;
@@ -9,9 +6,6 @@ import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.regelwerk.Strafarten;
 import de.df.jauswertung.daten.regelwerk.Strafe;
 
-/**
- * @author Fabri
- */
 public class SchwimmerResult<T extends ASchwimmer> {
 
     private T schwimmer = null;

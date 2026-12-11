@@ -17,10 +17,6 @@ import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.PanelInfo;
 import de.df.jutils.plugin.UpdateEvent;
 
-/**
- * @author Dennis Fabri
- * @since 05.04.2004
- */
 public class PZWInputPlugin extends ANullPlugin {
 
     private static final String INPUT1 = I18n.get("ZWInput");

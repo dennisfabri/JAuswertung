@@ -1,6 +1,3 @@
-/*
- * Created on 05.06.2004
- */
 package de.df.jauswertung.util.ergebnis;
 
 import java.util.Hashtable;
@@ -11,10 +8,6 @@ import de.df.jauswertung.daten.Zielrichterentscheid;
 import de.df.jauswertung.daten.regelwerk.Altersklasse;
 import de.df.jauswertung.daten.regelwerk.Disziplin;
 
-/**
- * @author Dennis Fabri
- * @date 05.06.2004
- */
 public interface Formel<T extends ASchwimmer> {
 
     String getID();

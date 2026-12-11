@@ -1,7 +1,3 @@
-/*
- * defaultInit.java Created on 16. August 2001, 19:45
- */
-
 package de.df.jauswertung.util;
 
 import de.df.jauswertung.gui.util.I18n;
@@ -18,8 +14,7 @@ import java.awt.*;
 import java.text.MessageFormat;
 
 /**
- * Enth\u00e4lt eine init-Methode, die jedes Auswertungsprogramm beim
- * Programmstart ausf\u00fchren muss.
+ * Muss von jedem Auswertungsprogramm beim Programmstart aufgerufen werden.
  */
 public final class DefaultInit {
 
@@ -31,9 +26,6 @@ public final class DefaultInit {
 
     private static boolean initialized = false;
 
-    /**
-     * Allgemeine Initialisierungsmethode.
-     */
     public static synchronized void init() {
         logger.debug("init()");
 

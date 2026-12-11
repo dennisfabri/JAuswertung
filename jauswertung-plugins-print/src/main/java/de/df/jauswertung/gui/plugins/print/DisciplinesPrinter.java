@@ -25,11 +25,6 @@ import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.api.PrintableCreator;
 import de.df.jutils.print.printables.JTablePrintable;
 
-/**
- * Created 13.07.2005
- *
- * @author Dennis Fabri
- */
 public class DisciplinesPrinter implements Printer {
 
     CorePlugin core;
@@ -58,21 +53,11 @@ public class DisciplinesPrinter implements Printer {
         panel.add(print, CC.xy(4, 2));
     }
 
-    /*
-     * (non-Javadoc)
-     *
-     * @see de.df.jauswertung.gui.plugins.print.Printer#getPanels()
-     */
     @Override
     public JPanel getPanel() {
         return panel;
     }
 
-    /*
-     * (non-Javadoc)
-     *
-     * @see de.df.jauswertung.gui.plugins.print.Printer#getNames()
-     */
     @Override
     public String getName() {
         return I18n.get("Disciplines");

@@ -25,10 +25,6 @@ import de.df.jutils.print.PrintExecutor;
 import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.api.PrintableCreator;
 
-/**
- * @author Dennis Fabri
- * @date 13.07.2005
- */
 public class ProtocolPrinter implements Printer {
 
     CorePlugin core;
@@ -79,11 +75,6 @@ public class ProtocolPrinter implements Printer {
         return panel;
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.plugins.print.Printer#getNames()
-     */
     @Override
     public String getName() {
         return I18n.get("Protocol");

@@ -1,7 +1,3 @@
-/*
- * Startkarte.java Created on 4. August 2001, 17:22
- */
-
 package de.df.jauswertung.util.valueobjects;
 
 import java.util.Objects;
@@ -14,10 +10,6 @@ import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.util.format.StartnumberFormatManager;
 import de.df.jutils.util.StringTools;
 
-/**
- * @author Dennis Fabri
- * @version
- */
 
 public class Startkarte implements Comparable<Startkarte> {
 

@@ -58,9 +58,6 @@ public class MMeldezeitenPlugin extends ANullPlugin {
         ModalFrameUtil.showAsModal(jm, getController().getWindow());
     }
 
-    /**
-     * @param jm
-     */
     @SuppressWarnings("rawtypes")
     void notifyChange(JMeldezeiten jm) {
         if (jm.hasChanged()) {

@@ -1,6 +1,3 @@
-/*
- * Created on 01.06.2005
- */
 package de.df.jauswertung.print;
 
 import java.awt.print.Printable;

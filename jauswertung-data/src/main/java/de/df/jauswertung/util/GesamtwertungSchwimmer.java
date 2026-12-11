@@ -1,7 +1,3 @@
-/*
- * GesamtwertungSchwimmer.java Created on 23. Juni 2003, 18:36
- */
-
 package de.df.jauswertung.util;
 
 import java.util.LinkedList;
@@ -11,15 +7,11 @@ import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.regelwerk.Strafarten;
 import de.df.jauswertung.daten.regelwerk.Strafe;
 
-/**
- * @author Dennis Fabri
- */
 public class GesamtwertungSchwimmer extends ASchwimmer {
 
     private double[] punkte;
     private Strafarten misc = Strafarten.STRAFPUNKTE;
 
-    /** Creates a new instance of GesamtwertungSchwimmer */
     public GesamtwertungSchwimmer(AWettkampf<GesamtwertungSchwimmer> wk, String gliederung, int aks) {
         super(wk, true, gliederung, 0, "");
         punkte = new double[aks * 2];

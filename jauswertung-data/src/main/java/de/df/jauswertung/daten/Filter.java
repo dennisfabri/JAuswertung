@@ -1,6 +1,3 @@
-/*
- * Created on 15.03.2006
- */
 package de.df.jauswertung.daten;
 
 import com.thoughtworks.xstream.annotations.XStreamAsAttribute;

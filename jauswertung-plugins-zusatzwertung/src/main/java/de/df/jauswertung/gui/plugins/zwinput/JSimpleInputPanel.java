@@ -1,6 +1,3 @@
-/*
- * Created on 05.04.2004
- */
 package de.df.jauswertung.gui.plugins.zwinput;
 
 import java.awt.Component;
@@ -54,10 +51,6 @@ import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.util.StringTools;
 import net.miginfocom.swing.MigLayout;
 
-/**
- * @author Dennis Fabri
- * @since 27.03.2010
- */
 class JSimpleInputPanel extends JPanel {
 
     private static final String INPUT = I18n.get("ZWInput");

@@ -1,6 +1,3 @@
-/*
- * Created on 11.07.2004
- */
 package de.df.jauswertung.gui.plugins.zulassung;
 
 import java.awt.Cursor;
@@ -48,10 +45,6 @@ import de.df.jutils.gui.wizard.WizardOptionPage;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.util.StringTools;
 
-/**
- * @author Dennis Fabri
- * @date 11.07.2004
- */
 class JZulassungWizard extends JWizardFrame implements FinishListener, CancelListener {
 
     static final String[] COMPETITIONPARTS = new String[] { I18n.get("PersonalCompetition"),
@@ -212,12 +205,6 @@ class JZulassungWizard extends JWizardFrame implements FinishListener, CancelLis
             return limits;
         }
 
-        /**
-         * @param wc
-         * @param title
-         * @param options
-         * @param enabled
-         */
         @SuppressWarnings({ "unchecked", "rawtypes" })
         public JMuliIntPage(String title, String info, int[][] limits, int[][] amounts, String subtitle1,
                 String subtitle2) {
@@ -360,12 +347,6 @@ class JZulassungWizard extends JWizardFrame implements FinishListener, CancelLis
         private JCheckBox keep = new JCheckBox();
         private JPanel panel = new JPanel();
 
-        /**
-         * @param wc
-         * @param title
-         * @param options
-         * @param enabled
-         */
         public JKeepQualifiedPanel() {
             super(I18n.get("Zulassung.KeepQualified"), I18n.get("Zulassung.KeepQualified.Information"));
 
@@ -396,12 +377,6 @@ class JZulassungWizard extends JWizardFrame implements FinishListener, CancelLis
         private JCheckBox preferProtocol = new JCheckBox();
         private JPanel panel = new JPanel();
 
-        /**
-         * @param wc
-         * @param title
-         * @param options
-         * @param enabled
-         */
         public JPreferProtocolPanel() {
             super(I18n.get("Zulassung.PreferProtocol"), I18n.get("Zulassung.PreferProtocol.Information"));
 
@@ -438,9 +413,6 @@ class JZulassungWizard extends JWizardFrame implements FinishListener, CancelLis
         private JLabel[][] nichtzugelassen;
         private JLabel[][] nachruecker;
 
-        /**
-         * @param arg0
-         */
         @SuppressWarnings({ "unchecked" })
         public JResultPanel() {
             super(I18n.get("ZulassungInformation"), I18n.get("ZulassungInformation.Information"));

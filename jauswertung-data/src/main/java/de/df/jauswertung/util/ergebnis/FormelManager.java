@@ -1,6 +1,3 @@
-/*
- * Created on 05.06.2004
- */
 package de.df.jauswertung.util.ergebnis;
 
 import java.util.Collections;
@@ -11,10 +8,6 @@ import java.util.LinkedList;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.util.BetaFeature;
 
-/**
- * @author Dennis Fabri
- * @date 05.06.2004
- */
 public final class FormelManager {
 
     private static FormelManager instance = new FormelManager();
@@ -24,9 +17,6 @@ public final class FormelManager {
     private LinkedList<Formel<ASchwimmer>> flist = new LinkedList<>();
     private LinkedList<Formel<ASchwimmer>> publicFlist = new LinkedList<>();
 
-    /**
-     * 
-     */
     private FormelManager() {
         add(new FormelDLRG<>(), false);
         add(new FormelDLRG2007<>());

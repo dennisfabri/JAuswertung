@@ -1,6 +1,3 @@
-/*
- * Created on 12.02.2004
- */
 package de.df.jauswertung.io;
 
 import de.df.jauswertung.daten.ASchwimmer;
@@ -20,10 +17,6 @@ import java.text.NumberFormat;
 import java.util.Hashtable;
 import java.util.LinkedList;
 
-/**
- * Created 12.02.2004
- * @author Dennis Fabri
- */
 public final class CsvImporter implements IImporter {
 
     private static final String[] SUFFIXES = {".csv"};

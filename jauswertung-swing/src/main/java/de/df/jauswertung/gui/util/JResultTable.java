@@ -1,6 +1,3 @@
-/*
- * Created on 28.10.2004
- */
 package de.df.jauswertung.gui.util;
 
 import com.xduke.xswing.DataTipManager;
@@ -26,9 +23,6 @@ import java.util.*;
 import java.util.List;
 import java.util.zip.CRC32;
 
-/**
- * @author Dennis Fabri @date 28.10.2004
- */
 public final class JResultTable extends JGroupableTable {
 
     public static boolean printRanksInResults = false;

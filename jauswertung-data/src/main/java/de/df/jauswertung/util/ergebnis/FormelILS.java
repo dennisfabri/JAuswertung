@@ -68,11 +68,6 @@ public class FormelILS<T extends ASchwimmer> implements Formel<T> {
         this.comparator = comparator;
     }
 
-    /*
-     * (non-Javadoc)
-     *
-     * @see de.df.jauswertung.daten.regelwerk.Formel#getFormel()
-     */
     @Override
     public String getFormel() {
         return "Platz 1: 20 Punkte, Platz 2: 18 Punkte, ..., Platz 16: 1 Punkt";
@@ -94,10 +89,6 @@ public class FormelILS<T extends ASchwimmer> implements Formel<T> {
     }
 
     private static final double Epsilon = 0.005;
-
-    /**
-     * -----------------
-     */
 
     @SuppressWarnings({"rawtypes", "unchecked"})
     @Override

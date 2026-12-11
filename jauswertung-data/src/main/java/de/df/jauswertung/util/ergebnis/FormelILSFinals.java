@@ -226,8 +226,6 @@ public class FormelILSFinals<T extends ASchwimmer> extends FormelILS<T> {
         return better + 1;
     }
 
-    /** ----------------- */
-
     @SuppressWarnings({ "unchecked", "null" })
     @Override
     public void setPoints(AWettkampf<T> wk, SchwimmerData<T>[] swimmer, Disziplin d,

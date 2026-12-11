@@ -1,6 +1,3 @@
-/*
- * Created on 05.04.2004
- */
 package de.df.jauswertung.gui.plugins;
 
 import javax.swing.JMenuItem;
@@ -11,10 +8,6 @@ import de.df.jutils.plugin.ANullPlugin;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.MenuInfo;
 
-/**
- * @author Dennis Fabri
- * @date 05.04.2004
- */
 public class MExitPlugin extends ANullPlugin {
 
     private static final String ITEM_STRING = I18n.get("Exit");
@@ -37,11 +30,6 @@ public class MExitPlugin extends ANullPlugin {
         });
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.beta.plugin.AuswertungPlugIn#getSupportedMenues()
-     */
     @Override
     public MenuInfo[] getMenues() {
         return new MenuInfo[] { new MenuInfo(MENU_STRING, 100, exit, 1000) };

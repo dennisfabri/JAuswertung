@@ -1,6 +1,3 @@
-/*
- * Created on 09.06.2005
- */
 package de.df.jauswertung.test.results.dm06;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;

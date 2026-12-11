@@ -1,6 +1,3 @@
-/*
- * Created on 08.01.2005
- */
 package de.df.jauswertung.io;
 
 import java.io.File;
@@ -26,10 +23,6 @@ import de.df.jauswertung.util.ResultUtils;
 import de.df.jutils.util.Feedback;
 import de.df.jutils.util.SystemOutFeedback;
 
-/**
- * @author Dennis Fabri
- * @date 08.01.2005
- */
 public class ExportManager {
 
     public static final String[] NAMES = new String[]{I18n.get("Registrations"), I18n.get("Laufliste"),

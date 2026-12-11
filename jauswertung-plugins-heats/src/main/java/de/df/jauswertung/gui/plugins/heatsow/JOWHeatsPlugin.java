@@ -360,11 +360,6 @@ public class JOWHeatsPlugin extends ANullPlugin {
         }
     }
 
-    /*
-     * (non-Javadoc)
-     *
-     * @see de.df.jauswertung.gui.beta.plugin.AuswertungPlugIn#getSupportedMenues()
-     */
     @Override
     public MenuInfo[] getMenues() {
         if (menu == null) {

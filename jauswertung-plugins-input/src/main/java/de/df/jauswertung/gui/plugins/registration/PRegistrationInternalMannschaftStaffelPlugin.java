@@ -1,6 +1,3 @@
-/*
- * Created on 28.03.2004
- */
 package de.df.jauswertung.gui.plugins.registration;
 
 import com.jgoodies.forms.factories.CC;
@@ -36,10 +33,6 @@ import java.awt.event.*;
 import static de.df.jauswertung.gui.UpdateEventConstants.REASON_AKS_CHANGED;
 import static de.df.jauswertung.gui.UpdateEventConstants.REASON_GLIEDERUNG_CHANGED;
 
-/**
- * @author Dennis Fabri
- * @date 28.03.2004
- */
 public class PRegistrationInternalMannschaftStaffelPlugin extends AFeature {
 
     static final String MALE = I18n.get("male");

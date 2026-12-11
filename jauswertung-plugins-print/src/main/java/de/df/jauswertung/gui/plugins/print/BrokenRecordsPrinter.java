@@ -1,6 +1,3 @@
-/*
- * Created on 17.10.2004
- */
 package de.df.jauswertung.gui.plugins.print;
 
 import static de.df.jauswertung.gui.UpdateEventConstants.REASON_AKS_CHANGED;
@@ -54,9 +51,6 @@ import de.df.jutils.print.api.PrintableCreator;
 import de.df.jutils.print.printables.JTablePrintable;
 import de.df.jutils.util.StringTools;
 
-/**
- * @author Dennis Fabri @date 17.10.2004
- */
 class BrokenRecordsPrinter implements Printer {
 
     CorePlugin core;
@@ -176,21 +170,11 @@ class BrokenRecordsPrinter implements Printer {
         }
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.plugins.print.Printer#getPanels()
-     */
     @Override
     public JPanel getPanel() {
         return panel;
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.plugins.print.Printer#getNames()
-     */
     @Override
     public String getName() {
         return I18n.get("BrokenRecords");

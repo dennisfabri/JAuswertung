@@ -1,6 +1,3 @@
-/*
- * Created on 11.07.2004
- */
 package de.df.jauswertung.gui.plugins.importexport;
 
 import static de.df.jauswertung.io.ExportManager.NAMES;
@@ -56,9 +53,6 @@ import de.df.jutils.gui.wizard.WizardInfoPage;
 import de.df.jutils.gui.wizard.WizardOptionPage;
 import de.df.jutils.util.Feedback;
 
-/**
- * @author Dennis Fabri @date 11.07.2004
- */
 class JExportWizard extends JWizardFrame implements FinishListener, CancelListener {
 
     static final String[] COMPETITIONPARTS = new String[]{I18n.get("PersonalCompetition"),
@@ -111,9 +105,6 @@ class JExportWizard extends JWizardFrame implements FinishListener, CancelListen
         WindowUtils.packWhenOpened(this);
     }
 
-    /**
-     *
-     */
     void browseFile() {
         SimpleFileFilter filter = new SimpleFileFilter(ExportManager.getName(FORMATS[format.getSelectedIndex()]),
                                                        ExportManager.getSuffixes(FORMATS[format.getSelectedIndex()]));
@@ -234,11 +225,6 @@ class JExportWizard extends JWizardFrame implements FinishListener, CancelListen
 
         private final ImportExportMode mode;
 
-        /**
-         * @param wc
-         * @param title
-         * @param options @param enabled
-         */
         public JTypeChooser(ImportExportMode mode) {
             super(getWizard(), I18n.get("ChooseAType"), I18n.get("Export.ChooseAType.Information"), NAMES);
             this.mode = mode;
@@ -261,11 +247,6 @@ class JExportWizard extends JWizardFrame implements FinishListener, CancelListen
 
     class JFormatChooser extends WizardOptionPage implements PageSwitchListener {
 
-        /**
-         * @param wc
-         * @param title
-         * @param options @param enabled
-         */
         public JFormatChooser() {
             super(getWizard(), I18n.get("ChooseAFormat"), I18n.get("Export.ChooseAFormat.Information"), FORMATS);
         }
@@ -412,9 +393,6 @@ class JExportWizard extends JWizardFrame implements FinishListener, CancelListen
 
     class JResultPanel extends WizardInfoPage implements UpdateListener, PageSwitchListener {
 
-        /**
-         * @param arg0
-         */
         public JResultPanel() {
             super(I18n.get("ExportInformation"), I18n.get("ExportInformation.Information"),
                   new String[]{I18n.get("ExportType"), I18n.get("FileFormat"), I18n.get("Filename")}, null);

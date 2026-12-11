@@ -1,12 +1,5 @@
-/*
- * NameGenerator.java Created on 5. September 2002, 19:18
- */
-
 package de.df.jauswertung.misc;
 
-/**
- * @author dennis
- */
 import java.util.Collections;
 import java.util.Hashtable;
 import java.util.LinkedList;

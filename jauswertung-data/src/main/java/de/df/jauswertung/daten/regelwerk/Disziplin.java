@@ -1,19 +1,8 @@
-/*
- * Disziplin.java Created on 9. Februar 2001, 14:52
- */
-
 package de.df.jauswertung.daten.regelwerk;
 
 import java.util.Arrays;
 
 import com.thoughtworks.xstream.annotations.XStreamAsAttribute;
-
-/**
- * Enthaelt alle Informationen einer Disiplin
- * 
- * @author Dennis Fabri
- * @version 0.2
- */
 
 public class Disziplin {
 
@@ -27,22 +16,15 @@ public class Disziplin {
     private int laps = 0;
 
     /**
-     * Qualifikanten pro Runde Finals werden nicht mitgezaehlt
-     **/
+     * Qualifikanten pro Runde; das Finale wird nicht mitgezählt.
+     */
     private int[] runden = new int[0];
     private int[] rundenIds = new int[0];
 
-    /**
-     * Erzeugt eine leere Disziplin.
-     */
     public Disziplin() {
         this("-", 1, 50, 1);
     }
 
-    /**
-     * Creates new Disziplin
-     * 
-     */
     public Disziplin(String disziplinName, int recwert, int laenge, int runden) {
         setRec(recwert);
         setName(disziplinName);
@@ -61,38 +43,18 @@ public class Disziplin {
         laps = l;
     }
 
-    /**
-     * Liefert den Rec-Wert zurueck.
-     * 
-     * @return Enthaelt den Rec-Wert
-     */
     public int getRec() {
         return rec;
     }
 
-    /**
-     * Setzt einen neuen Rec-Wert
-     * 
-     * @param _rec Enthaelt den zu setzenden Rec-Wert
-     */
     public synchronized void setRec(int rek) {
         rec = rek;
     }
 
-    /**
-     * Liefert den Namen
-     * 
-     * @return Enthaelt den Namen
-     */
     public String getName() {
         return name;
     }
 
-    /**
-     * Setzt einen neuen Namen.
-     * 
-     * @param _name Enthaelt den zu setzenden Namen.
-     */
     public synchronized void setName(String n) {
         if (n == null) {
             return;
@@ -103,11 +65,6 @@ public class Disziplin {
         name = n;
     }
 
-    /**
-     * Liefert den Namen der Disziplin.
-     * 
-     * @return Enthaelt den Namen der Disziplin
-     */
     @Override
     public String toString() {
         return name;

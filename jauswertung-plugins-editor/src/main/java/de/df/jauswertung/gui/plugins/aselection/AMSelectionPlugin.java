@@ -1,6 +1,3 @@
-/*
- * Created on 05.04.2004
- */
 package de.df.jauswertung.gui.plugins.aselection;
 
 import static de.df.jauswertung.gui.UpdateEventConstants.REASON_LOAD_WK;
@@ -23,10 +20,6 @@ import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.MenuInfo;
 import de.df.jutils.plugin.UpdateEvent;
 
-/**
- * @author Dennis Fabri
- * @date 05.04.2004
- */
 public abstract class AMSelectionPlugin extends ANullPlugin {
 
     private static final String MENU = I18n.get("Execute");
@@ -61,9 +54,6 @@ public abstract class AMSelectionPlugin extends ANullPlugin {
         return selection;
     }
 
-    /**
-     * 
-     */
     private JMenuItem[] getMenuItems() {
         JMenuItem[] items = new JMenuItem[2];
 

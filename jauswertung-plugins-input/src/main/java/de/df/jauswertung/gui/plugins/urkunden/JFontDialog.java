@@ -1,6 +1,3 @@
-/*
- * Created on 18.03.2007
- */
 package de.df.jauswertung.gui.plugins.urkunden;
 
 import java.awt.Font;
@@ -68,9 +65,6 @@ class JFontDialog extends JDialog {
         return fonts.getSelectedFont();
     }
 
-    /**
-     * 
-     */
     void doOk() {
         accepted = true;
         setVisible(false);

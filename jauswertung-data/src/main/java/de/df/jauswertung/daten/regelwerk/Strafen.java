@@ -14,9 +14,6 @@ public final class Strafen {
 
     private LinkedList<StrafenKapitel> strafen;
 
-    /**
-     * Creates new Strafen
-     */
     public Strafen() {
         strafen = new LinkedList<>();
     }

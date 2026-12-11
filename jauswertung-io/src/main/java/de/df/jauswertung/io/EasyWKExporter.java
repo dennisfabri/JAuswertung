@@ -1,7 +1,3 @@
-/*
- * Export.java Created on 2. Oktober 2002, 12:37
- */
-
 package de.df.jauswertung.io;
 
 import java.io.IOException;
@@ -14,11 +10,6 @@ import de.df.jauswertung.util.DataTableUtils;
 import de.df.jutils.gui.jtable.ExtendedTableModel;
 import de.df.jutils.util.Feedback;
 
-/**
- * Diese Klasse sorgt fuer den Export der Ergebnisse in Excel-Dateien
- * 
- * @author dennis
- */
 public class EasyWKExporter extends EmptyExporter {
 
     @Override
@@ -64,21 +55,11 @@ public class EasyWKExporter extends EmptyExporter {
         CsvUtils.write(name, tms[0]);
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.io.Exporter#getType()
-     */
     @Override
     public String getName() {
         return "EasyWK";
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.io.Exporter#getSuffixes()
-     */
     @Override
     public String[] getSuffixes() {
         return new String[] { "csv" };

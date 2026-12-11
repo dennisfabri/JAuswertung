@@ -1,6 +1,3 @@
-/*
- * Created on 28.04.2005
- */
 package de.df.jauswertung.gui.plugins.print;
 
 import java.util.LinkedList;

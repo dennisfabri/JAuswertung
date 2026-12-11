@@ -1,7 +1,3 @@
-/*
- * Export.java Created on 2. Oktober 2002, 12:37
- */
-
 package de.df.jauswertung.io;
 
 import java.io.IOException;
@@ -9,11 +5,6 @@ import java.io.OutputStream;
 
 import de.df.jutils.gui.jtable.ExtendedTableModel;
 
-/**
- * Diese Klasse sorgt fuer den Export der Ergebnisse in Excel-Dateien
- * 
- * @author dennis
- */
 public class ExcelExporter extends ASpreadsheetExporter {
 
     @Override
@@ -30,21 +21,11 @@ public class ExcelExporter extends ASpreadsheetExporter {
         ExcelWriter.write(name, tms, groupsize, repeatrows, repeatcols, titles, competition);
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.io.Exporter#getType()
-     */
     @Override
     public String getName() {
         return "Microsoft Excel";
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.io.Exporter#getSuffixes()
-     */
     @Override
     public String[] getSuffixes() {
         return new String[] { "xlsx" };

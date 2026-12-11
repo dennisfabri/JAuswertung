@@ -1,6 +1,3 @@
-/*
- * Created on 23.02.2006
- */
 package de.df.jauswertung.daten.kampfrichter;
 
 import java.util.LinkedList;

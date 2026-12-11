@@ -1,6 +1,3 @@
-/*
- * Created on 17.10.2004
- */
 package de.df.jauswertung.gui.plugins.print;
 
 import java.awt.event.ActionEvent;
@@ -29,10 +26,6 @@ import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.api.PrintableCreator;
 import de.df.jutils.print.printables.JTablePrintable;
 
-/**
- * @author Dennis Fabri
- * @date 17.10.2004
- */
 class MedaillenspiegelPrinter implements Printer {
 
     private CorePlugin core;
@@ -79,21 +72,11 @@ class MedaillenspiegelPrinter implements Printer {
         filter.setVisible(b && core.getWettkampf().isFilterActive());
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.plugins.print.Printer#getPanels()
-     */
     @Override
     public JPanel getPanel() {
         return panel;
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.plugins.print.Printer#getNames()
-     */
     @Override
     public String getName() {
         return I18n.get("OverviewOfMedals");

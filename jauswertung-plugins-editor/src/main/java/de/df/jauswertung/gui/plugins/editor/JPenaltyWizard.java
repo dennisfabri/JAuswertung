@@ -1,6 +1,3 @@
-/*
- * Created on 01.02.2005
- */
 package de.df.jauswertung.gui.plugins.editor;
 
 import static de.df.jauswertung.gui.UpdateEventConstants.REASON_PENALTY;
@@ -56,9 +53,6 @@ import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.print.PrintExecutor;
 import de.df.jutils.print.PrintManager;
 
-/**
- * @author Fabri
- */
 class JPenaltyWizard implements FinishListener, CancelListener {
 
     interface IPenaltyWizardStrategy {

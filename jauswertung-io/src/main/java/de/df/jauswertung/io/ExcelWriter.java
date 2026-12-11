@@ -1,7 +1,3 @@
-/*
- * Export.java Created on 2. Oktober 2002, 12:37
- */
-
 package de.df.jauswertung.io;
 
 import java.io.IOException;
@@ -40,11 +36,6 @@ import de.df.jutils.gui.jtable.ExtendedTableModel.TitleRow;
 import de.df.jutils.io.csv.FixedDecimal;
 import de.df.jutils.io.csv.Seconds;
 
-/**
- * Diese Klasse sorgt fuer den Export der Ergebnisse in Excel-Dateien
- * 
- * @author dennis
- */
 public class ExcelWriter {
 
     // Header/footer field codes
@@ -169,12 +160,6 @@ public class ExcelWriter {
         buildSheet(tmx, wb, styles, tmIndex, groupsize, repeatrows, repeatcols, null, competition);
     }
 
-    /**
-     * @param tms
-     * @param wb
-     * @param styles
-     * @param z
-     */
     private static void buildSheet(ExtendedTableModel[][] tms, Workbook wb, ExcelStyles styles, int tmIndex,
             int groupsize, int repeatrows, int repeatcols,
             String[] names, String competition) {
@@ -257,12 +242,6 @@ public class ExcelWriter {
         table.updateHeaders();
     }
 
-    /**
-     * @param styles
-     * @param tm
-     * @param sheet
-     * @param offset
-     */
     private static int buildSheetContent(ExcelStyles styles, ExtendedTableModel tm, Sheet sheet, int offset,
             int groupsize, boolean asTable) {
         // Write Table content
@@ -364,12 +343,6 @@ public class ExcelWriter {
         return value;
     }
 
-    /**
-     * @param styles
-     * @param tm
-     * @param sheet
-     * @return
-     */
     private static int buildSheetTitles(ExcelStyles styles, ExtendedTableModel tm, Sheet sheet, int offset,
             boolean grouping, boolean asTable) {
         // Create title

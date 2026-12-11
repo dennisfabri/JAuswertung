@@ -1,6 +1,3 @@
-/*
- * Created on 12.09.2005
- */
 package de.df.jauswertung.gui.plugins.heats;
 
 import java.awt.datatransfer.DataFlavor;

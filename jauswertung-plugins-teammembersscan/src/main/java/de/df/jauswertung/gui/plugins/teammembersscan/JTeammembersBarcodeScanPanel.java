@@ -1,6 +1,3 @@
-/*
- * Created on 05.04.2004
- */
 package de.df.jauswertung.gui.plugins.teammembersscan;
 
 import java.awt.Color;
@@ -49,10 +46,6 @@ import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.util.StringTools;
 import net.miginfocom.swing.MigLayout;
 
-/**
- * @author Dennis Fabri
- * @date 27.03.2010
- */
 class JTeammembersBarcodeScanPanel extends JPanel {
     private static final Color GREEN = new Color(100, 222, 75);
     private static final Color YELLOW = new Color(255, 210, 50);

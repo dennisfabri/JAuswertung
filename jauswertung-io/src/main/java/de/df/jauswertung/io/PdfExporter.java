@@ -1,6 +1,3 @@
-/*
- * Created on 16.01.2005
- */
 package de.df.jauswertung.io;
 
 import java.awt.print.Printable;
@@ -29,10 +26,6 @@ import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.printables.JTablePrintable;
 import de.df.jutils.util.Feedback;
 
-/**
- * @author Dennis Fabri
- * @date 16.01.2005
- */
 public class PdfExporter extends EmptyExporter {
 
     @Override
@@ -106,13 +99,6 @@ public class PdfExporter extends EmptyExporter {
         return PdfOutput.write(name, p, true, fb);
     }
 
-    /**
-     * Exportiert die Kampfrichter eines Wettkampfes in eine CSV-Datei.
-     * 
-     * @param name Name der Datei
-     * @param wk   Wettkampf
-     * @return Erfolgsmeldung
-     */
     @Override
     public <T extends ASchwimmer> boolean referees(OutputStream name, AWettkampf<T> wk, Feedback fb) {
         return PdfOutput.write(name,

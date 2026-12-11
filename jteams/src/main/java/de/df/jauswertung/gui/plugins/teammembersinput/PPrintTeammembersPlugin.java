@@ -1,6 +1,3 @@
-/*
- * Created on 17.10.2004
- */
 package de.df.jauswertung.gui.plugins.teammembersinput;
 
 import static de.df.jauswertung.daten.PropertyConstants.DATE;
@@ -25,10 +22,6 @@ import de.df.jutils.print.PageSetup;
 import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.PrintQueue;
 
-/**
- * @author Dennis Fabri
- * @date 17.10.2004
- */
 public class PPrintTeammembersPlugin extends ANullPlugin {
 
     private CorePlugin core = null;

@@ -1,6 +1,3 @@
-/*
- * Created on 15.03.2006
- */
 package de.df.jauswertung.gui.plugins.filter;
 
 import static de.df.jauswertung.gui.UpdateEventConstants.REASON_FILTERS_CHANGED;
@@ -149,9 +146,6 @@ public class FilterPlugin extends ANullPlugin {
         ModalFrameUtil.showAsModal(jfd, getController().getWindow());
     }
 
-    /**
-     * @param jfd
-     */
     @SuppressWarnings("rawtypes")
     void internalCallback(JFilterFrame jfd) {
         if (jfd.hasChanged()) {

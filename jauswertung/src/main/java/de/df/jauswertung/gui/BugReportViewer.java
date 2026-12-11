@@ -1,7 +1,3 @@
-/*
- * BugReportViewer.java Created on 15. Oktober 2001, 22:45
- */
-
 package de.df.jauswertung.gui;
 
 import java.io.File;
@@ -27,10 +23,6 @@ import de.df.jauswertung.util.DefaultInit;
 import de.df.jutils.gui.util.DesignInit;
 import de.df.jutils.gui.util.DialogUtils;
 
-/**
- * @author Dennis Fabri
- * @version
- */
 public final class BugReportViewer {
 
     private BugReportViewer() {
@@ -88,9 +80,6 @@ public final class BugReportViewer {
         w.println(o);
     }
 
-    /**
-     * @param args the command line arguments
-     */
     public static void main(String[] args) {
         try {
             DefaultInit.init();

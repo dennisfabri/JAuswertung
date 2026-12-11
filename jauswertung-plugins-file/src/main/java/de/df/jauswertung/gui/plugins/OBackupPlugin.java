@@ -1,6 +1,3 @@
-/*
- * Created on 05.12.2004
- */
 package de.df.jauswertung.gui.plugins;
 
 import java.awt.Window;
@@ -69,11 +66,6 @@ public class OBackupPlugin extends AFeature implements MOptionenPlugin.OptionsPl
         new TimedBackup().start();
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.plugins.MOptionenPlugin.OptionsPlugin#getPanel()
-     */
     @Override
     public JPanel[] getPanels() {
         if (optionsPanel == null) {

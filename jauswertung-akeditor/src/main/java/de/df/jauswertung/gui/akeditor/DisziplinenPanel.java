@@ -1,6 +1,3 @@
-/*
- * Created on 13.11.2003
- */
 package de.df.jauswertung.gui.akeditor;
 
 import java.awt.event.KeyEvent;
@@ -32,9 +29,6 @@ import de.df.jutils.gui.util.EDTUtils;
 
 import javax.swing.JComponent;
 
-/**
- * @author Dennis Fabri
- */
 class DisziplinenPanel extends JPanel {
 
     private final class MoveKeyListener implements KeyListener {

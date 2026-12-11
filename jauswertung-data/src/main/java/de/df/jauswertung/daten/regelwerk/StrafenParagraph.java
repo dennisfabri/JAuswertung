@@ -1,13 +1,5 @@
-/*
- * StrafenParagraph.java Created on 7. August 2001, 20:29
- */
-
 package de.df.jauswertung.daten.regelwerk;
 
-/**
- * @author Dennis Fabri
- * @version 0.1
- */
 
 import java.util.LinkedList;
 import java.util.ListIterator;
@@ -53,11 +45,6 @@ public class StrafenParagraph {
         return null;
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see java.lang.Object#hashCode()
-     */
     @Override
     public int hashCode() {
         return name.hashCode();

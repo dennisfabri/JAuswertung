@@ -1,6 +1,3 @@
-/*
- * Created on 17.10.2004
- */
 package de.df.jauswertung.gui.plugins.print;
 
 import java.awt.event.ActionEvent;
@@ -38,10 +35,6 @@ import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.api.PrintableCreator;
 import de.df.jutils.print.printables.MultiplePrintable;
 
-/**
- * @author Dennis Fabri
- * @date 17.10.2004
- */
 class SprecherlistePrinter implements Printer {
 
     CorePlugin core;

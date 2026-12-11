@@ -1,6 +1,3 @@
-/*
- * Created on 23.02.2006
- */
 package de.df.jauswertung.misc;
 
 import static de.df.jauswertung.daten.kampfrichter.KampfrichterStufe.D12;

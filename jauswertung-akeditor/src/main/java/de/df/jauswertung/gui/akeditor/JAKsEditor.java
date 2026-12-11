@@ -1,6 +1,3 @@
-/*
- * Created on 13.11.2003
- */
 package de.df.jauswertung.gui.akeditor;
 
 import java.awt.BorderLayout;
@@ -56,9 +53,6 @@ import de.df.jutils.print.PrintExecutor;
 import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.api.PrintableCreator;
 
-/**
- * @author Dennis Fabri
- */
 public class JAKsEditor extends JGlassFrame {
 
     private AKsEditorPanel editor = null;

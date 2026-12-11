@@ -8,12 +8,6 @@ import de.df.jauswertung.daten.regelwerk.Disziplin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jutils.util.StringTools;
 
-/**
- * Lauf.java Created on 20. Juli 2001, 16:09
- *
- * @author Dennis Fabri
- * @version 0.1
- */
 public class Lauf<T extends ASchwimmer> {
 
     public static final int HLW = -1;
@@ -44,9 +38,6 @@ public class Lauf<T extends ASchwimmer> {
         }
     }
 
-    /**
-     * Creates new Lauf
-     */
     Lauf(int bahnen, int lnummer, int lbuchstabe) {
         // setLeftToRight(true);
         if (lnummer > 0) {

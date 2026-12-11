@@ -1,6 +1,3 @@
-/**
- * 
- */
 package de.df.jauswertung.gui.util;
 
 import java.awt.*;

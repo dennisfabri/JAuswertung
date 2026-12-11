@@ -1,6 +1,3 @@
-/*
- * Created on 01.03.2005
- */
 package de.df.jauswertung.gui.plugins.editor;
 
 import java.awt.BorderLayout;
@@ -39,9 +36,6 @@ class JTimeEditor extends JDialog {
     JButton ok = null;
     IPluginManager controller = null;
 
-    /**
-     * This is the default constructor
-     */
     public JTimeEditor(IPluginManager controller, ASchwimmer s, int disz) {
         super(controller.getWindow(), I18n.get("TimeInput"), true);
         if (!s.isDisciplineChosen(disz)) {

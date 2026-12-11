@@ -1,6 +1,3 @@
-/*
- * Created on 21.01.2005
- */
 package de.df.jauswertung.gui.plugins.http;
 
 import java.awt.event.ItemEvent;
@@ -43,10 +40,6 @@ import de.df.jutils.plugin.UpdateEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * @author Dennis Fabri
- * @date 21.01.2005
- */
 public class HttpServerPlugin extends ANullPlugin {
 
     private static final Logger log = LoggerFactory.getLogger(HttpServerPlugin.class);

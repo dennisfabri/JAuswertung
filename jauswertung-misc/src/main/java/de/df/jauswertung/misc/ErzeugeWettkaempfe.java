@@ -48,9 +48,6 @@ import de.df.jauswertung.io.InputManager;
 import de.df.jauswertung.io.OutputManager;
 import de.df.jauswertung.util.RandomUtils;
 
-/**
- * @author Dennis Fabri
- */
 public final class ErzeugeWettkaempfe {
 
     private static Random rng = RandomUtils.getRandomNumberGenerator();

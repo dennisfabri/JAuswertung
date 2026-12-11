@@ -1,7 +1,3 @@
-/*
- * InOut.java Created on 10. Februar 2001, 14:43
- */
-
 package de.df.jauswertung.io;
 
 import java.io.FileOutputStream;
@@ -19,10 +15,6 @@ import de.df.jauswertung.daten.misc.BugReport;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.util.Utils;
 
-/**
- * @author Dennis Fabri
- * @version
- */
 
 public final class OutputManager {
 

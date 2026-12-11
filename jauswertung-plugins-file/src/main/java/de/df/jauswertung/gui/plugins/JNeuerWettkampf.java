@@ -40,10 +40,6 @@ import de.df.jutils.gui.util.UIUtils;
 import de.df.jutils.gui.util.UIStateUtils;
 import de.df.jutils.gui.util.WindowUtils;
 
-/**
- * @author Dennis Fabri
- * @since 07.04.2004
- */
 public class JNeuerWettkampf extends JDialog {
 
     private static String[] einzelNamen = null;
@@ -202,9 +198,6 @@ public class JNeuerWettkampf extends JDialog {
         return buttonBar;
     }
 
-    /**
-     * 
-     */
     private JButtonBar getEinzelBar() {
         JButtonBar buttonBar = new JButtonBar();
         buttonBar.setBorder(BorderUtils.createLabeledBorder(I18n.get("PersonalCompetitions")));

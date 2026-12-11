@@ -1,14 +1,7 @@
-/*
- * Created on 05.06.2004
- */
 package de.df.jauswertung.util.ergebnis;
 
 import de.df.jauswertung.daten.ASchwimmer;
 
-/**
- * @author Dennis Fabri
- * @date 29.05.2009
- */
 public class FormelILSOutdoor<T extends ASchwimmer> extends FormelILS<T> {
 
     @SuppressWarnings("hiding")
@@ -19,9 +12,6 @@ public class FormelILSOutdoor<T extends ASchwimmer> extends FormelILS<T> {
         return ID;
     }
 
-    /**
-     * 
-     */
     public FormelILSOutdoor() {
         super();
     }

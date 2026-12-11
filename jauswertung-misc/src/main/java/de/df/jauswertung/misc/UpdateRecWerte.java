@@ -19,9 +19,6 @@ public class UpdateRecWerte {
     private static final String PathToCsv = "src/test/resources/rec-werte/";
     private static final String PathToRulebook = "../jauswertung-files/src/main/resources/aks/";
 
-    /**
-     * @param args
-     */
     public static void main(String[] args) throws IOException {
         recwerte(PathToCsv + "Rec-Werte %s Einzel.csv", PathToRulebook + "DLRG %s.rwe", "Regelwerk %s", YEAR);
         recwerte(PathToCsv + "Rec-Werte %s Mannschaft.csv", PathToRulebook + "DLRG %s.rwm", "Regelwerk %s", YEAR);

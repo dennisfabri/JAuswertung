@@ -1,6 +1,3 @@
-/*
- * Created on 17.10.2004
- */
 package de.df.jauswertung.gui.plugins.print;
 
 import java.awt.print.Printable;
@@ -12,21 +9,12 @@ import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.print.util.GraphUtils;
 import de.df.jutils.plugin.IPluginManager;
 
-/**
- * @author Dennis Fabri
- * @date 17.10.2004
- */
 class DocumentsEinzelwertungPrinter extends APerDisciplinePrinter {
 
     public DocumentsEinzelwertungPrinter(IPluginManager window, CorePlugin plugin) {
         super(window, plugin, false);
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.plugins.print.Printer#getNames()
-     */
     @Override
     public String getName() {
         return I18n.get("DocumentsEinzelwertung");

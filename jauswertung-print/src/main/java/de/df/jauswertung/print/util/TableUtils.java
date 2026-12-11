@@ -21,10 +21,6 @@ import de.df.jutils.gui.jtable.SimpleTableModel;
 import de.df.jutils.gui.renderer.AlignmentCellRenderer;
 import de.df.jutils.util.StringTools;
 
-/**
- * @author Dennis Fabri
- * @date 02.01.2005
- */
 public final class TableUtils {
 
     private TableUtils() {
@@ -102,12 +98,6 @@ public final class TableUtils {
         return titles;
     }
 
-    /**
-     * @param <T>
-     * @param teilies
-     * @param ak
-     * @return
-     */
     private static TableModel buildGesamtwertungsergebnis(final GesamtwertungSchwimmer[] teilies, final Regelwerk aks,
             final Altersklasse ak, boolean nachkomma,
             String sexes[]) {

@@ -1,6 +1,3 @@
-/*
- * Created on 05.04.2004
- */
 package de.df.jauswertung.gui.plugins;
 
 import javax.swing.JMenuItem;
@@ -11,10 +8,6 @@ import de.df.jutils.plugin.ANullPlugin;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.MenuInfo;
 
-/**
- * @author Dennis Fabri
- * @date 05.04.2004
- */
 public class MStrafenkatalogPlugin extends ANullPlugin {
 
     private static final String ITEM = I18n.get("PenaltyCatalog");
@@ -40,11 +33,7 @@ public class MStrafenkatalogPlugin extends ANullPlugin {
             PenaltyUIUtils.showPenalties(controller.getWindow(), core.getStrafen());
 
         });
-    } /*
-       * (non-Javadoc)
-       * 
-       * @see de.df.jauswertung.gui.beta.plugin.AuswertungPlugIn#getSupportedMenues()
-       */
+    }
 
     @Override
     public MenuInfo[] getMenues() {

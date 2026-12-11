@@ -1,6 +1,3 @@
-/*
- * Created on 05.04.2004
- */
 package de.df.jauswertung.gui.plugins;
 
 import java.awt.BorderLayout;
@@ -39,10 +36,6 @@ import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.MenuInfo;
 import de.df.jutils.plugin.UpdateEvent;
 
-/**
- * @author Dennis Fabri
- * @date 05.04.2004
- */
 public class MPointGuessingPlugin extends ANullPlugin {
 
     private static final String ITEM_STRING = I18n.get("GuessReportedPoints");
@@ -140,11 +133,6 @@ public class MPointGuessingPlugin extends ANullPlugin {
         sw.execute();
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.beta.plugin.AuswertungPlugIn#getSupportedMenues()
-     */
     @Override
     public MenuInfo[] getMenues() {
         return new MenuInfo[] { new MenuInfo(MENU_STRING, 510, guess, 92) };

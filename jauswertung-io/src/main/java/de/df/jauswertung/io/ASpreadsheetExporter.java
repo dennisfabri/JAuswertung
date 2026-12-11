@@ -1,7 +1,3 @@
-/*
- * Export.java Created on 2. Oktober 2002, 12:37
- */
-
 package de.df.jauswertung.io;
 
 import java.io.IOException;
@@ -41,20 +37,8 @@ import de.df.jutils.io.csv.CsvSimpleSecondsConverter;
 import de.df.jutils.util.Feedback;
 import de.df.jutils.util.NullFeedback;
 
-/**
- * Diese Klasse sorgt fuer den Export der Ergebnisse in Excel-Dateien
- *
- * @author dennis
- */
 public abstract class ASpreadsheetExporter extends EmptyExporter {
 
-    /**
-     * Diese Methode organisiert den Export in Excel-Dateien
-     *
-     * @param name Name der Datei
-     * @param wk   Zu exportierender Wettkampf
-     * @return Erfolgsmeldung
-     */
     @Override
     public final synchronized <T extends ASchwimmer> boolean results(OutputStream name, AWettkampf<T> wk, Feedback fb) {
         if (wk == null) {
@@ -460,13 +444,6 @@ public abstract class ASpreadsheetExporter extends EmptyExporter {
         }
     }
 
-    /**
-     * Exportiert die Kampfrichter eines Wettkampfes in eine CSV-Datei.
-     *
-     * @param name Name der Datei
-     * @param wk   Wettkampf
-     * @return Erfolgsmeldung
-     */
     @Override
     public final synchronized <T extends ASchwimmer> boolean referees(OutputStream name, AWettkampf<T> wk,
             Feedback fb) {

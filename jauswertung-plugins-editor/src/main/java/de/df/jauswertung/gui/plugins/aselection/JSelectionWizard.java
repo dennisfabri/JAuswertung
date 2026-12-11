@@ -1,6 +1,3 @@
-/*
- * Created on 11.07.2004
- */
 package de.df.jauswertung.gui.plugins.aselection;
 
 import java.awt.Cursor;
@@ -51,10 +48,6 @@ import de.df.jutils.gui.wizard.WizardOptionPage;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.util.StringTools;
 
-/**
- * @author Dennis Fabri
- * @date 11.07.2004
- */
 class JSelectionWizard extends JWizardDialog implements FinishListener, CancelListener {
 
     private static final int BUILD_IN = 5;
@@ -250,13 +243,8 @@ class JSelectionWizard extends JWizardDialog implements FinishListener, CancelLi
     }
 
     /**
-     * Schwimmer werden gewichted gewählt. Dabei hat der Schwimmer mit der höchsten
-     * Meldepunktzahl ein Gewicht von 1, der 2. ein Gewicht von (3/4)^1, der 3. ein
-     * Gewicht von (3/4)^2, ...
-     * 
-     * @param swimmer
-     * @param anzahl
-     * @param weighted
+     * Schwimmer werden gewichtet gewählt: Der Schwimmer mit der höchsten Meldepunktzahl hat das Gewicht 1,
+     * der 2. das Gewicht (3/4)^1, der 3. das Gewicht (3/4)^2 usw.
      */
     private void select(LinkedList<? extends ASchwimmer> swimmer, int anzahl, boolean weighted) {
         if (anzahl >= swimmer.size()) {
@@ -332,12 +320,6 @@ class JSelectionWizard extends JWizardDialog implements FinishListener, CancelLi
 
     class JModeChooser extends WizardOptionPage implements PageSwitchListener {
 
-        /**
-         * @param wc
-         * @param title
-         * @param options
-         * @param enabled
-         */
         public JModeChooser() {
             super(wizard, I18n.get("ChooseAMode"), I18n.get("ChooseAMode.Information"), getModes());
             wizard.setNextButtonEnabled(false);
@@ -363,12 +345,6 @@ class JSelectionWizard extends JWizardDialog implements FinishListener, CancelLi
 
     class JAmountChooser extends WizardIntegerPage implements PageSwitchListener {
 
-        /**
-         * @param wc
-         * @param title
-         * @param options
-         * @param enabled
-         */
         public JAmountChooser() {
             super(wizard, I18n.get("ChooseAnAmount"), I18n.get("ChooseAnAmount.Information"),
                     new String[] { I18n.get("Amount") }, new boolean[] { true },
@@ -389,12 +365,6 @@ class JSelectionWizard extends JWizardDialog implements FinishListener, CancelLi
 
     class JOptionsChooser extends WizardCheckboxPage implements PageSwitchListener {
 
-        /**
-         * @param wc
-         * @param title
-         * @param options
-         * @param enabled
-         */
         public JOptionsChooser() {
             super(wizard, I18n.get("SelectOptions"), I18n.get("SelectOptions.Information"),
                     new String[] { I18n.get("IncludeNotStarted") },
@@ -463,12 +433,6 @@ class JSelectionWizard extends JWizardDialog implements FinishListener, CancelLi
         private JCheckBox weighted = new JCheckBox(I18n.get("WeightedDrawing"));
         private JIntegerField[][] input;
 
-        /**
-         * @param wc
-         * @param title
-         * @param options
-         * @param enabled
-         */
         public JMeldepunkteChooser() {
             super(I18n.get("ChooseByReportedPoints"), I18n.get("ChooseByReportedPoints.Information"));
             createPanel();

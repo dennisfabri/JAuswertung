@@ -1,6 +1,3 @@
-/**
- * 
- */
 package de.df.jauswertung.print;
 
 import java.awt.Graphics;

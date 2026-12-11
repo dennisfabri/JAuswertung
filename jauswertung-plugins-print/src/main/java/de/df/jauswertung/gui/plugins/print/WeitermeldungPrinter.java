@@ -1,6 +1,3 @@
-/*
- * Created on 17.10.2004
- */
 package de.df.jauswertung.gui.plugins.print;
 
 import com.jgoodies.forms.factories.CC;
@@ -34,11 +31,6 @@ import java.awt.event.ActionListener;
 import java.awt.print.Printable;
 import java.util.LinkedList;
 
-/**
- * Created 17.10.2004
- *
- * @author Dennis Fabri
- */
 class WeitermeldungPrinter implements Printer {
 
     static final DataTableUtils.RegistrationDetails DETAILS = DataTableUtils.RegistrationDetails.WITHOUT_IMPORT_ID;
@@ -98,21 +90,11 @@ class WeitermeldungPrinter implements Printer {
         filter.setVisible(b && wk.isFilterActive());
     }
 
-    /*
-     * (non-Javadoc)
-     *
-     * @see de.df.jauswertung.gui.plugins.print.Printer#getPanels()
-     */
     @Override
     public JPanel getPanel() {
         return panel;
     }
 
-    /*
-     * (non-Javadoc)
-     *
-     * @see de.df.jauswertung.gui.plugins.print.Printer#getNames()
-     */
     @Override
     public String getName() {
         return I18n.get("Weitermeldung");

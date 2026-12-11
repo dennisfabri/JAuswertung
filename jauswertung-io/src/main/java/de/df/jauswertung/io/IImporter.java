@@ -13,25 +13,7 @@ import de.df.jauswertung.io.model.TeamMembersImportDto;
 import de.df.jauswertung.io.value.ZWStartnummer;
 import de.df.jutils.util.Feedback;
 
-/**
- * Interface zum Import von Daten (17.06.2006)
- *
- * @author Dennis Fabri
- */
 public interface IImporter {
-    /**
-     * Importiert aus einer Datei die Meldedaten von Schwimmern.
-     *
-     * @param <T>  Teilnehmer oder Mannschaft
-     * @param name Name der Datei
-     * @param wk   Aktueller Wettkampf
-     * @return Liste der importierten Schwimmer
-     * @throws TableFormatException Die TableFormatException wird geworfen, wenn
-     *                              noetige Informationen im Aufbau der Datei nicht
-     *                              vorgesehen sind.
-     * @throws TableEntryException  Die TableEntryException wird geworfen, wenn
-     *                              Eintraege ein falsches Format aufweisen.
-     */
     <T extends ASchwimmer> LinkedList<T> registration(InputStream name, AWettkampf<T> wk, Feedback fb, String filename)
             throws TableFormatException, TableEntryException, TableException, IOException;
 

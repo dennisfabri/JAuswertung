@@ -1,6 +1,3 @@
-/*
- * Created on 02.01.2005
- */
 package de.df.jauswertung.print;
 
 import java.awt.Color;
@@ -147,10 +144,6 @@ public final class RecorderPrintable<T extends ASchwimmer> extends ComponentPack
         }
     }
 
-    /**
-     * @param lauf
-     * @return
-     */
     private static <T extends ASchwimmer> JPanel getTablePanel(AWettkampf<T> wk, Lauf<T> lauf, boolean[] lanes,
             boolean showDisciplines, boolean showTimes, boolean showQuali, boolean showOrganisation) {
         ArrayList<SwimmerTableRow<T>> swimmers = new ArrayList<>();

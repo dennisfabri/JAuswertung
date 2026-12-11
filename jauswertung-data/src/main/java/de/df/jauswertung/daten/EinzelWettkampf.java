@@ -1,19 +1,9 @@
-/*
- * EinzelWettkampf.java Created on 10. Februar 2001, 16:29
- */
-
 package de.df.jauswertung.daten;
 
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Strafen;
 import de.df.jauswertung.util.AltersklassenUtils;
 
-/**
- * Hauptklasse zur Verwaltung eines EinzelWettkampfes.
- * 
- * @author Dennis Fabri
- * @version 1.0
- */
 public class EinzelWettkampf extends AWettkampf<Teilnehmer> {
 
     // Only for xstream
@@ -22,11 +12,6 @@ public class EinzelWettkampf extends AWettkampf<Teilnehmer> {
         this(new Regelwerk(), new Strafen());
     }
 
-    /**
-     * Creates new einzelWettkampf
-     * 
-     * @param aks Teilnehmende Altersklassen
-     */
     public EinzelWettkampf(final Regelwerk aks, final Strafen s) {
         super(AltersklassenUtils.checkAKs(aks, true), s);
     }

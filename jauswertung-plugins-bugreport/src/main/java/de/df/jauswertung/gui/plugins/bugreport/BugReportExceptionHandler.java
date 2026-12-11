@@ -19,9 +19,6 @@ final class BugReportExceptionHandler implements Thread.UncaughtExceptionHandler
             "Substance delegate used when Substance is not the current LAF",
             "Cannot invoke \"java.lang.ref.SoftReference.get()\" because \"this.lineCache\" is null"};
 
-    /**
-     *
-     */
     private final BugreportPlugin bugreportPlugin;
     private boolean debug = false;
 

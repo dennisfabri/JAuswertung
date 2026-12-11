@@ -1,6 +1,3 @@
-/*
- * Created on 18.02.2006
- */
 package de.df.jauswertung.gui.plugins.check;
 
 import javax.swing.JButton;
@@ -81,9 +78,6 @@ public class MMissingInputPlugin extends ANullPlugin {
         }
     }
 
-    /**
-     * @param frame
-     */
     void notifiyChange() {
         UpdateEvent ue = frame.getUpdateEvent(this);
         if (ue != null) {

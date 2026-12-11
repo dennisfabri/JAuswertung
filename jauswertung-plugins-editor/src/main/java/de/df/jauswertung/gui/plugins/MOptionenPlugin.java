@@ -1,6 +1,3 @@
-/*
- * Created on 05.04.2004
- */
 package de.df.jauswertung.gui.plugins;
 
 import java.awt.Dimension;
@@ -22,10 +19,6 @@ import de.df.jutils.plugin.ANullPlugin;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.MenuInfo;
 
-/**
- * @author Dennis Fabri
- * @date 05.04.2004
- */
 public class MOptionenPlugin extends ANullPlugin {
 
     private static final String ITEM_STRING = I18n.get("Options");
@@ -49,9 +42,6 @@ public class MOptionenPlugin extends ANullPlugin {
         initGUI();
     }
 
-    /**
-     * @param c
-     */
     private void initGUI() {
         menu = new JMenuItem[1];
         menu[0] = new JMenuItem(ITEM_STRING);
@@ -115,11 +105,6 @@ public class MOptionenPlugin extends ANullPlugin {
         }
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.beta.plugin.AuswertungPlugIn#getSupportedMenues()
-     */
     @Override
     public MenuInfo[] getMenues() {
         return new MenuInfo[] { new MenuInfo(MENU_STRING, 900, menu, 1000) };
@@ -183,9 +168,6 @@ public class MOptionenPlugin extends ANullPlugin {
         dialog.setOk(ok);
     }
 
-    /**
-     * 
-     */
     void displayDialog() {
         initDialog();
         Dimension size = dialog.getSize();

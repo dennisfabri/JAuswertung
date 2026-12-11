@@ -1,6 +1,3 @@
-/*
- * Created on 01.03.2005
- */
 package de.df.jauswertung.gui.plugins.editor;
 
 import java.awt.BorderLayout;
@@ -181,11 +178,6 @@ class JPenaltyAdditor<T extends ASchwimmer> extends JDialog {
         setVisible(false);
     }
 
-    /**
-     * This method initializes this
-     * 
-     * @return void
-     */
     private void initialize() {
         JPanel panel = new JPanel(new BorderLayout(5, 5));
         panel.setBorder(BorderUtils.createSpaceBorder());

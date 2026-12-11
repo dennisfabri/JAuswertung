@@ -1,6 +1,3 @@
-/*
- * Created on 17.10.2004
- */
 package de.df.jauswertung.gui.plugins.print;
 
 import java.awt.event.ActionEvent;
@@ -38,10 +35,6 @@ import de.df.jutils.print.PrintExecutor;
 import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.printables.MultiplePrintable;
 
-/**
- * @author Dennis Fabri
- * @date 17.10.2004
- */
 class ResultsWithDetailedFilterPrinter implements Printer {
 
     CorePlugin core = null;
@@ -124,21 +117,11 @@ class ResultsWithDetailedFilterPrinter implements Printer {
         panel.add(print, CC.xy(12, 2));
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.plugins.print.Printer#getPanels()
-     */
     @Override
     public JPanel getPanel() {
         return panel;
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.plugins.print.Printer#getNames()
-     */
     @Override
     public String getName() {
         return I18n.get("ResultsWithDetailedFilter");

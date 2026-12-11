@@ -1,6 +1,3 @@
-/*
- * Created on 17.10.2004
- */
 package de.df.jauswertung.gui.plugins.print;
 
 import java.awt.event.ActionEvent;
@@ -24,10 +21,6 @@ import de.df.jutils.print.PrintExecutor;
 import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.api.PrintableCreator;
 
-/**
- * @author Dennis Fabri
- * @date 17.10.2004
- */
 class LaufuebersichtPrinter implements Printer {
 
     private CorePlugin core;
@@ -72,21 +65,11 @@ class LaufuebersichtPrinter implements Printer {
         preview.setEnabled(b);
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.plugins.print.Printer#getPanels()
-     */
     @Override
     public JPanel getPanel() {
         return panel;
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.plugins.print.Printer#getNames()
-     */
     @Override
     public String getName() {
         return I18n.get("Heatoverview");
@@ -104,9 +87,6 @@ class LaufuebersichtPrinter implements Printer {
                 I18n.get("Heatoverview"));
     }
 
-    /**
-     * 
-     */
     void print() {
         PrintExecutor.print(() -> getPrintable(), I18n.get("Heatoverview"), controller.getWindow());
     }

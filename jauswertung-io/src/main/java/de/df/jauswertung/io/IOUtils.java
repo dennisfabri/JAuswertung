@@ -1,6 +1,3 @@
-/*
- * Created on 22.01.2005
- */
 package de.df.jauswertung.io;
 
 import java.io.BufferedReader;
@@ -73,9 +70,6 @@ import de.df.jauswertung.print.graphics.Point;
 import de.df.jauswertung.util.Utils;
 import de.df.jauswertung.io.exception.UnreadableFileContentException;
 
-/**
- * @author Dennis Fabri @date 22.01.2005
- */
 public final class IOUtils {
 
     private static final Logger log = LoggerFactory.getLogger(IOUtils.class);

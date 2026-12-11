@@ -1,6 +1,3 @@
-/*
- * Created on 17.10.2004
- */
 package de.df.jauswertung.gui.plugins.print;
 
 import java.awt.print.Printable;
@@ -14,10 +11,6 @@ import de.df.jauswertung.print.RecorderPrintable;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.print.PrintManager;
 
-/**
- * @author Dennis Fabri
- * @date 17.10.2004
- */
 class LauflistenRecorderPrinter extends ALauflistenPrinter {
 
     public LauflistenRecorderPrinter(IPluginManager window, CorePlugin plugin) {

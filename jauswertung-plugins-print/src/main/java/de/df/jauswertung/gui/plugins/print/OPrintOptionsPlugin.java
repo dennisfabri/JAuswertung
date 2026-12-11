@@ -1,6 +1,3 @@
-/*
- * Created on 05.12.2004
- */
 package de.df.jauswertung.gui.plugins.print;
 
 import java.awt.BorderLayout;
@@ -90,11 +87,6 @@ public class OPrintOptionsPlugin extends AFeature implements MOptionenPlugin.Opt
         SwingUtilities.invokeLater(this::getPanels);
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.plugins.MOptionenPlugin.OptionsPlugin#getPanel()
-     */
     @Override
     public synchronized JPanel[] getPanels() {
         if (fontPanel == null) {
@@ -218,11 +210,6 @@ public class OPrintOptionsPlugin extends AFeature implements MOptionenPlugin.Opt
         rowmarkercolor.updateUI();
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.plugins.MOptionenPlugin.OptionsPlugin#ok()
-     */
     @Override
     public void apply() {
         PrintManager.setFont(fontChooser.getSelectedFont());
@@ -250,11 +237,6 @@ public class OPrintOptionsPlugin extends AFeature implements MOptionenPlugin.Opt
         Utils.getPreferences().putBoolean(OMIT_ORGANISATION_FOR_TEAM, PrintUtils.printOmitOrganisationForTeams);
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.plugins.MOptionenPlugin.OptionsPlugin#cancel()
-     */
     @Override
     public void cancel() {
         fontChooser.setSelectedFont(PrintManager.getFont());

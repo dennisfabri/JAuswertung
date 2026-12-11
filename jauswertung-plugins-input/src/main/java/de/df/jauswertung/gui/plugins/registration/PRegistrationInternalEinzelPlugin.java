@@ -1,6 +1,3 @@
-/*
- * Created on 28.03.2004
- */
 package de.df.jauswertung.gui.plugins.registration;
 
 import static de.df.jauswertung.gui.UpdateEventConstants.REASON_AKS_CHANGED;
@@ -45,10 +42,6 @@ import de.df.jutils.plugin.AFeature;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
 
-/**
- * @author Dennis Fabri
- * @date 28.03.2004
- */
 public class PRegistrationInternalEinzelPlugin extends AFeature {
 
     private static final String MALE = I18n.get("male");
@@ -78,18 +71,10 @@ public class PRegistrationInternalEinzelPlugin extends AFeature {
 
     private UpdateListener ul = new UpdateListener();
 
-    /**
-     * This method initializes
-     */
     public PRegistrationInternalEinzelPlugin() {
         super();
     }
 
-    /**
-     * This method initializes this
-     * 
-     * @return void
-     */
     private void initialize() {
         startnummer = new JIntegerField();
         name = new JWarningTextField(true, false);
@@ -263,9 +248,6 @@ public class PRegistrationInternalEinzelPlugin extends AFeature {
         updateButtons();
     }
 
-    /**
-     * 
-     */
     private void viewNextSN() {
         @SuppressWarnings("rawtypes")
         AWettkampf wk = core.getWettkampf();
@@ -316,9 +298,6 @@ public class PRegistrationInternalEinzelPlugin extends AFeature {
         return panel;
     }
 
-    /**
-     * 
-     */
     void add() {
         EinzelWettkampf ewk = core.getEinzelWettkampf();
 

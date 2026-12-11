@@ -6,9 +6,6 @@ import org.dom4j.Element;
 
 import java.util.Stack;
 
-/**
- * @author Dennis Fabri @since 15. Oktober 2001, 21:59
- */
 public class BugReport {
 
     private String data = "";

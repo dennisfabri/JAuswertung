@@ -1,6 +1,3 @@
-/*
- * Created on 14.01.2005
- */
 package de.df.jauswertung.io;
 
 import java.io.OutputStream;
@@ -17,9 +14,6 @@ import de.df.jauswertung.util.SearchUtils;
 import de.df.jutils.io.Transform;
 import de.df.jutils.util.Feedback;
 
-/**
- * @author Fabri
- */
 public class HtmlZipExporter extends EmptyExporter {
 
     @Override
@@ -46,12 +40,6 @@ public class HtmlZipExporter extends EmptyExporter {
         }
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.io.Exporter#registration(java.lang.String,
-     * de.df.jauswertung.daten.Wettkampf)
-     */
     @Override
     public <T extends ASchwimmer> boolean registration(OutputStream out, AWettkampf<T> wk, Feedback fb) {
         try {
@@ -74,12 +62,6 @@ public class HtmlZipExporter extends EmptyExporter {
         }
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.io.Exporter#results(java.lang.String,
-     * de.df.jauswertung.daten.Wettkampf)
-     */
     @Override
     public <T extends ASchwimmer> boolean results(OutputStream out, AWettkampf<T> wk, Feedback fb) {
         try {

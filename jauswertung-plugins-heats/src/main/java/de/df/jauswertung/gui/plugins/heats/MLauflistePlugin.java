@@ -1,6 +1,3 @@
-/*
- * Created on 05.04.2004
- */
 package de.df.jauswertung.gui.plugins.heats;
 
 import static de.df.jauswertung.daten.PropertyConstants.HEAT_CHANGE_BLOCKED;
@@ -33,10 +30,6 @@ import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.MenuInfo;
 import de.df.jutils.plugin.UpdateEvent;
 
-/**
- * @author Dennis Fabri
- * @date 05.04.2004
- */
 public final class MLauflistePlugin extends ANullPlugin {
 
     private static final String ITEM_NEW = I18n.get("New");
@@ -80,9 +73,6 @@ public final class MLauflistePlugin extends ANullPlugin {
         buttons[0].addActionListener(new EditShowActionListener());
     }
 
-    /**
-     * 
-     */
     private void initMenues() {
         // Main
         neu = new JMenuItem(ITEM_NEW, IconManager.getSmallIcon("new"));
@@ -147,11 +137,6 @@ public final class MLauflistePlugin extends ANullPlugin {
         }
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.beta.plugin.AuswertungPlugIn#getSupportedMenues()
-     */
     @Override
     public MenuInfo[] getMenues() {
         return new MenuInfo[] { new MenuInfo(MENU, 510, menu, 100) };

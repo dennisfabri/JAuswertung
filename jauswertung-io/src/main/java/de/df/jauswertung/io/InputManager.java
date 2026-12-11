@@ -16,10 +16,6 @@ import java.util.Hashtable;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
-/**
- * @author Dennis Fabri
- * @since 08.01.2005
- */
 public final class InputManager {
 
     private static final String LOGO_FILENAME = "logo.png";

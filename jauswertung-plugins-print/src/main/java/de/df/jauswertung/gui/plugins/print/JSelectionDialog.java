@@ -1,6 +1,3 @@
-/*
- * Created on 07.11.2004
- */
 package de.df.jauswertung.gui.plugins.print;
 
 import java.awt.event.ActionEvent;
@@ -33,10 +30,6 @@ import de.df.jutils.gui.layout.FormLayoutUtils;
 import de.df.jutils.gui.util.UIStateUtils;
 import de.df.jutils.gui.util.WindowUtils;
 
-/**
- * @author Dennis Fabri
- * @date 07.11.2004
- */
 public class JSelectionDialog {
 
     public static interface PrintCallBack {
@@ -286,9 +279,6 @@ public class JSelectionDialog {
         dialogOk.setEnabled(false);
     }
 
-    /**
-     * @param arg0
-     */
     void buttonPressed(ActionEvent arg0) {
         Object o = arg0.getSource();
         if (o instanceof JCheckBox) {
@@ -305,9 +295,6 @@ public class JSelectionDialog {
         minpoints = p;
     }
 
-    /**
-     * 
-     */
     void reallyPrint() {
         dialog.setVisible(false);
         boolean[][] selectedButtons = new boolean[buttons.length][buttons[0].length];

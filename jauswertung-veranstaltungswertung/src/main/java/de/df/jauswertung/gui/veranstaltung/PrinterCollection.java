@@ -1,6 +1,3 @@
-/*
- * Created on 03.01.2005
- */
 package de.df.jauswertung.gui.veranstaltung;
 
 import java.util.LinkedList;
@@ -14,10 +11,6 @@ import de.df.jutils.gui.JLabelSeparator;
 import de.df.jutils.gui.layout.FormLayoutUtils;
 import de.df.jutils.gui.layout.SimpleTableLayout;
 
-/**
- * @author Dennis Fabri
- * @date 03.01.2005
- */
 class PrinterCollection implements Printer {
 
     private String name;
@@ -52,11 +45,6 @@ class PrinterCollection implements Printer {
         return panel;
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.plugins.print.Printer#getName()
-     */
     @Override
     public String getName() {
         return name;

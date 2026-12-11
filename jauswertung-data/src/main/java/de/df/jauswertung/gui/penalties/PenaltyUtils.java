@@ -1,6 +1,3 @@
-/*
- * Created on 03.05.2005
- */
 package de.df.jauswertung.gui.penalties;
 
 import java.text.NumberFormat;

@@ -14,9 +14,6 @@ import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.gui.util.EDTUtils;
 import de.dm.collector.JCollector;
 
-/**
- * @author Dennis Fabri @date 23.04.2017
- */
 public final class Launcher {
 
     private Launcher() {

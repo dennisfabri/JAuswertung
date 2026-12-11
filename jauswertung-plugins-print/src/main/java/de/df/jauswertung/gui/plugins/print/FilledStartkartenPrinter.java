@@ -1,6 +1,3 @@
-/*
- * Created on 17.10.2004
- */
 package de.df.jauswertung.gui.plugins.print;
 
 import java.awt.print.Printable;
@@ -12,10 +9,6 @@ import de.df.jauswertung.print.StartkartenPrintable;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.print.PageMode;
 
-/**
- * @author Dennis Fabri
- * @date 17.10.2004
- */
 class FilledStartkartenPrinter extends AFilledKartenPrinter {
 
     public FilledStartkartenPrinter(IPluginManager window, CorePlugin plugin) {

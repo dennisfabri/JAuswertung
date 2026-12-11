@@ -1,6 +1,3 @@
-/*
- * Created on 14.05.2004
- */
 package de.df.jauswertung.gui.plugins;
 
 import java.io.File;
@@ -30,10 +27,6 @@ import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.plugin.io.FileLock;
 import de.df.jutils.util.StringTools;
 
-/**
- * @author Dennis Fabri
- * @date 14.05.2004
- */
 public class CorePlugin extends AFeature implements FileCore {
 
     public enum Filemode {
@@ -152,11 +145,6 @@ public class CorePlugin extends AFeature implements FileCore {
         return tn;
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.beta.plugin.Controller#getStrafen()
-     */
     public Strafen getStrafen() {
         return wk.getStrafen();
     }
@@ -283,10 +271,6 @@ public class CorePlugin extends AFeature implements FileCore {
         return false;
     }
 
-    /**
-     * @param t
-     * @return
-     */
     private boolean removeI(Teilnehmer t) {
         return getEinzelWettkampf().removeSchwimmer(t);
     }
@@ -305,19 +289,10 @@ public class CorePlugin extends AFeature implements FileCore {
         return false;
     }
 
-    /**
-     * @param m
-     * @return
-     */
     private boolean removeI(Mannschaft m) {
         return getMannschaftWettkampf().removeSchwimmer(m);
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.beta.plugin.Controller#load(java.lang.String)
-     */
     @SuppressWarnings("rawtypes")
     public boolean load(String filename) {
         if (filename == null) {
@@ -356,11 +331,6 @@ public class CorePlugin extends AFeature implements FileCore {
         return true;
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.beta.plugin.Controller#save()
-     */
     public boolean save() {
         boolean result = false;
         switch (mode) {
@@ -378,11 +348,6 @@ public class CorePlugin extends AFeature implements FileCore {
         return result;
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.beta.plugin.Controller#saveAs(java.lang.String)
-     */
     public boolean saveCopyAs(String filename) {
         FileLock f = getLock(filename);
         if (f == null) {
@@ -402,11 +367,6 @@ public class CorePlugin extends AFeature implements FileCore {
         return result;
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.beta.plugin.Controller#saveAs(java.lang.String)
-     */
     public boolean saveAs(String filename) {
         if ((filename != null) && (filename.equals(name))) {
             return save();
@@ -434,11 +394,6 @@ public class CorePlugin extends AFeature implements FileCore {
         return result;
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.beta.plugin.Controller#getFilename()
-     */
     public String getFilename() {
         return name;
     }

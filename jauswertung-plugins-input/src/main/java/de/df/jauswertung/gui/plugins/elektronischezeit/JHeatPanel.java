@@ -346,9 +346,6 @@ class JHeatPanel<T extends ASchwimmer> extends JPanel {
             }
         }
 
-        /**
-         * @param zeit
-         */
         private void setNoPenalty(int heatnr, int row, String zeit) {
             if ((zeit.length() == 1) || StringTools.isInteger(StringTools.removeAll(zeit, '#'))) {
                 SwingUtilities.invokeLater(() -> {
@@ -366,9 +363,6 @@ class JHeatPanel<T extends ASchwimmer> extends JPanel {
             }
         }
 
-        /**
-         * @param zeit
-         */
         private void setDisqualifikation(int heatnr, int row, String zeit) {
             if ((zeit.length() == 1) || StringTools.isInteger(StringTools.removeAll(zeit, 'd'))) {
                 strategy.setDisqualification(heatnr, row);
@@ -386,9 +380,6 @@ class JHeatPanel<T extends ASchwimmer> extends JPanel {
             }
         }
 
-        /**
-         * @param zeit
-         */
         private void setNA(int heatnr, int row, String zeit) {
             if ((zeit.equals("n"))) {
                 strategy.setNA(heatnr, row);

@@ -42,11 +42,6 @@ import java.util.function.Consumer;
 
 import static de.df.jauswertung.gui.UpdateEventConstants.*;
 
-/**
- * Created 17.10.2004
- *
- * @author Dennis Fabri
- */
 @Slf4j
 abstract class APerDisciplinePrinter implements Printer {
 
@@ -230,11 +225,6 @@ abstract class APerDisciplinePrinter implements Printer {
         warning.setVisible(preview.isEnabled() && check);
     }
 
-    /*
-     * (non-Javadoc)
-     *
-     * @see de.df.jauswertung.gui.plugins.print.Printer#getPanels()
-     */
     @Override
     public JPanel getPanel() {
         return panel;

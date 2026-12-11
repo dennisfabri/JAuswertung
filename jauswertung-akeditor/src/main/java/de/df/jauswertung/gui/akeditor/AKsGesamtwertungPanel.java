@@ -1,6 +1,3 @@
-/*
- * Created on 06.06.2004
- */
 package de.df.jauswertung.gui.akeditor;
 
 import java.awt.event.ActionListener;
@@ -17,10 +14,6 @@ import de.df.jauswertung.gui.util.I18n;
 import de.df.jutils.gui.JLabelSeparator;
 import de.df.jutils.gui.layout.SimpleFormBuilder;
 
-/**
- * @author Dennis Fabri
- * @date 06.06.2004
- */
 class AKsGesamtwertungPanel extends JPanel {
 
     JCheckBox groupEvaluation;

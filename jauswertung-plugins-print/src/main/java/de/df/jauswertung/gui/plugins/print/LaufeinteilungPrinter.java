@@ -1,6 +1,3 @@
-/*
- * Created on 17.10.2004
- */
 package de.df.jauswertung.gui.plugins.print;
 
 import java.awt.Component;
@@ -36,9 +33,6 @@ import de.df.jutils.print.api.PrintableCreator;
 import de.df.jutils.print.printables.ComponentListPrintable;
 import de.df.jutils.print.printables.JTablePrintable;
 
-/**
- * @author Dennis Fabri @date 17.10.2004
- */
 class LaufeinteilungPrinter implements Printer {
 
     private CorePlugin core;
@@ -87,21 +81,11 @@ class LaufeinteilungPrinter implements Printer {
         selection.setEnabled(b);
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.plugins.print.Printer#getPanels()
-     */
     @Override
     public JPanel getPanel() {
         return panel;
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.plugins.print.Printer#getNames()
-     */
     @Override
     public String getName() {
         return I18n.get("Heatarrangement");
@@ -193,9 +177,6 @@ class LaufeinteilungPrinter implements Printer {
                 I18n.get("Heatarrangement"));
     }
 
-    /**
-     * 
-     */
     void print() {
         int selectedIndex = selection.getSelectedIndex();
         PrintExecutor.print(() -> getPrintable(selectedIndex), I18n.get("Heatarrangement"), controller.getWindow());

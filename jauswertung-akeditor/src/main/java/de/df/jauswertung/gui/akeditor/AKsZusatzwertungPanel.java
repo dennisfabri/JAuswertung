@@ -1,6 +1,3 @@
-/*
- * Created on 06.06.2004
- */
 package de.df.jauswertung.gui.akeditor;
 
 import javax.swing.JPanel;
@@ -14,10 +11,6 @@ import de.df.jutils.gui.JWarningTextField;
 import de.df.jutils.gui.border.BorderUtils;
 import de.df.jutils.gui.layout.SimpleFormBuilder;
 
-/**
- * @author Dennis Fabri
- * @date 06.06.2004
- */
 class AKsZusatzwertungPanel extends JPanel {
 
     private JWarningTextField zusatz = null;

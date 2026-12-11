@@ -35,11 +35,6 @@ import java.util.List;
 
 import static de.df.jauswertung.gui.UpdateEventConstants.*;
 
-/**
- * Created on 17.10.2004
- *
- * @author Dennis Fabri
- */
 class ListOfMedalsPerDisciplinePrinter implements Printer {
 
     CorePlugin core = null;
@@ -196,21 +191,11 @@ class ListOfMedalsPerDisciplinePrinter implements Printer {
         APerDisciplinePrinter.updateAgeGroupSelection(wk, check, index, agegroup, warning, preview);
     }
 
-    /*
-     * (non-Javadoc)
-     *
-     * @see de.df.jauswertung.gui.plugins.print.Printer#getPanels()
-     */
     @Override
     public JPanel getPanel() {
         return panel;
     }
 
-    /*
-     * (non-Javadoc)
-     *
-     * @see de.df.jauswertung.gui.plugins.print.Printer#getNames()
-     */
     @Override
     public String getName() {
         return I18n.get("ListOfMedalsPerDiscipline");

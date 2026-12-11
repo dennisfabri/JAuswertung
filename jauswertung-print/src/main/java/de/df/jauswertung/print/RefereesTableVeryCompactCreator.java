@@ -1,6 +1,3 @@
-/*
- * Created on 01.06.2005
- */
 package de.df.jauswertung.print;
 
 import static de.df.jutils.util.StringTools.toHtml;

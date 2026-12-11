@@ -1,6 +1,3 @@
-/*
- * Created on 24.02.2006
- */
 package de.df.jauswertung.gui.plugins.kampfrichter;
 
 import javax.swing.JPanel;

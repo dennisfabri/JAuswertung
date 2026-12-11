@@ -1,7 +1,3 @@
-/*
- * Export.java Created on 3. Oktober 2002, 12:52
- */
-
 package de.df.jauswertung.util;
 
 import de.df.jauswertung.daten.*;
@@ -42,9 +38,6 @@ import java.util.*;
 import static de.df.jauswertung.daten.PropertyConstants.*;
 import static javax.swing.SwingConstants.*;
 
-/**
- * @author dennis
- */
 public final class DataTableUtils {
 
     private static final Logger log = LoggerFactory.getLogger(DataTableUtils.class);

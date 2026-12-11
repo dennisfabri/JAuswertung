@@ -1,6 +1,3 @@
-/*
- * Created on 07.04.2004
- */
 package de.df.jauswertung.gui.akeditor;
 
 import java.awt.event.ActionEvent;
@@ -28,10 +25,6 @@ import de.df.jutils.gui.border.BorderUtils;
 import de.df.jutils.gui.util.UIStateUtils;
 import de.df.jutils.gui.util.WindowUtils;
 
-/**
- * @author Dennis Fabri
- * @date 07.04.2004
- */
 public class JNeueAK extends JDialog {
 
     private static String[] einzelNamen = null;
@@ -127,9 +120,6 @@ public class JNeueAK extends JDialog {
         return buttonBar;
     }
 
-    /**
-     * 
-     */
     private JButtonBar getEinzelBar() {
         JButtonBar buttonBar = new JButtonBar();
         buttonBar.setBorder(BorderUtils.createLabeledBorder(I18n.get("PersonalCompetitions")));

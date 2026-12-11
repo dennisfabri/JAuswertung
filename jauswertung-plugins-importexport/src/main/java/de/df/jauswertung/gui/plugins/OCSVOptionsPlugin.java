@@ -1,6 +1,3 @@
-/*
- * Created on 05.12.2004
- */
 package de.df.jauswertung.gui.plugins;
 
 import javax.swing.ButtonGroup;
@@ -46,11 +43,6 @@ public class OCSVOptionsPlugin extends AFeature implements MOptionenPlugin.Optio
         t.start();
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.plugins.MOptionenPlugin.OptionsPlugin#getPanel()
-     */
     @Override
     public synchronized JPanel[] getPanels() {
         if (optionsPanel == null) {
@@ -85,11 +77,6 @@ public class OCSVOptionsPlugin extends AFeature implements MOptionenPlugin.Optio
         correct.setSelected(!CsvExporter.excelmode);
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.plugins.MOptionenPlugin.OptionsPlugin#ok()
-     */
     @Override
     public void apply() {
         apply(excel.isSelected());
@@ -100,11 +87,6 @@ public class OCSVOptionsPlugin extends AFeature implements MOptionenPlugin.Optio
         Utils.getPreferences().putBoolean("ExcelMode", excelmode);
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.plugins.MOptionenPlugin.OptionsPlugin#cancel()
-     */
     @Override
     public void cancel() {
         excel.setSelected(CsvExporter.excelmode);
