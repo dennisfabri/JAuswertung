@@ -14,6 +14,8 @@ Every row has a severity and a size; keep the table ordered by severity (High, M
 | Issue | Severity | Size | Summary |
 | --- | --- | --- | --- |
 | [Import wizard keeps the previous result after a failed import](import-wizard-keeps-old-result-after-error.md) | Medium | S | Several error handlers do not reset `results`, so Next imports the data of the previous file |
+| [Column selection of the registration list applies to the wrong columns](registration-print-column-selection-shifted.md) | Medium | S | The dialog lacks "Meldeplatz", so selections from "Meldepunkte" on hit the previous column and "Qualifikation" is always printed |
 | [Team member scan never shows the "Names" signal](teammember-scan-partial-signal-unreachable.md) | Low | S | The `else if` repeats the first condition, so the orange signal is unreachable |
 | [Export button of the per-discipline printers is always disabled](per-discipline-export-button-always-disabled.md) | Low | S | `hasExport()` is false everywhere; Excel export of a round is unreachable |
+| [Column selection shows the raw key "ReportedPlace"](reportedplace-key-missing.md) | Low | S | Weitermeldung and registered-times dialogs use a key missing from `jauswertung.properties` |
 | [Print previews read Swing widgets off the EDT](print-preview-reads-widgets-off-edt.md) | Low | M | 20 preview creators read widgets in the background; mitigated because the preview blocks its parent |
