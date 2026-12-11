@@ -40,7 +40,7 @@ class WeitermeldungPrinterTest {
     @ParameterizedTest
     @ValueSource(booleans = { true, false })
     void labelsReportedRankAsMeldeplatz(boolean einzel) {
-        assertTrue(List.of(WeitermeldungPrinter.columnSelection(einzel).getTexts()).contains(I18n.get("ReportedRank")));
+        assertTrue(List.of(WeitermeldungPrinter.columnSelection(einzel).getTexts()).contains("Meldeplatz"));
     }
 
     private static List<String> titlesWithout(boolean einzel, String key) {
