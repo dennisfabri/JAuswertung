@@ -40,6 +40,8 @@ import java.util.LinkedList;
  */
 class RegisteredTimesPrinter implements Printer {
 
+    static final DataTableUtils.RegistrationDetails DETAILS = DataTableUtils.RegistrationDetails.WITHOUT_IMPORT_ID;
+
     private final CorePlugin core;
     private final IPluginManager controller;
 
@@ -129,7 +131,7 @@ class RegisteredTimesPrinter implements Printer {
                     schwimmer.sort(new SchwimmerGliederungVergleicher<>());
                     schwimmer.sort(new SchwimmerMeldepunkteVergleicher<>());
                     ExtendedTableModel etm = DataTableUtils.registration(wk, schwimmer,
-                                                                         DataTableUtils.RegistrationDetails.WITHOUT_IMPORT_ID, selected, false, null);
+                                                                         DETAILS, selected, false, null);
                     etm.setName(aks.getAk(x).getName() + " " + I18n.geschlechtToString(aks, y == 1));
                     result.addLast(etm);
                 }
@@ -174,22 +176,7 @@ class RegisteredTimesPrinter implements Printer {
     private void checkDialog() {
         if (((AWettkampf<?>) core.getWettkampf()) instanceof EinzelWettkampf) {
             if (einzel == null) {
-                SelectionConstructor sc = new SelectionConstructor();
-                sc.add(I18n.get("Startnumber"), false);
-                sc.add(I18n.get("FamilyName"), true);
-                sc.add(I18n.get("FirstName"), true);
-                sc.add(I18n.get("YearOfBirth"), true);
-                sc.add(I18n.get("Organisation"), true);
-                sc.add(I18n.get("Qualifikationsebene"), true);
-                sc.add(I18n.get("AgeGroup"), false);
-                sc.add(I18n.get("Sex"), false);
-                sc.add(I18n.get("ReportedPlace"), false);
-                sc.add(I18n.get("ReportedPoints"), false);
-                sc.add(I18n.get("Protocol"), false);
-                sc.add(I18n.get("AusserKonkurrenz"), false);
-                sc.add(I18n.get("Comment"), false);
-                sc.add(I18n.get("Startunterlagenkontrolle"), false);
-                sc.add(I18n.get("Qualification"), true);
+                SelectionConstructor sc = columnSelection(true);
                 einzel = new JSelectionDialog(controller.getWindow(), I18n.get("Registrations"), sc.getTexts(),
                                               sc.getValues(), false,
                                               IconManager.getIconBundle());
@@ -197,26 +184,37 @@ class RegisteredTimesPrinter implements Printer {
             selection = einzel;
         } else {
             if (mannschaft == null) {
-                SelectionConstructor sc = new SelectionConstructor();
-                sc.add(I18n.get("Startnumber"), false);
-                sc.add(I18n.get("Name"), true);
-                sc.add(I18n.get("Organisation"), true);
-                sc.add(I18n.get("Qualifikationsebene"), true);
-                sc.add(I18n.get("AgeGroup"), false);
-                sc.add(I18n.get("Sex"), false);
-                sc.add(I18n.get("ReportedPlace"), false);
-                sc.add(I18n.get("ReportedPoints"), false);
-                sc.add(I18n.get("Protocol"), false);
-                sc.add(I18n.get("AusserKonkurrenz"), false);
-                sc.add(I18n.get("Comment"), false);
-                sc.add(I18n.get("Startunterlagenkontrolle"), false);
-                sc.add(I18n.get("Qualification"), true);
+                SelectionConstructor sc = columnSelection(false);
                 mannschaft = new JSelectionDialog(controller.getWindow(), I18n.get("Registrations"), sc.getTexts(),
                                                   sc.getValues(), false,
                                                   IconManager.getIconBundle());
             }
             selection = mannschaft;
         }
+    }
+
+    static SelectionConstructor columnSelection(boolean einzel) {
+        SelectionConstructor sc = new SelectionConstructor();
+        sc.add(I18n.get("Startnumber"), false);
+        if (einzel) {
+            sc.add(I18n.get("FamilyName"), true);
+            sc.add(I18n.get("FirstName"), true);
+            sc.add(I18n.get("YearOfBirth"), true);
+        } else {
+            sc.add(I18n.get("Name"), true);
+        }
+        sc.add(I18n.get("Organisation"), true);
+        sc.add(I18n.get("Qualifikationsebene"), true);
+        sc.add(I18n.get("AgeGroup"), false);
+        sc.add(I18n.get("Sex"), false);
+        sc.add(I18n.get("ReportedRank"), false);
+        sc.add(I18n.get("ReportedPoints"), false);
+        sc.add(I18n.get("Protocol"), false);
+        sc.add(I18n.get("AusserKonkurrenz"), false);
+        sc.add(I18n.get("Comment"), false);
+        sc.add(I18n.get("Startunterlagenkontrolle"), false);
+        sc.add(I18n.get("Qualification"), true);
+        return sc;
     }
 
     void preview() {

@@ -29,7 +29,9 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.print.Printable;
+import java.util.ArrayList;
 import java.util.LinkedList;
+import java.util.List;
 
 import static de.df.jauswertung.gui.UpdateEventConstants.*;
 
@@ -106,12 +108,13 @@ class ListOfMedalsPerDisciplinePrinter implements Printer {
     }
 
     private boolean isUpdating = false;
+    private boolean hasResults = false;
 
     boolean checkMeldungen(AWettkampf<?> wk, long reason) {
         try {
             isUpdating = true;
 
-            boolean result = false;
+            boolean result = hasResults;
             if (wk != null && wk.isHeatBased()) {
                 agegroup.removeAllItems();
                 result = false;
@@ -121,8 +124,8 @@ class ListOfMedalsPerDisciplinePrinter implements Printer {
                         | REASON_NEW_WK)) > 0) {
                     result = false;
                     int index = Math.max(0, agegroup.getSelectedIndex());
-                    LinkedList<Integer> indexlist = new LinkedList<>();
-                    LinkedList<String> names = new LinkedList<>();
+                    List<Integer> indexlist = new LinkedList<>();
+                    List<String> names = new LinkedList<>();
                     agegroup.removeAllItems();
                     Regelwerk aks = wk.getRegelwerk();
                     for (int x = 0; x < aks.size(); x++) {
@@ -154,7 +157,10 @@ class ListOfMedalsPerDisciplinePrinter implements Printer {
                     }
                     agegroup.setSelectedIndex(index);
                 }
+            } else {
+                result = false;
             }
+            hasResults = result;
 
             agegroup.setEnabled(result && (agegroup.getItemCount() > 1));
             bigPrint.setEnabled(result);
@@ -246,7 +252,16 @@ class ListOfMedalsPerDisciplinePrinter implements Printer {
     }
 
     Printable getPrintable(AWettkampf<?> wk, boolean big) {
-        LinkedList<ExtendedTableModel> results = new LinkedList<>();
+        List<ExtendedTableModel> results = medalTables(wk);
+
+        int versteckteSpalte = PrintUtils.isOrganisationOmitted(wk) ? ORGANISATION : PseudoTable.NO_HIDDEN_COLUMN;
+        JComponent[] parts = getResults(results.toArray(new ExtendedTableModel[results.size()]), versteckteSpalte,
+                big);
+        return new ComponentListPrintable2(big ? gapscale : 0, false, parts);
+    }
+
+    static List<ExtendedTableModel> medalTables(AWettkampf<?> wk) {
+        List<ExtendedTableModel> results = new ArrayList<>();
 
         for (int x = 0; x < wk.getRegelwerk().size(); x++) {
             for (int y = 0; y < 2; y++) {
@@ -259,7 +274,7 @@ class ListOfMedalsPerDisciplinePrinter implements Printer {
                     if ((place > 0) && (place <= 3) && (result[z].getPoints() > 0.001))
                         max = z;
                 }
-                if (max >= -1) {
+                if (max >= 0) {
                     max++;
                     Object[][] data = new Object[max][5];
                     for (int z = 0; z < max; z++) {
@@ -277,15 +292,11 @@ class ListOfMedalsPerDisciplinePrinter implements Printer {
                                     SwingConstants.LEFT, SwingConstants.RIGHT});
                     etm.setName(I18n.getAgeGroupAsString(wk.getRegelwerk(), wk.getRegelwerk().getAk(x), y == 1) + " - "
                                         + wk.getRegelwerk().getAk(x).getDisziplin(0, y == 1).getName());
-                    results.addLast(etm);
+                    results.add(etm);
                 }
             }
         }
-
-        int versteckteSpalte = PrintUtils.isOrganisationOmitted(wk) ? ORGANISATION : PseudoTable.NO_HIDDEN_COLUMN;
-        JComponent[] parts = getResults(results.toArray(new ExtendedTableModel[results.size()]), versteckteSpalte,
-                big);
-        return new ComponentListPrintable2(big ? gapscale : 0, false, parts);
+        return results;
     }
 
     private JComponent[] getResults(ExtendedTableModel[] etm, int versteckteSpalte, boolean big) {

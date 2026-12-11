@@ -163,6 +163,7 @@ public class JSelectionDialog {
         dialogPanel.add(new JLabel(I18n.geschlechtToString(aks, true)), CC.xyw(8, 2, 3, "center,center"));
         layout.setColumnGroups(new int[][] { { 4, 6, 8, 10 } });
 
+        boolean[][] complete = completeness(wk, discipline);
         JCheckBox[][] newButtons = new JCheckBox[2][amount];
         JLabel[][] newWarning = new JLabel[2][amount];
         for (int y = 0; y < amount; y++) {
@@ -198,7 +199,7 @@ public class JSelectionDialog {
                         }
                     }
                 }
-                boolean check = checkDiscipline(y, x == 1);
+                boolean check = complete[x][y];
                 if (check && enabled) {
                     selected++;
                     printEnabled = true;
@@ -219,21 +220,26 @@ public class JSelectionDialog {
         dialog.pack();
     }
 
-    private boolean checkDiscipline(int ak, boolean male) {
-        Altersklasse ag = wk.getRegelwerk().getAk(ak);
-        if (discipline == ALL_DISCIPLINES) {
-            if (!wk.isToDisciplineComplete(ag.getDiszAnzahl() - 1, ak, male)) {
-                return false;
+    static boolean[][] completeness(AWettkampf<?> wk, int discipline) {
+        int amount = wk.getRegelwerk().size();
+        boolean[][] complete = new boolean[2][amount];
+        for (int y = 0; y < amount; y++) {
+            for (int x = 0; x < 2; x++) {
+                Altersklasse ag = wk.getRegelwerk().getAk(y);
+                boolean male = x == 1;
+                if (discipline == ALL_DISCIPLINES) {
+                    complete[x][y] = wk.isToDisciplineComplete(ag.getDiszAnzahl() - 1, y, male)
+                            && wk.isHlwComplete(y, male);
+                } else if (discipline == ASchwimmer.DISCIPLINE_NUMBER_ZW) {
+                    complete[x][y] = wk.isHlwComplete(y, male);
+                } else if (discipline == AUTO_DISCIPLINES) {
+                    complete[x][y] = wk.isOneDisciplineComplete(y, male);
+                } else {
+                    complete[x][y] = wk.isToDisciplineComplete(Math.min(discipline, ag.getDiszAnzahl() - 1), y, male);
+                }
             }
-            return wk.isHlwComplete(ak, male);
         }
-        if (discipline == AUTO_DISCIPLINES) {
-            return wk.isOneDisciplineComplete(ak, male);
-        }
-        if (discipline >= ag.getDiszAnzahl()) {
-            discipline = ag.getDiszAnzahl() - 1;
-        }
-        return wk.isToDisciplineComplete(discipline, ak, male);
+        return complete;
     }
 
     private boolean firstTime = true;

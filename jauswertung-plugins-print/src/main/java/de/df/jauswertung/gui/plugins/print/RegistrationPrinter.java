@@ -37,6 +37,8 @@ import java.util.LinkedList;
  */
 class RegistrationPrinter implements Printer {
 
+    static final DataTableUtils.RegistrationDetails DETAILS = DataTableUtils.RegistrationDetails.SHORT;
+
     private final CorePlugin core;
     private final IPluginManager controller;
 
@@ -148,7 +150,7 @@ class RegistrationPrinter implements Printer {
                 schwimmer.sort(CompetitionUtils.VERGLEICHER_STARTNUMMER);
                 break;
         }
-        return DataTableUtils.registration(wk, schwimmer, DataTableUtils.RegistrationDetails.SHORT, selected, false,
+        return DataTableUtils.registration(wk, schwimmer, DETAILS, selected, false,
                                            null);
     }
 
@@ -184,21 +186,7 @@ class RegistrationPrinter implements Printer {
     private void checkDialog() {
         if (((AWettkampf) core.getWettkampf()) instanceof EinzelWettkampf) {
             if (einzel == null) {
-                SelectionConstructor sc = new SelectionConstructor();
-                sc.add(I18n.get("Startnumber"), true);
-                sc.add(I18n.get("FamilyName"), true);
-                sc.add(I18n.get("FirstName"), true);
-                sc.add(I18n.get("YearOfBirth"), true);
-                sc.add(I18n.get("Organisation"), true);
-                sc.add(I18n.get("Qualifikationsebene"), false);
-                sc.add(I18n.get("AgeGroup"), true);
-                sc.add(I18n.get("Sex"), true);
-                sc.add(I18n.get("ReportedPoints"), true);
-                sc.add(I18n.get("Protocol"), false);
-                sc.add(I18n.get("AusserKonkurrenz"), false);
-                sc.add(I18n.get("Comment"), false);
-                sc.add(I18n.get("Startunterlagenkontrolle"), false);
-                sc.add(I18n.get("Qualification"), false);
+                SelectionConstructor sc = columnSelection(true);
                 einzel = new JSelectionDialog(controller.getWindow(), I18n.get("Registrations"), sc.getTexts(),
                                               sc.getValues(), false,
                                               IconManager.getIconBundle());
@@ -206,25 +194,37 @@ class RegistrationPrinter implements Printer {
             selection = einzel;
         } else {
             if (mannschaft == null) {
-                SelectionConstructor sc = new SelectionConstructor();
-                sc.add(I18n.get("Startnumber"), true);
-                sc.add(I18n.get("Name"), true);
-                sc.add(I18n.get("Organisation"), true);
-                sc.add(I18n.get("Qualifikationsebene"), false);
-                sc.add(I18n.get("AgeGroup"), true);
-                sc.add(I18n.get("Sex"), true);
-                sc.add(I18n.get("ReportedPoints"), true);
-                sc.add(I18n.get("Protocol"), false);
-                sc.add(I18n.get("AusserKonkurrenz"), false);
-                sc.add(I18n.get("Comment"), false);
-                sc.add(I18n.get("Startunterlagenkontrolle"), false);
-                sc.add(I18n.get("Qualification"), false);
+                SelectionConstructor sc = columnSelection(false);
                 mannschaft = new JSelectionDialog(controller.getWindow(), I18n.get("Registrations"), sc.getTexts(),
                                                   sc.getValues(), false,
                                                   IconManager.getIconBundle());
             }
             selection = mannschaft;
         }
+    }
+
+    static SelectionConstructor columnSelection(boolean einzel) {
+        SelectionConstructor sc = new SelectionConstructor();
+        sc.add(I18n.get("Startnumber"), true);
+        if (einzel) {
+            sc.add(I18n.get("FamilyName"), true);
+            sc.add(I18n.get("FirstName"), true);
+            sc.add(I18n.get("YearOfBirth"), true);
+        } else {
+            sc.add(I18n.get("Name"), true);
+        }
+        sc.add(I18n.get("Organisation"), true);
+        sc.add(I18n.get("Qualifikationsebene"), false);
+        sc.add(I18n.get("AgeGroup"), true);
+        sc.add(I18n.get("Sex"), true);
+        sc.add(I18n.get("ReportedRank"), false);
+        sc.add(I18n.get("ReportedPoints"), true);
+        sc.add(I18n.get("Protocol"), false);
+        sc.add(I18n.get("AusserKonkurrenz"), false);
+        sc.add(I18n.get("Comment"), false);
+        sc.add(I18n.get("Startunterlagenkontrolle"), false);
+        sc.add(I18n.get("Qualification"), false);
+        return sc;
     }
 
     void preview() {

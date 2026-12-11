@@ -256,14 +256,13 @@ public class JOWHeatsPlugin extends ANullPlugin {
         if (askForPrint) {
             AWettkampf<T> wk = core.getWettkampf();
             if (wk.isOpenWater()) {
-                if (DialogUtils.ask(getController().getWindow(), "Laufliste drucken?",
-                                    "Sollen die folgenden Listen direkt gedruckt werden?\n2x Kampfrichterliste\n1x Auswerterliste")) {
+                if (DialogUtils.ask(getController().getWindow(), I18n.get("AutoprintHeats.Question"),
+                                    I18n.get("AutoprintHeats.Question.OpenWater"))) {
                     printOW(t);
                 }
             } else {
-                if (DialogUtils.ask(getController().getWindow(),
-                                    "Laufliste drucken?",
-                                    "Sollen die folgenden Listen direkt gedruckt werden?\n1x Meldeergebnis\n2x Kampfrichterliste (je einmal mit und ohne Notizen)")) {
+                if (DialogUtils.ask(getController().getWindow(), I18n.get("AutoprintHeats.Question"),
+                                    I18n.get("AutoprintHeats.Question.Pool"))) {
                     printPool(t);
                 }
             }
@@ -297,14 +296,16 @@ public class JOWHeatsPlugin extends ANullPlugin {
     }
 
     private void printPool(OWSelection sel) {
-        PrintExecutor.print(() -> {
-            AWettkampf<?> wkx = createCompetitionFor(sel);
-            MultiplePrintable mp = new MultiplePrintable();
-            mp.add(getPrintable(wkx, true, false, I18n.get("Kampfrichter-Laufliste")));
-            mp.add(getPrintable(wkx, true, false, I18n.get("Kampfrichter-Laufliste")));
-            mp.add(getPrintable(wkx, false, true, I18n.get("Registrationresult")));
-            return mp;
-        }, I18n.get("AutoprintHeats"), true, getController().getWindow());
+        PrintExecutor.print(() -> poolLists(createCompetitionFor(sel)), I18n.get("AutoprintHeats"), true,
+                            getController().getWindow());
+    }
+
+    static Printable poolLists(AWettkampf<?> wkx) {
+        MultiplePrintable mp = new MultiplePrintable();
+        mp.add(getPrintable(wkx, true, false, I18n.get("Kampfrichter-Laufliste")));
+        mp.add(getPrintable(wkx, false, false, I18n.get("Kampfrichter-Laufliste")));
+        mp.add(getPrintable(wkx, false, true, I18n.get("Registrationresult")));
+        return mp;
     }
 
     private <T extends ASchwimmer> void delete(OWSelection t, Laufliste<T> heats) {

@@ -16,6 +16,7 @@ import java.awt.event.ActionListener;
 import java.awt.print.Printable;
 import java.util.Collections;
 import java.util.LinkedList;
+import java.util.List;
 
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JButton;
@@ -122,12 +123,13 @@ class BrokenRecordsPrinter implements Printer {
     }
 
     private boolean isUpdating = false;
+    private boolean hasResults = false;
 
     void checkMeldungen(@SuppressWarnings("rawtypes") AWettkampf wk, long reason) {
         try {
             isUpdating = true;
 
-            boolean result = false;
+            boolean result = hasResults;
             if (wk != null && wk.isHeatBased()) {
                 agegroup.removeAllItems();
                 result = false;
@@ -137,7 +139,7 @@ class BrokenRecordsPrinter implements Printer {
                         | REASON_NEW_WK)) > 0) {
                     result = false;
                     int index = Math.max(0, agegroup.getSelectedIndex());
-                    LinkedList<String> names = new LinkedList<>();
+                    List<String> names = new LinkedList<>();
                     agegroup.removeAllItems();
                     Regelwerk aks = wk.getRegelwerk();
                     for (int x = 0; x < aks.size(); x++) {
@@ -156,16 +158,15 @@ class BrokenRecordsPrinter implements Printer {
                         index = agegroup.getItemCount() - 1;
                     }
                     agegroup.setSelectedIndex(index);
-                } else {
-                    result = false;
-                    agegroup.removeAllItems();
                 }
+            } else {
+                result = false;
+                agegroup.removeAllItems();
             }
+            hasResults = result;
 
             agegroup.setEnabled(result && (agegroup.getItemCount() > 1));
             allRecords.setEnabled(result);
-            // print.setEnabled(result);
-            // preview.setEnabled(result);
             filter.setVisible(result && (wk != null) && wk.isFilterActive());
             checkWarning(wk);
         } catch (RuntimeException e) {

@@ -19,6 +19,8 @@ import java.awt.event.MouseEvent;
 import java.awt.print.Printable;
 import java.text.MessageFormat;
 import java.util.LinkedList;
+import java.util.List;
+import java.util.function.BiConsumer;
 
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JButton;
@@ -67,6 +69,7 @@ import de.df.jutils.plugin.PanelInfo;
 import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.print.PrintExecutor;
 import de.df.jutils.print.PrintManager;
+import de.df.jutils.print.api.PrintableCreator;
 import de.df.jutils.print.printables.MultiplePrintable;
 
 /**
@@ -84,6 +87,7 @@ public class PResulttablePlugin extends ANullPlugin {
     private JComboBox<String> disziplin;
     private JComboBox<String> runde;
     private JButton update;
+    private JButton preview;
     private JButton print;
 
     private LinkedList<ASchwimmer> elements;
@@ -165,11 +169,17 @@ public class PResulttablePlugin extends ANullPlugin {
     }
 
     void print() {
-        updateResult(true, true);
+        updateResult(true, (creator, title) -> PrintExecutor.print(creator, title, getController().getWindow()));
+    }
+
+    void preview() {
+        updateResult(true, (creator, title) -> PrintExecutor.preview(getController().getWindow(), creator, title,
+                                                                     IconManager.getIconBundle(),
+                                                                     IconManager.getTitleImages()));
     }
 
     void updateResult(boolean force) {
-        updateResult(force, false);
+        updateResult(force, null);
     }
 
     private void disableDisplay() {
@@ -178,7 +188,7 @@ public class PResulttablePlugin extends ANullPlugin {
     }
 
     @SuppressWarnings({"unchecked", "rawtypes"})
-    void updateResult(boolean force, boolean doPrint) {
+    void updateResult(boolean force, BiConsumer<PrintableCreator, String> output) {
         try {
             glas.setEnabled(!isHeatBased() || force);
             int index = Math.max(0, altersklasse.getSelectedIndex());
@@ -192,7 +202,7 @@ public class PResulttablePlugin extends ANullPlugin {
             boolean isPartOnly = false;
             boolean isCompleteDiscipline = false;
             if (isHeatBased()) {
-                if (!force && !doPrint) {
+                if (!force && output == null) {
                     disableDisplay();
                     return;
                 }
@@ -280,56 +290,38 @@ public class PResulttablePlugin extends ANullPlugin {
                 scroller.getViewport().add(result);
             }
 
-            if (doPrint) {
+            if (output != null) {
                 boolean[][] selection = new boolean[2][wkx.getRegelwerk().size()];
                 for (int x = 0; x < 2; x++) {
                     for (int y = 0; y < selection[x].length; y++) {
                         selection[x][y] = x == geschlecht.getSelectedIndex() && y == index;
                     }
                 }
-                if (isPartOnly) {
-                    selection = new boolean[2][1];
-                    for (int x = 0; x < 2; x++) {
-                        selection[x][0] = x == geschlecht.getSelectedIndex();
-                    }
-
-                }
                 final AWettkampf printWk = wkx;
                 final boolean[][] printSelection = selection;
                 if (!WertungsgruppenPruefung.pruefe(getController().getWindow(), printWk)) {
                     return;
                 }
-                if (isHeatBased()) {
-                    if (isPartOnly) {
-                        final boolean printIsRound = !isCompleteDiscipline;
-                        final int printRound = round;
-                        final int printQualification = qualification;
-                        PrintExecutor.print(() -> getPrintable(printWk, printIsRound, printRound, printQualification,
-                                                               printSelection),
-                                            I18n.get("Result"), getController().getWindow());
-                    } else {
-                        PrintExecutor.print(() -> getPrintable(printWk, false, 0, 0, printSelection), I18n.get("Results"),
-                                            getController().getWindow());
-                    }
+                if (isHeatBased() && isPartOnly) {
+                    final boolean printIsRound = !isCompleteDiscipline;
+                    final int printRound = round;
+                    final int printQualification = qualification;
+                    output.accept(() -> getPrintable(printWk, printIsRound, printRound, printQualification,
+                                                     printSelection),
+                                  I18n.get("Result"));
                 } else {
-                    final int sex = geschlecht.getSelectedIndex();
-                    PrintExecutor.print(
-                            () -> getPrintable(printWk, false, 0, 0,
-                                               new boolean[][]{
-                                                       {sex == 0},
-                                                       {sex == 1}
-                                               }),
-                            I18n.get("Results"), getController().getWindow());
+                    output.accept(() -> getPrintable(printWk, false, 0, 0, printSelection), I18n.get("Results"));
                 }
             }
         } finally {
             print.setEnabled(glas.isEnabled() && !elements.isEmpty());
+            preview.setEnabled(print.isEnabled());
         }
     }
 
     @SuppressWarnings({"rawtypes", "hiding"})
     private Printable getPrintable(AWettkampf wk, boolean isRound, int round, int qualification, boolean[][] selected) {
-        LinkedList<Printable> ps = getPrintable(selected, wk, qualification);
+        List<Printable> ps = getPrintable(selected, wk, qualification);
         MessageFormat header;
         if (isRound) {
             header = new MessageFormat(I18n.getRound(round, qualification == 0));
@@ -341,7 +333,7 @@ public class PResulttablePlugin extends ANullPlugin {
     }
 
     @SuppressWarnings({"unchecked", "rawtypes", "hiding"})
-    protected LinkedList<Printable> getPrintable(boolean[][] selected, AWettkampf wk, int qualification) {
+    protected List<Printable> getPrintable(boolean[][] selected, AWettkampf wk, int qualification) {
         return PrintUtils.getFullResultsPrintable(selected, wk, true, PrintUtils.printPointsInDisciplineResults,
                                                   qualification);
     }
@@ -367,11 +359,13 @@ public class PResulttablePlugin extends ANullPlugin {
         disziplin = new JComboBox<>();
         runde = new JComboBox<>();
         update = new JButton(I18n.get("Update"));
+        preview = new JButton(I18n.get("Preview"));
         print = new JButton(I18n.get("Print"), IconManager.getSmallIcon("print"));
 
         disziplin.setEnabled(false);
         runde.setEnabled(false);
         update.setEnabled(false);
+        preview.setEnabled(false);
         print.setEnabled(false);
 
         altersklasse.setToolTipText(I18n.getToolTip("SelectAgeGroup"));
@@ -390,15 +384,14 @@ public class PResulttablePlugin extends ANullPlugin {
         update.addActionListener(e -> {
             updateResult(true);
         });
-        print.addActionListener(e -> {
-            print();
-        });
+        preview.addActionListener(e -> preview());
+        print.addActionListener(e -> print());
 
-        String horizontal = "4dlu,fill:default:grow," + FormLayoutUtils.createLayoutString(10)
-                            + ",fill:default:grow,4dlu";
+        String horizontal = "4dlu,fill:default:grow," + FormLayoutUtils.createLayoutString(9, 4, "4dlu", "12dlu")
+                            + ",fill:default,4dlu,fill:default,4dlu,fill:default:grow,4dlu";
 
         FormLayout layout = new FormLayout(horizontal, "4dlu,fill:default,4dlu,fill:default:grow,4dlu");
-        layout.setColumnGroups(new int[][]{{2, 20, 22}, {6, 10, 14, 18}, {4, 8, 12, 16}});
+        layout.setColumnGroups(new int[][]{{2, 20, 22, 24}, {6, 10, 14, 18}, {4, 8, 12, 16}});
         panel = new JPanel(layout);
         panel.setName(I18n.get("Results"));
 
@@ -411,13 +404,14 @@ public class PResulttablePlugin extends ANullPlugin {
         panel.add(new JLabel(I18n.get("Round")), CC.xy(16, 2));
         panel.add(runde, CC.xy(18, 2));
         panel.add(update, CC.xy(20, 2));
-        panel.add(print, CC.xy(22, 2));
+        panel.add(preview, CC.xy(22, 2));
+        panel.add(print, CC.xy(24, 2));
 
         scroller = new JScrollPane(result);
         scroller.setBorder(new ShadowBorder());
 
         glas = new JGlassPanel<>(scroller);
-        panel.add(glas, CC.xyw(2, 4, 23));
+        panel.add(glas, CC.xyw(2, 4, 25));
 
         initListeners();
     }
