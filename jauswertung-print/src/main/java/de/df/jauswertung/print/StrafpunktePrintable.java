@@ -109,12 +109,6 @@ public final class StrafpunktePrintable<T extends ASchwimmer> implements Printab
         return label;
     }
 
-    /**
-     * getPanel() creates a JPanel that includes all data of the penalty and fields
-     * needed for the formal workflow.
-     * 
-     * @return returns panel displaying the data
-     */
     private JPanel getPanel() {
         final int rows = 40;
 

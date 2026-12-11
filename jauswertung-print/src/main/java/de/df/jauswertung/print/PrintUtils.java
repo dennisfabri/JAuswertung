@@ -64,9 +64,6 @@ import de.df.jutils.util.StringTools;
 
 public final class PrintUtils {
 
-    /**
-     * Ergebnisse sind im Protokoll hochkant
-     */
     public static boolean printProtocolResultsHorizontal = false;
 
     public static boolean printEmptyLanes = true;
