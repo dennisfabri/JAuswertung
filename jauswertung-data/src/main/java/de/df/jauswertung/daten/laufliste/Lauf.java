@@ -38,9 +38,6 @@ public class Lauf<T extends ASchwimmer> {
         }
     }
 
-    /**
-     * Creates new Lauf
-     */
     Lauf(int bahnen, int lnummer, int lbuchstabe) {
         // setLeftToRight(true);
         if (lnummer > 0) {

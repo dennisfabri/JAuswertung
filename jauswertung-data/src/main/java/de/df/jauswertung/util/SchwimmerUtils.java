@@ -24,9 +24,6 @@ import lombok.extern.slf4j.Slf4j;
 
 import static de.df.jauswertung.daten.PropertyConstants.ROUND_ID;
 
-/**
- * Enthaelt Methoden fuer die Einzelauswertung
- */
 @Slf4j
 public final class SchwimmerUtils {
 
@@ -346,11 +343,6 @@ public final class SchwimmerUtils {
         return ergebnis;
     }
 
-
-    /**
-     * Ueberprueft die eingegebene Zeit darauf, ob sie den Rec-Wert deutlich
-     * unterbietet.
-     */
     public static boolean checkTime(ASchwimmer s, int disz) {
         if (!s.getWettkampf().isDLRGBased()) {
             return true;

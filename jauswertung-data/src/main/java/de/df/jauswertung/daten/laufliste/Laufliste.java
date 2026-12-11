@@ -20,9 +20,6 @@ import de.df.jauswertung.util.CompetitionUtils;
 import de.df.jauswertung.util.RandomUtils;
 import de.df.jauswertung.util.SearchUtils;
 
-/**
- * Erzeugt und verwaltet die Laufliste eines Wettkampfes
- */
 @Slf4j
 public class Laufliste<T extends ASchwimmer> {
 
@@ -161,11 +158,6 @@ public class Laufliste<T extends ASchwimmer> {
         }
     }
 
-    /**
-     * Creates new Laufliste
-     *
-     * @param wettkampf Der Wettkampf zu dem die Laufliste gehï¿½rt
-     */
     public Laufliste(AWettkampf<T> wettkampf) {
         wk = wettkampf;
         laufliste = null;

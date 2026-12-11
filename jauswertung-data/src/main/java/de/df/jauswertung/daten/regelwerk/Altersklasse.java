@@ -13,11 +13,6 @@ import de.df.jauswertung.daten.laufliste.Reihenfolge;
 import de.df.jutils.util.StringTools;
 import lombok.Getter;
 
-/**
- *
- * Hier werden die Information festgehalten, die für die jeweilige Altersklasse
- * gelten.
- */
 public class Altersklasse {
 
     @Getter
@@ -60,33 +55,17 @@ public class Altersklasse {
 
     private transient InterneStartgruppe interneStartgruppe;
 
-    /**
-     * Erzeugt eine neue Altersklasse.
-     * 
-     * @param akNummer   Nummer der Altersklasse
-     */
     Altersklasse(int akNummer) {
         this("", null, false);
         erzeuge(akNummer);
     }
 
-    /**
-     * Erzeugt eine Altersklasse mit selbstdefinierten Werten.
-     * 
-     * @param aName       Gibt den Namen an.
-     * @param aDiszes     Gibt die einzelnen Disziplinen als Array an.
-     * @param aHlw        Gibt an, ob eine Zusatzwertung durchgefuehrt werden muss
-     *                    oder nicht.
-     */
     public Altersklasse(String aName, Disziplin[][] aDiszes, boolean aHlw) {
         setName(aName);
         disziplinen = aDiszes;
         hlw = aHlw;
     }
 
-    /**
-     * Erzeugt eine leere Altersklasse.
-     */
     public Altersklasse() {
         this("", null, false);
     }
@@ -102,21 +81,11 @@ public class Altersklasse {
                 { new Disziplin(), new Disziplin(), new Disziplin(), new Disziplin() } };
     }
 
-    /**
-     * Liefert den Namen mit Geschlecht zurueck.
-     * 
-     * @return Liefert den Namen mit Geschlecht.
-     */
     @Override
     public String toString() {
         return getName();
     }
 
-    /**
-     * Setzt den Namen.
-     * 
-     * @param aName Dies ist der neue Name.
-     */
     public synchronized void setName(String aName) {
         if (aName == null) {
             aName = "";
@@ -124,13 +93,6 @@ public class Altersklasse {
         name = aName.trim();
     }
 
-    /**
-     * Liefert die entsprechende Disziplin zurück.
-     * 
-     * @param disz Gibt die Nummer der Disziplin an. Dabei entspricht 0 der ersten
-     *             Disziplin.
-     * @return Liefert den Rec-Wert
-     */
     public Disziplin getDisziplin(int disz, boolean maennlich) {
         if ((getDiszAnzahl() > disz) && (0 <= disz)) {
             return disziplinen[(maennlich ? 1 : 0)][disz];
@@ -164,42 +126,20 @@ public class Altersklasse {
         return result;
     }
 
-    /**
-     * Setzt eine neue Disziplin
-     * 
-     * @param dz   Dies ist der Parameter, der die neue Disziplin enthaelt.
-     * @param disz Dies ist die Nummer der Disziplin, die gesetzt werden soll. 0
-     *             entspricht der ersten Disziplin
-     */
     public void setDisziplin(Disziplin dz, int disz, boolean maennlich) {
         if ((getDiszAnzahl() > disz) && (0 <= disz) && (dz != null)) {
             disziplinen[(maennlich ? 1 : 0)][disz] = dz;
         }
     }
 
-    /**
-     * Gibt an, ob eine HLW durchgefuehrt werden muss oder nicht.
-     * 
-     * @return TRUE wenn HLW durchgefuehrt wird, sonst FALSE.
-     */
     public boolean hasHLW() {
         return hlw;
     }
 
-    /**
-     * Legt fest, ob eine HLW durchgefuehrt werden muss.
-     * 
-     * @param aHlw TRUE wenn eine HLW durchgefuehrt werden soll, sonst FALSE.
-     */
     public void setHLW(boolean aHlw) {
         hlw = aHlw;
     }
 
-    /**
-     * Liefert die Anzahl der Disziplinen zurueck.
-     * 
-     * @return Anzahl der Disziplinen
-     */
     public int getDiszAnzahl() {
         if (disziplinen == null) {
             return 0;
@@ -207,12 +147,6 @@ public class Altersklasse {
         return Math.min(disziplinen[0].length, disziplinen[1].length);
     }
 
-    /**
-     * Setzt die Anzahl der Disziplinen neu fest. Die alten Disziplinen werden dabei
-     * gel\u00F6scht.
-     * 
-     * @param diszAnzahl Neue Anzahl der Disziplinen.
-     */
     public void setDiszAnzahl(int diszAnzahl) {
         if (disziplinen == null) {
             disziplinen = new Disziplin[2][0];

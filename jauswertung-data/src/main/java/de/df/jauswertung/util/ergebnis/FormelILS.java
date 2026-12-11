@@ -90,10 +90,6 @@ public class FormelILS<T extends ASchwimmer> implements Formel<T> {
 
     private static final double Epsilon = 0.005;
 
-    /**
-     * -----------------
-     */
-
     @SuppressWarnings({"rawtypes", "unchecked"})
     @Override
     public void setPoints(AWettkampf<T> wk, SchwimmerData<T>[] swimmer, Disziplin d,

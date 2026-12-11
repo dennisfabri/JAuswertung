@@ -12,7 +12,6 @@ public class GesamtwertungSchwimmer extends ASchwimmer {
     private double[] punkte;
     private Strafarten misc = Strafarten.STRAFPUNKTE;
 
-    /** Creates a new instance of GesamtwertungSchwimmer */
     public GesamtwertungSchwimmer(AWettkampf<GesamtwertungSchwimmer> wk, String gliederung, int aks) {
         super(wk, true, gliederung, 0, "");
         punkte = new double[aks * 2];

@@ -21,9 +21,6 @@ import de.df.jauswertung.util.Utils;
 import de.df.jauswertung.util.ergebnis.DataType;
 import de.df.jauswertung.util.ergebnis.FormelManager;
 
-/**
- * Diese Klasse verwaltet den Wettkampf.
- */
 @Slf4j
 public abstract class AWettkampf<T extends ASchwimmer> {
 
@@ -137,21 +134,11 @@ public abstract class AWettkampf<T extends ASchwimmer> {
         changedNow(false);
     }
 
-    /**
-     * Kampfrichterverwaltung festlegen.
-     *
-     * @param k Kampfrichterverwaltung
-     */
     public final void setKampfrichterverwaltung(KampfrichterVerwaltung k) {
         kampfrichter = k;
         changedNow(false);
     }
 
-    /**
-     * Kampfrichterverwaltung auslesen.
-     *
-     * @return Kampfrichterverwaltung
-     */
     public final KampfrichterVerwaltung getKampfrichterverwaltung() {
         return kampfrichter;
     }
@@ -169,11 +156,6 @@ public abstract class AWettkampf<T extends ASchwimmer> {
         changedSinceDisable = false;
     }
 
-    /**
-     * Liefert die Anzahl der Schwimmer.
-     *
-     * @return Anzahl Schwimmer
-     */
     public final int getSchwimmeranzahl() {
         if (schwimmer == null) {
             return 0;
@@ -181,11 +163,6 @@ public abstract class AWettkampf<T extends ASchwimmer> {
         return schwimmer.size();
     }
 
-    /**
-     * Liefert den Zeitpunkt der letzten Aenderung.
-     *
-     * @return Zeitpunkt der letzten Aenderung
-     */
     public final Date getLastChangedDate() {
         return (Date) getProperty(LAST_CHANGE);
     }
@@ -212,21 +189,10 @@ public abstract class AWettkampf<T extends ASchwimmer> {
         }
     }
 
-    /**
-     * Wettkampf jetzt als geaendert markieren.
-     */
     public final void changedNow() {
         changedNow(true);
     }
 
-    /**
-     * Ueberprueft, ob bis zu einer bestimmten Disziplin in einer bestimmten
-     * Altersklasse alle Zeiten eingetragen wurden.
-     *
-     * @param disz Nummer der Disziplin @param ak Altersklasse @param male
-     *             Geschlecht @return true, wenn alle Zeiten eingegeben wurden.
-     *             false sonst.
-     */
     public final boolean isToDisciplineComplete(int disz, int ak, boolean male) {
         if (inputStatusPerDiscipline().length > ak) {
             for (int x = 0; x < disz + 1; x++) {
@@ -244,13 +210,6 @@ public abstract class AWettkampf<T extends ASchwimmer> {
         return inputStatusPerDiscipline()[ak][disz][male ? 1 : 0];
     }
 
-    /**
-     * Ueberprueft, ob bis zu einer bestimmten Disziplin alle Zeiten eingetragen
-     * wurden.
-     *
-     * @param disz Nummer der Disziplin @return true, wenn alle Zeiten eingegeben
-     *             wurden. false sonst.
-     */
     public final boolean isToDisciplineComplete(int disz) {
         for (int x = 0; x < disz + 1; x++) {
             if (!inputStatusDisciplines()[x]) {
@@ -260,10 +219,6 @@ public abstract class AWettkampf<T extends ASchwimmer> {
         return true;
     }
 
-    /**
-     * Ueberprueft, ob bis zu einer bestimmten Disziplin alle Zeiten eingetragen
-     * wurden.
-     */
     public final int getToDisciplineComplete() {
         for (int x = 0; x < inputStatusDisciplines().length; x++) {
             if (!inputStatusDisciplines()[x]) {
@@ -286,10 +241,6 @@ public abstract class AWettkampf<T extends ASchwimmer> {
         return isOneDisciplineComplete(ak, true) || isOneDisciplineComplete(ak, false);
     }
 
-    /**
-     * Ueberprueft, ob bis zu einer bestimmten Disziplin alle Zeiten eingetragen
-     * wurden.
-     */
     public final int getToDisciplineComplete(int ak, boolean male) {
         for (int x = 0; x < inputStatusPerDiscipline()[ak].length; x++) {
             if (!inputStatusPerDiscipline()[ak][x][male ? 1 : 0]) {
@@ -299,10 +250,6 @@ public abstract class AWettkampf<T extends ASchwimmer> {
         return inputStatusPerDiscipline()[ak].length;
     }
 
-    /**
-     * Ueberprueft, ob bis zu einer bestimmten Disziplin alle Zeiten eingetragen
-     * wurden.
-     */
     public final boolean isDisciplinesComplete() {
         for (boolean aDisciplinesComplete : inputStatusDisciplines()) {
             if (!aDisciplinesComplete) {
@@ -332,12 +279,6 @@ public abstract class AWettkampf<T extends ASchwimmer> {
         return true;
     }
 
-    /**
-     * Ueberprueft, ob zur HLW in einer Altersklasse alle Punkte eingetragen wurden.
-     *
-     * @param ak Altersklasse @param male Geschlecht @return true, wenn alle Punkte
-     *           eingegeben wurden. false sonst.
-     */
     public final boolean isHlwComplete(int ak, boolean male) {
         return inputStatusZusatzwertung()[ak][male ? 1 : 0];
     }
@@ -353,11 +294,6 @@ public abstract class AWettkampf<T extends ASchwimmer> {
         return true;
     }
 
-    /**
-     * Ueberprueft, ob alle Zeiten und HLW-Punkte eingetragen wurden.
-     *
-     * @return true, wenn alle Zeiten eingegeben wurden. false sonst.
-     */
     public final boolean isCompetitionComplete() {
         for (boolean aDisciplinesComplete : inputStatusDisciplines()) {
             if (!aDisciplinesComplete) {
@@ -508,11 +444,6 @@ public abstract class AWettkampf<T extends ASchwimmer> {
         return result;
     }
 
-    /**
-     * Fügt einen neuen Schwimmer hinzu
-     *
-     * @param t Enthält den hinzuzufügenden Schwimmer
-     */
     public final synchronized boolean addSchwimmer(T t) {
         t.setWettkampf(this);
         if (contains(t)) {
@@ -609,11 +540,6 @@ public abstract class AWettkampf<T extends ASchwimmer> {
         return geloescht;
     }
 
-    /**
-     * Liefert die Altersklassen des Wettkampfes.
-     *
-     * @return Liefert die Altersklassen des Wettkampfes.
-     */
     public final Regelwerk getRegelwerk() {
         return aks;
     }
@@ -661,9 +587,6 @@ public abstract class AWettkampf<T extends ASchwimmer> {
         return temp.size();
     }
 
-    /**
-     * Liefert die gesuchte Gliederung.
-     */
     public final String getGliederung(String vergleicher) {
         for (T t : schwimmer) {
             String jetzt = t.getGliederung();
@@ -674,10 +597,6 @@ public abstract class AWettkampf<T extends ASchwimmer> {
         return vergleicher;
     }
 
-    /**
-     * Liefert die gesuchte Gliederung.
-     *
-     */
     final String getQualifikationsebene(String vergleicher) {
         for (T t : schwimmer) {
             String jetzt = t.getGliederung();
@@ -767,11 +686,6 @@ public abstract class AWettkampf<T extends ASchwimmer> {
         return strafen;
     }
 
-    /**
-     * Liefert alle Schwimmer des Wettkampfes
-     *
-     * @return Liefert alle Schwimmer des Wettkampfes
-     */
     public final synchronized LinkedList<T> getSchwimmer() {
         return new LinkedList<>(schwimmer);
     }
@@ -1043,7 +957,7 @@ public abstract class AWettkampf<T extends ASchwimmer> {
     }
 
     /**
-     * Called after loading (XStream and Java serialization), where no constructor runs.
+     * Called after loading by XStream, where no constructor runs.
      */
     protected Object readResolve() {
         // Settings of the removed HLW heat list

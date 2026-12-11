@@ -17,7 +17,6 @@ public class Teilnehmer extends ASchwimmer {
     @XStreamAsAttribute
     private String competitorId = "";
 
-    /** Creates new Teilnehmer */
     Teilnehmer(EinzelWettkampf ewk, String competitorId, String name, String vname, int tJahrgang, boolean geschlecht, String gliederung,
             int ak, String bemerkung) {
         super(ewk, geschlecht, gliederung, ak, bemerkung);
@@ -36,11 +35,6 @@ public class Teilnehmer extends ASchwimmer {
         return nachname + ", " + vorname;
     }
 
-    /**
-     * Gibt an, wie oft der Schwimmer an der Zusatzwertung teilnehmen muss.
-     * 
-     * @return Anzahl der ZW-Teilnahmen.
-     */
     @Override
     public int getMaximaleHLW() {
         return 1;

@@ -62,7 +62,6 @@ public class GesamtwertungWettkampf extends AWettkampf<GesamtwertungSchwimmer> {
 
     private GroupEvaluationMode modus;
 
-    /** Creates a new instance of Gesamtwertung */
     @SuppressWarnings({ "rawtypes", "unchecked" })
     public GesamtwertungWettkampf(AWettkampf wettkampf) {
         super(AltersklassenUtils.generateGesamtwertungAKs(), new Strafen());

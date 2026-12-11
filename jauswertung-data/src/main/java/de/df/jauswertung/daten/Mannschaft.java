@@ -30,11 +30,6 @@ public class Mannschaft extends ASchwimmer {
         name = sName.replace('\t', ' ').trim();
     }
 
-    /**
-     * Gibt an, wie oft der Schwimmer an der HLW teilnehmen muss.
-     *
-     * @return Anzahl der HLW-Teilnahmen.
-     */
     @Override
     public int getMaximaleHLW() {
         return getMinMembers();

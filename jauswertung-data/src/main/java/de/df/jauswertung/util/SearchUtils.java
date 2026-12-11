@@ -10,9 +10,6 @@ import de.df.jauswertung.util.vergleicher.SchwimmerMeldepunkteVergleicher;
 import java.util.LinkedList;
 import java.util.ListIterator;
 
-/**
- * Created 27.03.2004
- */
 public final class SearchUtils {
 
     private SearchUtils() {
@@ -249,11 +246,7 @@ public final class SearchUtils {
     }
 
     /**
-     * Liefert den Schwimmer mit der entsprechenden Startnummer.
-     *
-     * @param wk          Wettkampf
-     * @param startnummer Die zu suchende Startnummer
-     * @return Liefert den gefundenen Schwimmer oder null
+     * @return {@code null}, wenn niemand die Startnummer hat
      */
     public static <T extends ASchwimmer> T getSchwimmer(AWettkampf<T> wk, int startnummer) {
         LinkedList<T> suchen = startGetSchwimmer(wk);

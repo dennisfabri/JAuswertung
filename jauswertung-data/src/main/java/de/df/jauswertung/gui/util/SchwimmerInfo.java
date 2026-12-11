@@ -13,7 +13,6 @@ public class SchwimmerInfo implements Comparable<SchwimmerInfo> {
     private final String[] lauf;
     private final String[] bahn;
 
-    /** Creates a new instance of SchwimmerInfo */
     public SchwimmerInfo(ASchwimmer s, String[] l) {
         schwimmer = s;
         lauf = l;
@@ -153,16 +152,10 @@ public class SchwimmerInfo implements Comparable<SchwimmerInfo> {
         return (lauf.length - s.lauf.length == 0);
     }
 
-    /**
-     * @return Returns the bahn.
-     */
     public String getBahn(int i) {
         return bahn[i];
     }
 
-    /**
-     * @return Returns the lauf.
-     */
     public String getLauf(int i) {
         return lauf[i];
     }
@@ -171,9 +164,6 @@ public class SchwimmerInfo implements Comparable<SchwimmerInfo> {
         return lauf.length;
     }
 
-    /**
-     * @return Returns the schwimmer.
-     */
     public ASchwimmer getSchwimmer() {
         return schwimmer;
     }

@@ -17,14 +17,8 @@ import de.df.jauswertung.util.Utils;
 import de.df.jauswertung.util.ergebnis.FormelManager;
 import de.df.jutils.util.StringTools;
 
-/**
- * Verwaltet die Altersklassen
- */
 public class Regelwerk {
 
-    /**
-     * Enthaelt alle Alterklassen.
-     */
     private Altersklasse[] aks;
     @XStreamAsAttribute
     private String formel;
@@ -53,16 +47,8 @@ public class Regelwerk {
     private LinkedList<Startgruppe> startgruppen = new LinkedList<>();
     private LinkedList<Wertungsgruppe> wertungsgruppen = new LinkedList<>();
 
-    /**
-     * Gibt an, ob es sich um Einzel- oder Mannschaftsaltersklassen handelt.
-     */
     private final boolean einzel;
 
-    /**
-     * Creates new Altersklassen
-     * 
-     * @param isEinzel Einzel- oder Mannschaftsaltersklassen
-     */
     public Regelwerk(boolean isEinzel, String formel) {
         einzel = isEinzel;
         this.formel = formel;
@@ -89,12 +75,6 @@ public class Regelwerk {
         this(false, "");
     }
 
-    /**
-     * Erzeugt "anzahl" neue Altersklassen.
-     * 
-     * @param anzahl   Gibt die Anzahl der zu erzeugenden Altersklassen an.
-     * @param isEinzel Mannschafts- oder Einzelaltersklassen
-     */
     public Regelwerk(int anzahl, boolean isEinzel, String formel) {
         einzel = isEinzel;
         this.formel = formel;
@@ -299,9 +279,6 @@ public class Regelwerk {
         return false;
     }
 
-    /**
-     * @return Returns the einzel.
-     */
     public boolean isEinzel() {
         return einzel;
     }

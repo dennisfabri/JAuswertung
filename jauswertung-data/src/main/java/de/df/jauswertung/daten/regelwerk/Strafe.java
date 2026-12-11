@@ -46,9 +46,6 @@ public class Strafe {
         }
     }
 
-    /**
-     * Creates new Strafe
-     */
     public Strafe(String strafenname, String kurzname, Strafarten strafenart, int strafenhoehe) {
         setName(strafenname);
         setShortname(kurzname);

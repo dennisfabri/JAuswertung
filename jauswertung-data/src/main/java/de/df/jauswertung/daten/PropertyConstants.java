@@ -1,8 +1,5 @@
 package de.df.jauswertung.daten;
 
-/**
- * Konstanten fuer Eintraege von Einstellungen eines Wettkampfs
- */
 public final class PropertyConstants {
 
         private PropertyConstants() {

@@ -5,7 +5,6 @@ public class LaufInfo {
     private final String lauf;
     private final String bahn;
 
-    /** Creates new LaufInfo */
     public LaufInfo() {
         lauf = "        ";
         bahn = "        ";
@@ -16,16 +15,10 @@ public class LaufInfo {
         bahn = "" + iBahn;
     }
 
-    /**
-     * @return Returns the bahn.
-     */
     public String getBahn() {
         return bahn;
     }
 
-    /**
-     * @return Returns the lauf.
-     */
     public String getLauf() {
         return lauf;
     }

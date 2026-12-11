@@ -74,14 +74,6 @@ public abstract class ASchwimmer implements Comparable<ASchwimmer> {
     @SuppressWarnings("rawtypes")
     private AWettkampf wk;
 
-    /**
-     * Erzeugt einen neuen Schwimmer.
-     *
-     * @param sWK Wettkampf @param sGeschlecht Geschlecht @param sGliederung Name
-     *            der Gliederung @param ak Nummer der Altersklasse @param sBemerkung
-     *            Bemerkung @param maxhlw Durchzufuehrende Zusatzwertung (nur fuer
-     *            die Zusatzwertung-Liste)
-     */
     @SuppressWarnings("rawtypes")
     public ASchwimmer(AWettkampf sWK, boolean sGeschlecht, String sGliederung, int ak, String sBemerkung) {
         wk = sWK;
@@ -107,29 +99,14 @@ public abstract class ASchwimmer implements Comparable<ASchwimmer> {
         setAKNummer(ak, false);
     }
 
-    /**
-     * Liefert die Altersklasse des Schwimmers.
-     *
-     * @return Altersklasse
-     */
     public Altersklasse getAK() {
         return wk.getRegelwerk().getAk(aknummer);
     }
 
-    /**
-     * Liefert die Nummer der Altersklasse des Schwimmers.
-     *
-     * @return Nummer der Altersklasse
-     */
     public int getAKNummer() {
         return aknummer;
     }
 
-    /**
-     * Generiert einen Text mit dem Inhalt des Schwimmers.
-     *
-     * @return Inhalt des Schwimmers
-     */
     @Override
     public String toString() {
         String s = "";
@@ -145,13 +122,6 @@ public abstract class ASchwimmer implements Comparable<ASchwimmer> {
         return getStartnummer() - o.getStartnummer();
     }
 
-    /**
-     * Vergleicht diesen Schwimmer mit einem Anderen. Es wird ledigtlich die
-     * Startnummer unterschieden
-     *
-     * @param t Anderer Schwimmer @return true wenn beide Schwimmer die gleiche
-     *          Startnummer haben.
-     */
     public boolean equals(ASchwimmer t) {
         if (t == null) {
             return false;
@@ -176,18 +146,8 @@ public abstract class ASchwimmer implements Comparable<ASchwimmer> {
         return false;
     }
 
-    /**
-     * Liefert den Namen des Schwimmers.
-     *
-     * @return Name des Schwimmers
-     */
     public abstract String getName();
 
-    /**
-     * Liefert die Gliederung des Schwimmers.
-     *
-     * @return Name der Gliederung
-     */
     public String getGliederung() {
         return gliederung;
     }
@@ -203,11 +163,6 @@ public abstract class ASchwimmer implements Comparable<ASchwimmer> {
         return sb.toString();
     }
 
-    /**
-     * Setzt den Namen der Gliederung
-     *
-     * @param g Name der Gliederung
-     */
     public void setGliederung(String g) {
         if (g == null) {
             throw new NullPointerException("Organisation must not be null!");
@@ -215,20 +170,10 @@ public abstract class ASchwimmer implements Comparable<ASchwimmer> {
         gliederung = wk.getGliederung(g.trim());
     }
 
-    /**
-     * Liefert die Startnummer des Schwimmers.
-     *
-     * @return Startnummer
-     */
     public int getStartnummer() {
         return startnummer;
     }
 
-    /**
-     * Setzt die Startnummer.
-     *
-     * @param sn Startnummer (>0)
-     */
     public void setStartnummer(int sn) {
         if (sn < 0) {
             throw new IllegalArgumentException("Startnumber must not be negative!");
@@ -236,21 +181,10 @@ public abstract class ASchwimmer implements Comparable<ASchwimmer> {
         startnummer = sn;
     }
 
-    /**
-     * Identifiziert den Schwimmer als "Ausser Konkurrenz".
-     *
-     * @return true, wenn der Schwimmer ausser Konkurrenz schwimmt
-     */
     public boolean isAusserKonkurrenz() {
         return ausserkonkurrenz;
     }
 
-    /**
-     * Setzt den Schwimmer als (nicht) "Ausser Konkurrenz".
-     *
-     * @param sAk true, wenn der Schwimmer "Ausser Konkurrenz" teilnimmt. false
-     *            sonst.
-     */
     public void setAusserKonkurrenz(boolean sAk) {
         ausserkonkurrenz = sAk;
     }
@@ -266,11 +200,6 @@ public abstract class ASchwimmer implements Comparable<ASchwimmer> {
         meldePlatz = platz;
     }
 
-    /**
-     * Liefert die Meldepunkte.
-     *
-     * @return Meldepunkte
-     */
     public double getMeldepunkte(int x) {
         if (x >= meldepunkte.length) {
             return 0;
@@ -278,11 +207,6 @@ public abstract class ASchwimmer implements Comparable<ASchwimmer> {
         return meldepunkte[x];
     }
 
-    /**
-     * Setzt die Meldepunkte.
-     *
-     * @param punkte Meldepunkte
-     */
     public void setMeldepunkte(int x, double punkte) {
         if (punkte < -0.005) {
             throw new IllegalArgumentException("Points must not be negative (" + getName() + ": " + punkte + ")!");
@@ -301,20 +225,10 @@ public abstract class ASchwimmer implements Comparable<ASchwimmer> {
         meldepunkte[x] = ((double) Math.round(punkte * 100)) / 100;
     }
 
-    /**
-     * Liefert die Bemerkung.
-     *
-     * @return Bemerkung
-     */
     public String getBemerkung() {
         return bemerkung;
     }
 
-    /**
-     * Setzt die Bemerkung.
-     *
-     * @param b Bemerkung
-     */
     public void setBemerkung(String b) {
         if (b == null) {
             throw new NullPointerException("Comment must not be null!");
@@ -322,11 +236,6 @@ public abstract class ASchwimmer implements Comparable<ASchwimmer> {
         bemerkung = b;
     }
 
-    /**
-     * Liefert die HLW-Punkte.
-     *
-     * @return HLW-Punkte
-     */
     public double getHLWPunkte(int index) {
         initHLW();
         if (!getAK().hasHLW()) {
@@ -346,11 +255,6 @@ public abstract class ASchwimmer implements Comparable<ASchwimmer> {
         return sum;
     }
 
-    /**
-     * Setzt die HLW-Punkte.
-     *
-     * @param sHlw HLW-Punkte
-     */
     public void setHLWPunkte(int index, double sHlw) {
         initHLW();
         if (sHlw < -0.005) {
@@ -361,11 +265,6 @@ public abstract class ASchwimmer implements Comparable<ASchwimmer> {
         hlwState[index] = HLWStates.ENTERED;
     }
 
-    /**
-     * Liefert die Zeit einer Disziplin.
-     *
-     * @param disz Nummer der Disziplin @return Zeit
-     */
     public int getZeit(int disz) {
         if (!isDisciplineChosen(disz)) {
             return 0;
@@ -408,12 +307,6 @@ public abstract class ASchwimmer implements Comparable<ASchwimmer> {
         e.setStarter(starter);
     }
 
-    /**
-     * Gibt an, ob der Schwimmer an einer Disziplin teilnimmt.
-     *
-     * @param disz Nummber Disziplin @return true, wenn der Schwimmer teilnimmt.
-     *             false sonst.
-     */
     public boolean isDisciplineChosen(int disz) {
         if (disz < 0) {
             return false;
@@ -437,11 +330,6 @@ public abstract class ASchwimmer implements Comparable<ASchwimmer> {
         return c;
     }
 
-    /**
-     * Liefert eine Liste der ausgewaehlten Disziplinen.
-     *
-     * @param sep Trennzeichen @return Liste der ausgewaehlten Disziplinen
-     */
     public String getDisciplineChoiceAsString(char sep) {
         StringBuilder sb = new StringBuilder();
         boolean first = true;
@@ -458,13 +346,6 @@ public abstract class ASchwimmer implements Comparable<ASchwimmer> {
         return sb.toString();
     }
 
-    /**
-     * Liefert die Anzahl der ausgewaehlten Disziplinen. Koennen die Disziplinen
-     * nicht gewaehlt werden, wird die Anzahl der Disziplinen in der Altersklasse
-     * zurueckgeliefert.
-     *
-     * @return Anzahl der gewaehlten Disziplinen
-     */
     public int getDisciplineChoiceCount() {
         Altersklasse ak = getAK();
         if (!ak.isDisciplineChoiceAllowed()) {
@@ -494,12 +375,6 @@ public abstract class ASchwimmer implements Comparable<ASchwimmer> {
         return true;
     }
 
-    /**
-     * Setzt die Auswahl fuer eine Disziplin.
-     *
-     * @param i Nummer der Diszplin @param c true, wenn die Disziplin gewaehlt ist.
-     *          false sonst.
-     */
     public void setDisciplineChoice(int i, boolean c) {
         disciplineChoice[i] = c;
         if (!c) {
@@ -509,11 +384,6 @@ public abstract class ASchwimmer implements Comparable<ASchwimmer> {
         wk.check();
     }
 
-    /**
-     * Setzt die Auswahl der Disziplinen.
-     *
-     * @param c Feld mit der Auswahl der Disziplinen
-     */
     public void setDisciplineChoice(boolean[] c) {
         if (c == null) {
             throw new NullPointerException("Argument must not be null!");
@@ -531,22 +401,10 @@ public abstract class ASchwimmer implements Comparable<ASchwimmer> {
         wk.check();
     }
 
-    /**
-     * Setzt eine Meldezeit.
-     *
-     * @param index Nummer der Disziplin @param c Zeit in Sekunden
-     */
     public void setMeldezeit(int index, int zeit) {
         meldezeiten[index] = zeit;
     }
 
-    /**
-     * Setzt alle Meldezeiten.
-     *
-     * @param c Feld der Meldezeiten. Die Laenge des Felds muss der Anzahl der
-     *          Disziplinen in der Altersklasse oder der Anzahl der ausgewaehlten
-     *          Disziplinen entsprechen.
-     */
     public void setMeldezeiten(int[] c) {
         if (c == null) {
             throw new NullPointerException("Argument must not be null!");
@@ -572,11 +430,6 @@ public abstract class ASchwimmer implements Comparable<ASchwimmer> {
         System.arraycopy(c, 0, meldezeiten, 0, c.length);
     }
 
-    /**
-     * Liefert die Meldezeit einer Disziplin.
-     *
-     * @param x Nummer der Disziplin @return Meldezeit in Sekunden
-     */
     public int getMeldezeit(int x) {
         if (meldezeiten == null) {
             meldezeiten = new int[zeiten.length];
@@ -618,11 +471,6 @@ public abstract class ASchwimmer implements Comparable<ASchwimmer> {
         e.setStrafen(strafen);
     }
 
-    /**
-     * Liefert die Strafe zu einer Disziplin.
-     *
-     * @param disz Nummer der Disziplin @return Strafe
-     */
     public LinkedList<Strafe> getStrafen(int disz) {
         if (disz == DISCIPLINE_NUMBER_SELF) {
             return getAllgemeineStrafen();
@@ -636,11 +484,6 @@ public abstract class ASchwimmer implements Comparable<ASchwimmer> {
         return new LinkedList<>(strafen[disz]);
     }
 
-    /**
-     * Setzt eine Strafe für eine Disziplin
-     *
-     * @param disz Nummer der Disziplin @param s Strafe
-     */
     public synchronized boolean setStrafen(int disz, List<Strafe> s) {
         if (s == null) {
             // throw new NullPointerException("s must not be null.");
@@ -667,29 +510,14 @@ public abstract class ASchwimmer implements Comparable<ASchwimmer> {
         return true;
     }
 
-    /**
-     * Fragt das Geschlecht des Schwimmers ab.
-     *
-     * @return true, wenn der Schwimmer maennlich. false sonst.
-     */
     public boolean isMaennlich() {
         return maennlich;
     }
 
-    /**
-     * Setzt das Geschlecht eines Schwimmers.
-     *
-     * @param male true, wenn der Schwimmer maennlich. false sonst.
-     */
     public void setMaennlich(boolean male) {
         maennlich = male;
     }
 
-    /**
-     * Fragt ab, ob die HLW-Punkte bereits eingegeben wurden.
-     *
-     * @return true, wenn die HLW-Punkte eingegeben wurden. false sonst.
-     */
     public boolean hasHLWSet(int index) {
         initHLW();
         if (getAK().hasHLW()) {
@@ -728,11 +556,6 @@ public abstract class ASchwimmer implements Comparable<ASchwimmer> {
         }
     }
 
-    /**
-     * Liefert den Zustand der HLW-Punkte.
-     *
-     * @return Zustand der HLW-Punkte. @see de.df.jauswertung.daten.HLWStates
-     */
     public HLWStates getHLWState(int index) {
         initHLW();
         if (!getAK().hasHLW()) {
@@ -786,11 +609,6 @@ public abstract class ASchwimmer implements Comparable<ASchwimmer> {
         return HLWStates.NOT_ENTERED;
     }
 
-    /**
-     * setzt den Zustand der Eingabe der HLW-Punkte.
-     *
-     * @param x Zustand
-     */
     public void setHLWState(int index, HLWStates x) {
         initHLW();
         hlwState[index] = x;
@@ -803,24 +621,10 @@ public abstract class ASchwimmer implements Comparable<ASchwimmer> {
         }
     }
 
-    /**
-     * Aktualisiert die Altersklasse des Schwimmers in dem Fall, wenn die
-     * Altersklasse geaendert wurde.
-     *
-     * @param check true, wenn zusaetzliche Ueberpruefungen der Lauf- und HLW-Liste
-     *              durchgefuehrt werden sollen. false sonst.
-     */
     public void updateAK(int nummer, boolean check) {
         setAKNummer(nummer, check);
     }
 
-    /**
-     * Setzt die Nummer der Altersklasse.
-     *
-     * @param index Nummer der Altersklasse @param check Gibt an, ob zusaetzliche
-     *              Ueberpruefungen der Lauf- und HLW- Liste durchgefuehrt werden
-     *              sollen.
-     */
     @SuppressWarnings("unchecked")
     public void setAKNummer(int index, boolean check) {
         if ((index < 0) || (index >= wk.getRegelwerk().size())) {
@@ -866,9 +670,7 @@ public abstract class ASchwimmer implements Comparable<ASchwimmer> {
     }
 
     /**
-     * Gibt an, wie oft der Schwimmer an der HLW teilnehmen muss.
-     *
-     * @return Anzahl der HLW-Teilnahmen.
+     * Wie oft der Schwimmer an der Zusatzwertung teilnehmen muss.
      */
     public abstract int getMaximaleHLW();
 
