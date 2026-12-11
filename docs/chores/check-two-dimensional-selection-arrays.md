@@ -14,10 +14,8 @@ korrigiert").
 ## Already checked
 
 Consistent with `[Geschlecht][Altersklasse]`: `JSelectionDialog`, `ResultsPrinter`, `PrintUtils`, `PPrintPlugin`,
-`APerDisciplinePrinter`, `GraphUtils` (certificates), `PenaltyUIUtils`, `DataTableUtils` (Zusatzwertung results).
-
-`PResulttablePlugin` builds its print selection with the right layout, but some paths pass arrays that only cover the
-first age group (see the print audit findings).
+`APerDisciplinePrinter`, `GraphUtils` (certificates), `PenaltyUIUtils`, `DataTableUtils` (Zusatzwertung results),
+`PResulttablePlugin`.
 
 ## To check
 
