@@ -71,18 +71,10 @@ public class PRegistrationInternalEinzelPlugin extends AFeature {
 
     private UpdateListener ul = new UpdateListener();
 
-    /**
-     * This method initializes
-     */
     public PRegistrationInternalEinzelPlugin() {
         super();
     }
 
-    /**
-     * This method initializes this
-     * 
-     * @return void
-     */
     private void initialize() {
         startnummer = new JIntegerField();
         name = new JWarningTextField(true, false);
