@@ -202,6 +202,9 @@ There is no server behind the UI, so the desktop application is the only line of
   to the console only, without a log file. Open a file directly with `-open <file>.wk`.
 - The compiler plugin replaces `default-compile`/`default-testCompile` with the executions `java-compile` /
   `java-test-compile`; Lombok runs as an annotation processor there. Keep that in mind when editing compiler config.
+- The compiler checks Javadoc with doclint (all groups except `missing`, including private members): a `@param` for a
+  parameter that does not exist, a broken `{@link}` or malformed HTML fails the build. Modules that set their own
+  `compilerArgs` must use `combine.children="append"` to keep the check.
 - Sample competitions for manual testing are in `data/` (gitignored); old rulebooks in `archive/`.
 
 ## Tests
