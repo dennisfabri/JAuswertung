@@ -238,46 +238,46 @@ abstract class ASelectionlistPrinter implements Printer {
     private void checkDialog() {
         if (((AWettkampf<?>) core.getWettkampf()) instanceof EinzelWettkampf) {
             if (einzel == null) {
-                SelectionConstructor sc = new SelectionConstructor();
-                sc.add(I18n.get("Startnumber"), true);
-                sc.add(I18n.get("FamilyName"), true);
-                sc.add(I18n.get("FirstName"), true);
-                sc.add(I18n.get("YearOfBirth"), true);
-                sc.add(I18n.get("Organisation"), true);
-                sc.add(I18n.get("Qualifikationsebene"), false);
-                sc.add(I18n.get("AgeGroup"), true);
-                sc.add(I18n.get("Sex"), true);
-                sc.add(I18n.get("ReportedPoints"), false);
-                sc.add(I18n.get("Protocol"), false);
-                sc.add(I18n.get("AusserKonkurrenz"), false);
-                sc.add(I18n.get("Comment"), false);
-                sc.add(I18n.get("Startunterlagenkontrolle"), false);
-                sc.add(I18n.get("Qualification"), false);
+                SelectionConstructor sc = columnSelection(true);
                 einzel = new JSelectionDialog(controller.getWindow(), title, sc.getTexts(), sc.getValues(), false,
                         IconManager.getIconBundle());
             }
             selection = einzel;
         } else {
             if (mannschaft == null) {
-                SelectionConstructor sc = new SelectionConstructor();
-                sc.add(I18n.get("Startnumber"), true);
-                sc.add(I18n.get("Name"), true);
-                sc.add(I18n.get("Organisation"), true);
-                sc.add(I18n.get("Qualifikationsebene"), false);
-                sc.add(I18n.get("AgeGroup"), true);
-                sc.add(I18n.get("Sex"), true);
-                sc.add(I18n.get("ReportedPoints"), false);
-                sc.add(I18n.get("Protocol"), false);
-                sc.add(I18n.get("AusserKonkurrenz"), false);
-                sc.add(I18n.get("Comment"), false);
-                sc.add(I18n.get("Startunterlagenkontrolle"), false);
-                sc.add(I18n.get("Qualification"), false);
-                sc.add(I18n.get("Teammembers"), false);
+                SelectionConstructor sc = columnSelection(false);
                 mannschaft = new JSelectionDialog(controller.getWindow(), title, sc.getTexts(), sc.getValues(), false,
                         IconManager.getIconBundle());
             }
             selection = mannschaft;
         }
+    }
+
+    static SelectionConstructor columnSelection(boolean einzel) {
+        SelectionConstructor sc = new SelectionConstructor();
+        sc.add(I18n.get("Startnumber"), true);
+        if (einzel) {
+            sc.add(I18n.get("FamilyName"), true);
+            sc.add(I18n.get("FirstName"), true);
+            sc.add(I18n.get("YearOfBirth"), true);
+        } else {
+            sc.add(I18n.get("Name"), true);
+        }
+        sc.add(I18n.get("Organisation"), true);
+        sc.add(I18n.get("Qualifikationsebene"), false);
+        sc.add(I18n.get("AgeGroup"), true);
+        sc.add(I18n.get("Sex"), true);
+        sc.add(I18n.get("ReportedRank"), false);
+        sc.add(I18n.get("ReportedPoints"), false);
+        sc.add(I18n.get("Protocol"), false);
+        sc.add(I18n.get("AusserKonkurrenz"), false);
+        sc.add(I18n.get("Comment"), false);
+        sc.add(I18n.get("Startunterlagenkontrolle"), false);
+        sc.add(I18n.get("Qualification"), false);
+        if (!einzel) {
+            sc.add(I18n.get("Teammembers"), false);
+        }
+        return sc;
     }
 
     void preview() {
