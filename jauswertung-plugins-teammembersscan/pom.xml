@@ -16,5 +16,9 @@
 			<groupId>de.dennisfabri.jauswertung</groupId>
 			<artifactId>jauswertung-plugins-core</artifactId>
 		</dependency>
+    <dependency>
+      <groupId>com.miglayout</groupId>
+      <artifactId>miglayout-swing</artifactId>
+    </dependency>
   </dependencies>
 </project>
