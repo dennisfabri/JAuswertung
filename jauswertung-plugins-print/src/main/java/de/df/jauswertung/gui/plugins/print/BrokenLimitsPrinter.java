@@ -15,6 +15,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.print.Printable;
 import java.util.LinkedList;
+import java.util.List;
 
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JButton;
@@ -117,7 +118,7 @@ class BrokenLimitsPrinter implements Printer {
                         | REASON_NEW_WK)) > 0) {
                     result = false;
                     int index = Math.max(0, agegroup.getSelectedIndex());
-                    LinkedList<String> names = new LinkedList<>();
+                    List<String> names = new LinkedList<>();
                     agegroup.removeAllItems();
                     Regelwerk aks = wk.getRegelwerk();
                     for (int x = 0; x < aks.size(); x++) {

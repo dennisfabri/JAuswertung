@@ -19,6 +19,7 @@ import java.awt.event.MouseEvent;
 import java.awt.print.Printable;
 import java.text.MessageFormat;
 import java.util.LinkedList;
+import java.util.List;
 import java.util.function.BiConsumer;
 
 import javax.swing.DefaultComboBoxModel;
@@ -67,8 +68,8 @@ import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.PanelInfo;
 import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.print.PrintExecutor;
-import de.df.jutils.print.api.PrintableCreator;
 import de.df.jutils.print.PrintManager;
+import de.df.jutils.print.api.PrintableCreator;
 import de.df.jutils.print.printables.MultiplePrintable;
 
 /**
@@ -320,7 +321,7 @@ public class PResulttablePlugin extends ANullPlugin {
 
     @SuppressWarnings({"rawtypes", "hiding"})
     private Printable getPrintable(AWettkampf wk, boolean isRound, int round, int qualification, boolean[][] selected) {
-        LinkedList<Printable> ps = getPrintable(selected, wk, qualification);
+        List<Printable> ps = getPrintable(selected, wk, qualification);
         MessageFormat header;
         if (isRound) {
             header = new MessageFormat(I18n.getRound(round, qualification == 0));
@@ -332,7 +333,7 @@ public class PResulttablePlugin extends ANullPlugin {
     }
 
     @SuppressWarnings({"unchecked", "rawtypes", "hiding"})
-    protected LinkedList<Printable> getPrintable(boolean[][] selected, AWettkampf wk, int qualification) {
+    protected List<Printable> getPrintable(boolean[][] selected, AWettkampf wk, int qualification) {
         return PrintUtils.getFullResultsPrintable(selected, wk, true, PrintUtils.printPointsInDisciplineResults,
                                                   qualification);
     }

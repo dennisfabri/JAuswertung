@@ -124,8 +124,8 @@ class ListOfMedalsPerDisciplinePrinter implements Printer {
                         | REASON_NEW_WK)) > 0) {
                     result = false;
                     int index = Math.max(0, agegroup.getSelectedIndex());
-                    LinkedList<Integer> indexlist = new LinkedList<>();
-                    LinkedList<String> names = new LinkedList<>();
+                    List<Integer> indexlist = new LinkedList<>();
+                    List<String> names = new LinkedList<>();
                     agegroup.removeAllItems();
                     Regelwerk aks = wk.getRegelwerk();
                     for (int x = 0; x < aks.size(); x++) {
