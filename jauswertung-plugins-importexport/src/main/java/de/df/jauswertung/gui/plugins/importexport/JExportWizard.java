@@ -225,9 +225,6 @@ class JExportWizard extends JWizardFrame implements FinishListener, CancelListen
 
         private final ImportExportMode mode;
 
-        /**
-         * @param options @param enabled
-         */
         public JTypeChooser(ImportExportMode mode) {
             super(getWizard(), I18n.get("ChooseAType"), I18n.get("Export.ChooseAType.Information"), NAMES);
             this.mode = mode;
@@ -250,9 +247,6 @@ class JExportWizard extends JWizardFrame implements FinishListener, CancelListen
 
     class JFormatChooser extends WizardOptionPage implements PageSwitchListener {
 
-        /**
-         * @param options @param enabled
-         */
         public JFormatChooser() {
             super(getWizard(), I18n.get("ChooseAFormat"), I18n.get("Export.ChooseAFormat.Information"), FORMATS);
         }

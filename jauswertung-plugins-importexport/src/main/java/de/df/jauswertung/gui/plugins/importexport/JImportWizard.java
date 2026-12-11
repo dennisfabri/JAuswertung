@@ -42,9 +42,6 @@ import java.util.concurrent.ExecutionException;
 
 import static java.util.Arrays.stream;
 
-/**
- * 11.07.2004
- */
 @Slf4j
 class JImportWizard extends JWizardFrame implements FinishListener, CancelListener {
 
