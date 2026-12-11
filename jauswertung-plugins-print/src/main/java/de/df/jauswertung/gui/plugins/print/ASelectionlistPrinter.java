@@ -182,8 +182,8 @@ abstract class ASelectionlistPrinter implements Printer {
                 selected, false, null);
     }
 
-    private JTable getTable() {
-        return getTable(core.getWettkampf(), selector);
+    JTable getTable() {
+        return getTable(core.getFilteredWettkampf(), selector);
     }
 
     private static <T extends ASchwimmer> JTable getTable(AWettkampf<T> wk, ISelection selector) {
@@ -221,9 +221,7 @@ abstract class ASelectionlistPrinter implements Printer {
 
     void print() {
         if (order.getSelectedIndex() == 4) {
-            PrintableCreator pc = new LaufeinteilungPC();
-            PrintExecutor.preview(controller.getWindow(), pc, title, IconManager.getIconBundle(),
-                    IconManager.getTitleImages());
+            PrintExecutor.print(new LaufeinteilungPC(), title, true, controller.getWindow());
         } else {
             checkDialog();
             selection.setVisible(true);
