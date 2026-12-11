@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doReturn;
@@ -68,17 +69,38 @@ class PResulttablePluginTest {
         assertArrayEquals(new boolean[][] { { false, false }, { false, true } }, printedSelection());
     }
 
+    @Test
+    void previewShowsTheShownAgeGroup() {
+        comboBox(0).setSelectedIndex(1);
+        comboBox(1).setSelectedIndex(MALE);
+
+        assertArrayEquals(new boolean[][] { { false, false }, { false, true } }, previewedSelection());
+    }
+
     private boolean[][] printedSelection() {
         ArgumentCaptor<PrintableCreator> creator = ArgumentCaptor.forClass(PrintableCreator.class);
         try (MockedStatic<PrintExecutor> executor = mockStatic(PrintExecutor.class)) {
             plugin.print();
             executor.verify(() -> PrintExecutor.print(creator.capture(), anyString(), any()));
         }
+        return selectionOf(creator.getValue());
+    }
+
+    private boolean[][] previewedSelection() {
+        ArgumentCaptor<PrintableCreator> creator = ArgumentCaptor.forClass(PrintableCreator.class);
+        try (MockedStatic<PrintExecutor> executor = mockStatic(PrintExecutor.class)) {
+            plugin.preview();
+            executor.verify(() -> PrintExecutor.preview(any(), creator.capture(), anyString(), any(), anyList()));
+        }
+        return selectionOf(creator.getValue());
+    }
+
+    private static boolean[][] selectionOf(PrintableCreator creator) {
         ArgumentCaptor<boolean[][]> selection = ArgumentCaptor.forClass(boolean[][].class);
         try (MockedStatic<PrintUtils> printUtils = mockStatic(PrintUtils.class)) {
             printUtils.when(() -> PrintUtils.getFullResultsPrintable(any(), any(), anyBoolean(), anyBoolean(), anyInt()))
                     .thenReturn(new LinkedList<>());
-            creator.getValue().create();
+            creator.create();
             printUtils.verify(() -> PrintUtils.getFullResultsPrintable(selection.capture(), any(), anyBoolean(),
                     anyBoolean(), anyInt()));
         }
