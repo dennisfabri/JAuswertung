@@ -39,13 +39,6 @@ public class CsvExporter extends EmptyExporter {
         return "CSV";
     }
 
-    /**
-     * Exportiert die Schwimmer eines Wettkampfes in eine CSV-Datei.
-     *
-     * @param os OutputStream
-     * @param wk Wettkampf
-     * @return Erfolgsmeldung
-     */
     @Override
     public synchronized <T extends ASchwimmer> boolean results(OutputStream os, AWettkampf<T> wk, Feedback fb) {
         if (wk == null) {
@@ -64,13 +57,6 @@ public class CsvExporter extends EmptyExporter {
         }
     }
 
-    /**
-     * Exportiert die Meldeliste eines Wettkampfes in eine CSV-Datei.
-     *
-     * @param name Name der Datei
-     * @param wk   Wettkampf
-     * @return Erfolgsmeldung
-     */
     @Override
     @SuppressWarnings({"unchecked"})
     public synchronized <T extends ASchwimmer> boolean registration(OutputStream name, AWettkampf<T> wk, Feedback fb) {
@@ -100,13 +86,6 @@ public class CsvExporter extends EmptyExporter {
         }
     }
 
-    /**
-     * Exportiert die Laufliste eines Wettkampfes in eine CSV-Datei.
-     *
-     * @param name Name der Datei
-     * @param wk   Wettkampf
-     * @return Erfolgsmeldung
-     */
     @Override
     public synchronized <T extends ASchwimmer> boolean heats(OutputStream name, AWettkampf<T> wk, Feedback fb) {
         if (wk == null) {
@@ -152,13 +131,6 @@ public class CsvExporter extends EmptyExporter {
         }
     }
 
-    /**
-     * Exportiert die Kampfrichter eines Wettkampfes in eine CSV-Datei.
-     *
-     * @param name Name der Datei
-     * @param wk   Wettkampf
-     * @return Erfolgsmeldung
-     */
     @Override
     public synchronized <T extends ASchwimmer> boolean referees(OutputStream name, AWettkampf<T> wk, Feedback fb) {
         if (wk == null) {

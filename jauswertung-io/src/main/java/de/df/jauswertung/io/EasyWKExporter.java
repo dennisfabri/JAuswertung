@@ -10,9 +10,6 @@ import de.df.jauswertung.util.DataTableUtils;
 import de.df.jutils.gui.jtable.ExtendedTableModel;
 import de.df.jutils.util.Feedback;
 
-/**
- * Diese Klasse sorgt fuer den Export der Ergebnisse in Excel-Dateien
- */
 public class EasyWKExporter extends EmptyExporter {
 
     @Override

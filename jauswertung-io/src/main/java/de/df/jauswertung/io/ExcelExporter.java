@@ -5,9 +5,6 @@ import java.io.OutputStream;
 
 import de.df.jutils.gui.jtable.ExtendedTableModel;
 
-/**
- * Diese Klasse sorgt fuer den Export der Ergebnisse in Excel-Dateien
- */
 public class ExcelExporter extends ASpreadsheetExporter {
 
     @Override

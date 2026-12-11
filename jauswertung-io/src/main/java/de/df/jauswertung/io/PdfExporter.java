@@ -99,13 +99,6 @@ public class PdfExporter extends EmptyExporter {
         return PdfOutput.write(name, p, true, fb);
     }
 
-    /**
-     * Exportiert die Kampfrichter eines Wettkampfes in eine CSV-Datei.
-     * 
-     * @param name Name der Datei
-     * @param wk   Wettkampf
-     * @return Erfolgsmeldung
-     */
     @Override
     public <T extends ASchwimmer> boolean referees(OutputStream name, AWettkampf<T> wk, Feedback fb) {
         return PdfOutput.write(name,

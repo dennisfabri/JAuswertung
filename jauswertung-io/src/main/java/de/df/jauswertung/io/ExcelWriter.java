@@ -36,9 +36,6 @@ import de.df.jutils.gui.jtable.ExtendedTableModel.TitleRow;
 import de.df.jutils.io.csv.FixedDecimal;
 import de.df.jutils.io.csv.Seconds;
 
-/**
- * Diese Klasse sorgt fuer den Export der Ergebnisse in Excel-Dateien
- */
 public class ExcelWriter {
 
     // Header/footer field codes
