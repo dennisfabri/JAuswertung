@@ -104,12 +104,13 @@ class BrokenLimitsPrinter implements Printer {
     }
 
     private boolean isUpdating = false;
+    private boolean hasResults = false;
 
     void checkMeldungen(@SuppressWarnings("rawtypes") AWettkampf wk, long reason) {
         try {
             isUpdating = true;
 
-            boolean result = false;
+            boolean result = hasResults;
             if ((wk != null) && (wk.hasSchwimmer())) {
                 if ((reason & (REASON_AKS_CHANGED | REASON_NEW_TN | REASON_FILTER_SELECTION | REASON_POINTS_CHANGED
                         | REASON_FILTERS_CHANGED | REASON_LOAD_WK
@@ -140,6 +141,7 @@ class BrokenLimitsPrinter implements Printer {
                 result = false;
                 agegroup.removeAllItems();
             }
+            hasResults = result;
 
             agegroup.setEnabled(result && (agegroup.getItemCount() > 1));
             filter.setVisible(result && (wk != null) && wk.isFilterActive());
