@@ -256,14 +256,13 @@ public class JOWHeatsPlugin extends ANullPlugin {
         if (askForPrint) {
             AWettkampf<T> wk = core.getWettkampf();
             if (wk.isOpenWater()) {
-                if (DialogUtils.ask(getController().getWindow(), "Laufliste drucken?",
-                                    "Sollen die folgenden Listen direkt gedruckt werden?\n2x Kampfrichterliste\n1x Auswerterliste")) {
+                if (DialogUtils.ask(getController().getWindow(), I18n.get("AutoprintHeats.Question"),
+                                    I18n.get("AutoprintHeats.Question.OpenWater"))) {
                     printOW(t);
                 }
             } else {
-                if (DialogUtils.ask(getController().getWindow(),
-                                    "Laufliste drucken?",
-                                    "Sollen die folgenden Listen direkt gedruckt werden?\n1x Meldeergebnis\n2x Kampfrichterliste (je einmal mit und ohne Notizen)")) {
+                if (DialogUtils.ask(getController().getWindow(), I18n.get("AutoprintHeats.Question"),
+                                    I18n.get("AutoprintHeats.Question.Pool"))) {
                     printPool(t);
                 }
             }
