@@ -140,11 +140,6 @@ public final class MLauflistePlugin extends ANullPlugin {
         }
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.beta.plugin.AuswertungPlugIn#getSupportedMenues()
-     */
     @Override
     public MenuInfo[] getMenues() {
         return new MenuInfo[] { new MenuInfo(MENU, 510, menu, 100) };

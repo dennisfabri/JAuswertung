@@ -6,11 +6,6 @@ import de.df.jauswertung.daten.regelwerk.Strafe;
 
 public class FormelDLRG2007Finals<T extends ASchwimmer> extends FormelILSFinals<T> {
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.daten.regelwerk.Formel#getFormel()
-     */
     @Override
     public String getFormel() {
         return "467*(zeit/rec)^2 - 2001*(zeit/rec) + 2534, ...";
@@ -33,12 +28,6 @@ public class FormelDLRG2007Finals<T extends ASchwimmer> extends FormelILSFinals<
         return ID;
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.daten.regelwerk.Formel#getResult(double, double,
-     * double)
-     */
     @Override
     protected double getPoints(int time, int rec, int rank, int amount, Strafe str, int heatSize) {
         if (rec == 0) {

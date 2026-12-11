@@ -235,11 +235,6 @@ public class Strafe {
         return new Strafe(n, s, a, p);
     }
 
-    /*
-     * (non-Javadoc)
-     *
-     * @see java.lang.Object#hashCode()
-     */
     @Override
     public int hashCode() {
         return name.hashCode();

@@ -10,11 +10,6 @@ class LauflistenKampfrichterPrinter extends ALauflistenPrinter {
         super(window, plugin, false, true);
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.plugins.print.Printer#getNames()
-     */
     @Override
     public String getName() {
         return I18n.get("Kampfrichter-Laufliste");

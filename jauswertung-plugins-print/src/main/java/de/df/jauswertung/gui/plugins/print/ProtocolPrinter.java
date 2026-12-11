@@ -75,11 +75,6 @@ public class ProtocolPrinter implements Printer {
         return panel;
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.plugins.print.Printer#getNames()
-     */
     @Override
     public String getName() {
         return I18n.get("Protocol");

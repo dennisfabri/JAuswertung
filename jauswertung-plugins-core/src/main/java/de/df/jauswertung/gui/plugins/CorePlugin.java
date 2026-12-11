@@ -145,11 +145,6 @@ public class CorePlugin extends AFeature implements FileCore {
         return tn;
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.beta.plugin.Controller#getStrafen()
-     */
     public Strafen getStrafen() {
         return wk.getStrafen();
     }
@@ -306,11 +301,6 @@ public class CorePlugin extends AFeature implements FileCore {
         return getMannschaftWettkampf().removeSchwimmer(m);
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.beta.plugin.Controller#load(java.lang.String)
-     */
     @SuppressWarnings("rawtypes")
     public boolean load(String filename) {
         if (filename == null) {
@@ -349,11 +339,6 @@ public class CorePlugin extends AFeature implements FileCore {
         return true;
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.beta.plugin.Controller#save()
-     */
     public boolean save() {
         boolean result = false;
         switch (mode) {
@@ -371,11 +356,6 @@ public class CorePlugin extends AFeature implements FileCore {
         return result;
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.beta.plugin.Controller#saveAs(java.lang.String)
-     */
     public boolean saveCopyAs(String filename) {
         FileLock f = getLock(filename);
         if (f == null) {
@@ -395,11 +375,6 @@ public class CorePlugin extends AFeature implements FileCore {
         return result;
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.beta.plugin.Controller#saveAs(java.lang.String)
-     */
     public boolean saveAs(String filename) {
         if ((filename != null) && (filename.equals(name))) {
             return save();
@@ -427,11 +402,6 @@ public class CorePlugin extends AFeature implements FileCore {
         return result;
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.beta.plugin.Controller#getFilename()
-     */
     public String getFilename() {
         return name;
     }

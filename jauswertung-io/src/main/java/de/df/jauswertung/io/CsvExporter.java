@@ -203,11 +203,6 @@ public class CsvExporter extends EmptyExporter {
         }
     }
 
-    /*
-     * (non-Javadoc)
-     *
-     * @see de.df.jauswertung.io.Exporter#isSupported(int)
-     */
     @Override
     public boolean isSupported(ImportExportTypes type) {
         return switch (type) {

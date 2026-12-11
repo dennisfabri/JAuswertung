@@ -108,11 +108,6 @@ public class MOptionenPlugin extends ANullPlugin {
         }
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.beta.plugin.AuswertungPlugIn#getSupportedMenues()
-     */
     @Override
     public MenuInfo[] getMenues() {
         return new MenuInfo[] { new MenuInfo(MENU_STRING, 900, menu, 1000) };

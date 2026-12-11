@@ -55,11 +55,6 @@ public class PrinterCollection implements Printer {
         return panel;
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.plugins.print.Printer#getName()
-     */
     @Override
     public String getName() {
         return name;

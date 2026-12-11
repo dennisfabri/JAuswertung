@@ -39,11 +39,6 @@ public class OUploadOptionsPlugin extends AFeature implements MOptionenPlugin.Op
         t.start();
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.plugins.MOptionenPlugin.OptionsPlugin#getPanel()
-     */
     @Override
     public synchronized JPanel[] getPanels() {
         if (optionsPanel == null) {
@@ -59,20 +54,10 @@ public class OUploadOptionsPlugin extends AFeature implements MOptionenPlugin.Op
         optionsPanel.setToolTipText(I18n.getToolTip("CSVOptions"));
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.plugins.MOptionenPlugin.OptionsPlugin#ok()
-     */
     @Override
     public void apply() {
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.plugins.MOptionenPlugin.OptionsPlugin#cancel()
-     */
     @Override
     public void cancel() {
     }

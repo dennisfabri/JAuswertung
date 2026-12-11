@@ -99,21 +99,11 @@ class BahnenlistenPrinter implements Printer {
         preview.setEnabled(b);
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.plugins.print.Printer#getPanels()
-     */
     @Override
     public JPanel getPanel() {
         return panel;
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.plugins.print.Printer#getNames()
-     */
     @Override
     public String getName() {
         return I18n.get("Lanelist") + " (" + I18n.get("LanelistInfo") + ")";

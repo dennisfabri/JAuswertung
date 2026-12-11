@@ -51,21 +51,11 @@ public class InfopagePrinter implements Printer {
         panel.add(print, CC.xy(4, 2));
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.plugins.print.Printer#getPanels()
-     */
     @Override
     public JPanel getPanel() {
         return panel;
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.plugins.print.Printer#getNames()
-     */
     @Override
     public String getName() {
         return I18n.get("Infopage");

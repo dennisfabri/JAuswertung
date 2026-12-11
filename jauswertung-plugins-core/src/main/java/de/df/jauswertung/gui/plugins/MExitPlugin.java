@@ -30,11 +30,6 @@ public class MExitPlugin extends ANullPlugin {
         });
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.beta.plugin.AuswertungPlugIn#getSupportedMenues()
-     */
     @Override
     public MenuInfo[] getMenues() {
         return new MenuInfo[] { new MenuInfo(MENU_STRING, 100, exit, 1000) };

@@ -85,21 +85,11 @@ class RegisteredTimesPrinter implements Printer {
         filter.setVisible(b && core.getWettkampf().isFilterActive());
     }
 
-    /*
-     * (non-Javadoc)
-     *
-     * @see de.df.jauswertung.gui.plugins.print.Printer#getPanels()
-     */
     @Override
     public JPanel getPanel() {
         return panel;
     }
 
-    /*
-     * (non-Javadoc)
-     *
-     * @see de.df.jauswertung.gui.plugins.print.Printer#getNames()
-     */
     @Override
     public String getName() {
         return I18n.get("Meldezeiten");

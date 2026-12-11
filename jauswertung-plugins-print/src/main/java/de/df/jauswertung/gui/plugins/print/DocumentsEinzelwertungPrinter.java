@@ -15,11 +15,6 @@ class DocumentsEinzelwertungPrinter extends APerDisciplinePrinter {
         super(window, plugin, false);
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.gui.plugins.print.Printer#getNames()
-     */
     @Override
     public String getName() {
         return I18n.get("DocumentsEinzelwertung");

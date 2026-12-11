@@ -254,12 +254,6 @@ public class XmlExporter extends EmptyExporter {
         return new String[]{"xml"};
     }
 
-    /*
-     * (non-Javadoc)
-     *
-     * @see de.df.jauswertung.io.Exporter#registration(java.lang.String,
-     * de.df.jauswertung.daten.Wettkampf)
-     */
     @Override
     public <T extends ASchwimmer> boolean registration(OutputStream out, AWettkampf<T> wk, Feedback fb) {
         try {

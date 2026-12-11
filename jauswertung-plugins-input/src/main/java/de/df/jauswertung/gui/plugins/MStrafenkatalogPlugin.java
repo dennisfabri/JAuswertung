@@ -33,11 +33,7 @@ public class MStrafenkatalogPlugin extends ANullPlugin {
             PenaltyUIUtils.showPenalties(controller.getWindow(), core.getStrafen());
 
         });
-    } /*
-       * (non-Javadoc)
-       * 
-       * @see de.df.jauswertung.gui.beta.plugin.AuswertungPlugIn#getSupportedMenues()
-       */
+    }
 
     @Override
     public MenuInfo[] getMenues() {

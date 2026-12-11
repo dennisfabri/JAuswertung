@@ -24,21 +24,11 @@ public class ExcelExporter extends ASpreadsheetExporter {
         ExcelWriter.write(name, tms, groupsize, repeatrows, repeatcols, titles, competition);
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.io.Exporter#getType()
-     */
     @Override
     public String getName() {
         return "Microsoft Excel";
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.io.Exporter#getSuffixes()
-     */
     @Override
     public String[] getSuffixes() {
         return new String[] { "xlsx" };

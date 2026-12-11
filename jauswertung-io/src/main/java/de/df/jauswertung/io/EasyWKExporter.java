@@ -58,21 +58,11 @@ public class EasyWKExporter extends EmptyExporter {
         CsvUtils.write(name, tms[0]);
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.io.Exporter#getType()
-     */
     @Override
     public String getName() {
         return "EasyWK";
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see de.df.jauswertung.io.Exporter#getSuffixes()
-     */
     @Override
     public String[] getSuffixes() {
         return new String[] { "csv" };
