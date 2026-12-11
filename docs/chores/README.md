@@ -12,6 +12,7 @@ Every row has a severity and a size; keep the table ordered by severity (High, M
 
 | Chore | Severity | Size | Summary |
 | --- | --- | --- | --- |
+| [Two-dimensional selection arrays can mix up their dimensions](check-two-dimensional-selection-arrays.md) | Medium | M | `boolean[][]` age-group/sex selections have no typed layout; check all producers and consumers, then consider a type |
 | [Review which penalties are printed and how](penalty-list-review.md) | Low | M | Penalty list: which penalties it contains, what a card shows, and a more compact table layout |
 | [Replace swingfx](replace-swingfx.md) | Low | M | Hand-maintained fork of a dead library; used in three files |
 | [Replace uistate](replace-uistate.md) | Low | M | Hand-maintained fork of a dead library for window and component state |
