@@ -228,25 +228,7 @@ class ResultsPrinter implements Printer {
             ps = PrintUtils.getFullResultsPrintable(selected, wk, true, true, 0);
         } else {
             if (disciplineIndex == 0) {
-                boolean selectedcomplete = true;
-                for (int x = 0; x < selected.length; x++) {
-                    for (int y = 0; y < 2; y++) {
-                        if (selected[x].length <= y) {
-                            continue;
-                        }
-                        if (selected[x][y]) {
-                            if (!wk.isAgegroupComplete(y, x == 1)) {
-                                selectedcomplete = false;
-                                break;
-                            }
-                            if (!wk.isHlwComplete(y, x == 1)) {
-                                selectedcomplete = false;
-                                break;
-                            }
-                        }
-                    }
-                }
-                if (selectedcomplete) {
+                if (isSelectionComplete(wk, selected)) {
                     ps = PrintUtils.getFullResultsPrintable(selected, wk, true, true, 0);
                 } else {
                     ps = PrintUtils.getIntermediateResults(selected, wk, 0, true, true, 0);
@@ -263,6 +245,18 @@ class ResultsPrinter implements Printer {
         }
         p = unterschrift.apply(p);
         return PrintManager.getFinalPrintable(p, wk.getLastChangedDate(), true, I18n.get("Results"));
+    }
+
+    static boolean isSelectionComplete(AWettkampf<?> wk, boolean[][] selected) {
+        for (int sex = 0; sex < selected.length; sex++) {
+            boolean male = sex == 1;
+            for (int ak = 0; ak < selected[sex].length; ak++) {
+                if (selected[sex][ak] && (!wk.isAgegroupComplete(ak, male) || !wk.isHlwComplete(ak, male))) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 
     void printResults(boolean[][] selection) {
