@@ -16,7 +16,6 @@ final class BugReportExceptionHandler implements Thread.UncaughtExceptionHandler
     private static final String[] IGNORE_MESSAGES = new String[]{
             "sun.awt.image.BufImgSurfaceData cannot be cast to sun.java2d.xr.XRSurfaceData",
             "component must be showing on the screen to determine its location",
-            "Substance delegate used when Substance is not the current LAF",
             "Cannot invoke \"java.lang.ref.SoftReference.get()\" because \"this.lineCache\" is null"};
 
     private final BugreportPlugin bugreportPlugin;
