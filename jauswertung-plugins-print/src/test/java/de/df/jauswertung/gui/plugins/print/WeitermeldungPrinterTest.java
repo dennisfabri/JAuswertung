@@ -10,16 +10,13 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.util.DataTableUtils.RegistrationDetails;
 
 class WeitermeldungPrinterTest {
-
-    private static final RegistrationDetails DETAILS = RegistrationDetails.WITHOUT_IMPORT_ID;
 
     @ParameterizedTest
     @ValueSource(booleans = { true, false })
     void offersOneEntryPerPrintedColumn(boolean einzel) {
-        assertEquals(RegistrationColumns.count(einzel, DETAILS), WeitermeldungPrinter.columnSelection(einzel).getTexts().length);
+        assertEquals(RegistrationColumns.count(einzel, WeitermeldungPrinter.DETAILS), WeitermeldungPrinter.columnSelection(einzel).getTexts().length);
     }
 
     @ParameterizedTest
@@ -44,6 +41,6 @@ class WeitermeldungPrinterTest {
     }
 
     private static List<String> titlesWithout(boolean einzel, String key) {
-        return RegistrationColumns.titlesWithout(einzel, DETAILS, WeitermeldungPrinter.columnSelection(einzel), key);
+        return RegistrationColumns.titlesWithout(einzel, WeitermeldungPrinter.DETAILS, WeitermeldungPrinter.columnSelection(einzel), key);
     }
 }

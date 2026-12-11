@@ -37,6 +37,8 @@ import java.util.LinkedList;
  */
 class RegistrationPrinter implements Printer {
 
+    static final DataTableUtils.RegistrationDetails DETAILS = DataTableUtils.RegistrationDetails.SHORT;
+
     private final CorePlugin core;
     private final IPluginManager controller;
 
@@ -148,7 +150,7 @@ class RegistrationPrinter implements Printer {
                 schwimmer.sort(CompetitionUtils.VERGLEICHER_STARTNUMMER);
                 break;
         }
-        return DataTableUtils.registration(wk, schwimmer, DataTableUtils.RegistrationDetails.SHORT, selected, false,
+        return DataTableUtils.registration(wk, schwimmer, DETAILS, selected, false,
                                            null);
     }
 

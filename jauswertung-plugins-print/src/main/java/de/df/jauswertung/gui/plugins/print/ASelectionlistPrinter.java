@@ -49,6 +49,8 @@ import de.df.jutils.print.printables.JTablePrintable;
  */
 abstract class ASelectionlistPrinter implements Printer {
 
+    static final DataTableUtils.RegistrationDetails DETAILS = DataTableUtils.RegistrationDetails.SHORT_WITH_TEAMMEMBERS;
+
     private CorePlugin core;
     private IPluginManager controller;
 
@@ -178,7 +180,7 @@ abstract class ASelectionlistPrinter implements Printer {
             Collections.sort(schwimmer, CompetitionUtils.VERGLEICHER_NAME);
             break;
         }
-        return DataTableUtils.registration(wk, schwimmer, DataTableUtils.RegistrationDetails.SHORT_WITH_TEAMMEMBERS,
+        return DataTableUtils.registration(wk, schwimmer, DETAILS,
                 selected, false, null);
     }
 

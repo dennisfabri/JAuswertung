@@ -40,6 +40,8 @@ import java.util.LinkedList;
  */
 class RegisteredTimesPrinter implements Printer {
 
+    static final DataTableUtils.RegistrationDetails DETAILS = DataTableUtils.RegistrationDetails.WITHOUT_IMPORT_ID;
+
     private final CorePlugin core;
     private final IPluginManager controller;
 
@@ -129,7 +131,7 @@ class RegisteredTimesPrinter implements Printer {
                     schwimmer.sort(new SchwimmerGliederungVergleicher<>());
                     schwimmer.sort(new SchwimmerMeldepunkteVergleicher<>());
                     ExtendedTableModel etm = DataTableUtils.registration(wk, schwimmer,
-                                                                         DataTableUtils.RegistrationDetails.WITHOUT_IMPORT_ID, selected, false, null);
+                                                                         DETAILS, selected, false, null);
                     etm.setName(aks.getAk(x).getName() + " " + I18n.geschlechtToString(aks, y == 1));
                     result.addLast(etm);
                 }
