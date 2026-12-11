@@ -243,9 +243,8 @@ class JSelectionWizard extends JWizardDialog implements FinishListener, CancelLi
     }
 
     /**
-     * Schwimmer werden gewichted gewählt. Dabei hat der Schwimmer mit der höchsten
-     * Meldepunktzahl ein Gewicht von 1, der 2. ein Gewicht von (3/4)^1, der 3. ein
-     * Gewicht von (3/4)^2, ...
+     * Schwimmer werden gewichtet gewählt: Der Schwimmer mit der höchsten Meldepunktzahl hat das Gewicht 1,
+     * der 2. das Gewicht (3/4)^1, der 3. das Gewicht (3/4)^2 usw.
      */
     private void select(LinkedList<? extends ASchwimmer> swimmer, int anzahl, boolean weighted) {
         if (anzahl >= swimmer.size()) {

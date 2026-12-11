@@ -43,9 +43,6 @@ class JZWEditor extends JDialog {
     IPluginManager controller = null;
     final JFrame parent;
 
-    /**
-     * This is the default constructor
-     */
     public JZWEditor(IPluginManager c, ASchwimmer s) {
         super(c.getWindow(), I18n.get("ZWInput"), true);
         controller = c;
@@ -116,11 +113,6 @@ class JZWEditor extends JDialog {
         setVisible(false);
     }
 
-    /**
-     * This method initializes this
-     * 
-     * @return void
-     */
     private void initialize() {
         JPanel panel = new JPanel(new BorderLayout(5, 5));
         panel.setBorder(BorderUtils.createSpaceBorder());

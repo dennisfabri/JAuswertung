@@ -101,9 +101,6 @@ class JMeanTimeEditor extends JDialog {
     private IPluginManager controller = null;
     private BooleanConsumer cb = null;
 
-    /**
-     * This is the default constructor
-     */
     public JMeanTimeEditor(IPluginManager controller, ASchwimmer s, int disz, BooleanConsumer cb) {
         super(controller.getWindow(), I18n.get("TimeInput"), true);
         if (!s.isDisciplineChosen(disz)) {

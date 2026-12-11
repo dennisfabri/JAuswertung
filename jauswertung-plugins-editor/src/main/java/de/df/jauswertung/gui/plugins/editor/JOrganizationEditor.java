@@ -38,9 +38,6 @@ class JOrganizationEditor extends JDialog {
 
     boolean changed = false;
 
-    /**
-     * This is the default constructor
-     */
     public JOrganizationEditor(IPluginManager controller, CorePlugin core, String gld, JFrame parent) {
         super(parent, I18n.get("OrganizationInput"), true);
         this.controller = controller;
@@ -91,11 +88,6 @@ class JOrganizationEditor extends JDialog {
         }
     }
 
-    /**
-     * This method initializes this
-     * 
-     * @return void
-     */
     private void initialize() {
         JPanel panel = new JPanel(new BorderLayout(5, 5));
         panel.setBorder(BorderUtils.createSpaceBorder());

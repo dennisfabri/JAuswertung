@@ -178,11 +178,6 @@ class JPenaltyAdditor<T extends ASchwimmer> extends JDialog {
         setVisible(false);
     }
 
-    /**
-     * This method initializes this
-     * 
-     * @return void
-     */
     private void initialize() {
         JPanel panel = new JPanel(new BorderLayout(5, 5));
         panel.setBorder(BorderUtils.createSpaceBorder());
