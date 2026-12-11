@@ -122,12 +122,13 @@ class BrokenRecordsPrinter implements Printer {
     }
 
     private boolean isUpdating = false;
+    private boolean hasResults = false;
 
     void checkMeldungen(@SuppressWarnings("rawtypes") AWettkampf wk, long reason) {
         try {
             isUpdating = true;
 
-            boolean result = false;
+            boolean result = hasResults;
             if (wk != null && wk.isHeatBased()) {
                 agegroup.removeAllItems();
                 result = false;
@@ -156,11 +157,12 @@ class BrokenRecordsPrinter implements Printer {
                         index = agegroup.getItemCount() - 1;
                     }
                     agegroup.setSelectedIndex(index);
-                } else {
-                    result = false;
-                    agegroup.removeAllItems();
                 }
+            } else {
+                result = false;
+                agegroup.removeAllItems();
             }
+            hasResults = result;
 
             agegroup.setEnabled(result && (agegroup.getItemCount() > 1));
             allRecords.setEnabled(result);
