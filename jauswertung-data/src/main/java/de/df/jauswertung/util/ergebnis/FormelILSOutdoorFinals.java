@@ -2,10 +2,6 @@ package de.df.jauswertung.util.ergebnis;
 
 import de.df.jauswertung.daten.ASchwimmer;
 
-/**
- * @author Dennis Fabri
- * @date 29.05.2009
- */
 public class FormelILSOutdoorFinals<T extends ASchwimmer> extends FormelILSFinals<T> {
 
     @SuppressWarnings("hiding")

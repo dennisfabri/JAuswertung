@@ -38,9 +38,6 @@ import java.util.*;
 import static de.df.jauswertung.daten.PropertyConstants.*;
 import static javax.swing.SwingConstants.*;
 
-/**
- * @author dennis
- */
 public final class DataTableUtils {
 
     private static final Logger log = LoggerFactory.getLogger(DataTableUtils.class);

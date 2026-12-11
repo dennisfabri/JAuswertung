@@ -21,10 +21,6 @@ import de.df.jutils.gui.jtable.SimpleTableModel;
 import de.df.jutils.gui.renderer.AlignmentCellRenderer;
 import de.df.jutils.util.StringTools;
 
-/**
- * @author Dennis Fabri
- * @date 02.01.2005
- */
 public final class TableUtils {
 
     private TableUtils() {

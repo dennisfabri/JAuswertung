@@ -45,10 +45,6 @@ import de.df.jutils.gui.wizard.WizardOptionPage;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.util.StringTools;
 
-/**
- * @author Dennis Fabri
- * @date 11.07.2004
- */
 class JZulassungWizard extends JWizardFrame implements FinishListener, CancelListener {
 
     static final String[] COMPETITIONPARTS = new String[] { I18n.get("PersonalCompetition"),

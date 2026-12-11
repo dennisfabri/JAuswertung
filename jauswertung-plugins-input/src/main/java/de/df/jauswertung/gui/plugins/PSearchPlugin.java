@@ -75,10 +75,6 @@ import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.PanelInfo;
 import de.df.jutils.plugin.UpdateEvent;
 
-/**
- * @author Dennis Fabri
- * @date 26.03.2004
- */
 public class PSearchPlugin extends ANullPlugin {
 
     static final String[] IDS = new String[] { "StartnumberShort", "Name", "Organisation", "Qualifikationsebene",

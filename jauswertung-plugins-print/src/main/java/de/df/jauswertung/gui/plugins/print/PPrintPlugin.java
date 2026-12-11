@@ -46,10 +46,6 @@ import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.PrintQueue;
 import de.df.jutils.print.printables.MultiplePrintable;
 
-/**
- * @author Dennis Fabri
- * @date 17.10.2004
- */
 public class PPrintPlugin extends ANullPlugin {
 
     JPanel panel = null;

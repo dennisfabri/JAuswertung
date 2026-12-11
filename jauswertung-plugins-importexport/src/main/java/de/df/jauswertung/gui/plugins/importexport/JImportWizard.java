@@ -44,8 +44,6 @@ import static java.util.Arrays.stream;
 
 /**
  * 11.07.2004
- *
- * @author Dennis Fabri
  */
 @Slf4j
 class JImportWizard extends JWizardFrame implements FinishListener, CancelListener {

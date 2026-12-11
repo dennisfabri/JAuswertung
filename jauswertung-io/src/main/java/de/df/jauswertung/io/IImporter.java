@@ -15,8 +15,6 @@ import de.df.jutils.util.Feedback;
 
 /**
  * Interface zum Import von Daten (17.06.2006)
- *
- * @author Dennis Fabri
  */
 public interface IImporter {
     /**

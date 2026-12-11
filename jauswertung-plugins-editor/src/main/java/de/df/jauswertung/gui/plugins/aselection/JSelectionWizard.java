@@ -48,10 +48,6 @@ import de.df.jutils.gui.wizard.WizardOptionPage;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.util.StringTools;
 
-/**
- * @author Dennis Fabri
- * @date 11.07.2004
- */
 class JSelectionWizard extends JWizardDialog implements FinishListener, CancelListener {
 
     private static final int BUILD_IN = 5;

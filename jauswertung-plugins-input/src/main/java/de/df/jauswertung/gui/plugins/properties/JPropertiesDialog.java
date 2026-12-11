@@ -8,9 +8,6 @@ import de.df.jauswertung.gui.util.IconManager;
 import de.df.jutils.gui.util.UIStateUtils;
 import de.df.jutils.gui.window.JOptionsDialog;
 
-/**
- * Created on 02.05.2005
- */
 public final class JPropertiesDialog extends JOptionsDialog {
 
     final JPropertiesTabbedPane properties;

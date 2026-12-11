@@ -6,9 +6,6 @@ import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.regelwerk.Strafarten;
 import de.df.jauswertung.daten.regelwerk.Strafe;
 
-/**
- * @author Fabri
- */
 public class SchwimmerResult<T extends ASchwimmer> {
 
     private T schwimmer = null;

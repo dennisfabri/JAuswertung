@@ -1,9 +1,5 @@
 package de.df.jauswertung.daten.regelwerk;
 
-/**
- * @author Dennis Fabri
- * @version 0.1
- */
 
 import java.util.LinkedList;
 import java.util.ListIterator;

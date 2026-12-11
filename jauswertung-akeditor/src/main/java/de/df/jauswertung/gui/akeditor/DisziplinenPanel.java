@@ -29,9 +29,6 @@ import de.df.jutils.gui.util.EDTUtils;
 
 import javax.swing.JComponent;
 
-/**
- * @author Dennis Fabri
- */
 class DisziplinenPanel extends JPanel {
 
     private final class MoveKeyListener implements KeyListener {

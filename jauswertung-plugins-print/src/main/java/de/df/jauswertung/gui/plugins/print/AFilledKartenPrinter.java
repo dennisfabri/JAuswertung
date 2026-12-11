@@ -30,10 +30,6 @@ import de.df.jutils.print.PageMode;
 import de.df.jutils.print.PrintExecutor;
 import de.df.jutils.print.api.PrintableCreator;
 
-/**
- * @author Dennis Fabri
- * @date 17.10.2004
- */
 abstract class AFilledKartenPrinter implements Printer {
 
     static final int ALLE_BAHNEN = 0;

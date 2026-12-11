@@ -27,10 +27,6 @@ import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.plugin.io.FileLock;
 import de.df.jutils.util.StringTools;
 
-/**
- * @author Dennis Fabri
- * @date 14.05.2004
- */
 public class CorePlugin extends AFeature implements FileCore {
 
     public enum Filemode {

@@ -3,10 +3,6 @@ package de.df.jauswertung.util.ergebnis;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.regelwerk.Strafarten;
 
-/**
- * @author Dennis Fabri
- * @date 05.06.2004
- */
 public class FormelDirectPoints<T extends ASchwimmer> extends APunkteformel<T> {
 
     public static final String ID = "DirectPoints";

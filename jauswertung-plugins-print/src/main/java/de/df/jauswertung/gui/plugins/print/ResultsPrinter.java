@@ -34,10 +34,6 @@ import de.df.jutils.print.PrintExecutor;
 import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.printables.MultiplePrintable;
 
-/**
- * @author Dennis Fabri
- * @date 17.10.2004
- */
 class ResultsPrinter implements Printer {
 
     CorePlugin core = null;

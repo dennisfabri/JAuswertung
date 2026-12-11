@@ -29,8 +29,6 @@ import java.util.LinkedList;
 
 /**
  * Created 17.10.2004
- *
- * @author Dennis Fabri
  */
 class RegistrationPrinter implements Printer {
 

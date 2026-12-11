@@ -10,10 +10,6 @@ import de.df.jutils.gui.JWarningTextField;
 import de.df.jutils.gui.border.BorderUtils;
 import de.df.jutils.gui.layout.SimpleFormBuilder;
 
-/**
- * @author Dennis Fabri
- * @date 06.06.2004
- */
 class AKsSexesPanel extends JPanel {
 
     private JWarningTextField sex1NameSubject = null;

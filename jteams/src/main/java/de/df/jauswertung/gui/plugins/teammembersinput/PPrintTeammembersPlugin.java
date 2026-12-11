@@ -22,10 +22,6 @@ import de.df.jutils.print.PageSetup;
 import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.PrintQueue;
 
-/**
- * @author Dennis Fabri
- * @date 17.10.2004
- */
 public class PPrintTeammembersPlugin extends ANullPlugin {
 
     private CorePlugin core = null;

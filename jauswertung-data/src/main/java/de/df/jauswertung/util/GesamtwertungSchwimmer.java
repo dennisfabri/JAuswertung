@@ -7,9 +7,6 @@ import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.regelwerk.Strafarten;
 import de.df.jauswertung.daten.regelwerk.Strafe;
 
-/**
- * @author Dennis Fabri
- */
 public class GesamtwertungSchwimmer extends ASchwimmer {
 
     private double[] punkte;

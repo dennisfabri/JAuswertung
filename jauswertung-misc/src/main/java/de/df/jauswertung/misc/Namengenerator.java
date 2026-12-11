@@ -1,8 +1,5 @@
 package de.df.jauswertung.misc;
 
-/**
- * @author dennis
- */
 import java.util.Collections;
 import java.util.Hashtable;
 import java.util.LinkedList;

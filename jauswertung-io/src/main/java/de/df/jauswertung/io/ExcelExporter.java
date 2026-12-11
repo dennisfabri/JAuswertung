@@ -7,8 +7,6 @@ import de.df.jutils.gui.jtable.ExtendedTableModel;
 
 /**
  * Diese Klasse sorgt fuer den Export der Ergebnisse in Excel-Dateien
- * 
- * @author dennis
  */
 public class ExcelExporter extends ASpreadsheetExporter {
 

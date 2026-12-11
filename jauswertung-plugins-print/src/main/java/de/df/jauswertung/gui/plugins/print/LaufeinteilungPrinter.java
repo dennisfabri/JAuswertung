@@ -33,9 +33,6 @@ import de.df.jutils.print.api.PrintableCreator;
 import de.df.jutils.print.printables.ComponentListPrintable;
 import de.df.jutils.print.printables.JTablePrintable;
 
-/**
- * @author Dennis Fabri @date 17.10.2004
- */
 class LaufeinteilungPrinter implements Printer {
 
     private CorePlugin core;

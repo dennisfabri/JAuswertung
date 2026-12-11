@@ -31,10 +31,6 @@ import de.df.jutils.gui.util.UIUtils;
 import de.df.jutils.gui.util.UIStateUtils;
 import de.df.jutils.gui.util.WindowUtils;
 
-/**
- * @author Dennis Fabri
- * @since 07.04.2004
- */
 class JNeueKV extends JDialog {
 
     private static String[] einzelNamen = null;

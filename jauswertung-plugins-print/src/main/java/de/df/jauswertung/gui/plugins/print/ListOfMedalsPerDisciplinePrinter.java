@@ -35,11 +35,6 @@ import java.util.List;
 
 import static de.df.jauswertung.gui.UpdateEventConstants.*;
 
-/**
- * Created on 17.10.2004
- *
- * @author Dennis Fabri
- */
 class ListOfMedalsPerDisciplinePrinter implements Printer {
 
     CorePlugin core = null;

@@ -17,8 +17,6 @@ import lombok.Getter;
  *
  * Hier werden die Information festgehalten, die für die jeweilige Altersklasse
  * gelten.
- *
- * @author Dennis Fabri
  */
 public class Altersklasse {
 

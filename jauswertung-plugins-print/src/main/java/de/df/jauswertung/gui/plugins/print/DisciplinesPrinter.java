@@ -27,8 +27,6 @@ import de.df.jutils.print.printables.JTablePrintable;
 
 /**
  * Created 13.07.2005
- *
- * @author Dennis Fabri
  */
 public class DisciplinesPrinter implements Printer {
 

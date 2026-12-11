@@ -36,10 +36,6 @@ import de.df.jutils.print.api.PrintableCreator;
 import de.df.jutils.print.printables.ComponentListPrintable2;
 import de.df.jutils.util.StringTools;
 
-/**
- * @author Dennis Fabri
- * @date 17.10.2004
- */
 class ListOfMedalsPrinter implements Printer {
 
     private CorePlugin core;

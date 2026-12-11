@@ -16,10 +16,6 @@ import de.df.jutils.gui.layout.FormLayoutUtils;
 import de.df.jutils.plugin.ANullPlugin;
 import de.df.jutils.plugin.IPluginManager;
 
-/**
- * @author Dennis Fabri
- * @date 21.01.2005
- */
 public class OGeneralOptionsPlugin extends ANullPlugin implements MOptionenPlugin.OptionsPlugin {
 
     MOptionenPlugin optionen;

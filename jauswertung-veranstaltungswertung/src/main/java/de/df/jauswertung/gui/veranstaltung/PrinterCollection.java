@@ -11,10 +11,6 @@ import de.df.jutils.gui.JLabelSeparator;
 import de.df.jutils.gui.layout.FormLayoutUtils;
 import de.df.jutils.gui.layout.SimpleTableLayout;
 
-/**
- * @author Dennis Fabri
- * @date 03.01.2005
- */
 class PrinterCollection implements Printer {
 
     private String name;

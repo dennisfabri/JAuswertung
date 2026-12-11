@@ -30,10 +30,6 @@ import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.api.PrintableCreator;
 import de.df.jutils.print.printables.ComponentListPrintable;
 
-/**
- * @author Dennis Fabri
- * @date 17.10.2004
- */
 class LaufeinteilungKompaktPrinter implements Printer {
 
     private CorePlugin core;

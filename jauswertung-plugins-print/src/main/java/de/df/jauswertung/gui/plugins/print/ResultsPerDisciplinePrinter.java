@@ -9,10 +9,6 @@ import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.print.PrintUtils;
 import de.df.jutils.plugin.IPluginManager;
 
-/**
- * @author Dennis Fabri
- * @date 17.10.2004
- */
 class ResultsPerDisciplinePrinter extends APerDisciplinePrinter {
 
     public ResultsPerDisciplinePrinter(IPluginManager window, CorePlugin plugin) {

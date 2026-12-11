@@ -25,10 +25,6 @@ import de.df.jutils.gui.border.BorderUtils;
 import de.df.jutils.gui.util.UIStateUtils;
 import de.df.jutils.gui.util.WindowUtils;
 
-/**
- * @author Dennis Fabri
- * @date 07.04.2004
- */
 public class JNeueAK extends JDialog {
 
     private static String[] einzelNamen = null;

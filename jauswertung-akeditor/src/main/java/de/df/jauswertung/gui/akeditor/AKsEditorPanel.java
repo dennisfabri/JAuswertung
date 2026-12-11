@@ -29,9 +29,6 @@ import de.df.jutils.gui.jlist.JListUtils;
 import de.df.jutils.gui.jlist.ModifiableListModel;
 import de.df.jutils.gui.util.DialogUtils;
 
-/**
- * @author Dennis Fabri
- */
 class AKsEditorPanel extends JPanel {
 
     private JPanel panel;

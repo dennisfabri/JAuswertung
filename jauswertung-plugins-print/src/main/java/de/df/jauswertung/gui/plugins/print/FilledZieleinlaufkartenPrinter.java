@@ -9,10 +9,6 @@ import de.df.jauswertung.print.ZieleinlaufkartenPrintable;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.print.PageMode;
 
-/**
- * @author Dennis Fabri
- * @date 17.10.2004
- */
 class FilledZieleinlaufkartenPrinter extends AFilledKartenPrinter {
 
     public FilledZieleinlaufkartenPrinter(IPluginManager window, CorePlugin plugin) {

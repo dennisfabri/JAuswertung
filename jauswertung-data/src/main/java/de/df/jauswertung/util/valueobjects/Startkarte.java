@@ -10,10 +10,6 @@ import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.util.format.StartnumberFormatManager;
 import de.df.jutils.util.StringTools;
 
-/**
- * @author Dennis Fabri
- * @version
- */
 
 public class Startkarte implements Comparable<Startkarte> {
 

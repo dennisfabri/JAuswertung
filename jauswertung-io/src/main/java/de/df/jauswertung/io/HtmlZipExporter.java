@@ -14,9 +14,6 @@ import de.df.jauswertung.util.SearchUtils;
 import de.df.jutils.io.Transform;
 import de.df.jutils.util.Feedback;
 
-/**
- * @author Fabri
- */
 public class HtmlZipExporter extends EmptyExporter {
 
     @Override

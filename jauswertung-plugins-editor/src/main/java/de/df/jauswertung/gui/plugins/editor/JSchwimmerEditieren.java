@@ -30,11 +30,6 @@ import java.awt.*;
 import java.awt.event.*;
 import java.util.Arrays;
 
-/**
- * jTeilnehmerAendernLoeschen.java Created on 17. March 2001, 19:48
- *
- * @author Dennis Fabri
- */
 class JSchwimmerEditieren<T extends ASchwimmer> extends JDialog {
 
     private static final JWarningTextField.Validator validator50 = new Length50Validator();

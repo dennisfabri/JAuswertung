@@ -72,10 +72,6 @@ import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.api.PrintableCreator;
 import de.df.jutils.print.printables.MultiplePrintable;
 
-/**
- * @author Dennis Fabri
- * @since 26.03.2004
- */
 public class PResulttablePlugin extends ANullPlugin {
 
     JGlassPanel<JScrollPane> glas;

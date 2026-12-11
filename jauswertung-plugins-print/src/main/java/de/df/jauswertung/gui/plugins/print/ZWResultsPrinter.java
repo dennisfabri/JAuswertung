@@ -25,10 +25,6 @@ import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.printables.EmptyPrintable;
 import de.df.jutils.print.printables.JTablePrintable;
 
-/**
- * @author Dennis Fabri
- * @since 17.10.2004
- */
 class ZWResultsPrinter implements Printer {
 
     private CorePlugin core = null;

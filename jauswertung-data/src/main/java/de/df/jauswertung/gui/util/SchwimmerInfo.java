@@ -6,9 +6,6 @@ import java.util.Objects;
 
 import static java.lang.Math.min;
 
-/**
- * @author Dennis Fabri
- */
 
 public class SchwimmerInfo implements Comparable<SchwimmerInfo> {
 

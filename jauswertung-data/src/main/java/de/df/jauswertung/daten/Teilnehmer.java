@@ -6,11 +6,6 @@ import com.thoughtworks.xstream.annotations.XStreamAsAttribute;
 
 import de.df.jauswertung.util.SchwimmerUtils;
 
-/**
- * @author Dennis Fabri
- * @version 0.1
- * @since 9. Februar 2001, 12:11
- */
 public class Teilnehmer extends ASchwimmer {
 
     @XStreamAsAttribute

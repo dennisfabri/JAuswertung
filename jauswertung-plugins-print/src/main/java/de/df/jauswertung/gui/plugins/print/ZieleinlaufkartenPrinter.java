@@ -23,10 +23,6 @@ import de.df.jutils.print.PageMode;
 import de.df.jutils.print.PrintExecutor;
 import de.df.jutils.print.api.PrintableCreator;
 
-/**
- * @author Dennis Fabri
- * @date 17.10.2004
- */
 class ZieleinlaufkartenPrinter implements Printer {
 
     IPluginManager controller;

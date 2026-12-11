@@ -20,10 +20,6 @@ import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.MenuInfo;
 import de.df.jutils.plugin.UpdateEvent;
 
-/**
- * @author Dennis Fabri
- * @date 05.04.2004
- */
 public abstract class AMSelectionPlugin extends ANullPlugin {
 
     private static final String MENU = I18n.get("Execute");

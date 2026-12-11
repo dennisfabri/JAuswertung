@@ -6,9 +6,6 @@ import com.thoughtworks.xstream.annotations.XStreamAsAttribute;
 
 /**
  * Enthaelt alle Informationen einer Disiplin
- * 
- * @author Dennis Fabri
- * @version 0.2
  */
 
 public class Disziplin {

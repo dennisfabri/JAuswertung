@@ -45,10 +45,6 @@ import de.df.jutils.gui.plaf.GradientTaskPaneGroupUI;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
 
-/**
- * @author Dennis Fabri
- * @date 27.03.2010
- */
 class JTeammembersInputPanel extends JPanel {
 
     private static final String INPUT = I18n.get("Teammembers");

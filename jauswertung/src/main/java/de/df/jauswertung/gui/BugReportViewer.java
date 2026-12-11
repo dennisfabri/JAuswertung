@@ -23,10 +23,6 @@ import de.df.jauswertung.util.DefaultInit;
 import de.df.jutils.gui.util.DesignInit;
 import de.df.jutils.gui.util.DialogUtils;
 
-/**
- * @author Dennis Fabri
- * @version
- */
 public final class BugReportViewer {
 
     private BugReportViewer() {

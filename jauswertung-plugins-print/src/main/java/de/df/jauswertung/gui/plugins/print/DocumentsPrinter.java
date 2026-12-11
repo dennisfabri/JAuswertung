@@ -22,10 +22,6 @@ import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.print.PrintExecutor;
 import de.df.jutils.print.api.PrintableCreator;
 
-/**
- * @author Dennis Fabri
- * @date 17.10.2004
- */
 class DocumentsPrinter implements Printer {
 
     CorePlugin core;

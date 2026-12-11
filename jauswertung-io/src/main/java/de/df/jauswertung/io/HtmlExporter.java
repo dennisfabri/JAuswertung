@@ -10,9 +10,6 @@ import de.df.jauswertung.gui.util.I18n;
 import de.df.jutils.io.Transform;
 import de.df.jutils.util.Feedback;
 
-/**
- * @author Fabri
- */
 public class HtmlExporter extends EmptyExporter {
 
     @Override

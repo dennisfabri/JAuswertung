@@ -40,10 +40,6 @@ import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.api.PrintableCreator;
 import de.df.jutils.print.printables.JTablePrintable;
 
-/**
- * @author Dennis Fabri
- * @date 17.10.2004
- */
 abstract class ASelectionlistPrinter implements Printer {
 
     static final DataTableUtils.RegistrationDetails DETAILS = DataTableUtils.RegistrationDetails.SHORT_WITH_TEAMMEMBERS;

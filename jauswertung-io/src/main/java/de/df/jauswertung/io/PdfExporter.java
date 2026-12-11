@@ -26,10 +26,6 @@ import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.printables.JTablePrintable;
 import de.df.jutils.util.Feedback;
 
-/**
- * @author Dennis Fabri
- * @date 16.01.2005
- */
 public class PdfExporter extends EmptyExporter {
 
     @Override

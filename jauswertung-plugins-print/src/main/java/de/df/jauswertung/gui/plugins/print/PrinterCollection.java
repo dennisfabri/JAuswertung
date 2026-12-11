@@ -13,10 +13,6 @@ import de.df.jutils.gui.layout.FormLayoutUtils;
 import de.df.jutils.gui.layout.SimpleTableLayout;
 import de.df.jutils.plugin.UpdateEvent;
 
-/**
- * @author Dennis Fabri
- * @date 03.01.2005
- */
 public class PrinterCollection implements Printer {
 
     private String name;

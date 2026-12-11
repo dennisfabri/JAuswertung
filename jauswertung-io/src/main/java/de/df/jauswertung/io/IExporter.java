@@ -6,10 +6,6 @@ import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jutils.util.Feedback;
 
-/**
- * @author Dennis Fabri
- * @date 08.01.2005
- */
 public interface IExporter {
 
     boolean isSupported(ImportExportTypes type);

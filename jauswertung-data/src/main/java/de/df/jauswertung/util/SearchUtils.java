@@ -12,8 +12,6 @@ import java.util.ListIterator;
 
 /**
  * Created 27.03.2004
- *
- * @author Dennis Fabri
  */
 public final class SearchUtils {
 

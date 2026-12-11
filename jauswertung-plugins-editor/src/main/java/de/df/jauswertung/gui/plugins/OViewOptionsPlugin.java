@@ -14,10 +14,6 @@ import de.df.jutils.plugin.ANullPlugin;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.JPanelContainer;
 
-/**
- * @author Dennis Fabri
- * @date 21.01.2005
- */
 public class OViewOptionsPlugin extends ANullPlugin implements MOptionenPlugin.OptionsPlugin {
 
     private static final String COMPRESS_LISTS = "CompressLists";

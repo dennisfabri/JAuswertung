@@ -12,8 +12,6 @@ import de.df.jutils.util.Feedback;
 
 /**
  * Diese Klasse sorgt fuer den Export der Ergebnisse in Excel-Dateien
- * 
- * @author dennis
  */
 public class EasyWKExporter extends EmptyExporter {
 

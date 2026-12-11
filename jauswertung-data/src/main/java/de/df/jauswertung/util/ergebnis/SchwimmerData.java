@@ -5,9 +5,6 @@ import de.df.jauswertung.daten.regelwerk.Altersklasse;
 import de.df.jauswertung.daten.regelwerk.Strafarten;
 import de.df.jauswertung.daten.regelwerk.Strafe;
 
-/**
- * @author Fabri
- */
 public class SchwimmerData<T extends ASchwimmer> {
 
     private int time = 0;

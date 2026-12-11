@@ -53,9 +53,6 @@ import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.print.PrintExecutor;
 import de.df.jutils.print.PrintManager;
 
-/**
- * @author Fabri
- */
 class JPenaltyWizard implements FinishListener, CancelListener {
 
     interface IPenaltyWizardStrategy {

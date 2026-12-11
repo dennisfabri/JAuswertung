@@ -21,10 +21,6 @@ import de.df.jauswertung.io.value.ZWStartnummer;
 import de.df.jutils.io.FileUtils;
 import de.df.jutils.util.Feedback;
 
-/**
- * @author Dennis Fabri
- * @date 12.02.2004
- */
 public final class ExcelImporter implements IImporter {
 
     public static final String[] SUFFIXES = { ".xls", ".xlsx", ".xlsm" };

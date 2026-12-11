@@ -49,9 +49,6 @@ import de.df.jutils.io.Transform;
 import de.df.jutils.util.Feedback;
 import de.df.jutils.util.StringTools;
 
-/**
- * @author Dennis Fabri
- */
 public class XmlExporter extends EmptyExporter {
 
     private static DecimalFormat doubleFormat;

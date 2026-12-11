@@ -18,10 +18,6 @@ import de.df.jauswertung.util.ergebnis.FormelManager;
 import de.df.jutils.gui.border.BorderUtils;
 import de.df.jutils.gui.util.EDTUtils;
 
-/**
- * @author Dennis Fabri
- * @date 06.06.2004
- */
 class AKsFormulaPanel extends JPanel {
 
     private JRadioButton[] namen = null;

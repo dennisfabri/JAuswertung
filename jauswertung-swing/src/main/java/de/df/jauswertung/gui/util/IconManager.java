@@ -22,10 +22,6 @@ import de.df.jauswertung.util.Utils;
 import de.df.jutils.gui.util.AIconBundle;
 import de.df.jutils.swing.icons.Icons;
 
-/**
- * @author Dennis Fabri
- * @date 17.02.2004
- */
 public final class IconManager {
 
     static ResourceBundle names;

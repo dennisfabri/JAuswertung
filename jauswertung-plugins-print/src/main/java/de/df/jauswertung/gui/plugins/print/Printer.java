@@ -6,10 +6,6 @@ import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jutils.plugin.UpdateEvent;
 
-/**
- * @author Dennis Fabri
- * @date 17.10.2004
- */
 public interface Printer {
     JPanel getPanel();
 

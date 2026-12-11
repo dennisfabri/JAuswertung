@@ -44,9 +44,6 @@ import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.api.PrintableCreator;
 import de.df.jutils.print.printables.JTablePrintable;
 
-/**
- * @author Dennis Fabri @date 17.10.2004
- */
 class BrokenLimitsPrinter implements Printer {
 
     CorePlugin core;

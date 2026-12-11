@@ -42,10 +42,6 @@ import de.df.jutils.plugin.AFeature;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
 
-/**
- * @author Dennis Fabri
- * @date 28.03.2004
- */
 public class PRegistrationInternalEinzelPlugin extends AFeature {
 
     private static final String MALE = I18n.get("male");

@@ -6,11 +6,6 @@ import java.util.List;
 
 import com.thoughtworks.xstream.annotations.XStreamAsAttribute;
 
-/**
- * Mannschaft.java Created on 9. Februar 2001, 12:12
- *
- * @author Dennis Fabri @version 0.0
- */
 public class Mannschaft extends ASchwimmer {
 
     @XStreamAsAttribute

@@ -21,11 +21,6 @@ import de.df.jauswertung.util.format.StartnumberFormatManager;
 import de.df.jutils.gui.jtable.ExtendedTableModel;
 import de.df.jutils.util.Feedback;
 
-/**
- * Export.java Created on 3. Oktober 2002, 12:52
- *
- * @author dennis
- */
 public class CsvExporter extends EmptyExporter {
 
     public static boolean excelmode = true;

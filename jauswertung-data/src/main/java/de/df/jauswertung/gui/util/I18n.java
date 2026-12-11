@@ -21,9 +21,6 @@ import de.df.jutils.resourcebundle.IdentityResourceBundle;
 import de.df.jutils.resourcebundle.MultipleResourceBundle;
 import de.df.jutils.resourcebundle.SafeResourceBundle;
 
-/**
- * @author Dennis Fabri
- */
 public final class I18n {
 
     private I18n() {

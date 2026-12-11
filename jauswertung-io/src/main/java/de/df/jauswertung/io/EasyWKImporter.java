@@ -21,10 +21,6 @@ import de.df.jauswertung.util.SearchUtils;
 import de.df.jauswertung.util.Utils;
 import de.df.jutils.util.Feedback;
 
-/**
- * @author Dennis Fabri
- * @date 12.02.2004
- */
 public final class EasyWKImporter implements IImporter {
 
     private static final String[] SUFFIXES = { ".csv" };

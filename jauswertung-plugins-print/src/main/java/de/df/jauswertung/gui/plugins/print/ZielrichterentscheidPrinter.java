@@ -27,10 +27,6 @@ import de.df.jutils.print.PrintExecutor;
 import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.api.PrintableCreator;
 
-/**
- * @author Dennis Fabri
- * @date 13.07.2005
- */
 public class ZielrichterentscheidPrinter implements Printer {
 
     CorePlugin core;

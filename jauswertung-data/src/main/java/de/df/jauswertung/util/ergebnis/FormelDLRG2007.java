@@ -3,10 +3,6 @@ package de.df.jauswertung.util.ergebnis;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.regelwerk.Strafarten;
 
-/**
- * @author Dennis Fabri
- * @date 10.06.2007
- */
 public class FormelDLRG2007<T extends ASchwimmer> extends APunkteformel<T> {
 
     public static final String ID = "DLRG2007";

@@ -39,8 +39,6 @@ import de.df.jutils.util.NullFeedback;
 
 /**
  * Diese Klasse sorgt fuer den Export der Ergebnisse in Excel-Dateien
- *
- * @author dennis
  */
 public abstract class ASpreadsheetExporter extends EmptyExporter {
 

@@ -17,10 +17,6 @@ import de.df.jutils.plugin.PanelInfo;
 import de.df.jutils.plugin.UpdateEvent;
 import net.miginfocom.swing.MigLayout;
 
-/**
- * @author Dennis Fabri
- * @date 07.04.2004
- */
 public class PRegistrationPlugin extends ANullPlugin {
 
     private CorePlugin core = null;

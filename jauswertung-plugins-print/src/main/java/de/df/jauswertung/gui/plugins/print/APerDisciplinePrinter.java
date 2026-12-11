@@ -44,8 +44,6 @@ import static de.df.jauswertung.gui.UpdateEventConstants.*;
 
 /**
  * Created 17.10.2004
- *
- * @author Dennis Fabri
  */
 @Slf4j
 abstract class APerDisciplinePrinter implements Printer {

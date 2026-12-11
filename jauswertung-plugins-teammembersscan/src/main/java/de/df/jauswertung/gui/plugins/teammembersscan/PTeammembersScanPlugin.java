@@ -19,10 +19,6 @@ import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.PanelInfo;
 import de.df.jutils.plugin.UpdateEvent;
 
-/**
- * @author Dennis Fabri
- * @date 08.06.2005
- */
 public class PTeammembersScanPlugin extends ANullPlugin {
 
     private static final String INPUT = I18n.get("Members");

@@ -12,9 +12,6 @@ import de.df.jauswertung.daten.regelwerk.Altersklasse;
 import de.df.jauswertung.daten.regelwerk.Disziplin;
 import de.df.jauswertung.util.SearchUtils;
 
-/**
- * @author Fabri
- */
 public final class ResultCalculator {
 
     private ResultCalculator() {

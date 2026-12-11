@@ -5,10 +5,6 @@ import de.df.jauswertung.gui.plugins.doping.DopingSelection;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jutils.plugin.IPluginManager;
 
-/**
- * @author Dennis Fabri
- * @date 17.10.2004
- */
 class DopinglistenPrinter extends ASelectionlistPrinter {
 
     public DopinglistenPrinter(IPluginManager window, CorePlugin plugin) {

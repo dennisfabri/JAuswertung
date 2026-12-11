@@ -51,9 +51,6 @@ import de.df.jutils.print.api.PrintableCreator;
 import de.df.jutils.print.printables.JTablePrintable;
 import de.df.jutils.util.StringTools;
 
-/**
- * @author Dennis Fabri @date 17.10.2004
- */
 class BrokenRecordsPrinter implements Printer {
 
     CorePlugin core;

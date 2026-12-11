@@ -53,9 +53,6 @@ import de.df.jutils.gui.wizard.WizardInfoPage;
 import de.df.jutils.gui.wizard.WizardOptionPage;
 import de.df.jutils.util.Feedback;
 
-/**
- * @author Dennis Fabri @date 11.07.2004
- */
 class JExportWizard extends JWizardFrame implements FinishListener, CancelListener {
 
     static final String[] COMPETITIONPARTS = new String[]{I18n.get("PersonalCompetition"),

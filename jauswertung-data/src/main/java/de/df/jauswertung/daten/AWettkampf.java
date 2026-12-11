@@ -23,13 +23,6 @@ import de.df.jauswertung.util.ergebnis.FormelManager;
 
 /**
  * Diese Klasse verwaltet den Wettkampf.
- * <p>
- * Wettkampf.java Created on 24. Juli 2001, 10:48
- * </p>
- *
- * @author Dennis Fabri
- * @version 1.0 @param <T> (Einzel-) Teilnehmer oder
- * Mannschaft
  */
 @Slf4j
 public abstract class AWettkampf<T extends ASchwimmer> {

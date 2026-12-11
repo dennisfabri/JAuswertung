@@ -9,10 +9,6 @@ import de.df.jutils.gui.window.JAboutDialog;
 import de.df.jutils.plugin.ANullPlugin;
 import de.df.jutils.plugin.MenuInfo;
 
-/**
- * @author Dennis Fabri
- * @date 05.04.2004
- */
 public class MInfoPlugin extends ANullPlugin {
 
     private static final String QUESTION_STRING = I18n.get("?");

@@ -4,10 +4,6 @@ import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jutils.plugin.IPluginManager;
 
-/**
- * @author Dennis Fabri
- * @date 17.10.2004
- */
 class LauflistenMeldeergebnisPrinter extends ALauflistenPrinter {
 
     public LauflistenMeldeergebnisPrinter(IPluginManager window, CorePlugin plugin) {

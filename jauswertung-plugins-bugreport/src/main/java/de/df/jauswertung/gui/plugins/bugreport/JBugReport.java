@@ -32,10 +32,6 @@ import de.df.jutils.gui.border.BorderUtils;
 import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.gui.util.EDTUtils;
 
-/**
- * @author Dennis Fabri
- * @since 15. Oktober 2001, 22:25
- */
 @Slf4j
 final class JBugReport extends JDialog {
 

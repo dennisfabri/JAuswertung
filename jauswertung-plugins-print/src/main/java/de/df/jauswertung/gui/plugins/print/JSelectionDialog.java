@@ -30,10 +30,6 @@ import de.df.jutils.gui.layout.FormLayoutUtils;
 import de.df.jutils.gui.util.UIStateUtils;
 import de.df.jutils.gui.util.WindowUtils;
 
-/**
- * @author Dennis Fabri
- * @date 07.11.2004
- */
 public class JSelectionDialog {
 
     public static interface PrintCallBack {

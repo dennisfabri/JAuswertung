@@ -4,10 +4,6 @@ import java.util.Comparator;
 
 import de.df.jauswertung.daten.ASchwimmer;
 
-/**
- * @author Dennis Fabri
- * @date 29.05.2009
- */
 public class FormelILSSERC<T extends ASchwimmer> extends FormelILS<T> {
 
     @SuppressWarnings("hiding")

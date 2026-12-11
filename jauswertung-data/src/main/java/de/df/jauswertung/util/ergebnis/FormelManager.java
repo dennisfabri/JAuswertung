@@ -8,10 +8,6 @@ import java.util.LinkedList;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.util.BetaFeature;
 
-/**
- * @author Dennis Fabri
- * @date 05.06.2004
- */
 public final class FormelManager {
 
     private static FormelManager instance = new FormelManager();

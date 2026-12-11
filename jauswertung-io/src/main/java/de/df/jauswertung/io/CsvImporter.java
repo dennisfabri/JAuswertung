@@ -19,7 +19,6 @@ import java.util.LinkedList;
 
 /**
  * Created 12.02.2004
- * @author Dennis Fabri
  */
 public final class CsvImporter implements IImporter {
 

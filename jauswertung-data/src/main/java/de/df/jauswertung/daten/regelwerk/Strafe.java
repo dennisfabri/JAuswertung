@@ -4,10 +4,6 @@ import java.util.Objects;
 
 import com.thoughtworks.xstream.annotations.XStreamAsAttribute;
 
-/*
- * Strafe.java Created on 7. August 2001, 20:15
- * @author Dennis Fabri
- */
 public class Strafe {
 
     public static final Strafe NICHTS = new Strafe("", "", Strafarten.NICHTS, 0);

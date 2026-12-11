@@ -13,9 +13,6 @@ import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.MenuInfo;
 import de.df.jutils.plugin.UpdateEvent;
 
-/**
- * @author Dennis Fabri @date 05.04.2004
- */
 public class MImportExportPlugin extends ANullPlugin {
 
     private static final String ITEM_IMPORT = I18n.get("ImportDots");

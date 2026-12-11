@@ -19,9 +19,6 @@ import de.df.jutils.util.StringTools;
 
 /**
  * Verwaltet die Altersklassen
- * 
- * @author Dennis Fabri
- * @version 0.3
  */
 public class Regelwerk {
 

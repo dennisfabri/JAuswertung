@@ -15,10 +15,6 @@ import de.df.jauswertung.daten.misc.BugReport;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.util.Utils;
 
-/**
- * @author Dennis Fabri
- * @version
- */
 
 public final class OutputManager {
 

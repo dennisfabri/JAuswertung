@@ -1,9 +1,5 @@
 package de.df.jauswertung.gui.util;
 
-/**
- * @author Dennis Fabri
- * @version
- */
 public class LaufInfo {
 
     private final String lauf;
