@@ -108,12 +108,13 @@ class ListOfMedalsPerDisciplinePrinter implements Printer {
     }
 
     private boolean isUpdating = false;
+    private boolean hasResults = false;
 
     boolean checkMeldungen(AWettkampf<?> wk, long reason) {
         try {
             isUpdating = true;
 
-            boolean result = false;
+            boolean result = hasResults;
             if (wk != null && wk.isHeatBased()) {
                 agegroup.removeAllItems();
                 result = false;
@@ -156,7 +157,10 @@ class ListOfMedalsPerDisciplinePrinter implements Printer {
                     }
                     agegroup.setSelectedIndex(index);
                 }
+            } else {
+                result = false;
             }
+            hasResults = result;
 
             agegroup.setEnabled(result && (agegroup.getItemCount() > 1));
             bigPrint.setEnabled(result);
