@@ -28,6 +28,7 @@ import de.df.jutils.gui.jtable.JPrintTable;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.print.PrintExecutor;
+import de.df.jutils.print.blocks.PrintBlock;
 import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.api.PrintableCreator;
 import de.df.jutils.print.printables.ComponentListPrintable;
@@ -108,7 +109,7 @@ class LaufeinteilungPrinter implements Printer {
             // Altersklasse
             AWettkampf<?> wk = core.getWettkampf();
             JTable[] tables = TableHeatUtils.getLaufeinteilungTabellenJeAK(wk);
-            Component[] titles = new Component[tables.length];
+            PrintBlock[] titles = new PrintBlock[tables.length];
             int ak = 0;
             int male = -1;
             for (int x = 0; x < tables.length; x++) {
@@ -123,7 +124,7 @@ class LaufeinteilungPrinter implements Printer {
                 }
                 TableModel tm = tables[x].getModel();
                 if (tm instanceof ExtendedTableModel) {
-                    titles[x] = PrintUtils.createHeaderPanel(wk.getRegelwerk(), wk.getRegelwerk().getAk(ak), male == 1,
+                    titles[x] = PrintUtils.createHeaderBlock(wk.getRegelwerk(), wk.getRegelwerk().getAk(ak), male == 1,
                             false, true);
                 } else {
                     titles[x] = null;

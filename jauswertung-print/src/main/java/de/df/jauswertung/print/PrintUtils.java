@@ -11,7 +11,6 @@ import java.util.ListIterator;
 import java.util.StringJoiner;
 
 import javax.swing.JComponent;
-import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTable;
@@ -55,6 +54,7 @@ import de.df.jutils.gui.jtable.JPrintTable;
 import de.df.jutils.gui.jtable.JTableUtils;
 import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.print.PrintManager;
+import de.df.jutils.print.blocks.TextGridBlock;
 import de.df.jutils.print.printables.EmptyPrintable;
 import de.df.jutils.print.printables.ExtendedHeaderFooterPrintable;
 import de.df.jutils.print.printables.HeaderFooterPrintable;
@@ -308,84 +308,44 @@ public final class PrintUtils {
                                    I18n.get("IntermediateResults"));
     }
 
-    public static JPanel createHeaderPanel(Regelwerk aks, Altersklasse ak, boolean male, boolean reducedview,
-                                           boolean includeAkName) {
-        return createHeaderPanel(aks, ak, male, reducedview, includeAkName, printChecksum);
-    }
-
-    public static JPanel createHeaderPanel(Regelwerk aks, Altersklasse ak, boolean male, boolean reducedview,
-                                           boolean includeAkName, boolean checksum) {
-        StringBuilder sb = new StringBuilder("fill:default");
-        if (includeAkName) {
-            sb.append(",1dlu,fill:default");
-        }
+    public static TextGridBlock createHeaderBlock(Regelwerk aks, Altersklasse ak, boolean male, boolean reducedview,
+                                                  boolean includeAkName) {
         int min = (int) Math.round(0.01 + 0.5 * ak.getDiszAnzahl());
         if (ak.getDiszAnzahl() == 3) {
             min = 3;
         }
-        for (int z = 1; z < min; z++) {
-            sb.append(",fill:default");
-        }
-        sb.append(",1dlu");
-        JPanel headerpanel = new JPanel(new FormLayout(
-                "fill:default,1dlu,fill:default,1dlu,fill:default,1dlu,fill:default:grow", sb.toString()));
-
-        int offset = 0;
+        TextGridBlock block = new TextGridBlock(PrintManager.getFont());
         if (includeAkName) {
-            headerpanel.add(PrintManager.getPrintLabel(ak.getName() + " " + I18n.geschlechtToString(aks, male)),
-                            CC.xyw(1, 1 + offset, 7, "center,fill"));
-            offset += 2;
+            block.addCenteredRow(ak.getName() + " " + I18n.geschlechtToString(aks, male)).addGap(1);
         }
-
         if ((ak.getDiszAnzahl() == 1) && (reducedview)) {
-            headerpanel.add(PrintManager.getPrintLabel(ak.getDisziplin(0, male).getName()),
-                            CC.xyw(1, 1 + offset, 7, "center,fill"));
+            block.addCenteredRow(ak.getDisziplin(0, male).getName());
         } else {
             for (int z = 0; z < min; z++) {
-                headerpanel.add(PrintManager.getPrintLabel(I18n.get("DisciplineNumber", (z + 1)) + "    "),
-                                CC.xy(1, z + 1 + offset));
-                Disziplin d = ak.getDisziplin(z, male);
-                headerpanel.add(PrintManager.getPrintLabel(
-                                        I18n.get("DisciplineDescription", d.getName(), StringTools.zeitString(d.getRec()), d.getRec())
-                                                + "  "),
-                                CC.xy(3, z + 1 + offset));
-            }
-            for (int z = min; z < ak.getDiszAnzahl(); z++) {
-                headerpanel.add(PrintManager.getPrintLabel("    " + I18n.get("DisciplineNumber", (z + 1)) + "    "),
-                                CC.xy(5, z - min + 1 + offset));
-                Disziplin d = ak.getDisziplin(z, male);
-                headerpanel.add(
-                        PrintManager.getPrintLabel(I18n.get("DisciplineDescription", d.getName(),
-                                                            StringTools.zeitString(d.getRec()), d.getRec()) + "  "),
-                        CC.xy(7, z - min + 1 + offset));
+                String left = I18n.get("DisciplineNumber", (z + 1)) + "    ";
+                String leftDescription = disciplineDescription(ak.getDisziplin(z, male)) + "  ";
+                int right = z + min;
+                if (right < ak.getDiszAnzahl()) {
+                    block.addRow(left, leftDescription, "    " + I18n.get("DisciplineNumber", (right + 1)) + "    ",
+                                 disciplineDescription(ak.getDisziplin(right, male)));
+                } else {
+                    block.addRow(left, leftDescription);
+                }
             }
         }
-        headerpanel.setOpaque(false);
-
-        JFrame f = new JFrame();
-        f.add(headerpanel);
-        f.pack();
-
-        return headerpanel;
+        return block.addGap(1);
     }
 
-    private static JPanel createFooterPanel(Regelwerk aks, Altersklasse ak, boolean male, boolean reducedview,
-                                            JResultTable rt, boolean checksum) {
-        JPanel footerpanel = new JPanel(new FormLayout("0dlu,fill:default:grow,0dlu", "1dlu,fill:default,0dlu"));
-        footerpanel.setOpaque(false);
+    private static String disciplineDescription(Disziplin d) {
+        return I18n.get("DisciplineDescription", d.getName(), StringTools.zeitString(d.getRec()), d.getRec());
+    }
 
-        if (checksum) {
-            footerpanel.add(
-                    PrintManager.getPrintLabel(
-                            I18n.get("ChecksumValue", rt.getChecksum(), ak.getChecksum(), aks.getChecksum())),
-                    CC.xy(2, 2));
+    private static TextGridBlock createFooterBlock(Regelwerk aks, Altersklasse ak, JResultTable rt, boolean checksum) {
+        if (!checksum) {
+            return null;
         }
-
-        JFrame f = new JFrame();
-        f.add(footerpanel);
-        f.pack();
-
-        return footerpanel;
+        return new TextGridBlock(PrintManager.getFont()).addGap(1)
+                .addRow(I18n.get("ChecksumValue", rt.getChecksum(), ak.getChecksum(), aks.getChecksum()));
     }
 
     static <T extends ASchwimmer> Printable getFullPrintable(AWettkampf<T> wk, Altersklasse ak, boolean male,
@@ -409,8 +369,8 @@ public final class PrintUtils {
                                                                         String resultstitle) {
         boolean times = !FormelManager.getInstance().get(wk.getRegelwerk().getFormelID()).getDataType().equals(DataType.RANK);
 
-        JPanel headerpanel = createHeaderPanel(wk.getRegelwerk(), ak, male, reducedview, false, checksum);
-        JPanel footerpanel = createFooterPanel(wk.getRegelwerk(), ak, male, reducedview, tm, checksum);
+        TextGridBlock header = createHeaderBlock(wk.getRegelwerk(), ak, male, reducedview, false);
+        TextGridBlock footer = createFooterBlock(wk.getRegelwerk(), ak, tm, checksum);
 
         @SuppressWarnings("rawtypes")
         AWettkampf w = wk;
@@ -454,12 +414,7 @@ public final class PrintUtils {
         String title = resultstitle + " - " + ak.toString() + " " + I18n.geschlechtToString(wk.getRegelwerk(), male)
                 + (wk.getCurrentFilterIndex() > 0 ? " (" + wk.getCurrentFilter().getName() + ")" : "");
         Printable p = PrintManager.getPrintable(tm, (String) null, JTablePrintable.OPT_ALL, true, true);
-        ExtendedHeaderFooterPrintable hfp = new ExtendedHeaderFooterPrintable(p,
-                                                                              headerpanel,
-                                                                              footerpanel,
-                                                                              ExtendedHeaderFooterPrintable.LEFT,
-                                                                              ExtendedHeaderFooterPrintable.LEFT,
-                                                                              PrintManager.getFont());
+        ExtendedHeaderFooterPrintable hfp = new ExtendedHeaderFooterPrintable(p, header, footer);
         return new HeaderFooterPrintable(hfp, new MessageFormat(title), null, PrintManager.getFont());
     }
 
