@@ -33,10 +33,6 @@ public class BahnenListe<T extends ASchwimmer> {
             I18n.get("Discipline"), I18n.get("AgeGroup"),
             "        " + I18n.get("Time") + "        "};
 
-    /**
-     * Creates new BahnenListe
-     */
-
     public BahnenListe(AWettkampf<T> wettkampf) {
         wk = wettkampf;
         daten = wk.getLaufliste();

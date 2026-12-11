@@ -25,9 +25,6 @@ import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.api.PrintableCreator;
 import de.df.jutils.print.printables.JTablePrintable;
 
-/**
- * Created 13.07.2005
- */
 public class DisciplinesPrinter implements Printer {
 
     CorePlugin core;

@@ -42,9 +42,6 @@ import java.util.function.Consumer;
 
 import static de.df.jauswertung.gui.UpdateEventConstants.*;
 
-/**
- * Created 17.10.2004
- */
 @Slf4j
 abstract class APerDisciplinePrinter implements Printer {
 

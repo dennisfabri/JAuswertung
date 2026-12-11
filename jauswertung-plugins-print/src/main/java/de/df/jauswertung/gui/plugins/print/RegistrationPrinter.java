@@ -27,9 +27,6 @@ import java.awt.event.ActionListener;
 import java.awt.print.Printable;
 import java.util.LinkedList;
 
-/**
- * Created 17.10.2004
- */
 class RegistrationPrinter implements Printer {
 
     static final DataTableUtils.RegistrationDetails DETAILS = DataTableUtils.RegistrationDetails.SHORT;
