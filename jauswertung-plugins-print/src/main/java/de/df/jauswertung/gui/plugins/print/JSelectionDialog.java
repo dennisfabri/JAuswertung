@@ -230,6 +230,8 @@ public class JSelectionDialog {
                 if (discipline == ALL_DISCIPLINES) {
                     complete[x][y] = wk.isToDisciplineComplete(ag.getDiszAnzahl() - 1, y, male)
                             && wk.isHlwComplete(y, male);
+                } else if (discipline == ASchwimmer.DISCIPLINE_NUMBER_ZW) {
+                    complete[x][y] = wk.isHlwComplete(y, male);
                 } else if (discipline == AUTO_DISCIPLINES) {
                     complete[x][y] = wk.isOneDisciplineComplete(y, male);
                 } else {
