@@ -287,39 +287,21 @@ public class PResulttablePlugin extends ANullPlugin {
                         selection[x][y] = x == geschlecht.getSelectedIndex() && y == index;
                     }
                 }
-                if (isPartOnly) {
-                    selection = new boolean[2][1];
-                    for (int x = 0; x < 2; x++) {
-                        selection[x][0] = x == geschlecht.getSelectedIndex();
-                    }
-
-                }
                 final AWettkampf printWk = wkx;
                 final boolean[][] printSelection = selection;
                 if (!WertungsgruppenPruefung.pruefe(getController().getWindow(), printWk)) {
                     return;
                 }
-                if (isHeatBased()) {
-                    if (isPartOnly) {
-                        final boolean printIsRound = !isCompleteDiscipline;
-                        final int printRound = round;
-                        final int printQualification = qualification;
-                        PrintExecutor.print(() -> getPrintable(printWk, printIsRound, printRound, printQualification,
-                                                               printSelection),
-                                            I18n.get("Result"), getController().getWindow());
-                    } else {
-                        PrintExecutor.print(() -> getPrintable(printWk, false, 0, 0, printSelection), I18n.get("Results"),
-                                            getController().getWindow());
-                    }
+                if (isHeatBased() && isPartOnly) {
+                    final boolean printIsRound = !isCompleteDiscipline;
+                    final int printRound = round;
+                    final int printQualification = qualification;
+                    PrintExecutor.print(() -> getPrintable(printWk, printIsRound, printRound, printQualification,
+                                                           printSelection),
+                                        I18n.get("Result"), getController().getWindow());
                 } else {
-                    final int sex = geschlecht.getSelectedIndex();
-                    PrintExecutor.print(
-                            () -> getPrintable(printWk, false, 0, 0,
-                                               new boolean[][]{
-                                                       {sex == 0},
-                                                       {sex == 1}
-                                               }),
-                            I18n.get("Results"), getController().getWindow());
+                    PrintExecutor.print(() -> getPrintable(printWk, false, 0, 0, printSelection), I18n.get("Results"),
+                                        getController().getWindow());
                 }
             }
         } finally {
