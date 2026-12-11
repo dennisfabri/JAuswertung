@@ -386,8 +386,8 @@ public class PResulttablePlugin extends ANullPlugin {
         preview.addActionListener(e -> preview());
         print.addActionListener(e -> print());
 
-        String horizontal = "4dlu,fill:default:grow," + FormLayoutUtils.createLayoutString(11)
-                            + ",fill:default:grow,4dlu";
+        String horizontal = "4dlu,fill:default:grow," + FormLayoutUtils.createLayoutString(9, 4, "4dlu", "12dlu")
+                            + ",fill:default,4dlu,fill:default,4dlu,fill:default:grow,4dlu";
 
         FormLayout layout = new FormLayout(horizontal, "4dlu,fill:default,4dlu,fill:default:grow,4dlu");
         layout.setColumnGroups(new int[][]{{2, 20, 22, 24}, {6, 10, 14, 18}, {4, 8, 12, 16}});
