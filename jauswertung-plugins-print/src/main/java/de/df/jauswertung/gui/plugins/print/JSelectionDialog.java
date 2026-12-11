@@ -1,6 +1,3 @@
-/*
- * Created on 07.11.2004
- */
 package de.df.jauswertung.gui.plugins.print;
 
 import java.awt.event.ActionEvent;

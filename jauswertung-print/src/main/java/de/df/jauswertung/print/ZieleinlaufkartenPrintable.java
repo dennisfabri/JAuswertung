@@ -1,6 +1,3 @@
-/*
- * Created on 02.01.2005
- */
 package de.df.jauswertung.print;
 
 import java.awt.Color;

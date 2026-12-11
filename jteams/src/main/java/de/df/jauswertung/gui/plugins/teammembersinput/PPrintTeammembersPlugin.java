@@ -1,6 +1,3 @@
-/*
- * Created on 17.10.2004
- */
 package de.df.jauswertung.gui.plugins.teammembersinput;
 
 import static de.df.jauswertung.daten.PropertyConstants.DATE;

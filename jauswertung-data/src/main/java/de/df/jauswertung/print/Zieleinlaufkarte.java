@@ -1,6 +1,3 @@
-/*
- * Created on 08.01.2006
- */
 package de.df.jauswertung.print;
 
 import de.df.jauswertung.daten.AWettkampf;

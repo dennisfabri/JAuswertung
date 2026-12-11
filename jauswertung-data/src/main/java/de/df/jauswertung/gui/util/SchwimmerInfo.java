@@ -1,7 +1,3 @@
-/*
- * SchwimmerInfo.java Created on 18. Januar 2002, 18:35
- */
-
 package de.df.jauswertung.gui.util;
 
 import de.df.jauswertung.daten.ASchwimmer;

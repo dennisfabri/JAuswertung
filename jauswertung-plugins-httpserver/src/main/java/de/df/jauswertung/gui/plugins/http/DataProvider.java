@@ -1,6 +1,3 @@
-/*
- * Created on 03.01.2006
- */
 package de.df.jauswertung.gui.plugins.http;
 
 import static de.df.jauswertung.io.ExportManager.NAMES;

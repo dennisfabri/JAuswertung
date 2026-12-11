@@ -1,7 +1,3 @@
-/*
- * Export.java Created on 3. Oktober 2002, 12:52
- */
-
 package de.df.jauswertung.util;
 
 import de.df.jauswertung.daten.*;

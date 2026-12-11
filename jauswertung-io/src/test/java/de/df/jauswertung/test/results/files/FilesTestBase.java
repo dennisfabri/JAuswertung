@@ -1,6 +1,3 @@
-/*
- * Created on 09.06.2005
- */
 package de.df.jauswertung.test.results.files;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;

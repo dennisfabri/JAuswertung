@@ -1,6 +1,3 @@
-/*
- * Created on 31.10.2005
- */
 package de.df.jauswertung.gui;
 
 import de.df.jutils.plugin.UpdateEvent;

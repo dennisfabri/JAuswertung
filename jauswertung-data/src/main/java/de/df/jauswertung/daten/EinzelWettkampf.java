@@ -1,7 +1,3 @@
-/*
- * EinzelWettkampf.java Created on 10. Februar 2001, 16:29
- */
-
 package de.df.jauswertung.daten;
 
 import de.df.jauswertung.daten.regelwerk.Regelwerk;

@@ -1,7 +1,3 @@
-/*
- * InOut.java Created on 10. Februar 2001, 14:43
- */
-
 package de.df.jauswertung.io;
 
 import java.io.FileOutputStream;

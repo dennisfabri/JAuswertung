@@ -1,6 +1,3 @@
-/*
- * Created on 17.03.2007
- */
 package de.df.jauswertung.gui.plugins.urkunden;
 
 import javax.swing.JMenu;

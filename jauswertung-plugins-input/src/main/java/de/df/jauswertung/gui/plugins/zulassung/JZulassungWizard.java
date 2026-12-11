@@ -1,6 +1,3 @@
-/*
- * Created on 11.07.2004
- */
 package de.df.jauswertung.gui.plugins.zulassung;
 
 import java.awt.Cursor;

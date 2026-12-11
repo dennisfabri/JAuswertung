@@ -1,6 +1,3 @@
-/*
- * Created on 03.01.2005
- */
 package de.df.jauswertung.gui.veranstaltung;
 
 import java.util.LinkedList;

@@ -1,7 +1,3 @@
-/*
- * NameGenerator.java Created on 5. September 2002, 19:18
- */
-
 package de.df.jauswertung.misc;
 
 /**

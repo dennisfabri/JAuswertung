@@ -1,6 +1,3 @@
-/*
- * Created on 05.04.2005
- */
 package de.df.jauswertung.gui.plugins.properties;
 
 import static de.df.jauswertung.gui.UpdateEventConstants.REASON_LAUF_LIST_CHANGED;

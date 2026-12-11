@@ -1,6 +1,3 @@
-/*
- * Created on 15.03.2006
- */
 package de.df.jauswertung.gui.plugins.filter;
 
 import static de.df.jauswertung.gui.UpdateEventConstants.REASON_FILTERS_CHANGED;

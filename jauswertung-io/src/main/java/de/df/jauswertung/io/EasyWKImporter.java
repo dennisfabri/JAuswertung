@@ -1,6 +1,3 @@
-/*
- * Created on 12.02.2004
- */
 package de.df.jauswertung.io;
 
 import java.io.IOException;

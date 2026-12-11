@@ -1,6 +1,3 @@
-/*
- * Created on 28.03.2004
- */
 package de.df.jauswertung.gui.plugins.registration;
 
 import com.jgoodies.forms.factories.CC;

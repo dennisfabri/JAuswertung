@@ -1,7 +1,3 @@
-/*
- * Startkarte.java Created on 4. August 2001, 17:22
- */
-
 package de.df.jauswertung.util.valueobjects;
 
 import java.util.Objects;

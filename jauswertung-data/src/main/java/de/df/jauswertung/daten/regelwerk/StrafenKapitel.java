@@ -1,7 +1,3 @@
-/*
- * StrafenKapitel.java Created on 7. August 2001, 20:50
- */
-
 package de.df.jauswertung.daten.regelwerk;
 
 /**

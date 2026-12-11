@@ -1,6 +1,3 @@
-/*
- * Created on 17.03.2006
- */
 package de.df.jauswertung.gui.util;
 
 import java.awt.CardLayout;

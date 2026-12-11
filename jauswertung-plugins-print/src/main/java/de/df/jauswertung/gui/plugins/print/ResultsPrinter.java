@@ -1,6 +1,3 @@
-/*
- * Created on 17.10.2004
- */
 package de.df.jauswertung.gui.plugins.print;
 
 import static de.df.jauswertung.gui.UpdateEventConstants.REASON_AKS_CHANGED;

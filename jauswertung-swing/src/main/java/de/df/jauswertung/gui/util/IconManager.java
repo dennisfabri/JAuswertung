@@ -1,6 +1,3 @@
-/*
- * Created on 17.02.2004
- */
 package de.df.jauswertung.gui.util;
 
 import java.awt.Color;

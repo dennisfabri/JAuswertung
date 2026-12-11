@@ -1,7 +1,3 @@
-/*
- * BahnenListe.java Created on 2. November 2001, 22:18
- */
-
 package de.df.jauswertung.gui.util;
 
 import static de.df.jauswertung.daten.PropertyConstants.HEATS_LANES;

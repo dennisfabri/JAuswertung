@@ -1,7 +1,3 @@
-/*
- * AltersklassenTools.java Created on 3. Oktober 2002, 12:28
- */
-
 package de.df.jauswertung.util;
 
 import java.util.Hashtable;

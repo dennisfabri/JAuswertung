@@ -1,6 +1,3 @@
-/*
- * Created on 22.03.2007
- */
 package de.df.jauswertung.print.util;
 
 import java.awt.Font;

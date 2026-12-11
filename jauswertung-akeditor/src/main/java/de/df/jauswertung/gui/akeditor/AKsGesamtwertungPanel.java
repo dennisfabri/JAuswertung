@@ -1,6 +1,3 @@
-/*
- * Created on 06.06.2004
- */
 package de.df.jauswertung.gui.akeditor;
 
 import java.awt.event.ActionListener;

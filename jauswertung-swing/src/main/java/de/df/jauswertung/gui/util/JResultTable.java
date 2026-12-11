@@ -1,6 +1,3 @@
-/*
- * Created on 28.10.2004
- */
 package de.df.jauswertung.gui.util;
 
 import com.xduke.xswing.DataTipManager;

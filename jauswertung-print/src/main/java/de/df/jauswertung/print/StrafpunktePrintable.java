@@ -1,6 +1,3 @@
-/*
- * Created on 02.01.2005
- */
 package de.df.jauswertung.print;
 
 import static de.df.jauswertung.daten.PropertyConstants.LOCATION;

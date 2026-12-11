@@ -1,6 +1,3 @@
-/**
- * 
- */
 package de.df.jauswertung.gui.plugins.elektronischezeit;
 
 import java.awt.event.ActionEvent;

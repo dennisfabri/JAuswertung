@@ -1,6 +1,3 @@
-/*
- * Created on 24.02.2005
- */
 package de.df.jauswertung.gui.plugins.editor;
 
 import java.awt.Window;

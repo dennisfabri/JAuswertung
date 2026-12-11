@@ -1,6 +1,3 @@
-/*
- * Created on 07.04.2004
- */
 package de.df.jauswertung.gui.plugins.registration;
 
 import static de.df.jauswertung.gui.UpdateEventConstants.REASON_LOAD_WK;

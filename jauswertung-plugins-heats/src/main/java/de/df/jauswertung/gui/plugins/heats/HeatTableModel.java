@@ -1,6 +1,3 @@
-/*
- * Created on 13.09.2005
- */
 package de.df.jauswertung.gui.plugins.heats;
 
 import static de.df.jauswertung.daten.PropertyConstants.HEATS_LANES;

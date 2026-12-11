@@ -1,6 +1,3 @@
-/*
- * Created on 12.05.2005
- */
 package de.df.jauswertung.daten;
 
 import java.util.Arrays;

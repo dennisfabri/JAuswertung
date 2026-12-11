@@ -1,6 +1,3 @@
-/*
- * Created on 13.11.2003
- */
 package de.df.jauswertung.gui.akeditor;
 
 import java.awt.BorderLayout;

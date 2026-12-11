@@ -1,6 +1,3 @@
-/*
- * Created on 10.04.2004
- */
 package de.df.jauswertung.io;
 
 import java.io.File;

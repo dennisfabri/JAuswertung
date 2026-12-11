@@ -1,7 +1,3 @@
-/*
- * BugReportViewer.java Created on 15. Oktober 2001, 22:45
- */
-
 package de.df.jauswertung.gui;
 
 import java.io.File;

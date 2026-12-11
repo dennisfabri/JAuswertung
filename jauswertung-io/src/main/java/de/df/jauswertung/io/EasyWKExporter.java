@@ -1,7 +1,3 @@
-/*
- * Export.java Created on 2. Oktober 2002, 12:37
- */
-
 package de.df.jauswertung.io;
 
 import java.io.IOException;

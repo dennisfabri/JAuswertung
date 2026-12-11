@@ -1,7 +1,3 @@
-/*
- * defaultInit.java Created on 16. August 2001, 19:45
- */
-
 package de.df.jauswertung.util;
 
 import de.df.jauswertung.gui.util.I18n;

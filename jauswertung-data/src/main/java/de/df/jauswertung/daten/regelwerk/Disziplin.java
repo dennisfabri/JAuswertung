@@ -1,7 +1,3 @@
-/*
- * Disziplin.java Created on 9. Februar 2001, 14:52
- */
-
 package de.df.jauswertung.daten.regelwerk;
 
 import java.util.Arrays;

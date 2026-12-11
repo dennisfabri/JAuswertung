@@ -1,6 +1,3 @@
-/*
- * Created on 05.04.2004
- */
 package de.df.jauswertung.gui.plugins.doping;
 
 import de.df.jauswertung.daten.PropertyConstants;

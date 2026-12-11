@@ -1,6 +1,3 @@
-/*
- * Created on 14.10.2005
- */
 package de.df.jauswertung.io;
 
 import org.lisasp.swing.filechooser.filefilter.SimpleFileFilter;

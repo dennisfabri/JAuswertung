@@ -1,6 +1,3 @@
-/**
- * 
- */
 package de.df.jauswertung.gui.plugins.http;
 
 import javax.swing.ButtonGroup;

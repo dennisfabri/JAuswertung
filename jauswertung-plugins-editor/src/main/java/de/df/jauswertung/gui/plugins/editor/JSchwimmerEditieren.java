@@ -1,4 +1,3 @@
-
 package de.df.jauswertung.gui.plugins.editor;
 
 import com.jgoodies.forms.factories.CC;

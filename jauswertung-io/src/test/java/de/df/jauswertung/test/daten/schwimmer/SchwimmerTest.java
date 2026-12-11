@@ -1,6 +1,3 @@
-/*
- * Created on 09.06.2005
- */
 package de.df.jauswertung.test.daten.schwimmer;
 
 import de.df.jauswertung.daten.ASchwimmer;

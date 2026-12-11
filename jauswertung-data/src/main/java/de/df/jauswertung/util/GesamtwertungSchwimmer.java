@@ -1,7 +1,3 @@
-/*
- * GesamtwertungSchwimmer.java Created on 23. Juni 2003, 18:36
- */
-
 package de.df.jauswertung.util;
 
 import java.util.LinkedList;

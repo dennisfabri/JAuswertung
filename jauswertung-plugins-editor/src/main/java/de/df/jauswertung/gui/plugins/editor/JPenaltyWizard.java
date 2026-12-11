@@ -1,6 +1,3 @@
-/*
- * Created on 01.02.2005
- */
 package de.df.jauswertung.gui.plugins.editor;
 
 import static de.df.jauswertung.gui.UpdateEventConstants.REASON_PENALTY;

@@ -1,6 +1,3 @@
-/*
- * Created on 16.03.2006
- */
 package de.df.jauswertung.util;
 
 import java.util.ArrayList;

@@ -1,7 +1,3 @@
-/*
- * LaufInfo.java Created on 12. November 2001, 10:40
- */
-
 package de.df.jauswertung.gui.util;
 
 /**

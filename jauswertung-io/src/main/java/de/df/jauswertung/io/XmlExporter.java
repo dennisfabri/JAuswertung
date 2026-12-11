@@ -1,6 +1,3 @@
-/*
- * Created on 14.01.2005
- */
 package de.df.jauswertung.io;
 
 import static de.df.jauswertung.daten.PropertyConstants.DATE;

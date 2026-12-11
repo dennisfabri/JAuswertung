@@ -1,6 +1,3 @@
-/*
- * Created on 05.04.2004
- */
 package de.df.jauswertung.gui.plugins.heats;
 
 import static de.df.jauswertung.daten.PropertyConstants.HEAT_CHANGE_BLOCKED;

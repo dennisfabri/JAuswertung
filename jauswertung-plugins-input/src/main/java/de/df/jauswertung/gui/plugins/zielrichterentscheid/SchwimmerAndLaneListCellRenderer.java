@@ -1,6 +1,3 @@
-/*
- * Created on 19.10.2005
- */
 package de.df.jauswertung.gui.plugins.zielrichterentscheid;
 
 import java.awt.Color;
