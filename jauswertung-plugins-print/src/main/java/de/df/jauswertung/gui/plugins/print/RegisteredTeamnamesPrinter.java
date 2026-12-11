@@ -134,15 +134,13 @@ class RegisteredTeamnamesPrinter implements Printer {
                     | UpdateEventConstants.REASON_LOAD_WK | UpdateEventConstants.REASON_NEW_TN
                     | UpdateEventConstants.REASON_NEW_WK | UpdateEventConstants.REASON_SWIMMER_CHANGED)) {
                 MannschaftWettkampf mwk = (MannschaftWettkampf) wk;
-                int index = organisation.getSelectedIndex();
+                Object selected = model.getSelectedItem();
                 model.removeAllElements();
-                for (String s : mwk.getGliederungenMitQGliederung().toArray(new String[0])) {
+                for (String s : mwk.getGliederungenMitQGliederung()) {
                     model.addElement(s);
                 }
                 model.addElement(I18n.get("All"));
-                if (index >= 0 && index < model.getSize()) {
-                    organisation.setSelectedIndex(index);
-                }
+                model.setSelectedItem(selected != null && model.getIndexOf(selected) >= 0 ? selected : I18n.get("All"));
             }
         } else {
             model.removeAllElements();
