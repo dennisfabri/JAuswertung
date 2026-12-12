@@ -1,23 +1,18 @@
 package de.df.jauswertung.gui.plugins.print;
 
 import java.awt.print.Printable;
-import java.util.LinkedList;
+import java.util.EnumSet;
 import java.util.function.Consumer;
+import java.util.LinkedList;
+import java.util.Set;
 
-import javax.swing.JButton;
 import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-
-import com.jgoodies.forms.factories.CC;
-import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.Zielrichterentscheid;
 import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.util.ZielrichterentscheidUtils;
 import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.plugin.IPluginManager;
@@ -26,39 +21,13 @@ import de.df.jutils.print.PrintManager;
 
 public class ZielrichterentscheidPrinter extends APrinter<Void> {
 
-    CorePlugin core;
-
-    private JPanel panel;
-    private JButton print;
-    private JButton preview;
-    private JLabel filter;
-
     public ZielrichterentscheidPrinter(IPluginManager window, CorePlugin plugin) {
-        super(window, I18n.get("Zielrichterentscheide"));
-        core = plugin;
-        initGUI();
-    }
-
-    private void initGUI() {
-        FormLayout layout = new FormLayout("4dlu:grow,fill:default,4dlu,fill:default,4dlu,fill:default,4dlu",
-                "4dlu,fill:default,4dlu");
-        panel = new JPanel(layout);
-
-        print = createPrintButton();
-        preview = createPreviewButton();
-
-        filter = new JLabel(IconManager.getSmallIcon("filter"));
-        filter.setToolTipText(I18n.get("InputFiltered"));
-        filter.setVisible(false);
-
-        panel.add(filter, CC.xy(2, 2));
-        panel.add(preview, CC.xy(4, 2));
-        panel.add(print, CC.xy(6, 2));
+        super(window, plugin, I18n.get("Zielrichterentscheide"));
     }
 
     @Override
-    public JPanel getPanel() {
-        return panel;
+    protected Set<Symbol> getSymbole() {
+        return EnumSet.of(Symbol.FILTER);
     }
 
     @Override
@@ -72,10 +41,9 @@ public class ZielrichterentscheidPrinter extends APrinter<Void> {
         LinkedList<Zielrichterentscheid<ASchwimmer>>[] zes = ZielrichterentscheidUtils
                 .checkZielrichterentscheide(filteredwk);
         boolean b = !zes[0].isEmpty();
-        print.setEnabled(b);
-        preview.setEnabled(b);
+        setAusgabeMoeglich(b);
 
-        filter.setVisible(b && wk.isFilterActive());
+        zeigeFilter(b && wk.isFilterActive());
     }
 
     @SuppressWarnings({})

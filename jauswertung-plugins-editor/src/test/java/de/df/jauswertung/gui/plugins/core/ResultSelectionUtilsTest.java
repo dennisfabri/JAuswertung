@@ -15,17 +15,17 @@ import org.junit.jupiter.api.Test;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.EinzelWettkampf;
-import de.df.jauswertung.daten.Teilnehmer;
 import de.df.jauswertung.daten.regelwerk.Altersklasse;
 import de.df.jauswertung.daten.regelwerk.Disziplin;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Strafen;
 import de.df.jauswertung.daten.regelwerk.Wertungsgruppe;
 import de.df.jauswertung.daten.regelwerk.WertungsgruppeException;
+import de.df.jauswertung.daten.Teilnehmer;
 import de.df.jauswertung.util.CompetitionUtils;
-import de.df.jauswertung.util.SearchUtils;
 import de.df.jauswertung.util.ergebnis.FormelDLRG2007;
 import de.df.jauswertung.util.ergebnis.ResultCalculator;
+import de.df.jauswertung.util.SearchUtils;
 
 class ResultSelectionUtilsTest {
 
@@ -125,6 +125,38 @@ class ResultSelectionUtilsTest {
         wk.getRegelwerk().getAk(1).setHLW(false);
 
         assertThrows(WertungsgruppeException.class, () -> ResultSelectionUtils.getResultWettkampf(wk));
+    }
+
+    @Test
+    void freigegebeneVollstaendigeEingabenSindVollstaendig() {
+        AgegroupResultSelection[] auswahl = { freigabe(0, false, true, false), freigabe(1, true, true, false) };
+
+        assertTrue(ResultSelectionUtils.IsSelectedInputComplete(wk, auswahl));
+    }
+
+    @Test
+    void freigegebeneDisziplinMitFehlenderZeitIstUnvollstaendig() {
+        AgegroupResultSelection[] auswahl = { freigabe(0, true, false, false) };
+
+        assertFalse(ResultSelectionUtils.IsSelectedInputComplete(wk, auswahl));
+    }
+
+    @Test
+    void freigegebeneZusatzwertungOhnePunkteIstUnvollstaendig() {
+        AgegroupResultSelection[] auswahl = { freigabe(1, false, false, true) };
+
+        assertFalse(ResultSelectionUtils.IsSelectedInputComplete(wk, auswahl));
+    }
+
+    @Test
+    void ohneFreigabeFehltNichts() {
+        assertTrue(ResultSelectionUtils.IsSelectedInputComplete(wk, new AgegroupResultSelection[0]));
+    }
+
+    private static AgegroupResultSelection freigabe(int ak, boolean disziplinA, boolean disziplinB,
+            boolean zusatzwertung) {
+        boolean[] zeiten = { disziplinA, disziplinB };
+        return new AgegroupResultSelection(ak, false, zeiten, zeiten.clone(), zusatzwertung);
     }
 
     private static <T extends ASchwimmer> List<String> ergebnis(AWettkampf<T> wk, Altersklasse ak) {

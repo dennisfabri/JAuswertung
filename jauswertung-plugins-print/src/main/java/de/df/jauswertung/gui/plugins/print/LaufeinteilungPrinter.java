@@ -1,16 +1,13 @@
 package de.df.jauswertung.gui.plugins.print;
 
 import java.awt.print.Printable;
+import java.util.List;
 
-import javax.swing.JButton;
 import javax.swing.JComboBox;
+import javax.swing.JComponent;
 import javax.swing.JLabel;
-import javax.swing.JPanel;
 import javax.swing.JTable;
 import javax.swing.table.TableModel;
-
-import com.jgoodies.forms.factories.CC;
-import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.gui.plugins.CorePlugin;
@@ -22,57 +19,37 @@ import de.df.jutils.gui.jtable.ExtendedTableModel;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.print.blocks.PrintBlock;
-import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.printables.JTablePrintable;
+import de.df.jutils.print.PrintManager;
 
 class LaufeinteilungPrinter extends APrinter<Integer> {
 
-    private CorePlugin core;
-
-    private JPanel panel;
-    private JButton print;
-    private JButton preview;
     private JComboBox<String> selection;
 
     public LaufeinteilungPrinter(IPluginManager window, CorePlugin plugin) {
-        super(window, I18n.get("Heatarrangement"));
-        core = plugin;
+        super(window, plugin, I18n.get("Heatarrangement"));
         initGUI();
     }
 
     private void initGUI() {
-        print = createPrintButton();
-        print.setEnabled(false);
-
-        preview = createPreviewButton();
-        preview.setEnabled(false);
+        setAusgabeMoeglich(false);
 
         selection = new JComboBox<>(new String[] { I18n.get("Heats"), I18n.get("AgeGroups"),
                 I18n.get("Organization"), I18n.get("Compact") });
 
-        FormLayout layout = new FormLayout(
-                "4dlu:grow,fill:default,4dlu,fill:default,4dlu,fill:default,4dlu,fill:default,4dlu",
-                "4dlu,fill:default,4dlu");
-        panel = new JPanel(layout);
-
-        panel.add(new JLabel(I18n.get("GroupedBy")), CC.xy(2, 2));
-        panel.add(selection, CC.xy(4, 2));
-        panel.add(preview, CC.xy(6, 2));
-        panel.add(print, CC.xy(8, 2));
     }
 
     @SuppressWarnings("rawtypes")
     void checkLaufliste(AWettkampf wk) {
         boolean b = wk.hasSchwimmer() && wk.hasLaufliste() && !wk.isHeatBased();
 
-        print.setEnabled(b);
-        preview.setEnabled(b);
+        setAusgabeMoeglich(b);
         selection.setEnabled(b);
     }
 
     @Override
-    public JPanel getPanel() {
-        return panel;
+    protected List<JComponent> getBedienelemente() {
+        return List.of(new JLabel(I18n.get("GroupedBy")), selection);
     }
 
     @Override

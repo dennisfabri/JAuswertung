@@ -1,48 +1,44 @@
 package de.df.jauswertung.gui.plugins.print;
 
+import static de.df.jauswertung.gui.UpdateEventConstants.*;
+
+import java.awt.*;
+import java.awt.print.Printable;
+import java.util.ArrayList;
+import java.util.EnumSet;
+import java.util.function.Consumer;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Set;
+
+import javax.swing.*;
+
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
+
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Wertungsgruppe;
 import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.gui.util.WertungsgruppenPruefung;
 import de.df.jauswertung.print.PrintUtils;
 import de.df.jauswertung.print.PseudoTable;
-import de.df.jauswertung.util.ResultUtils;
 import de.df.jauswertung.util.ergebnis.ResultCalculator;
 import de.df.jauswertung.util.ergebnis.SchwimmerResult;
+import de.df.jauswertung.util.ResultUtils;
 import de.df.jutils.gui.jtable.ExtendedTableModel;
 import de.df.jutils.gui.layout.FormLayoutUtils;
 import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
-import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.printables.ComponentListPrintable2;
+import de.df.jutils.print.PrintManager;
 import de.df.jutils.util.StringTools;
-
-import javax.swing.*;
-import java.awt.*;
-import java.awt.print.Printable;
-import java.util.ArrayList;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.function.Consumer;
-
-import static de.df.jauswertung.gui.UpdateEventConstants.*;
 
 class ListOfMedalsPerDisciplinePrinter extends APrinter<ListOfMedalsPerDisciplinePrinter.Optionen> {
 
-    CorePlugin core = null;
-
-    private JPanel panel = null;
-    private JButton print = null;
-    private JButton preview = null;
     private JComboBox<String> agegroup = null;
-    private JLabel warning = null;
-    private JLabel filter = null;
     private JCheckBox bigPrint;
 
     private int[] indices = new int[0];
@@ -52,29 +48,14 @@ class ListOfMedalsPerDisciplinePrinter extends APrinter<ListOfMedalsPerDisciplin
     private static final int gapscale = 50;
 
     public ListOfMedalsPerDisciplinePrinter(IPluginManager window, CorePlugin plugin) {
-        super(window, I18n.get("ListOfMedalsPerDiscipline"));
-        core = plugin;
+        super(window, plugin, I18n.get("ListOfMedalsPerDiscipline"));
         initGUI();
     }
 
     private void initGUI() {
-        bigPrint = new JCheckBox("Schrift vergößern");
+        bigPrint = new JCheckBox(I18n.get("LargerFont"));
         bigPrint.setEnabled(false);
-
-        print = createPrintButton();
-        print.setEnabled(false);
-
-        preview = createPreviewButton();
-        preview.setEnabled(false);
-
-        warning = new JLabel(IconManager.getSmallIcon("warn"));
-        warning.setToolTipText(I18n.get("InputNotComplete"));
-        warning.setVisible(false);
-
-        filter = new JLabel(IconManager.getSmallIcon("filter"));
-        filter.setToolTipText(I18n.get("InputFiltered"));
-        filter.setVisible(false);
-
+        setAusgabeMoeglich(false);
         agegroup = new JComboBox<>();
         agegroup.addItemListener(arg0 -> {
             if (isUpdating) {
@@ -82,19 +63,11 @@ class ListOfMedalsPerDisciplinePrinter extends APrinter<ListOfMedalsPerDisciplin
             }
             checkWarning(core.getFilteredWettkampf());
         });
+    }
 
-        panel = new JPanel(
-                new FormLayout(
-                        "4dlu:grow,fill:default,4dlu,fill:default,4dlu,fill:default,4dlu,fill:default,"
-                                + "4dlu,fill:default,4dlu,fill:default,4dlu",
-                        "4dlu,fill:default,4dlu"));
-
-        panel.add(bigPrint, CC.xy(2, 2));
-        panel.add(filter, CC.xy(4, 2));
-        panel.add(warning, CC.xy(6, 2));
-        panel.add(agegroup, CC.xy(8, 2));
-        panel.add(preview, CC.xy(10, 2));
-        panel.add(print, CC.xy(12, 2));
+    @Override
+    protected Set<Symbol> getSymbole() {
+        return EnumSet.allOf(Symbol.class);
     }
 
     private boolean isUpdating = false;
@@ -154,8 +127,7 @@ class ListOfMedalsPerDisciplinePrinter extends APrinter<ListOfMedalsPerDisciplin
 
             agegroup.setEnabled(result && (agegroup.getItemCount() > 1));
             bigPrint.setEnabled(result);
-            print.setEnabled(result);
-            preview.setEnabled(result);
+            setAusgabeMoeglich(result);
             checkWarning(wk);
             return result;
         } catch (RuntimeException e) {
@@ -183,12 +155,13 @@ class ListOfMedalsPerDisciplinePrinter extends APrinter<ListOfMedalsPerDisciplin
                 }
                 break;
         }
-        APerDisciplinePrinter.updateAgeGroupSelection(wk, check, index, agegroup, warning, preview);
+        zeigeUnvollstaendig(
+                APerDisciplinePrinter.istUnvollstaendig(wk, check, index, agegroup) && getPreviewButton().isEnabled());
     }
 
     @Override
-    public JPanel getPanel() {
-        return panel;
+    protected List<JComponent> getBedienelemente() {
+        return List.of(bigPrint, agegroup);
     }
 
     @Override
@@ -200,7 +173,7 @@ class ListOfMedalsPerDisciplinePrinter extends APrinter<ListOfMedalsPerDisciplin
     @SuppressWarnings("rawtypes")
     public void dataUpdated(UpdateEvent due, AWettkampf wk, AWettkampf filteredwk) {
         boolean result = checkMeldungen(filteredwk, due.getChangeReason());
-        filter.setVisible(result && (wk != null) && wk.isFilterActive());
+        zeigeFilter(result && (wk != null) && wk.isFilterActive());
     }
 
     @SuppressWarnings("rawtypes")

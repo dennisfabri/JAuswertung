@@ -1,21 +1,19 @@
 package de.df.jauswertung.gui.plugins.print;
 
 import java.awt.print.Printable;
+import java.util.EnumSet;
 import java.util.LinkedList;
+import java.util.List;
+import java.util.Set;
 
-import javax.swing.JButton;
 import javax.swing.JComboBox;
+import javax.swing.JComponent;
 import javax.swing.JLabel;
-import javax.swing.JPanel;
-
-import com.jgoodies.forms.factories.CC;
-import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.print.PrintUtils;
 import de.df.jauswertung.util.Utils;
 import de.df.jutils.plugin.IPluginManager;
@@ -26,58 +24,29 @@ class GesamtwertungPrinter extends APrinter<Boolean> {
 
     private static final String TITLE = "GroupEvaluation";
     
-    CorePlugin core = null;
-
-    private JPanel panel = null;
-    private JButton print = null;
-    private JButton preview = null;
-    private JLabel warning = null;
-    private JLabel filter = null;
     private JComboBox<String> type = null;
 
     public GesamtwertungPrinter(IPluginManager window, CorePlugin plugin) {
-        super(window, I18n.get(TITLE));
-        core = plugin;
+        super(window, plugin, I18n.get(TITLE));
         initGUI();
     }
 
     private void initGUI() {
 
-        panel = new JPanel(new FormLayout(
-                "4dlu:grow,fill:default,4dlu,fill:default," + "4dlu,fill:default,4dlu,fill:default"
-                        + ",4dlu,fill:default,4dlu,fill:default,4dlu",
-                "4dlu,fill:default,4dlu"));
-
-        print = createPrintButton();
-        print.setEnabled(false);
-
-        preview = createPreviewButton();
-        preview.setEnabled(false);
-
-        warning = new JLabel(IconManager.getSmallIcon("warn"));
-        warning.setToolTipText(I18n.get("InputNotComplete"));
-        warning.setVisible(false);
-
-        filter = new JLabel(IconManager.getSmallIcon("filter"));
-        filter.setToolTipText(I18n.get("InputFiltered"));
-        filter.setVisible(false);
-
+        setAusgabeMoeglich(false);
         type = new JComboBox<>(new String[] { I18n.get("Organization"), I18n.get("Qualifikationsebene") });
         type.setSelectedIndex(0);
         type.addActionListener(arg0 -> dataUpdated(null, core.getWettkampf(), core.getFilteredWettkampf()));
-
-        panel.add(filter, CC.xy(2, 2));
-        panel.add(warning, CC.xy(4, 2));
-        panel.add(new JLabel(I18n.get("GroupBy")), CC.xy(6, 2));
-        panel.add(type, CC.xy(8, 2));
-        panel.add(preview, CC.xy(10, 2));
-        panel.add(print, CC.xy(12, 2));
     }
 
+    @Override
+    protected Set<Symbol> getSymbole() {
+        return EnumSet.allOf(Symbol.class);
+    }
 
     @Override
-    public JPanel getPanel() {
-        return panel;
+    protected List<JComponent> getBedienelemente() {
+        return List.of(new JLabel(I18n.get("GroupBy")), type);
     }
 
     @Override
@@ -109,10 +78,9 @@ class GesamtwertungPrinter extends APrinter<Boolean> {
             }
         }
         type.setEnabled(result);
-        warning.setVisible(resultfilter && !filteredwk.isCompetitionComplete());
-        filter.setVisible(resultfilter && wk.isFilterActive());
-        print.setEnabled(result);
-        preview.setEnabled(result);
+        zeigeUnvollstaendig(resultfilter && !filteredwk.isCompetitionComplete());
+        zeigeFilter(resultfilter && wk.isFilterActive());
+        setAusgabeMoeglich(result);
     }
 
     Printable getPrintable(boolean byQualifikationsebene) {

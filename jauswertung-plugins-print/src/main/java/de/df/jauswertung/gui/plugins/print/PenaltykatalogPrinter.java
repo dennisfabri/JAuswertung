@@ -3,12 +3,6 @@ package de.df.jauswertung.gui.plugins.print;
 import java.awt.print.Printable;
 import java.util.Date;
 
-import javax.swing.JButton;
-import javax.swing.JPanel;
-
-import com.jgoodies.forms.factories.CC;
-import com.jgoodies.forms.layout.FormLayout;
-
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.util.I18n;
@@ -19,33 +13,8 @@ import de.df.jutils.print.PrintManager;
 
 class PenaltykatalogPrinter extends APrinter<Void> {
 
-    CorePlugin core = null;
-
-    private JPanel panel = null;
-
     public PenaltykatalogPrinter(IPluginManager window, CorePlugin plugin) {
-        super(window, I18n.get("PenaltyCatalog"));
-        core = plugin;
-        initGUI();
-    }
-
-    private void initGUI() {
-
-        panel = new JPanel(new FormLayout("4dlu:grow,fill:default,4dlu,fill:default," + "4dlu,fill:default,4dlu",
-                "4dlu,fill:default,4dlu"));
-
-        JButton print = createPrintButton();
-
-        JButton preview = createPreviewButton();
-
-        panel.add(preview, CC.xy(4, 2));
-        panel.add(print, CC.xy(6, 2));
-    }
-
-
-    @Override
-    public JPanel getPanel() {
-        return panel;
+        super(window, plugin, I18n.get("PenaltyCatalog"));
     }
 
     @Override

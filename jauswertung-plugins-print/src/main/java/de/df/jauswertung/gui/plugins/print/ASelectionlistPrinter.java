@@ -2,25 +2,24 @@ package de.df.jauswertung.gui.plugins.print;
 
 import java.awt.print.Printable;
 import java.util.Collections;
-import java.util.LinkedList;
-import java.util.ListIterator;
+import java.util.EnumSet;
 import java.util.function.Consumer;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.Set;
 
-import javax.swing.JButton;
 import javax.swing.JComboBox;
+import javax.swing.JComponent;
 import javax.swing.JLabel;
-import javax.swing.JPanel;
 import javax.swing.JTable;
 import javax.swing.SwingConstants;
-
-import com.jgoodies.forms.factories.CC;
-import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.EinzelWettkampf;
-import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.plugins.aselection.ISelection;
+import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.gui.util.TableHeatUtils;
@@ -30,28 +29,21 @@ import de.df.jauswertung.util.SelectionConstructor;
 import de.df.jauswertung.util.Utils;
 import de.df.jutils.gui.jtable.ExtendedTableModel;
 import de.df.jutils.gui.jtable.JTableUtils;
-import de.df.jutils.gui.layout.FormLayoutUtils;
 import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.gui.window.JSelectionDialog;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
-import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.printables.JTablePrintable;
+import de.df.jutils.print.PrintManager;
 
 abstract class ASelectionlistPrinter extends APrinter<ASelectionlistPrinter.Optionen> {
 
     private static final int NACH_LAUFEINTEILUNG = 4;
     static final DataTableUtils.RegistrationDetails DETAILS = DataTableUtils.RegistrationDetails.SHORT_WITH_TEAMMEMBERS;
 
-    private CorePlugin core;
-
     private String title;
     private ISelection selector;
 
-    private JPanel panel;
-    private JButton print;
-    private JButton preview;
-    private JLabel filter;
     private JComboBox<String> order;
 
     private JSelectionDialog einzel = null;
@@ -59,8 +51,7 @@ abstract class ASelectionlistPrinter extends APrinter<ASelectionlistPrinter.Opti
     private JSelectionDialog selection = null;
 
     public ASelectionlistPrinter(IPluginManager window, CorePlugin plugin, String title, ISelection selector) {
-        super(window, title);
-        core = plugin;
+        super(window, plugin, title);
 
         this.title = title;
         this.selector = selector;
@@ -69,35 +60,21 @@ abstract class ASelectionlistPrinter extends APrinter<ASelectionlistPrinter.Opti
     }
 
     private void initGUI() {
-        print = createPrintButton();
-        print.setEnabled(false);
-
-        preview = createPreviewButton();
-        preview.setEnabled(false);
-
-        filter = new JLabel(IconManager.getSmallIcon("filter"));
-        filter.setToolTipText(I18n.get("InputFiltered"));
-        filter.setVisible(false);
-
+        setAusgabeMoeglich(false);
         order = new JComboBox<>(
                 new String[] { I18n.get("Startnumber"), I18n.get("Organisation"), I18n.get("AgeGroup"),
                         I18n.get("Name"), I18n.get("Heat") });
         order.setSelectedIndex(2);
-
-        FormLayout layout = new FormLayout(FormLayoutUtils.createLayoutString(5, 4, "4dlu:grow", "4dlu"),
-                FormLayoutUtils.createLayoutString(1));
-        panel = new JPanel(layout);
-
-        panel.add(filter, CC.xy(2, 2));
-        panel.add(new JLabel(I18n.get("SortBy")), CC.xy(4, 2));
-        panel.add(order, CC.xy(6, 2));
-        panel.add(preview, CC.xy(8, 2));
-        panel.add(print, CC.xy(10, 2));
     }
 
     @Override
-    public JPanel getPanel() {
-        return panel;
+    protected Set<Symbol> getSymbole() {
+        return EnumSet.of(Symbol.FILTER);
+    }
+
+    @Override
+    protected List<JComponent> getBedienelemente() {
+        return List.of(new JLabel(I18n.get("SortBy")), order);
     }
 
     @Override
@@ -116,10 +93,9 @@ abstract class ASelectionlistPrinter extends APrinter<ASelectionlistPrinter.Opti
                 break;
             }
         }
-        print.setEnabled(b);
-        preview.setEnabled(b);
+        setAusgabeMoeglich(b);
         order.setEnabled(b);
-        filter.setVisible(b && wk.isFilterActive());
+        zeigeFilter(b && wk.isFilterActive());
     }
 
     @SuppressWarnings({ "unchecked" })

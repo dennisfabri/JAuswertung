@@ -1,7 +1,23 @@
 package de.df.jauswertung.gui.plugins.print;
 
-import com.jgoodies.forms.factories.CC;
-import com.jgoodies.forms.layout.FormLayout;
+import static de.df.jauswertung.gui.UpdateEventConstants.*;
+
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.print.Printable;
+import java.io.FileOutputStream;
+import java.text.MessageFormat;
+import java.util.EnumSet;
+import java.util.function.Consumer;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Set;
+
+import javax.swing.*;
+
+import org.lisasp.swing.filechooser.FileChooserUtils;
+import org.lisasp.swing.filechooser.filefilter.SimpleFileFilter;
+
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.laufliste.OWSelection;
@@ -11,47 +27,26 @@ import de.df.jauswertung.daten.regelwerk.Wertungsgruppe;
 import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.util.EditMode;
 import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.gui.util.OWUtils;
 import de.df.jauswertung.gui.util.WertungsgruppenPruefung;
 import de.df.jauswertung.io.ExportManager;
 import de.df.jauswertung.io.ImportExportTypes;
-import de.df.jauswertung.util.ResultUtils;
 import de.df.jauswertung.util.ergebnis.DataType;
 import de.df.jauswertung.util.ergebnis.FormelILS;
 import de.df.jauswertung.util.ergebnis.FormelILSOutdoor;
+import de.df.jauswertung.util.ResultUtils;
 import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
-import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.printables.MultiplePrintable;
+import de.df.jutils.print.PrintManager;
 import lombok.extern.slf4j.Slf4j;
-import org.lisasp.swing.filechooser.FileChooserUtils;
-import org.lisasp.swing.filechooser.filefilter.SimpleFileFilter;
-
-import javax.swing.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.awt.print.Printable;
-import java.io.FileOutputStream;
-import java.text.MessageFormat;
-import java.util.LinkedList;
-import java.util.function.Consumer;
-
-import static de.df.jauswertung.gui.UpdateEventConstants.*;
 
 @Slf4j
 abstract class APerDisciplinePrinter extends APrinter<APerDisciplinePrinter.Optionen> {
 
-    private CorePlugin core = null;
-
-    private JPanel panel = null;
-    private JButton print = null;
     private JButton export = null;
-    private JButton preview = null;
     private JComboBox<String> agegroup = null;
-    private JLabel warning = null;
-    private JLabel filter = null;
 
     private final boolean hasHeader;
 
@@ -64,31 +59,17 @@ abstract class APerDisciplinePrinter extends APrinter<APerDisciplinePrinter.Opti
     private JSelectionDialog printDialog = null;
 
     public APerDisciplinePrinter(IPluginManager window, CorePlugin plugin, boolean hasHeader) {
-        super(window, I18n.get("Einzelwertung"));
-        core = plugin;
+        super(window, plugin, I18n.get("Einzelwertung"));
         this.hasHeader = hasHeader;
         initGUI();
     }
 
     private void initGUI() {
-        print = createPrintButton();
-        print.setEnabled(false);
+        setAusgabeMoeglich(false);
 
         export = new JButton(I18n.get("Export"));
         export.addActionListener(new ExportActionListener());
         export.setEnabled(false);
-
-        preview = createPreviewButton();
-        preview.setEnabled(false);
-
-        warning = new JLabel(IconManager.getSmallIcon("warn"));
-        warning.setToolTipText(I18n.get("InputNotComplete"));
-        warning.setVisible(false);
-
-        filter = new JLabel(IconManager.getSmallIcon("filter"));
-        filter.setToolTipText(I18n.get("InputFiltered"));
-        filter.setVisible(false);
-
         agegroup = new JComboBox<>();
         agegroup.addItemListener(arg0 -> {
             if (isUpdating) {
@@ -96,16 +77,16 @@ abstract class APerDisciplinePrinter extends APrinter<APerDisciplinePrinter.Opti
             }
             checkWarning(core.getFilteredWettkampf());
         });
+    }
 
-        panel = new JPanel(new FormLayout("4dlu:grow,fill:default,4dlu,fill:default,4dlu,fill:default,"
-                                                  + "4dlu,fill:default,4dlu,fill:default,4dlu,fill:default,4dlu", "4dlu,fill:default,4dlu"));
+    @Override
+    protected Set<Symbol> getSymbole() {
+        return EnumSet.allOf(Symbol.class);
+    }
 
-        panel.add(filter, CC.xy(2, 2));
-        panel.add(warning, CC.xy(4, 2));
-        panel.add(agegroup, CC.xy(6, 2));
-        panel.add(export, CC.xy(8, 2));
-        panel.add(preview, CC.xy(10, 2));
-        panel.add(print, CC.xy(12, 2));
+    @Override
+    protected List<JComponent> getBedienelemente() {
+        return List.of(agegroup, export);
     }
 
     private boolean isUpdating = false;
@@ -166,9 +147,8 @@ abstract class APerDisciplinePrinter extends APrinter<APerDisciplinePrinter.Opti
             hasResults = result;
             boolean printable = result && isPrintable(wk);
             agegroup.setEnabled(result && (agegroup.getItemCount() > 1));
-            print.setEnabled(printable);
+            setAusgabeMoeglich(printable);
             export.setEnabled(printable && hasExport());
-            preview.setEnabled(printable);
             checkWarning(wk);
             return result;
         } catch (RuntimeException e) {
@@ -188,10 +168,10 @@ abstract class APerDisciplinePrinter extends APrinter<APerDisciplinePrinter.Opti
             default -> agegroup.getSelectedIndex() >= 0 ? indices[agegroup.getSelectedIndex()] : 0;
         };
 
-        updateAgeGroupSelection(wk, check, index, agegroup, warning, preview);
+        zeigeUnvollstaendig(istUnvollstaendig(wk, check, index, agegroup) && getPreviewButton().isEnabled());
     }
 
-    static void updateAgeGroupSelection(AWettkampf<?> wk, boolean check, int index, JComboBox<String> agegroup, JLabel warning, JButton preview) {
+    static boolean istUnvollstaendig(AWettkampf<?> wk, boolean check, int index, JComboBox<String> agegroup) {
         if (index < 0) {
             String wgname = null;
             if (agegroup.getSelectedItem() == null) {
@@ -217,19 +197,14 @@ abstract class APerDisciplinePrinter extends APrinter<APerDisciplinePrinter.Opti
         } else {
             check = !wk.isCompetitionComplete();
         }
-        warning.setVisible(preview.isEnabled() && check);
-    }
-
-    @Override
-    public JPanel getPanel() {
-        return panel;
+        return check;
     }
 
     @Override
     @SuppressWarnings({"rawtypes"})
     public void dataUpdated(UpdateEvent due, AWettkampf wk, AWettkampf filteredwk) {
         boolean result = checkMeldungen(filteredwk, due.getChangeReason());
-        filter.setVisible(result && (wk != null) && wk.isFilterActive());
+        zeigeFilter(result && (wk != null) && wk.isFilterActive());
     }
 
     private boolean pruefeWertungsgruppe() {
@@ -333,7 +308,8 @@ abstract class APerDisciplinePrinter extends APrinter<APerDisciplinePrinter.Opti
         return getPrintable(wk, t.round, qualification, selection);
     }
 
-    <T extends ASchwimmer> AWettkampf<T> createCompetitionFor(OWSelection t) {
+    @Override
+    protected <T extends ASchwimmer> AWettkampf<T> createCompetitionFor(OWSelection t) {
         AWettkampf<T> cwk = core.getWettkampf();
         AWettkampf<T> wkx = ResultUtils.createCompetitionFor(cwk, t);
         if (!t.isFinal) {
@@ -353,7 +329,8 @@ abstract class APerDisciplinePrinter extends APrinter<APerDisciplinePrinter.Opti
                         export(t);
                     }
                 };
-                OWUtils.showRoundSelector(controller.getWindow(), wk, "Ergebnis auswählen", "Ergebnis zum Drucken auswählen", EditMode.READ, cb);
+                OWUtils.showRoundSelector(controller.getWindow(), wk, I18n.get("SelectResult"),
+                        I18n.get("SelectResultToPrint"), EditMode.READ, cb);
             }
         }
     }
@@ -387,12 +364,8 @@ abstract class APerDisciplinePrinter extends APrinter<APerDisciplinePrinter.Opti
     protected void requestSelection(Ausgabe ausgabe, Consumer<Optionen> weiter) {
         AWettkampf<?> wk = core.getWettkampf();
         if (wk.isHeatBased()) {
-            OWUtils.showRoundMultiSelector(controller.getWindow(), wk, "Ergebnis auswählen",
-                                           "Ergebnis zum Drucken auswählen", EditMode.READ, t -> {
-                                               if (t != null) {
-                                                   weiter.accept(new Optionen(t, 0, null, null));
-                                               }
-                                           });
+            waehleRunden(I18n.get("SelectResult"), I18n.get("SelectResultToPrint"),
+                         t -> weiter.accept(new Optionen(t, 0, null, null)));
             return;
         }
         if (!pruefeWertungsgruppe()) {

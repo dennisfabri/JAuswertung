@@ -1,24 +1,21 @@
 package de.df.jauswertung.gui.plugins.print;
 
 import java.awt.print.Printable;
+import java.util.EnumSet;
 import java.util.function.Consumer;
+import java.util.List;
+import java.util.Set;
 
 import javax.swing.DefaultComboBoxModel;
-import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-
-import com.jgoodies.forms.factories.CC;
-import com.jgoodies.forms.layout.FormLayout;
+import javax.swing.JComponent;
 
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.UpdateEventConstants;
 import de.df.jauswertung.gui.penalties.PenaltyUtils;
 import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.UpdateEventConstants;
 import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.gui.util.IconManager;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.print.PrintManager;
@@ -41,71 +38,42 @@ public class PenaltylistePrinter extends APrinter<PenaltylistePrinter.Optionen> 
         }
     }
 
-    private CorePlugin core;
-
-    private JPanel panel;
-    private JButton print;
-    private JButton preview;
-    private JLabel warning;
-    private JLabel filter;
     private JCheckBox kurz;
 
     private JComboBox<String> disziplin;
 
     public PenaltylistePrinter(IPluginManager window, CorePlugin plugin) {
-        super(window, I18n.get("Penaltylist"));
-        core = plugin;
+        super(window, plugin, I18n.get("Penaltylist"));
         initGUI();
     }
 
     private void initGUI() {
-        FormLayout layout = new FormLayout(
-                "4dlu:grow,fill:default,4dlu,fill:default,4dlu,fill:default," + "4dlu,fill:default,4dlu,fill:default,"
-                        + "4dlu,fill:default,4dlu",
-                "4dlu,fill:default,4dlu");
-        panel = new JPanel(layout);
-
-        print = createPrintButton();
-        preview = createPreviewButton();
 
         disziplin = new JComboBox(new Object[] { I18n.get("All") });
         disziplin.setEnabled(false);
-
-        warning = new JLabel(" ", IconManager.getSmallIcon("warn"), 0);
-        warning.setToolTipText(I18n.get("InputNotComplete"));
-        warning.setVisible(false);
-
-        filter = new JLabel(IconManager.getSmallIcon("filter"));
-        filter.setToolTipText(I18n.get("InputFiltered"));
-        filter.setVisible(false);
-
         kurz = new JCheckBox(I18n.get("Shortform"));
 
-        print.setEnabled(false);
-        preview.setEnabled(false);
+        setAusgabeMoeglich(false);
+    }
 
-        panel.add(filter, CC.xy(2, 2));
-        panel.add(warning, CC.xy(4, 2));
-        panel.add(kurz, CC.xy(6, 2));
-        panel.add(disziplin, CC.xy(8, 2));
-        panel.add(preview, CC.xy(10, 2));
-        panel.add(print, CC.xy(12, 2));
+    @Override
+    protected Set<Symbol> getSymbole() {
+        return EnumSet.allOf(Symbol.class);
     }
 
     @SuppressWarnings({ "unchecked" })
     private void checkPenalties(@SuppressWarnings("rawtypes") AWettkampf wk) {
         boolean b = PenaltyUtils.hasPenalties(wk) && !wk.isHeatBased();
-        print.setEnabled(b);
-        preview.setEnabled(b);
+        setAusgabeMoeglich(b);
         disziplin.setEnabled(b);
         kurz.setEnabled(b);
-        warning.setVisible(b && !wk.isCompetitionComplete());
-        filter.setVisible(b && core.getWettkampf().isFilterActive());
+        zeigeUnvollstaendig(b && !wk.isCompetitionComplete());
+        zeigeFilter(b && core.getWettkampf().isFilterActive());
     }
 
     @Override
-    public JPanel getPanel() {
-        return panel;
+    protected List<JComponent> getBedienelemente() {
+        return List.of(kurz, disziplin);
     }
 
     @Override

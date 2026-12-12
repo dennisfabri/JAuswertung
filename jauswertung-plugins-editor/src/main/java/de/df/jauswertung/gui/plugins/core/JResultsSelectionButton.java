@@ -1,8 +1,8 @@
 package de.df.jauswertung.gui.plugins.core;
 
-import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.Insets;
 import java.util.LinkedList;
 
 import javax.swing.JButton;
@@ -21,9 +21,10 @@ import de.df.jauswertung.daten.regelwerk.Altersklasse;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
+import de.df.jauswertung.gui.util.JWarnsymbolPanel;
 import de.df.jauswertung.util.SearchUtils;
-import de.df.jutils.gui.DropDownIcon;
 import de.df.jutils.gui.border.BorderUtils;
+import de.df.jutils.gui.DropDownIcon;
 import de.df.jutils.gui.layout.FormLayoutUtils;
 
 public class JResultsSelectionButton extends JToggleButton {
@@ -307,12 +308,16 @@ public class JResultsSelectionButton extends JToggleButton {
         super.setEnabled(enabled);
     }
 
+    public void setFreigabeUnvollstaendig(boolean unvollstaendig) {
+        setToolTipText(I18n.getToolTip(unvollstaendig ? "DataFilterSelectionIncomplete" : "DataFilterSelection"));
+        JWarnsymbolPanel.setWarnung(this, unvollstaendig);
+    }
 
     @SuppressWarnings("rawtypes")
     public AgegroupResultSelection[] getSelection(AWettkampf wk) {
         LinkedList<AgegroupResultSelection> result = new LinkedList<>();
         Regelwerk aks = wk.getRegelwerk();
-        for (int x = 0; x < indizes.length; x++) {
+        for (int x = 0; x < Math.min(indizes.length, aks.size()); x++) {
             if (indizes[x] >= 0) {
                 result.addAll(getResultForAgegroup(indizes[x], x, aks.getAk(x)));
             }

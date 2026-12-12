@@ -2,48 +2,40 @@ package de.df.jauswertung.gui.plugins.print;
 
 import java.awt.event.ItemEvent;
 import java.awt.print.Printable;
+import java.util.EnumSet;
+import java.util.function.Consumer;
 import java.util.function.UnaryOperator;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.function.Consumer;
+import java.util.Set;
+import java.util.stream.Stream;
 
-import javax.swing.JButton;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-
-import com.jgoodies.forms.factories.CC;
-import com.jgoodies.forms.layout.FormLayout;
+import javax.swing.JComponent;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
+import de.df.jauswertung.daten.regelwerk.Wertungsgruppe;
 import de.df.jauswertung.daten.regelwerk.WertungsgruppeException;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.plugins.WarningPlugin;
 import de.df.jauswertung.gui.plugins.core.AgegroupResultSelection;
 import de.df.jauswertung.gui.plugins.core.IWettkampfProvider;
 import de.df.jauswertung.gui.plugins.core.JResultsSelectionButton;
 import de.df.jauswertung.gui.plugins.core.ResultSelectionUtils;
+import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.WarningPlugin;
 import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.gui.util.WertungsgruppenPruefung;
 import de.df.jauswertung.print.PrintUtils;
 import de.df.jauswertung.util.SearchUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
-import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.printables.MultiplePrintable;
+import de.df.jutils.print.PrintManager;
 
 class ResultsWithDetailedFilterPrinter extends APrinter<ResultsWithDetailedFilterPrinter.Optionen> {
 
-    CorePlugin core = null;
     WarningPlugin warn = null;
 
-    private JPanel panel = null;
-    private JButton print = null;
-    private JButton preview = null;
     private JResultsSelectionButton diszipline = null;
-    private JLabel warning = null;
-    private JLabel filter = null;
     private JUnterschriftAuswahl unterschrift = null;
 
     JSelectionDialog printDialog = null;
@@ -63,33 +55,13 @@ class ResultsWithDetailedFilterPrinter extends APrinter<ResultsWithDetailedFilte
     }
 
     public ResultsWithDetailedFilterPrinter(IPluginManager window, CorePlugin plugin, WarningPlugin warn) {
-        super(window, I18n.get("Results"));
-        core = plugin;
+        super(window, plugin, I18n.get("Results"));
         this.warn = warn;
         initGUI();
     }
 
     private void initGUI() {
-        panel = new JPanel(
-                new FormLayout(
-                        "4dlu:grow,fill:default,4dlu,fill:default,4dlu,fill:default,"
-                                + "4dlu,fill:default,4dlu,fill:default,4dlu,fill:default,4dlu",
-                        "4dlu,fill:default,4dlu"));
-
-        print = createPrintButton();
-        print.setEnabled(false);
-
-        preview = createPreviewButton();
-        preview.setEnabled(false);
-
-        warning = new JLabel(IconManager.getSmallIcon("warn"));
-        warning.setToolTipText(I18n.get("InputNotCompleteOrSelected"));
-        warning.setVisible(false);
-
-        filter = new JLabel(IconManager.getSmallIcon("filter"));
-        filter.setToolTipText(I18n.get("InputFiltered"));
-        filter.setVisible(false);
-
+        setAusgabeMoeglich(false);
         diszipline = new JResultsSelectionButton(new IWettkampfProvider() {
 
             @Override
@@ -100,23 +72,21 @@ class ResultsWithDetailedFilterPrinter extends APrinter<ResultsWithDetailedFilte
         });
         diszipline.addItemListener(e -> {
             if (e.getStateChange() == ItemEvent.DESELECTED) {
-                checkWarning(getAuswahlWettkampf());
+                checkWarning(wettkampfFuerFreigabe(core.getFilteredWettkampf()));
             }
         });
 
         unterschrift = new JUnterschriftAuswahl("ResultsSignature", "ResultsWithSignature");
-
-        panel.add(filter, CC.xy(2, 2));
-        panel.add(warning, CC.xy(4, 2));
-        panel.add(unterschrift, CC.xy(6, 2));
-        panel.add(diszipline, CC.xy(8, 2));
-        panel.add(preview, CC.xy(10, 2));
-        panel.add(print, CC.xy(12, 2));
     }
 
     @Override
-    public JPanel getPanel() {
-        return panel;
+    protected Set<Symbol> getSymbole() {
+        return EnumSet.allOf(Symbol.class);
+    }
+
+    @Override
+    protected List<JComponent> getBedienelemente() {
+        return List.of(unterschrift, diszipline);
     }
 
     @Override
@@ -140,18 +110,33 @@ class ResultsWithDetailedFilterPrinter extends APrinter<ResultsWithDetailedFilte
         }
 
         diszipline.setEnabled(result);
-        print.setEnabled(result);
-        preview.setEnabled(result);
+        setAusgabeMoeglich(result);
         unterschrift.setEnabled(result);
-        checkWarning(filteredwk);
-        filter.setVisible(result && wk.isFilterActive());
+        if (result) {
+            checkWarning(wettkampfFuerFreigabe(filteredwk));
+        } else {
+            zeigeUnvollstaendig(false);
+            diszipline.setFreigabeUnvollstaendig(false);
+        }
+        zeigeFilter(result && wk.isFilterActive());
     }
 
     @SuppressWarnings("rawtypes")
-    void checkWarning(AWettkampf wk) {
-        @SuppressWarnings("unchecked")
-        boolean check = !ResultSelectionUtils.IsCompleteSelection(wk, diszipline.getSelection(wk));
-        warning.setVisible(preview.isEnabled() && check);
+    /**
+     * The release button numbers age groups like the result competition, which only differs by the age groups that
+     * scoring groups with a multi-event ranking add; copying is only needed for those.
+     */
+    private AWettkampf<?> wettkampfFuerFreigabe(AWettkampf<?> filteredwk) {
+        boolean zusaetzlicheAltersklassen = Stream.of(filteredwk.getRegelwerk().getWertungsgruppen())
+                .anyMatch(Wertungsgruppe::isProtokollMitMehrkampfwertung);
+        return zusaetzlicheAltersklassen ? getAuswahlWettkampf() : filteredwk;
+    }
+
+    void checkWarning(AWettkampf<?> wk) {
+        AgegroupResultSelection[] auswahl = diszipline.getSelection(wk);
+        zeigeUnvollstaendig(
+                getPreviewButton().isEnabled() && !ResultSelectionUtils.IsSelectedInputComplete(wk, auswahl));
+        diszipline.setFreigabeUnvollstaendig(!ResultSelectionUtils.IsCompleteSelection(wk, auswahl));
     }
 
     /**

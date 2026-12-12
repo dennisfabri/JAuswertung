@@ -1,7 +1,14 @@
 package de.df.jauswertung.gui.plugins.print;
 
-import com.jgoodies.forms.factories.CC;
-import com.jgoodies.forms.layout.FormLayout;
+import java.awt.print.Printable;
+import java.util.EnumSet;
+import java.util.function.Consumer;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Set;
+
+import javax.swing.*;
+
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.EinzelWettkampf;
@@ -20,24 +27,13 @@ import de.df.jutils.gui.jtable.JTableUtils;
 import de.df.jutils.gui.window.JSelectionDialog;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
-import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.printables.JTablePrintable;
-
-import javax.swing.*;
-import java.awt.print.Printable;
-import java.util.LinkedList;
-import java.util.function.Consumer;
+import de.df.jutils.print.PrintManager;
 
 class WeitermeldungPrinter extends APrinter<WeitermeldungPrinter.Optionen> {
 
     static final DataTableUtils.RegistrationDetails DETAILS = DataTableUtils.RegistrationDetails.WITHOUT_IMPORT_ID;
 
-    private final CorePlugin core;
-
-    private JPanel panel;
-    private JButton print;
-    private JButton preview;
-    private JLabel filter;
     private JCheckBox alltimes;
 
     private JSelectionDialog einzel = null;
@@ -45,48 +41,34 @@ class WeitermeldungPrinter extends APrinter<WeitermeldungPrinter.Optionen> {
     private JSelectionDialog selection = null;
 
     public WeitermeldungPrinter(IPluginManager window, CorePlugin plugin) {
-        super(window, I18n.get("Weitermeldung"));
-        core = plugin;
+        super(window, plugin, I18n.get("Weitermeldung"));
         initGUI();
     }
 
     private void initGUI() {
-        print = createPrintButton();
-        print.setEnabled(false);
-
-        preview = createPreviewButton();
-        preview.setEnabled(false);
-
-        filter = new JLabel(IconManager.getSmallIcon("filter"));
-        filter.setToolTipText(I18n.get("InputFiltered"));
-        filter.setVisible(false);
-
+        setAusgabeMoeglich(false);
         alltimes = new JCheckBox(I18n.get("PrintAllTimes"));
         alltimes.setToolTipText(I18n.getToolTip("PrintAllTimes"));
         alltimes.setSelected(true);
         alltimes.setEnabled(false);
+    }
 
-        FormLayout layout = new FormLayout("4dlu:grow,fill:default," + "4dlu,fill:default,4dlu,fill:default,4dlu,fill:default,4dlu", "4dlu,fill:default,4dlu");
-        panel = new JPanel(layout);
-
-        panel.add(filter, CC.xy(2, 2));
-        panel.add(alltimes, CC.xy(4, 2));
-        panel.add(preview, CC.xy(6, 2));
-        panel.add(print, CC.xy(8, 2));
+    @Override
+    protected Set<Symbol> getSymbole() {
+        return EnumSet.of(Symbol.FILTER);
     }
 
     @SuppressWarnings("rawtypes")
     void checkMeldungen(AWettkampf wk, AWettkampf filteredwk) {
         boolean b = filteredwk.hasSchwimmer() && !wk.isHeatBased();
         alltimes.setEnabled(b);
-        print.setEnabled(b);
-        preview.setEnabled(b);
-        filter.setVisible(b && wk.isFilterActive());
+        setAusgabeMoeglich(b);
+        zeigeFilter(b && wk.isFilterActive());
     }
 
     @Override
-    public JPanel getPanel() {
-        return panel;
+    protected List<JComponent> getBedienelemente() {
+        return List.of(alltimes);
     }
 
     @Override
@@ -135,7 +117,6 @@ class WeitermeldungPrinter extends APrinter<WeitermeldungPrinter.Optionen> {
         }
         return tables;
     }
-
 
     Printable getPrintable(boolean[] selected, boolean allTimes) {
         JTable[] tables = getTables(selected, allTimes);

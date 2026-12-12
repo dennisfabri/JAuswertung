@@ -1,48 +1,38 @@
 package de.df.jauswertung.gui.plugins.print;
 
 import static de.df.jauswertung.gui.UpdateEventConstants.REASON_AKS_CHANGED;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_FILTERS_CHANGED;
 import static de.df.jauswertung.gui.UpdateEventConstants.REASON_FILTER_SELECTION;
+import static de.df.jauswertung.gui.UpdateEventConstants.REASON_FILTERS_CHANGED;
 
 import java.awt.print.Printable;
+import java.util.EnumSet;
+import java.util.function.Consumer;
 import java.util.function.UnaryOperator;
 import java.util.List;
-import java.util.function.Consumer;
+import java.util.Set;
 
-import javax.swing.JButton;
 import javax.swing.JComboBox;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-
-import com.jgoodies.forms.factories.CC;
-import com.jgoodies.forms.layout.FormLayout;
+import javax.swing.JComponent;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
-import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.plugins.core.ResultSelectionUtils;
+import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.plugins.WarningPlugin;
 import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.gui.util.WertungsgruppenPruefung;
 import de.df.jauswertung.print.PrintUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
-import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.printables.MultiplePrintable;
+import de.df.jutils.print.PrintManager;
 
 class ResultsPrinter extends APrinter<ResultsPrinter.Optionen> {
 
-    CorePlugin core = null;
     WarningPlugin warn = null;
 
-    private JPanel panel = null;
-    private JButton print = null;
-    private JButton preview = null;
     private JComboBox<String> discipline = null;
-    private JLabel warning = null;
-    private JLabel filter = null;
     private JUnterschriftAuswahl unterschrift = null;
 
     private JSelectionDialog printDialog = null;
@@ -62,33 +52,13 @@ class ResultsPrinter extends APrinter<ResultsPrinter.Optionen> {
     }
 
     public ResultsPrinter(IPluginManager window, CorePlugin plugin, WarningPlugin warn) {
-        super(window, I18n.get("Results"));
-        core = plugin;
+        super(window, plugin, I18n.get("Results"));
         this.warn = warn;
         initGUI();
     }
 
     private void initGUI() {
-        panel = new JPanel(
-                new FormLayout(
-                        "4dlu:grow,fill:default,4dlu,fill:default,4dlu,fill:default,"
-                                + "4dlu,fill:default,4dlu,fill:default,4dlu,fill:default,4dlu",
-                        "4dlu,fill:default,4dlu"));
-
-        print = createPrintButton();
-        print.setEnabled(false);
-
-        preview = createPreviewButton();
-        preview.setEnabled(false);
-
-        warning = new JLabel(IconManager.getSmallIcon("warn"));
-        warning.setToolTipText(I18n.get("InputNotComplete"));
-        warning.setVisible(false);
-
-        filter = new JLabel(IconManager.getSmallIcon("filter"));
-        filter.setToolTipText(I18n.get("InputFiltered"));
-        filter.setVisible(false);
-
+        setAusgabeMoeglich(false);
         discipline = new JComboBox<>();
         discipline.addItemListener(arg0 -> {
             if (isUpdating) {
@@ -98,18 +68,16 @@ class ResultsPrinter extends APrinter<ResultsPrinter.Optionen> {
         });
 
         unterschrift = new JUnterschriftAuswahl("ResultsSignature", "ResultsWithSignature");
-
-        panel.add(filter, CC.xy(2, 2));
-        panel.add(warning, CC.xy(4, 2));
-        panel.add(unterschrift, CC.xy(6, 2));
-        panel.add(discipline, CC.xy(8, 2));
-        panel.add(preview, CC.xy(10, 2));
-        panel.add(print, CC.xy(12, 2));
     }
 
     @Override
-    public JPanel getPanel() {
-        return panel;
+    protected Set<Symbol> getSymbole() {
+        return EnumSet.allOf(Symbol.class);
+    }
+
+    @Override
+    protected List<JComponent> getBedienelemente() {
+        return List.of(unterschrift, discipline);
     }
 
     @Override
@@ -164,11 +132,10 @@ class ResultsPrinter extends APrinter<ResultsPrinter.Optionen> {
             }
 
             discipline.setEnabled(result);
-            print.setEnabled(result);
-            preview.setEnabled(result);
+            setAusgabeMoeglich(result);
             unterschrift.setEnabled(result);
             checkWarning(filteredwk);
-            filter.setVisible(result && wk.isFilterActive());
+            zeigeFilter(result && wk.isFilterActive());
         } finally {
             isUpdating = false;
         }
@@ -196,7 +163,7 @@ class ResultsPrinter extends APrinter<ResultsPrinter.Optionen> {
                 }
             }
         }
-        warning.setVisible(preview.isEnabled() && check);
+        zeigeUnvollstaendig(getPreviewButton().isEnabled() && check);
     }
 
     <T extends ASchwimmer> Printable getPrintable(boolean[][] selected, int disciplineIndex, int disciplineCount,

@@ -1,74 +1,44 @@
 package de.df.jauswertung.gui.plugins.print;
 
 import java.awt.print.Printable;
+import java.util.EnumSet;
+import java.util.Set;
 
-import javax.swing.JButton;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
 import javax.swing.JTable;
 import javax.swing.SwingConstants;
-
-import com.jgoodies.forms.factories.CC;
-import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.util.CompetitionUtils;
 import de.df.jutils.gui.jtable.JTableUtils;
 import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
-import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.printables.JTablePrintable;
+import de.df.jutils.print.PrintManager;
 
 class MedaillenspiegelPrinter extends APrinter<Void> {
 
-    private CorePlugin core;
-
-    private JPanel panel;
-    private JButton print;
-    private JButton preview;
-    private JLabel filter;
-
     public MedaillenspiegelPrinter(IPluginManager window, CorePlugin plugin) {
-        super(window, I18n.get("OverviewOfMedals"));
-        core = plugin;
+        super(window, plugin, I18n.get("OverviewOfMedals"));
         initGUI();
     }
 
     private void initGUI() {
-        print = createPrintButton();
-        print.setEnabled(false);
+        setAusgabeMoeglich(false);
+    }
 
-        preview = createPreviewButton();
-        preview.setEnabled(false);
-
-        filter = new JLabel(IconManager.getSmallIcon("filter"));
-        filter.setToolTipText(I18n.get("InputFiltered"));
-        filter.setVisible(false);
-
-        FormLayout layout = new FormLayout("4dlu:grow,fill:default," + "4dlu,fill:default,4dlu,fill:default,4dlu",
-                "4dlu,fill:default,4dlu");
-        panel = new JPanel(layout);
-
-        panel.add(filter, CC.xy(2, 2));
-        panel.add(preview, CC.xy(4, 2));
-        panel.add(print, CC.xy(6, 2));
+    @Override
+    protected Set<Symbol> getSymbole() {
+        return EnumSet.of(Symbol.FILTER);
     }
 
     @SuppressWarnings("rawtypes")
     void checkMeldungen(AWettkampf wk) {
         boolean b = wk.hasSchwimmer() && !wk.isHeatBased();
-        print.setEnabled(b);
-        preview.setEnabled(b);
-        filter.setVisible(b && core.getWettkampf().isFilterActive());
-    }
-
-    @Override
-    public JPanel getPanel() {
-        return panel;
+        setAusgabeMoeglich(b);
+        zeigeFilter(b && core.getWettkampf().isFilterActive());
     }
 
     @Override

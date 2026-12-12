@@ -1,70 +1,33 @@
 package de.df.jauswertung.gui.plugins.print;
 
 import java.awt.print.Printable;
+import java.util.EnumSet;
 import java.util.function.Consumer;
-
-import javax.swing.JButton;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-
-import com.jgoodies.forms.factories.CC;
-import com.jgoodies.forms.layout.FormLayout;
+import java.util.Set;
 
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.PropertyConstants;
 import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.print.util.GraphUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
 
 class DocumentsPrinter extends APrinter<boolean[][]> {
 
-    CorePlugin core;
-
-    private JPanel panel;
-    private JButton print;
-    private JButton preview;
-
-    private JLabel warning = null;
-    private JLabel filter = null;
-
     public DocumentsPrinter(IPluginManager window, CorePlugin plugin) {
-        super(window, I18n.get("Documents"));
-        core = plugin;
+        super(window, plugin, I18n.get("Documents"));
         initGUI();
     }
 
     private void initGUI() {
-        FormLayout layout = new FormLayout(
-                "4dlu:grow,fill:default,4dlu,fill:default,4dlu," + "fill:default,4dlu,fill:default,4dlu",
-                "4dlu,fill:default,4dlu");
-        panel = new JPanel(layout);
 
-        print = createPrintButton();
-        preview = createPreviewButton();
-
-        print.setEnabled(false);
-        preview.setEnabled(false);
-
-        warning = new JLabel(IconManager.getSmallIcon("warn"));
-        warning.setToolTipText(I18n.get("InputNotComplete"));
-        warning.setVisible(false);
-
-        filter = new JLabel(IconManager.getSmallIcon("filter"));
-        filter.setToolTipText(I18n.get("InputFiltered"));
-        filter.setVisible(false);
-
-        panel.add(filter, CC.xy(2, 2));
-        panel.add(warning, CC.xy(4, 2));
-        panel.add(preview, CC.xy(6, 2));
-        panel.add(print, CC.xy(8, 2));
+        setAusgabeMoeglich(false);
     }
 
     @Override
-    public JPanel getPanel() {
-        return panel;
+    protected Set<Symbol> getSymbole() {
+        return EnumSet.allOf(Symbol.class);
     }
 
     @Override
@@ -85,11 +48,10 @@ class DocumentsPrinter extends APrinter<boolean[][]> {
          * > 0.005) { b = true; break; } } } if (b) { break; } } }
          */
 
-        warning.setVisible(!filteredwk.isCompetitionComplete());
-        filter.setVisible(filteredwk.isFilterActive());
+        zeigeUnvollstaendig(!filteredwk.isCompetitionComplete());
+        zeigeFilter(filteredwk.isFilterActive());
 
-        print.setEnabled(b);
-        preview.setEnabled(b);
+        setAusgabeMoeglich(b);
     }
 
     JSelectionDialog printDialog = null;

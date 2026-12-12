@@ -1,8 +1,8 @@
 package de.df.jauswertung.gui.plugins.print;
 
 import static de.df.jauswertung.gui.UpdateEventConstants.REASON_AKS_CHANGED;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_FILTERS_CHANGED;
 import static de.df.jauswertung.gui.UpdateEventConstants.REASON_FILTER_SELECTION;
+import static de.df.jauswertung.gui.UpdateEventConstants.REASON_FILTERS_CHANGED;
 import static de.df.jauswertung.gui.UpdateEventConstants.REASON_LOAD_WK;
 import static de.df.jauswertung.gui.UpdateEventConstants.REASON_NEW_TN;
 import static de.df.jauswertung.gui.UpdateEventConstants.REASON_NEW_WK;
@@ -10,21 +10,18 @@ import static de.df.jauswertung.gui.UpdateEventConstants.REASON_POINTS_CHANGED;
 
 import java.awt.print.Printable;
 import java.util.Collections;
+import java.util.EnumSet;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Set;
 
 import javax.swing.DefaultComboBoxModel;
-import javax.swing.JButton;
 import javax.swing.JComboBox;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
+import javax.swing.JComponent;
 import javax.swing.JTable;
 import javax.swing.JTable.PrintMode;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableModel;
-
-import com.jgoodies.forms.factories.CC;
-import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
@@ -36,7 +33,6 @@ import de.df.jauswertung.daten.regelwerk.Strafe;
 import de.df.jauswertung.gui.penalties.PenaltyUtils;
 import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.print.PrintUtils;
 import de.df.jauswertung.util.SearchUtils;
 import de.df.jauswertung.util.vergleicher.ZeitenVergleicher;
@@ -44,43 +40,22 @@ import de.df.jutils.gui.jtable.JTableUtils;
 import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
-import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.printables.JTablePrintable;
+import de.df.jutils.print.PrintManager;
 import de.df.jutils.util.StringTools;
 
 class BrokenRecordsPrinter extends APrinter<BrokenRecordsPrinter.Optionen> {
 
-    CorePlugin core;
-
-    private JPanel panel;
-    private JButton print;
-    private JButton preview;
-    private JLabel filter;
-    private JLabel warning;
     private JComboBox<String> agegroup;
     private JComboBox<String> allRecords;
 
     public BrokenRecordsPrinter(IPluginManager window, CorePlugin plugin) {
-        super(window, I18n.get("BrokenRecords"));
-        core = plugin;
+        super(window, plugin, I18n.get("BrokenRecords"));
         initGUI();
     }
 
     private void initGUI() {
-        print = createPrintButton();
-        print.setEnabled(false);
-
-        preview = createPreviewButton();
-        preview.setEnabled(false);
-
-        filter = new JLabel(IconManager.getSmallIcon("filter"));
-        filter.setToolTipText(I18n.get("InputFiltered"));
-        filter.setVisible(false);
-
-        warning = new JLabel(IconManager.getSmallIcon("warn"));
-        warning.setToolTipText(I18n.get("InputNotComplete"));
-        warning.setVisible(false);
-
+        setAusgabeMoeglich(false);
         agegroup = new JComboBox<>();
         agegroup.addActionListener(e -> {
             if (isUpdating) {
@@ -95,19 +70,11 @@ class BrokenRecordsPrinter extends APrinter<BrokenRecordsPrinter.Optionen> {
             checkWarning(core.getFilteredWettkampf());
         });
         allRecords.setSelectedIndex(1);
+    }
 
-        panel = new JPanel(
-                new FormLayout(
-                        "4dlu:grow,fill:default,4dlu,fill:default,4dlu,fill:default,"
-                                + "4dlu,fill:default,4dlu,fill:default,4dlu,fill:default,4dlu",
-                        "4dlu,fill:default,4dlu"));
-
-        panel.add(filter, CC.xy(2, 2));
-        panel.add(warning, CC.xy(4, 2));
-        panel.add(allRecords, CC.xy(6, 2));
-        panel.add(agegroup, CC.xy(8, 2));
-        panel.add(preview, CC.xy(10, 2));
-        panel.add(print, CC.xy(12, 2));
+    @Override
+    protected Set<Symbol> getSymbole() {
+        return EnumSet.allOf(Symbol.class);
     }
 
     private boolean isUpdating = false;
@@ -155,7 +122,7 @@ class BrokenRecordsPrinter extends APrinter<BrokenRecordsPrinter.Optionen> {
 
             agegroup.setEnabled(result && (agegroup.getItemCount() > 1));
             allRecords.setEnabled(result);
-            filter.setVisible(result && (wk != null) && wk.isFilterActive());
+            zeigeFilter(result && (wk != null) && wk.isFilterActive());
             checkWarning(wk);
         } catch (RuntimeException e) {
             e.printStackTrace();
@@ -165,8 +132,8 @@ class BrokenRecordsPrinter extends APrinter<BrokenRecordsPrinter.Optionen> {
     }
 
     @Override
-    public JPanel getPanel() {
-        return panel;
+    protected List<JComponent> getBedienelemente() {
+        return List.of(allRecords, agegroup);
     }
 
     @Override
@@ -286,12 +253,11 @@ class BrokenRecordsPrinter extends APrinter<BrokenRecordsPrinter.Optionen> {
         } else {
             check = !wk.isCompetitionComplete();
         }
-        warning.setVisible(check);
+        zeigeUnvollstaendig(check);
 
         @SuppressWarnings("unchecked")
         boolean b = checkRecords(wk, index, allRecords.getSelectedIndex() == 1);
-        print.setEnabled(b);
-        preview.setEnabled(b);
+        setAusgabeMoeglich(b);
     }
 
     record Optionen(int altersklasse, boolean nurGueltige) {
