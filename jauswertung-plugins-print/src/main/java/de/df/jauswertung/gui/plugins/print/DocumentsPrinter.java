@@ -1,8 +1,7 @@
 package de.df.jauswertung.gui.plugins.print;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.print.Printable;
+import java.util.function.Consumer;
 
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -19,13 +18,10 @@ import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.print.util.GraphUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
-import de.df.jutils.print.PrintExecutor;
-import de.df.jutils.print.api.PrintableCreator;
 
-class DocumentsPrinter implements Printer {
+class DocumentsPrinter extends APrinter<boolean[][]> {
 
     CorePlugin core;
-    IPluginManager controller;
 
     private JPanel panel;
     private JButton print;
@@ -35,8 +31,8 @@ class DocumentsPrinter implements Printer {
     private JLabel filter = null;
 
     public DocumentsPrinter(IPluginManager window, CorePlugin plugin) {
+        super(window, I18n.get("Documents"));
         core = plugin;
-        controller = window;
         initGUI();
     }
 
@@ -46,10 +42,8 @@ class DocumentsPrinter implements Printer {
                 "4dlu,fill:default,4dlu");
         panel = new JPanel(layout);
 
-        print = new JButton(I18n.get("Print"), IconManager.getSmallIcon("print"));
-        print.addActionListener(new PrintActionListener());
-        preview = new JButton(I18n.get("Preview"));
-        preview.addActionListener(new PreviewActionListener());
+        print = createPrintButton();
+        preview = createPreviewButton();
 
         print.setEnabled(false);
         preview.setEnabled(false);
@@ -98,92 +92,40 @@ class DocumentsPrinter implements Printer {
         preview.setEnabled(b);
     }
 
-    void previewResults(boolean[][] selection) {
-        PrintExecutor.preview(controller.getWindow(), new PPrintableCreator(selection), I18n.get("Documents"),
-                IconManager.getIconBundle(), IconManager.getTitleImages());
-    }
-
-    void printResults(boolean[][] selection) {
-        PrintExecutor.print(() -> GraphUtils.getPrintable(core.getFilteredWettkampf(), selection, false), I18n.get("Documents"), true,
-                controller.getWindow());
-    }
-
-    void showPreviewSelectionDialog() {
-        initDialogs();
-        previewDialog.setCompetition(core.getFilteredWettkampf());
-        previewDialog.setDiscipline(JSelectionDialog.ALL_DISCIPLINES);
-        previewDialog.setMinPoints(0.005);
-        previewDialog.setVisible(true);
-    }
-
-    void showPrintSelectionDialog() {
-        initDialogs();
-        printDialog.setCompetition(core.getFilteredWettkampf());
-        printDialog.setDiscipline(JSelectionDialog.ALL_DISCIPLINES);
-        printDialog.setMinPoints(0.005);
-        printDialog.setVisible(true);
-    }
-
-    private class PPrintableCreator implements PrintableCreator {
-
-        private boolean[][] selection;
-
-        public PPrintableCreator(boolean[][] selection) {
-            this.selection = selection;
-        }
-
-        @Override
-        public Printable create() {
-            return GraphUtils.getPrintable(core.getFilteredWettkampf(), selection, false);
-        }
-
-    }
-
-    final class PrintActionListener implements ActionListener {
-
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            showPrintSelectionDialog();
-        }
-    }
-
-    final class PreviewActionListener implements ActionListener {
-
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            showPreviewSelectionDialog();
-        }
-    }
-
-    final class PrintCB implements JSelectionDialog.PrintCallBack {
-
-        @Override
-        public void print(boolean[][] selected) {
-            printResults(selected);
-        }
-
-    }
-
-    final class PreviewCB implements JSelectionDialog.PrintCallBack {
-
-        @Override
-        public void print(boolean[][] selected) {
-            previewResults(selected);
-        }
-
-    }
-
     JSelectionDialog printDialog = null;
     JSelectionDialog previewDialog = null;
+    private Consumer<boolean[][]> nachAuswahl = auswahl -> {
+    };
 
     private void initDialogs() {
         if (printDialog == null) {
             @SuppressWarnings("rawtypes")
             AWettkampf wk = core.getFilteredWettkampf();
-            printDialog = new JSelectionDialog(controller.getWindow(), wk, new PrintCB(), I18n.get("Print"),
-                    JSelectionDialog.MODE_AK_SELECTION);
-            previewDialog = new JSelectionDialog(controller.getWindow(), wk, new PreviewCB(), I18n.get("Preview"),
-                    JSelectionDialog.MODE_AK_SELECTION);
+            printDialog = new JSelectionDialog(controller.getWindow(), wk,
+                    auswahl -> nachAuswahl.accept(auswahl), I18n.get("Print"), JSelectionDialog.MODE_AK_SELECTION);
+            previewDialog = new JSelectionDialog(controller.getWindow(), wk,
+                    auswahl -> nachAuswahl.accept(auswahl), I18n.get("Preview"), JSelectionDialog.MODE_AK_SELECTION);
         }
+    }
+
+    @Override
+    protected boolean[][] captureState() {
+        return null;
+    }
+
+    @Override
+    protected void requestState(Ausgabe ausgabe, Consumer<boolean[][]> weiter) {
+        nachAuswahl = weiter;
+        initDialogs();
+        JSelectionDialog dialog = ausgabe == Ausgabe.DRUCK ? printDialog : previewDialog;
+        dialog.setCompetition(core.getFilteredWettkampf());
+        dialog.setDiscipline(JSelectionDialog.ALL_DISCIPLINES);
+        dialog.setMinPoints(0.005);
+        dialog.setVisible(true);
+    }
+
+    @Override
+    protected Printable create(boolean[][] state) {
+        return GraphUtils.getPrintable(core.getFilteredWettkampf(), state, false);
     }
 }
