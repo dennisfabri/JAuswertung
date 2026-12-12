@@ -132,7 +132,7 @@ abstract class APrinter<S> implements Printer {
     }
 
     protected final void waehleRunden(Consumer<OWSelection[]> weiter) {
-        waehleRunden("Laufliste auswählen", "Laufliste zum Drucken auswählen", weiter);
+        waehleRunden(I18n.get("SelectHeatlist"), I18n.get("SelectHeatlistToPrint"), weiter);
     }
 
     protected final void waehleRunden(String titel, String text, Consumer<OWSelection[]> weiter) {

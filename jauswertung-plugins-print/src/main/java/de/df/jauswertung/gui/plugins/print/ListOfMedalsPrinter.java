@@ -49,7 +49,7 @@ class ListOfMedalsPrinter extends APrinter<Boolean> {
     }
 
     private void initGUI() {
-        bigPrint = new JCheckBox("Schrift vergößern");
+        bigPrint = new JCheckBox(I18n.get("LargerFont"));
         bigPrint.setEnabled(false);
         setAusgabeMoeglich(false);
     }

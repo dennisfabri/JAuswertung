@@ -52,7 +52,7 @@ class ListOfMedalsPerDisciplinePrinter extends APrinter<ListOfMedalsPerDisciplin
     }
 
     private void initGUI() {
-        bigPrint = new JCheckBox("Schrift vergößern");
+        bigPrint = new JCheckBox(I18n.get("LargerFont"));
         bigPrint.setEnabled(false);
         setAusgabeMoeglich(false);
         agegroup = new JComboBox<>();
