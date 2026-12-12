@@ -1,6 +1,5 @@
 package de.df.jauswertung.gui.plugins.print;
 
-import java.awt.Component;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.print.Printable;
@@ -24,15 +23,12 @@ import de.df.jauswertung.gui.util.TableHeatUtils;
 import de.df.jauswertung.print.PrintUtils;
 import de.df.jauswertung.util.SearchUtils;
 import de.df.jutils.gui.jtable.ExtendedTableModel;
-import de.df.jutils.gui.jtable.JPrintTable;
-import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.print.PrintExecutor;
 import de.df.jutils.print.blocks.PrintBlock;
 import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.api.PrintableCreator;
-import de.df.jutils.print.printables.ComponentListPrintable;
 import de.df.jutils.print.printables.JTablePrintable;
 
 class LaufeinteilungPrinter implements Printer {
@@ -107,7 +103,6 @@ class LaufeinteilungPrinter implements Printer {
         Printable internal = null;
         switch (selectedIndex) {
         case 1: {
-            // Altersklasse
             AWettkampf<?> wk = core.getWettkampf();
             JTable[] tables = TableHeatUtils.getLaufeinteilungTabellenJeAK(wk);
             PrintBlock[] titles = new PrintBlock[tables.length];
@@ -135,7 +130,6 @@ class LaufeinteilungPrinter implements Printer {
             break;
         }
         case 2: {
-            // Gliederung
             AWettkampf<?> wk = core.getWettkampf();
             JTable[] tables = TableHeatUtils.getLaufeinteilungTabellenJeGliederung(wk);
             String[] titles = new String[tables.length];
@@ -147,41 +141,19 @@ class LaufeinteilungPrinter implements Printer {
             break;
         }
         case 3: {
-            // Kompakt
             AWettkampf<?> wk = core.getWettkampf();
             JTable table = TableHeatUtils.getLaufeinteilungTabelle(wk);
-            // SimpleTableModel etm = (SimpleTableModel) table.getModel();
             internal = PrintManager.getPrintable(table, (String) null, JTablePrintable.OPT_ALL, true, true);
             break;
         }
         default: {
-            // Läufe
             JTable[] tables = TableHeatUtils.getLaufeinteilungTabellen(core.getWettkampf());
-            Component[] components = EDTUtils.executeOnEDTwithReturn(() -> createHeatPanels(tables));
-            internal = new ComponentListPrintable(components);
+            internal = LaufTabellenPrintable.aus(tables);
             break;
         }
         }
         return PrintManager.getFinalPrintable(internal, core.getLastChangedDate(), I18n.get("Heatarrangement"),
                 I18n.get("Heatarrangement"));
-    }
-
-    private static Component[] createHeatPanels(JTable[] tables) {
-        Component[] components = new Component[tables.length];
-        for (int x = 0; x < tables.length; x++) {
-            if (PrintManager.getFont() != null) {
-                tables[x].setFont(PrintManager.getFont());
-                tables[x].getTableHeader().setFont(PrintManager.getFont());
-            }
-            JPrintTable.initPrintableJTable(tables[x]);
-            FormLayout layout = new FormLayout("fill:default:grow", "fill:default,0dlu,fill:default");
-            JPanel p = new JPanel(layout);
-
-            p.add(tables[x].getTableHeader(), CC.xy(1, 1));
-            p.add(tables[x], CC.xy(1, 3));
-            components[x] = p;
-        }
-        return components;
     }
 
     void print() {

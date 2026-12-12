@@ -16,5 +16,4 @@ Every row has a severity and a size; keep the table ordered by severity (High, M
 | [Import wizard keeps the previous result after a failed import](import-wizard-keeps-old-result-after-error.md) | Medium | S | Several error handlers do not reset `results`, so Next imports the data of the previous file |
 | [Team member scan never shows the "Names" signal](teammember-scan-partial-signal-unreachable.md) | Low | S | The `else if` repeats the first condition, so the orange signal is unreachable |
 | [Export button of the per-discipline printers is always disabled](per-discipline-export-button-always-disabled.md) | Low | S | `hasExport()` is false everywhere; Excel export of a round is unreachable |
-| [Heat arrangement printers repeat the same panel builder](heat-arrangement-printers-duplicate-panel-builder.md) | Low | S | `createHeatPanels` exists twice in `LaufeinteilungPrinter` and `LaufeinteilungKompaktPrinter` |
 | [Print previews read Swing widgets off the EDT](print-preview-reads-widgets-off-edt.md) | Low | M | 20 preview creators read widgets in the background; mitigated because the preview blocks its parent |
