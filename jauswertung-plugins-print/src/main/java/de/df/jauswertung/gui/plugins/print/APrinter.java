@@ -12,7 +12,9 @@ import de.df.jutils.print.PrintExecutor;
 
 /**
  * Printer whose print and preview read their selection once on the EDT ({@link #captureSelection()}) and build the
- * printout in the background only from that selection ({@link #create(Object)}).
+ * printout in the background only from that selection ({@link #create(Object)}). Printers that ask in a dialog
+ * complete the selection in {@link #requestSelection(Ausgabe, Consumer)}; only that selection is valid for
+ * {@code create}.
  *
  * @param <S> the selection of one printout
  */
