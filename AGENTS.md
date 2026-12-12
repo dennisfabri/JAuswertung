@@ -103,8 +103,9 @@ The plugin framework is `jutils-plugin` in the sibling project `jutils-legacy` (
   The printers in `jauswertung-plugins-print` extend `APrinter<S>`, which does this for print and preview alike:
   `captureSelection()` reads the widgets on the EDT into a selection (a nested `Optionen` record when there is more
   than one value), `create(S)` builds the `Printable` from it in the background, and `requestSelection(...)` is
-  overridden for checks and selection dialogs that come before printing and complete the selection. New printers there
-  extend it too.
+  overridden for checks and selection dialogs that come before printing and complete the selection. It also owns the
+  print and preview buttons and, for heat-based competitions, the choice of rounds (`requestSelectionJeRunde`,
+  `waehleRunden`). New printers there extend it too.
 - The diagnostic "Zugriffe auf Swing außerhalb des EDT melden" (Optionen → Entwickler-Optionen, `BetaFeature.EDT_CHECKS`)
   enables `CheckThreadViolationRepaintManager` after a restart; use it when touching threading code.
 
