@@ -193,7 +193,6 @@ class APrinterTest {
             anfangs[1] = symbole[1].isVisible();
             drucker.zeigeFilter(true);
             drucker.zeigeUnvollstaendig(true);
-            drucker.setUnvollstaendigHinweis("InputNotCompleteOrSelected");
         });
 
         assertFalse(anfangs[0]);
@@ -201,7 +200,7 @@ class APrinterTest {
         assertTrue(symbole[0].isVisible());
         assertTrue(symbole[1].isVisible());
         assertEquals(I18n.get("InputFiltered"), symbole[0].getToolTipText());
-        assertEquals(I18n.get("InputNotCompleteOrSelected"), symbole[1].getToolTipText());
+        assertEquals(I18n.get("InputNotComplete"), symbole[1].getToolTipText());
     }
 
     @Test

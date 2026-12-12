@@ -241,10 +241,6 @@ abstract class APrinter<S> implements Printer {
         unvollstaendigSymbol.setVisible(unvollstaendig);
     }
 
-    protected final void setUnvollstaendigHinweis(String hinweis) {
-        unvollstaendigSymbol.setToolTipText(I18n.get(hinweis));
-    }
-
     protected final void setAusgabeMoeglich(boolean moeglich) {
         printButton.setEnabled(moeglich);
         previewButton.setEnabled(moeglich);
