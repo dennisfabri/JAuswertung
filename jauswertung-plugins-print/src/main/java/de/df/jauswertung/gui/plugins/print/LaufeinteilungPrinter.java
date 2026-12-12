@@ -1,11 +1,8 @@
 package de.df.jauswertung.gui.plugins.print;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.print.Printable;
 
 import javax.swing.JButton;
-import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -18,23 +15,19 @@ import com.jgoodies.forms.layout.FormLayout;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.gui.util.TableHeatUtils;
 import de.df.jauswertung.print.PrintUtils;
 import de.df.jauswertung.util.SearchUtils;
 import de.df.jutils.gui.jtable.ExtendedTableModel;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
-import de.df.jutils.print.PrintExecutor;
 import de.df.jutils.print.blocks.PrintBlock;
 import de.df.jutils.print.PrintManager;
-import de.df.jutils.print.api.PrintableCreator;
 import de.df.jutils.print.printables.JTablePrintable;
 
-class LaufeinteilungPrinter implements Printer {
+class LaufeinteilungPrinter extends APrinter<Integer> {
 
     private CorePlugin core;
-    private IPluginManager controller;
 
     private JPanel panel;
     private JButton print;
@@ -42,18 +35,16 @@ class LaufeinteilungPrinter implements Printer {
     private JComboBox<String> selection;
 
     public LaufeinteilungPrinter(IPluginManager window, CorePlugin plugin) {
+        super(window, I18n.get("Heatarrangement"));
         core = plugin;
-        controller = window;
         initGUI();
     }
 
     private void initGUI() {
-        print = new JButton(I18n.get("Print"), IconManager.getSmallIcon("print"));
-        print.addActionListener(new PrintActionListener());
+        print = createPrintButton();
         print.setEnabled(false);
 
-        preview = new JButton(I18n.get("Preview"));
-        preview.addActionListener(new PreviewActionListener());
+        preview = createPreviewButton();
         preview.setEnabled(false);
 
         selection = new JComboBox<>(new String[] { I18n.get("Heats"), I18n.get("AgeGroups"),
@@ -93,10 +84,6 @@ class LaufeinteilungPrinter implements Printer {
     @SuppressWarnings("rawtypes")
     public void dataUpdated(UpdateEvent due, AWettkampf wk, AWettkampf filteredwk) {
         checkLaufliste(wk);
-    }
-
-    Printable getPrintable() {
-        return getPrintable(selection.getSelectedIndex());
     }
 
     Printable getPrintable(int selectedIndex) {
@@ -156,30 +143,13 @@ class LaufeinteilungPrinter implements Printer {
                 I18n.get("Heatarrangement"));
     }
 
-    void print() {
-        int selectedIndex = selection.getSelectedIndex();
-        PrintExecutor.print(() -> getPrintable(selectedIndex), I18n.get("Heatarrangement"), controller.getWindow());
+    @Override
+    protected Integer captureState() {
+        return selection.getSelectedIndex();
     }
 
-    void preview() {
-        PrintableCreator pc = this::getPrintable;
-        PrintExecutor.preview(controller.getWindow(), pc, I18n.get("Heatarrangement"), IconManager.getIconBundle(),
-                IconManager.getTitleImages());
-    }
-
-    final class PrintActionListener implements ActionListener {
-
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            print();
-        }
-    }
-
-    final class PreviewActionListener implements ActionListener {
-
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            preview();
-        }
+    @Override
+    protected Printable create(Integer state) {
+        return getPrintable(state);
     }
 }

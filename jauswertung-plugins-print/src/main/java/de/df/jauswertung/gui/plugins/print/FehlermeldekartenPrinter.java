@@ -1,7 +1,5 @@
 package de.df.jauswertung.gui.plugins.print;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.print.Printable;
 
 import javax.swing.JButton;
@@ -14,24 +12,20 @@ import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.print.FehlermeldekartenPrintable;
 import de.df.jutils.gui.layout.FormLayoutUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.print.PageMode;
-import de.df.jutils.print.PrintExecutor;
-import de.df.jutils.print.api.PrintableCreator;
 
-class FehlermeldekartenPrinter implements Printer {
+class FehlermeldekartenPrinter extends APrinter<PageMode> {
 
-    IPluginManager controller;
 
     private JPanel panel;
     private JComboBox pages;
 
     public FehlermeldekartenPrinter(IPluginManager parent) {
-        controller = parent;
+        super(parent, I18n.get("Fehlermeldekarten"));
         initGUI();
     }
 
@@ -41,10 +35,8 @@ class FehlermeldekartenPrinter implements Printer {
                 FormLayoutUtils.createLayoutString(1));
         panel = new JPanel(layout);
 
-        JButton empty = new JButton(I18n.get("Print"), IconManager.getSmallIcon("print"));
-        empty.addActionListener(new EmptyActionListener());
-        JButton preview = new JButton(I18n.get("Preview"));
-        preview.addActionListener(new PreviewActionListener());
+        JButton empty = createPrintButton();
+        JButton preview = createPreviewButton();
 
         pages = new JComboBox(new String[]{"1", "2", "4"});
         pages.setSelectedIndex(2);
@@ -71,10 +63,6 @@ class FehlermeldekartenPrinter implements Printer {
         // Nothing to do
     }
 
-    Printable getPrintable() {
-        return new FehlermeldekartenPrintable(getMode());
-    }
-
     private PageMode getMode() {
         return switch (pages.getSelectedIndex()) {
             case 0 -> PageMode.ONE_PER_PAGE;
@@ -83,23 +71,13 @@ class FehlermeldekartenPrinter implements Printer {
         };
     }
 
-    final class EmptyActionListener implements ActionListener {
-
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            PageMode mode = getMode();
-            PrintExecutor.print(() -> new FehlermeldekartenPrintable(mode), I18n.get("Fehlermeldekarten"), true,
-                    controller.getWindow());
-        }
+    @Override
+    protected PageMode captureState() {
+        return getMode();
     }
 
-    final class PreviewActionListener implements ActionListener {
-
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            PrintableCreator pc = FehlermeldekartenPrinter.this::getPrintable;
-            PrintExecutor.preview(controller.getWindow(), pc, I18n.get("Fehlermeldekarten"),
-                                  IconManager.getIconBundle(), IconManager.getTitleImages());
-        }
+    @Override
+    protected Printable create(PageMode state) {
+        return new FehlermeldekartenPrintable(state);
     }
 }

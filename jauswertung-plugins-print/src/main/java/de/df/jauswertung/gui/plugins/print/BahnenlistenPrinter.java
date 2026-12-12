@@ -2,8 +2,6 @@ package de.df.jauswertung.gui.plugins.print;
 
 import static de.df.jauswertung.daten.PropertyConstants.HEATS_LANES;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.print.Printable;
 
 import javax.swing.JButton;
@@ -18,19 +16,15 @@ import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.util.BahnenListe;
 import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.gui.util.IconManager;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
-import de.df.jutils.print.PrintExecutor;
 import de.df.jutils.print.PrintManager;
-import de.df.jutils.print.api.PrintableCreator;
 import de.df.jutils.print.printables.JTablePrintable;
 import de.df.jutils.print.printables.MultiplePrintable;
 
-class BahnenlistenPrinter implements Printer {
+class BahnenlistenPrinter extends APrinter<BahnenlistenPrinter.Optionen> {
 
     CorePlugin core;
-    IPluginManager controller;
 
     private JPanel panel;
     private JButton print;
@@ -38,8 +32,8 @@ class BahnenlistenPrinter implements Printer {
     private JComboBox<String> number = null;
 
     public BahnenlistenPrinter(IPluginManager window, CorePlugin plugin) {
+        super(window, I18n.get("Lanelist"));
         core = plugin;
-        controller = window;
         initGUI();
     }
 
@@ -48,10 +42,8 @@ class BahnenlistenPrinter implements Printer {
                 "4dlu,fill:default,4dlu");
         panel = new JPanel(layout);
 
-        print = new JButton(I18n.get("Print"), IconManager.getSmallIcon("print"));
-        print.addActionListener(new PrintActionListener());
-        preview = new JButton(I18n.get("Preview"));
-        preview.addActionListener(new PreviewActionListener());
+        print = createPrintButton();
+        preview = createPreviewButton();
 
         number = new JComboBox<>();
         number.addItem(I18n.get("AllLanes"));
@@ -121,10 +113,6 @@ class BahnenlistenPrinter implements Printer {
                 true, true);
     }
 
-    Printable getPrintable() {
-        return getPrintable(number.getSelectedIndex(), number.getItemCount());
-    }
-
     Printable getPrintable(int selectedIndex, int itemCount) {
         AWettkampf<?> wk = core.getWettkampf();
         Printable p = null;
@@ -142,22 +130,16 @@ class BahnenlistenPrinter implements Printer {
         return PrintManager.getFinalPrintable(p, core.getLastChangedDate(), I18n.get("Lanelist"), I18n.get("Lanelist"));
     }
 
-    final class PrintActionListener implements ActionListener {
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            int selectedIndex = number.getSelectedIndex();
-            int itemCount = number.getItemCount();
-            PrintExecutor.print(() -> getPrintable(selectedIndex, itemCount), I18n.get("Lanelist"),
-                    controller.getWindow());
-        }
+    record Optionen(int bahn, int anzahl) {
     }
 
-    final class PreviewActionListener implements ActionListener {
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            PrintableCreator pc = BahnenlistenPrinter.this::getPrintable;
-            PrintExecutor.preview(controller.getWindow(), pc, I18n.get("Lanelist"), IconManager.getIconBundle(),
-                    IconManager.getTitleImages());
-        }
+    @Override
+    protected Optionen captureState() {
+        return new Optionen(number.getSelectedIndex(), number.getItemCount());
+    }
+
+    @Override
+    protected Printable create(Optionen state) {
+        return getPrintable(state.bahn(), state.anzahl());
     }
 }
