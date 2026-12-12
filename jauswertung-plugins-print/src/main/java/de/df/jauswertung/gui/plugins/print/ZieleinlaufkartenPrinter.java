@@ -2,7 +2,6 @@ package de.df.jauswertung.gui.plugins.print;
 
 import java.awt.print.Printable;
 
-import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -34,16 +33,13 @@ class ZieleinlaufkartenPrinter extends APrinter<PageMode> {
                 FormLayoutUtils.createLayoutString(1));
         panel = new JPanel(layout);
 
-        JButton empty = createPrintButton();
-        JButton preview = createPreviewButton();
-
         pages = new JComboBox(new String[] { "1", "2", "4" });
         pages.setSelectedIndex(2);
 
         panel.add(pages, CC.xy(2, 2));
         panel.add(new JLabel(I18n.get("PerPage")), CC.xy(4, 2));
-        panel.add(preview, CC.xy(6, 2));
-        panel.add(empty, CC.xy(8, 2));
+        panel.add(getPreviewButton(), CC.xy(6, 2));
+        panel.add(getPrintButton(), CC.xy(8, 2));
     }
 
     @Override

@@ -9,7 +9,6 @@ import java.util.function.UnaryOperator;
 import java.util.List;
 import java.util.function.Consumer;
 
-import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -37,8 +36,6 @@ class ResultsPrinter extends APrinter<ResultsPrinter.Optionen> {
     WarningPlugin warn = null;
 
     private JPanel panel = null;
-    private JButton print = null;
-    private JButton preview = null;
     private JComboBox<String> discipline = null;
     private JLabel warning = null;
     private JLabel filter = null;
@@ -72,12 +69,7 @@ class ResultsPrinter extends APrinter<ResultsPrinter.Optionen> {
                         "4dlu:grow,fill:default,4dlu,fill:default,4dlu,fill:default,"
                                 + "4dlu,fill:default,4dlu,fill:default,4dlu,fill:default,4dlu",
                         "4dlu,fill:default,4dlu"));
-
-        print = createPrintButton();
-        print.setEnabled(false);
-
-        preview = createPreviewButton();
-        preview.setEnabled(false);
+        setAusgabeMoeglich(false);
 
         warning = new JLabel(IconManager.getSmallIcon("warn"));
         warning.setToolTipText(I18n.get("InputNotComplete"));
@@ -101,8 +93,8 @@ class ResultsPrinter extends APrinter<ResultsPrinter.Optionen> {
         panel.add(warning, CC.xy(4, 2));
         panel.add(unterschrift, CC.xy(6, 2));
         panel.add(discipline, CC.xy(8, 2));
-        panel.add(preview, CC.xy(10, 2));
-        panel.add(print, CC.xy(12, 2));
+        panel.add(getPreviewButton(), CC.xy(10, 2));
+        panel.add(getPrintButton(), CC.xy(12, 2));
     }
 
     @Override
@@ -162,8 +154,7 @@ class ResultsPrinter extends APrinter<ResultsPrinter.Optionen> {
             }
 
             discipline.setEnabled(result);
-            print.setEnabled(result);
-            preview.setEnabled(result);
+            setAusgabeMoeglich(result);
             unterschrift.setEnabled(result);
             checkWarning(filteredwk);
             filter.setVisible(result && wk.isFilterActive());
@@ -194,7 +185,7 @@ class ResultsPrinter extends APrinter<ResultsPrinter.Optionen> {
                 }
             }
         }
-        warning.setVisible(preview.isEnabled() && check);
+        warning.setVisible(getPreviewButton().isEnabled() && check);
     }
 
     <T extends ASchwimmer> Printable getPrintable(boolean[][] selected, int disciplineIndex, int disciplineCount,

@@ -36,8 +36,6 @@ import static de.df.jauswertung.gui.UpdateEventConstants.*;
 class ListOfMedalsPerDisciplinePrinter extends APrinter<ListOfMedalsPerDisciplinePrinter.Optionen> {
 
     private JPanel panel = null;
-    private JButton print = null;
-    private JButton preview = null;
     private JComboBox<String> agegroup = null;
     private JLabel warning = null;
     private JLabel filter = null;
@@ -57,12 +55,7 @@ class ListOfMedalsPerDisciplinePrinter extends APrinter<ListOfMedalsPerDisciplin
     private void initGUI() {
         bigPrint = new JCheckBox("Schrift vergößern");
         bigPrint.setEnabled(false);
-
-        print = createPrintButton();
-        print.setEnabled(false);
-
-        preview = createPreviewButton();
-        preview.setEnabled(false);
+        setAusgabeMoeglich(false);
 
         warning = new JLabel(IconManager.getSmallIcon("warn"));
         warning.setToolTipText(I18n.get("InputNotComplete"));
@@ -90,8 +83,8 @@ class ListOfMedalsPerDisciplinePrinter extends APrinter<ListOfMedalsPerDisciplin
         panel.add(filter, CC.xy(4, 2));
         panel.add(warning, CC.xy(6, 2));
         panel.add(agegroup, CC.xy(8, 2));
-        panel.add(preview, CC.xy(10, 2));
-        panel.add(print, CC.xy(12, 2));
+        panel.add(getPreviewButton(), CC.xy(10, 2));
+        panel.add(getPrintButton(), CC.xy(12, 2));
     }
 
     private boolean isUpdating = false;
@@ -151,8 +144,7 @@ class ListOfMedalsPerDisciplinePrinter extends APrinter<ListOfMedalsPerDisciplin
 
             agegroup.setEnabled(result && (agegroup.getItemCount() > 1));
             bigPrint.setEnabled(result);
-            print.setEnabled(result);
-            preview.setEnabled(result);
+            setAusgabeMoeglich(result);
             checkWarning(wk);
             return result;
         } catch (RuntimeException e) {
@@ -180,7 +172,7 @@ class ListOfMedalsPerDisciplinePrinter extends APrinter<ListOfMedalsPerDisciplin
                 }
                 break;
         }
-        APerDisciplinePrinter.updateAgeGroupSelection(wk, check, index, agegroup, warning, preview);
+        APerDisciplinePrinter.updateAgeGroupSelection(wk, check, index, agegroup, warning, getPreviewButton());
     }
 
     @Override

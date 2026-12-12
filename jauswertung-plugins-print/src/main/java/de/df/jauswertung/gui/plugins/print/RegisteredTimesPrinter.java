@@ -32,8 +32,6 @@ class RegisteredTimesPrinter extends APrinter<boolean[]> {
     static final DataTableUtils.RegistrationDetails DETAILS = DataTableUtils.RegistrationDetails.WITHOUT_IMPORT_ID;
 
     private JPanel panel;
-    private JButton print;
-    private JButton preview;
     private JLabel filter;
 
     private JSelectionDialog einzel = null;
@@ -46,11 +44,7 @@ class RegisteredTimesPrinter extends APrinter<boolean[]> {
     }
 
     private void initGUI() {
-        print = createPrintButton();
-        print.setEnabled(false);
-
-        preview = createPreviewButton();
-        preview.setEnabled(false);
+        setAusgabeMoeglich(false);
 
         filter = new JLabel(IconManager.getSmallIcon("filter"));
         filter.setToolTipText(I18n.get("InputFiltered"));
@@ -61,15 +55,14 @@ class RegisteredTimesPrinter extends APrinter<boolean[]> {
         panel = new JPanel(layout);
 
         panel.add(filter, CC.xy(2, 2));
-        panel.add(preview, CC.xy(4, 2));
-        panel.add(print, CC.xy(6, 2));
+        panel.add(getPreviewButton(), CC.xy(4, 2));
+        panel.add(getPrintButton(), CC.xy(6, 2));
     }
 
     @SuppressWarnings("rawtypes")
     void checkMeldungen(AWettkampf wk) {
         boolean b = wk.hasSchwimmer();
-        print.setEnabled(b);
-        preview.setEnabled(b);
+        setAusgabeMoeglich(b);
         filter.setVisible(b && core.getWettkampf().isFilterActive());
     }
 

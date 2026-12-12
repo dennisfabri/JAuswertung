@@ -2,7 +2,6 @@ package de.df.jauswertung.gui.plugins.print;
 
 import java.awt.print.Printable;
 
-import javax.swing.JButton;
 import javax.swing.JPanel;
 
 import com.jgoodies.forms.factories.CC;
@@ -19,8 +18,6 @@ import de.df.jutils.print.PrintManager;
 class LaufuebersichtPrinter extends APrinter<Void> {
 
     private JPanel panel;
-    private JButton print;
-    private JButton preview;
 
     public LaufuebersichtPrinter(IPluginManager window, CorePlugin plugin) {
         super(window, plugin, I18n.get("Heatoverview"));
@@ -28,17 +25,13 @@ class LaufuebersichtPrinter extends APrinter<Void> {
     }
 
     private void initGUI() {
-        print = createPrintButton();
-        print.setEnabled(false);
-
-        preview = createPreviewButton();
-        preview.setEnabled(false);
+        setAusgabeMoeglich(false);
 
         FormLayout layout = new FormLayout("4dlu:grow,fill:default,4dlu,fill:default,4dlu", "4dlu,fill:default,4dlu");
         panel = new JPanel(layout);
 
-        panel.add(preview, CC.xy(2, 2));
-        panel.add(print, CC.xy(4, 2));
+        panel.add(getPreviewButton(), CC.xy(2, 2));
+        panel.add(getPrintButton(), CC.xy(4, 2));
     }
 
     void checkLaufliste() {
@@ -50,8 +43,7 @@ class LaufuebersichtPrinter extends APrinter<Void> {
                 b = PrintUtils.hasLaufuebersicht(wk);
             }
         }
-        print.setEnabled(b);
-        preview.setEnabled(b);
+        setAusgabeMoeglich(b);
     }
 
     @Override

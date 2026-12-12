@@ -33,8 +33,6 @@ class WeitermeldungPrinter extends APrinter<WeitermeldungPrinter.Optionen> {
     static final DataTableUtils.RegistrationDetails DETAILS = DataTableUtils.RegistrationDetails.WITHOUT_IMPORT_ID;
 
     private JPanel panel;
-    private JButton print;
-    private JButton preview;
     private JLabel filter;
     private JCheckBox alltimes;
 
@@ -48,11 +46,7 @@ class WeitermeldungPrinter extends APrinter<WeitermeldungPrinter.Optionen> {
     }
 
     private void initGUI() {
-        print = createPrintButton();
-        print.setEnabled(false);
-
-        preview = createPreviewButton();
-        preview.setEnabled(false);
+        setAusgabeMoeglich(false);
 
         filter = new JLabel(IconManager.getSmallIcon("filter"));
         filter.setToolTipText(I18n.get("InputFiltered"));
@@ -68,16 +62,15 @@ class WeitermeldungPrinter extends APrinter<WeitermeldungPrinter.Optionen> {
 
         panel.add(filter, CC.xy(2, 2));
         panel.add(alltimes, CC.xy(4, 2));
-        panel.add(preview, CC.xy(6, 2));
-        panel.add(print, CC.xy(8, 2));
+        panel.add(getPreviewButton(), CC.xy(6, 2));
+        panel.add(getPrintButton(), CC.xy(8, 2));
     }
 
     @SuppressWarnings("rawtypes")
     void checkMeldungen(AWettkampf wk, AWettkampf filteredwk) {
         boolean b = filteredwk.hasSchwimmer() && !wk.isHeatBased();
         alltimes.setEnabled(b);
-        print.setEnabled(b);
-        preview.setEnabled(b);
+        setAusgabeMoeglich(b);
         filter.setVisible(b && wk.isFilterActive());
     }
 

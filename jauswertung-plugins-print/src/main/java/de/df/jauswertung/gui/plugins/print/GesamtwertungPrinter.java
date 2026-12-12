@@ -3,7 +3,6 @@ package de.df.jauswertung.gui.plugins.print;
 import java.awt.print.Printable;
 import java.util.LinkedList;
 
-import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -27,8 +26,6 @@ class GesamtwertungPrinter extends APrinter<Boolean> {
     private static final String TITLE = "GroupEvaluation";
     
     private JPanel panel = null;
-    private JButton print = null;
-    private JButton preview = null;
     private JLabel warning = null;
     private JLabel filter = null;
     private JComboBox<String> type = null;
@@ -44,12 +41,7 @@ class GesamtwertungPrinter extends APrinter<Boolean> {
                 "4dlu:grow,fill:default,4dlu,fill:default," + "4dlu,fill:default,4dlu,fill:default"
                         + ",4dlu,fill:default,4dlu,fill:default,4dlu",
                 "4dlu,fill:default,4dlu"));
-
-        print = createPrintButton();
-        print.setEnabled(false);
-
-        preview = createPreviewButton();
-        preview.setEnabled(false);
+        setAusgabeMoeglich(false);
 
         warning = new JLabel(IconManager.getSmallIcon("warn"));
         warning.setToolTipText(I18n.get("InputNotComplete"));
@@ -67,8 +59,8 @@ class GesamtwertungPrinter extends APrinter<Boolean> {
         panel.add(warning, CC.xy(4, 2));
         panel.add(new JLabel(I18n.get("GroupBy")), CC.xy(6, 2));
         panel.add(type, CC.xy(8, 2));
-        panel.add(preview, CC.xy(10, 2));
-        panel.add(print, CC.xy(12, 2));
+        panel.add(getPreviewButton(), CC.xy(10, 2));
+        panel.add(getPrintButton(), CC.xy(12, 2));
     }
 
 
@@ -108,8 +100,7 @@ class GesamtwertungPrinter extends APrinter<Boolean> {
         type.setEnabled(result);
         warning.setVisible(resultfilter && !filteredwk.isCompetitionComplete());
         filter.setVisible(resultfilter && wk.isFilterActive());
-        print.setEnabled(result);
-        preview.setEnabled(result);
+        setAusgabeMoeglich(result);
     }
 
     Printable getPrintable(boolean byQualifikationsebene) {

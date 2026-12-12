@@ -4,7 +4,6 @@ import java.awt.print.Printable;
 import java.util.ArrayList;
 import java.util.function.Consumer;
 
-import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JPanel;
 
@@ -26,8 +25,6 @@ import de.df.jutils.print.printables.MultiplePrintable;
 abstract class ALauflistenPrinter extends APrinter<ALauflistenPrinter.Optionen> {
 
     private JPanel panel;
-    private JButton print;
-    private JButton preview;
     private JCheckBox comments;
 
     private final boolean showTimes;
@@ -44,20 +41,16 @@ abstract class ALauflistenPrinter extends APrinter<ALauflistenPrinter.Optionen> 
         FormLayout layout = new FormLayout("4dlu:grow,fill:default,4dlu,fill:default,4dlu,fill:default,4dlu",
                                            "4dlu,fill:default,4dlu");
         panel = new JPanel(layout);
-
-        print = createPrintButton();
-        preview = createPreviewButton();
         comments = new JCheckBox(I18n.get("ColumnForNotes"));
 
         comments.setEnabled(false);
-        print.setEnabled(false);
-        preview.setEnabled(false);
+        setAusgabeMoeglich(false);
 
         if (allowNoteSelection) {
             panel.add(comments, CC.xy(2, 2));
         }
-        panel.add(preview, CC.xy(4, 2));
-        panel.add(print, CC.xy(6, 2));
+        panel.add(getPreviewButton(), CC.xy(4, 2));
+        panel.add(getPrintButton(), CC.xy(6, 2));
     }
 
     @SuppressWarnings("rawtypes")
@@ -66,8 +59,7 @@ abstract class ALauflistenPrinter extends APrinter<ALauflistenPrinter.Optionen> 
 
         boolean b = wk.hasSchwimmer() && wk.hasLaufliste();
         comments.setEnabled(b);
-        print.setEnabled(b);
-        preview.setEnabled(b);
+        setAusgabeMoeglich(b);
     }
 
     @Override

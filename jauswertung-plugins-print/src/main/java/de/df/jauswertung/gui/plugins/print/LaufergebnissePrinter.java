@@ -4,7 +4,6 @@ import java.awt.print.Printable;
 import java.util.ArrayList;
 import java.util.function.Consumer;
 
-import javax.swing.JButton;
 import javax.swing.JPanel;
 import javax.swing.JTable;
 
@@ -26,8 +25,6 @@ import de.df.jutils.print.printables.MultiplePrintable;
 class LaufergebnissePrinter extends APrinter<OWSelection[]> {
 
     private JPanel panel;
-    private JButton print;
-    private JButton preview;
 
     public LaufergebnissePrinter(IPluginManager window, CorePlugin plugin) {
         super(window, plugin, I18n.get("Laufzeiten"));
@@ -38,14 +35,10 @@ class LaufergebnissePrinter extends APrinter<OWSelection[]> {
         FormLayout layout = new FormLayout("4dlu:grow,fill:default,4dlu,fill:default,4dlu", "4dlu,fill:default,4dlu");
         panel = new JPanel(layout);
 
-        print = createPrintButton();
-        preview = createPreviewButton();
+        setAusgabeMoeglich(false);
 
-        print.setEnabled(false);
-        preview.setEnabled(false);
-
-        panel.add(preview, CC.xy(2, 2));
-        panel.add(print, CC.xy(4, 2));
+        panel.add(getPreviewButton(), CC.xy(2, 2));
+        panel.add(getPrintButton(), CC.xy(4, 2));
     }
 
     @SuppressWarnings("rawtypes")
@@ -53,8 +46,7 @@ class LaufergebnissePrinter extends APrinter<OWSelection[]> {
         AWettkampf wk = core.getWettkampf();
 
         boolean b = wk.hasSchwimmer() && wk.hasLaufliste();
-        print.setEnabled(b);
-        preview.setEnabled(b);
+        setAusgabeMoeglich(b);
     }
 
     @Override

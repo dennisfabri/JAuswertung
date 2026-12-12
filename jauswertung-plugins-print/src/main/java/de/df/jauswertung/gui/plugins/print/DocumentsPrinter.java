@@ -3,7 +3,6 @@ package de.df.jauswertung.gui.plugins.print;
 import java.awt.print.Printable;
 import java.util.function.Consumer;
 
-import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
@@ -22,8 +21,6 @@ import de.df.jutils.plugin.UpdateEvent;
 class DocumentsPrinter extends APrinter<boolean[][]> {
 
     private JPanel panel;
-    private JButton print;
-    private JButton preview;
 
     private JLabel warning = null;
     private JLabel filter = null;
@@ -39,11 +36,7 @@ class DocumentsPrinter extends APrinter<boolean[][]> {
                 "4dlu,fill:default,4dlu");
         panel = new JPanel(layout);
 
-        print = createPrintButton();
-        preview = createPreviewButton();
-
-        print.setEnabled(false);
-        preview.setEnabled(false);
+        setAusgabeMoeglich(false);
 
         warning = new JLabel(IconManager.getSmallIcon("warn"));
         warning.setToolTipText(I18n.get("InputNotComplete"));
@@ -55,8 +48,8 @@ class DocumentsPrinter extends APrinter<boolean[][]> {
 
         panel.add(filter, CC.xy(2, 2));
         panel.add(warning, CC.xy(4, 2));
-        panel.add(preview, CC.xy(6, 2));
-        panel.add(print, CC.xy(8, 2));
+        panel.add(getPreviewButton(), CC.xy(6, 2));
+        panel.add(getPrintButton(), CC.xy(8, 2));
     }
 
     @Override
@@ -85,8 +78,7 @@ class DocumentsPrinter extends APrinter<boolean[][]> {
         warning.setVisible(!filteredwk.isCompetitionComplete());
         filter.setVisible(filteredwk.isFilterActive());
 
-        print.setEnabled(b);
-        preview.setEnabled(b);
+        setAusgabeMoeglich(b);
     }
 
     JSelectionDialog printDialog = null;

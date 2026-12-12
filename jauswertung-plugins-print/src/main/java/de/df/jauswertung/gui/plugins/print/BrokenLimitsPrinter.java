@@ -13,7 +13,6 @@ import java.util.LinkedList;
 import java.util.List;
 
 import javax.swing.DefaultComboBoxModel;
-import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -45,8 +44,6 @@ import javax.swing.table.TableModel;
 class BrokenLimitsPrinter extends APrinter<Integer> {
 
     private JPanel panel;
-    private JButton print;
-    private JButton preview;
     private JLabel filter;
     private JLabel warning;
     private JComboBox<String> agegroup;
@@ -57,11 +54,7 @@ class BrokenLimitsPrinter extends APrinter<Integer> {
     }
 
     private void initGUI() {
-        print = createPrintButton();
-        print.setEnabled(false);
-
-        preview = createPreviewButton();
-        preview.setEnabled(false);
+        setAusgabeMoeglich(false);
 
         filter = new JLabel(IconManager.getSmallIcon("filter"));
         filter.setToolTipText(I18n.get("InputFiltered"));
@@ -86,8 +79,8 @@ class BrokenLimitsPrinter extends APrinter<Integer> {
         panel.add(filter, CC.xy(2, 2));
         panel.add(warning, CC.xy(4, 2));
         panel.add(agegroup, CC.xy(6, 2));
-        panel.add(preview, CC.xy(8, 2));
-        panel.add(print, CC.xy(10, 2));
+        panel.add(getPreviewButton(), CC.xy(8, 2));
+        panel.add(getPrintButton(), CC.xy(10, 2));
     }
 
     private boolean isUpdating = false;
@@ -197,8 +190,7 @@ class BrokenLimitsPrinter extends APrinter<Integer> {
 
         @SuppressWarnings("unchecked")
         boolean b = checkRecords(wk, index);
-        print.setEnabled(b);
-        preview.setEnabled(b);
+        setAusgabeMoeglich(b);
     }
 
     @Override

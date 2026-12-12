@@ -2,7 +2,6 @@ package de.df.jauswertung.gui.plugins.print;
 
 import java.awt.print.Printable;
 
-import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTable;
@@ -26,8 +25,6 @@ import de.df.jutils.print.printables.JTablePrintable;
 class MedaillenspiegelPrinter extends APrinter<Void> {
 
     private JPanel panel;
-    private JButton print;
-    private JButton preview;
     private JLabel filter;
 
     public MedaillenspiegelPrinter(IPluginManager window, CorePlugin plugin) {
@@ -36,11 +33,7 @@ class MedaillenspiegelPrinter extends APrinter<Void> {
     }
 
     private void initGUI() {
-        print = createPrintButton();
-        print.setEnabled(false);
-
-        preview = createPreviewButton();
-        preview.setEnabled(false);
+        setAusgabeMoeglich(false);
 
         filter = new JLabel(IconManager.getSmallIcon("filter"));
         filter.setToolTipText(I18n.get("InputFiltered"));
@@ -51,15 +44,14 @@ class MedaillenspiegelPrinter extends APrinter<Void> {
         panel = new JPanel(layout);
 
         panel.add(filter, CC.xy(2, 2));
-        panel.add(preview, CC.xy(4, 2));
-        panel.add(print, CC.xy(6, 2));
+        panel.add(getPreviewButton(), CC.xy(4, 2));
+        panel.add(getPrintButton(), CC.xy(6, 2));
     }
 
     @SuppressWarnings("rawtypes")
     void checkMeldungen(AWettkampf wk) {
         boolean b = wk.hasSchwimmer() && !wk.isHeatBased();
-        print.setEnabled(b);
-        preview.setEnabled(b);
+        setAusgabeMoeglich(b);
         filter.setVisible(b && core.getWettkampf().isFilterActive());
     }
 

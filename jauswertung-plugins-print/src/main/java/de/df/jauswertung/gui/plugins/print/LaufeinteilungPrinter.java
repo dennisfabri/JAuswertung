@@ -2,7 +2,6 @@ package de.df.jauswertung.gui.plugins.print;
 
 import java.awt.print.Printable;
 
-import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -28,8 +27,6 @@ import de.df.jutils.print.printables.JTablePrintable;
 class LaufeinteilungPrinter extends APrinter<Integer> {
 
     private JPanel panel;
-    private JButton print;
-    private JButton preview;
     private JComboBox<String> selection;
 
     public LaufeinteilungPrinter(IPluginManager window, CorePlugin plugin) {
@@ -38,11 +35,7 @@ class LaufeinteilungPrinter extends APrinter<Integer> {
     }
 
     private void initGUI() {
-        print = createPrintButton();
-        print.setEnabled(false);
-
-        preview = createPreviewButton();
-        preview.setEnabled(false);
+        setAusgabeMoeglich(false);
 
         selection = new JComboBox<>(new String[] { I18n.get("Heats"), I18n.get("AgeGroups"),
                 I18n.get("Organization"), I18n.get("Compact") });
@@ -54,16 +47,15 @@ class LaufeinteilungPrinter extends APrinter<Integer> {
 
         panel.add(new JLabel(I18n.get("GroupedBy")), CC.xy(2, 2));
         panel.add(selection, CC.xy(4, 2));
-        panel.add(preview, CC.xy(6, 2));
-        panel.add(print, CC.xy(8, 2));
+        panel.add(getPreviewButton(), CC.xy(6, 2));
+        panel.add(getPrintButton(), CC.xy(8, 2));
     }
 
     @SuppressWarnings("rawtypes")
     void checkLaufliste(AWettkampf wk) {
         boolean b = wk.hasSchwimmer() && wk.hasLaufliste() && !wk.isHeatBased();
 
-        print.setEnabled(b);
-        preview.setEnabled(b);
+        setAusgabeMoeglich(b);
         selection.setEnabled(b);
     }
 

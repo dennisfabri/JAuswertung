@@ -39,11 +39,17 @@ abstract class APrinter<S> implements Printer {
     protected final IPluginManager controller;
     protected final CorePlugin core;
     private final String jobname;
+    private final JButton printButton;
+    private final JButton previewButton;
 
     protected APrinter(IPluginManager controller, CorePlugin core, String jobname) {
         this.controller = controller;
         this.core = core;
         this.jobname = jobname;
+        printButton = new JButton(I18n.get("Print"), IconManager.getSmallIcon("print"));
+        printButton.addActionListener(e -> print());
+        previewButton = new JButton(I18n.get("Preview"));
+        previewButton.addActionListener(e -> preview());
     }
 
     /**
@@ -147,15 +153,16 @@ abstract class APrinter<S> implements Printer {
                 IconManager.getTitleImages());
     }
 
-    protected final JButton createPrintButton() {
-        JButton button = new JButton(I18n.get("Print"), IconManager.getSmallIcon("print"));
-        button.addActionListener(e -> print());
-        return button;
+    protected final JButton getPrintButton() {
+        return printButton;
     }
 
-    protected final JButton createPreviewButton() {
-        JButton button = new JButton(I18n.get("Preview"));
-        button.addActionListener(e -> preview());
-        return button;
+    protected final JButton getPreviewButton() {
+        return previewButton;
+    }
+
+    protected final void setAusgabeMoeglich(boolean moeglich) {
+        printButton.setEnabled(moeglich);
+        previewButton.setEnabled(moeglich);
     }
 }

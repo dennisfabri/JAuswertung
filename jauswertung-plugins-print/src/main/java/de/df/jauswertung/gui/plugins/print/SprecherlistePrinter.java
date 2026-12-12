@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
-import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -28,8 +27,6 @@ import de.df.jutils.print.printables.MultiplePrintable;
 class SprecherlistePrinter extends APrinter<SprecherlistePrinter.Optionen> {
 
     private JPanel panel;
-    private JButton print;
-    private JButton preview;
 
     private JComboBox<String> columns;
 
@@ -44,22 +41,18 @@ class SprecherlistePrinter extends APrinter<SprecherlistePrinter.Optionen> {
                 "4dlu,fill:default,4dlu");
         panel = new JPanel(layout);
 
-        print = createPrintButton();
-        preview = createPreviewButton();
-
         columns = new JComboBox<>(
                 new String[] { I18n.get("None"), I18n.get("Disciplines"), I18n.get("Meldezeiten"),
                         I18n.get("DisciplinesAndMeldezeiten") });
         columns.setSelectedIndex(3);
 
-        print.setEnabled(false);
-        preview.setEnabled(false);
+        setAusgabeMoeglich(false);
         columns.setEnabled(false);
 
         panel.add(new JLabel(I18n.get("AdditionalColumns")), CC.xy(2, 2));
         panel.add(columns, CC.xy(4, 2));
-        panel.add(preview, CC.xy(6, 2));
-        panel.add(print, CC.xy(8, 2));
+        panel.add(getPreviewButton(), CC.xy(6, 2));
+        panel.add(getPrintButton(), CC.xy(8, 2));
     }
 
     @SuppressWarnings("rawtypes")
@@ -67,8 +60,7 @@ class SprecherlistePrinter extends APrinter<SprecherlistePrinter.Optionen> {
         AWettkampf wk = core.getWettkampf();
 
         boolean b = wk.hasSchwimmer() && wk.hasLaufliste();
-        print.setEnabled(b);
-        preview.setEnabled(b);
+        setAusgabeMoeglich(b);
         columns.setEnabled(b);
     }
 

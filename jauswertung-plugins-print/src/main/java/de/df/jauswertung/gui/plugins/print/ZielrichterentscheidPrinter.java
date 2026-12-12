@@ -4,7 +4,6 @@ import java.awt.print.Printable;
 import java.util.LinkedList;
 import java.util.function.Consumer;
 
-import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -27,8 +26,6 @@ import de.df.jutils.print.PrintManager;
 public class ZielrichterentscheidPrinter extends APrinter<Void> {
 
     private JPanel panel;
-    private JButton print;
-    private JButton preview;
     private JLabel filter;
 
     public ZielrichterentscheidPrinter(IPluginManager window, CorePlugin plugin) {
@@ -41,16 +38,13 @@ public class ZielrichterentscheidPrinter extends APrinter<Void> {
                 "4dlu,fill:default,4dlu");
         panel = new JPanel(layout);
 
-        print = createPrintButton();
-        preview = createPreviewButton();
-
         filter = new JLabel(IconManager.getSmallIcon("filter"));
         filter.setToolTipText(I18n.get("InputFiltered"));
         filter.setVisible(false);
 
         panel.add(filter, CC.xy(2, 2));
-        panel.add(preview, CC.xy(4, 2));
-        panel.add(print, CC.xy(6, 2));
+        panel.add(getPreviewButton(), CC.xy(4, 2));
+        panel.add(getPrintButton(), CC.xy(6, 2));
     }
 
     @Override
@@ -69,8 +63,7 @@ public class ZielrichterentscheidPrinter extends APrinter<Void> {
         LinkedList<Zielrichterentscheid<ASchwimmer>>[] zes = ZielrichterentscheidUtils
                 .checkZielrichterentscheide(filteredwk);
         boolean b = !zes[0].isEmpty();
-        print.setEnabled(b);
-        preview.setEnabled(b);
+        setAusgabeMoeglich(b);
 
         filter.setVisible(b && wk.isFilterActive());
     }

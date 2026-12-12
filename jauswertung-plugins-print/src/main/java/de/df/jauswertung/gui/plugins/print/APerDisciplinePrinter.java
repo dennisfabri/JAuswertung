@@ -44,9 +44,7 @@ import static de.df.jauswertung.gui.UpdateEventConstants.*;
 abstract class APerDisciplinePrinter extends APrinter<APerDisciplinePrinter.Optionen> {
 
     private JPanel panel = null;
-    private JButton print = null;
     private JButton export = null;
-    private JButton preview = null;
     private JComboBox<String> agegroup = null;
     private JLabel warning = null;
     private JLabel filter = null;
@@ -68,15 +66,11 @@ abstract class APerDisciplinePrinter extends APrinter<APerDisciplinePrinter.Opti
     }
 
     private void initGUI() {
-        print = createPrintButton();
-        print.setEnabled(false);
+        setAusgabeMoeglich(false);
 
         export = new JButton(I18n.get("Export"));
         export.addActionListener(new ExportActionListener());
         export.setEnabled(false);
-
-        preview = createPreviewButton();
-        preview.setEnabled(false);
 
         warning = new JLabel(IconManager.getSmallIcon("warn"));
         warning.setToolTipText(I18n.get("InputNotComplete"));
@@ -101,8 +95,8 @@ abstract class APerDisciplinePrinter extends APrinter<APerDisciplinePrinter.Opti
         panel.add(warning, CC.xy(4, 2));
         panel.add(agegroup, CC.xy(6, 2));
         panel.add(export, CC.xy(8, 2));
-        panel.add(preview, CC.xy(10, 2));
-        panel.add(print, CC.xy(12, 2));
+        panel.add(getPreviewButton(), CC.xy(10, 2));
+        panel.add(getPrintButton(), CC.xy(12, 2));
     }
 
     private boolean isUpdating = false;
@@ -163,9 +157,8 @@ abstract class APerDisciplinePrinter extends APrinter<APerDisciplinePrinter.Opti
             hasResults = result;
             boolean printable = result && isPrintable(wk);
             agegroup.setEnabled(result && (agegroup.getItemCount() > 1));
-            print.setEnabled(printable);
+            setAusgabeMoeglich(printable);
             export.setEnabled(printable && hasExport());
-            preview.setEnabled(printable);
             checkWarning(wk);
             return result;
         } catch (RuntimeException e) {
@@ -185,7 +178,7 @@ abstract class APerDisciplinePrinter extends APrinter<APerDisciplinePrinter.Opti
             default -> agegroup.getSelectedIndex() >= 0 ? indices[agegroup.getSelectedIndex()] : 0;
         };
 
-        updateAgeGroupSelection(wk, check, index, agegroup, warning, preview);
+        updateAgeGroupSelection(wk, check, index, agegroup, warning, getPreviewButton());
     }
 
     static void updateAgeGroupSelection(AWettkampf<?> wk, boolean check, int index, JComboBox<String> agegroup, JLabel warning, JButton preview) {

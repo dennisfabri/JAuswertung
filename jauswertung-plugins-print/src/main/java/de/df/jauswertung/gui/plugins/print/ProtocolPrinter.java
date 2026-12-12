@@ -4,7 +4,6 @@ import java.awt.print.Printable;
 import java.text.MessageFormat;
 import java.util.function.Consumer;
 
-import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
@@ -25,9 +24,7 @@ import de.df.jutils.print.PrintManager;
 public class ProtocolPrinter extends APrinter<Void> {
 
     private JPanel panel;
-    private JButton print;
     private JLabel filter;
-    private JButton preview;
     private JLabel warning;
 
     public ProtocolPrinter(IPluginManager window, CorePlugin plugin) {
@@ -41,11 +38,7 @@ public class ProtocolPrinter extends APrinter<Void> {
                 "4dlu,fill:default,4dlu");
         panel = new JPanel(layout);
 
-        print = createPrintButton();
-        preview = createPreviewButton();
-
-        print.setEnabled(false);
-        preview.setEnabled(false);
+        setAusgabeMoeglich(false);
 
         warning = new JLabel(IconManager.getSmallIcon("warn"));
         warning.setToolTipText(I18n.get("InputNotComplete"));
@@ -57,8 +50,8 @@ public class ProtocolPrinter extends APrinter<Void> {
 
         panel.add(filter, CC.xy(2, 2));
         panel.add(warning, CC.xy(4, 2));
-        panel.add(preview, CC.xy(6, 2));
-        panel.add(print, CC.xy(8, 2));
+        panel.add(getPreviewButton(), CC.xy(6, 2));
+        panel.add(getPrintButton(), CC.xy(8, 2));
     }
 
     @Override
@@ -75,8 +68,7 @@ public class ProtocolPrinter extends APrinter<Void> {
     @SuppressWarnings("rawtypes")
     public void dataUpdated(UpdateEvent due, AWettkampf wk, AWettkampf filteredwk) {
         boolean b = filteredwk.hasSchwimmer();
-        print.setEnabled(b);
-        preview.setEnabled(b);
+        setAusgabeMoeglich(b);
         warning.setVisible(b && !filteredwk.isCompetitionComplete());
         filter.setVisible(b && wk.isFilterActive());
     }

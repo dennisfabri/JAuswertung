@@ -14,7 +14,6 @@ import java.util.LinkedList;
 import java.util.List;
 
 import javax.swing.DefaultComboBoxModel;
-import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -51,8 +50,6 @@ import de.df.jutils.util.StringTools;
 class BrokenRecordsPrinter extends APrinter<BrokenRecordsPrinter.Optionen> {
 
     private JPanel panel;
-    private JButton print;
-    private JButton preview;
     private JLabel filter;
     private JLabel warning;
     private JComboBox<String> agegroup;
@@ -64,11 +61,7 @@ class BrokenRecordsPrinter extends APrinter<BrokenRecordsPrinter.Optionen> {
     }
 
     private void initGUI() {
-        print = createPrintButton();
-        print.setEnabled(false);
-
-        preview = createPreviewButton();
-        preview.setEnabled(false);
+        setAusgabeMoeglich(false);
 
         filter = new JLabel(IconManager.getSmallIcon("filter"));
         filter.setToolTipText(I18n.get("InputFiltered"));
@@ -103,8 +96,8 @@ class BrokenRecordsPrinter extends APrinter<BrokenRecordsPrinter.Optionen> {
         panel.add(warning, CC.xy(4, 2));
         panel.add(allRecords, CC.xy(6, 2));
         panel.add(agegroup, CC.xy(8, 2));
-        panel.add(preview, CC.xy(10, 2));
-        panel.add(print, CC.xy(12, 2));
+        panel.add(getPreviewButton(), CC.xy(10, 2));
+        panel.add(getPrintButton(), CC.xy(12, 2));
     }
 
     private boolean isUpdating = false;
@@ -287,8 +280,7 @@ class BrokenRecordsPrinter extends APrinter<BrokenRecordsPrinter.Optionen> {
 
         @SuppressWarnings("unchecked")
         boolean b = checkRecords(wk, index, allRecords.getSelectedIndex() == 1);
-        print.setEnabled(b);
-        preview.setEnabled(b);
+        setAusgabeMoeglich(b);
     }
 
     record Optionen(int altersklasse, boolean nurGueltige) {

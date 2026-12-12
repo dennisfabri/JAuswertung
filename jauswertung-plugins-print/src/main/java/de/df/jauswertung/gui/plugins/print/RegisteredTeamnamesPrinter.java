@@ -3,7 +3,6 @@ package de.df.jauswertung.gui.plugins.print;
 import java.awt.print.Printable;
 
 import javax.swing.DefaultComboBoxModel;
-import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -25,8 +24,6 @@ import de.df.jutils.plugin.UpdateEvent;
 class RegisteredTeamnamesPrinter extends APrinter<String> {
 
     private JPanel panel;
-    private JButton print;
-    private JButton preview;
     private JLabel filter;
     private JComboBox<String> organisation;
     private DefaultComboBoxModel<String> model = new DefaultComboBoxModel<>();
@@ -37,11 +34,7 @@ class RegisteredTeamnamesPrinter extends APrinter<String> {
     }
 
     private void initGUI() {
-        print = createPrintButton();
-        print.setEnabled(false);
-
-        preview = createPreviewButton();
-        preview.setEnabled(false);
+        setAusgabeMoeglich(false);
 
         filter = new JLabel(IconManager.getSmallIcon("filter"));
         filter.setToolTipText(I18n.get("InputFiltered"));
@@ -62,8 +55,8 @@ class RegisteredTeamnamesPrinter extends APrinter<String> {
         panel.add(filter, CC.xy(4, 2));
         panel.add(new JLabel(I18n.get("Organisation")), CC.xy(6, 2));
         panel.add(organisation, CC.xy(8, 2));
-        panel.add(preview, CC.xy(10, 2));
-        panel.add(print, CC.xy(12, 2));
+        panel.add(getPreviewButton(), CC.xy(10, 2));
+        panel.add(getPrintButton(), CC.xy(12, 2));
     }
 
     @SuppressWarnings("rawtypes")
@@ -80,8 +73,7 @@ class RegisteredTeamnamesPrinter extends APrinter<String> {
             }
             b = found;
         }
-        print.setEnabled(b);
-        preview.setEnabled(b);
+        setAusgabeMoeglich(b);
         filter.setVisible(b && core.getWettkampf().isFilterActive());
         organisation.setEnabled(b);
     }

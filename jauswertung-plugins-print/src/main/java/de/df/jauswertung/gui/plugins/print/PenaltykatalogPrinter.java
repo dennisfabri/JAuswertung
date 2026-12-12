@@ -3,7 +3,6 @@ package de.df.jauswertung.gui.plugins.print;
 import java.awt.print.Printable;
 import java.util.Date;
 
-import javax.swing.JButton;
 import javax.swing.JPanel;
 
 import com.jgoodies.forms.factories.CC;
@@ -31,12 +30,8 @@ class PenaltykatalogPrinter extends APrinter<Void> {
         panel = new JPanel(new FormLayout("4dlu:grow,fill:default,4dlu,fill:default," + "4dlu,fill:default,4dlu",
                 "4dlu,fill:default,4dlu"));
 
-        JButton print = createPrintButton();
-
-        JButton preview = createPreviewButton();
-
-        panel.add(preview, CC.xy(4, 2));
-        panel.add(print, CC.xy(6, 2));
+        panel.add(getPreviewButton(), CC.xy(4, 2));
+        panel.add(getPrintButton(), CC.xy(6, 2));
     }
 
 

@@ -5,7 +5,6 @@ import static de.df.jauswertung.daten.PropertyConstants.HEATS_LANES;
 import java.awt.print.Printable;
 import java.util.function.Consumer;
 
-import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -29,8 +28,6 @@ abstract class AFilledKartenPrinter extends APrinter<AFilledKartenPrinter.Option
     static final int ALLE_BAHNEN = 0;
 
     private JPanel panel;
-    private JButton print;
-    private JButton preview;
     private JComboBox<String> pages;
     private JComboBox<String> bahnen;
 
@@ -55,15 +52,11 @@ abstract class AFilledKartenPrinter extends APrinter<AFilledKartenPrinter.Option
                 FormLayoutUtils.createLayoutString(1));
         panel = new JPanel(layout);
 
-        print = createPrintButton();
-        preview = createPreviewButton();
-
         pages = new JComboBox<>(new String[]{"1", "2", "4"});
         pages.setSelectedIndex(2);
 
         pages.setEnabled(false);
-        preview.setEnabled(false);
-        print.setEnabled(false);
+        setAusgabeMoeglich(false);
 
         int spalte = 2;
         if (bahnauswahl) {
@@ -75,8 +68,8 @@ abstract class AFilledKartenPrinter extends APrinter<AFilledKartenPrinter.Option
         }
         panel.add(pages, CC.xy(spalte, 2));
         panel.add(new JLabel(I18n.get("PerPage")), CC.xy(spalte + 2, 2));
-        panel.add(preview, CC.xy(spalte + 4, 2));
-        panel.add(print, CC.xy(spalte + 6, 2));
+        panel.add(getPreviewButton(), CC.xy(spalte + 4, 2));
+        panel.add(getPrintButton(), CC.xy(spalte + 6, 2));
     }
 
     @SuppressWarnings("rawtypes")
@@ -85,8 +78,7 @@ abstract class AFilledKartenPrinter extends APrinter<AFilledKartenPrinter.Option
 
         boolean b = wk.hasSchwimmer() && wk.hasLaufliste();
         pages.setEnabled(b);
-        print.setEnabled(b);
-        preview.setEnabled(b);
+        setAusgabeMoeglich(b);
         if (bahnauswahl) {
             updateBahnen(wk.getIntegerProperty(HEATS_LANES));
             bahnen.setEnabled(b);

@@ -6,7 +6,6 @@ import java.util.LinkedList;
 import java.util.ListIterator;
 import java.util.function.Consumer;
 
-import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -47,8 +46,6 @@ abstract class ASelectionlistPrinter extends APrinter<ASelectionlistPrinter.Opti
     private ISelection selector;
 
     private JPanel panel;
-    private JButton print;
-    private JButton preview;
     private JLabel filter;
     private JComboBox<String> order;
 
@@ -66,11 +63,7 @@ abstract class ASelectionlistPrinter extends APrinter<ASelectionlistPrinter.Opti
     }
 
     private void initGUI() {
-        print = createPrintButton();
-        print.setEnabled(false);
-
-        preview = createPreviewButton();
-        preview.setEnabled(false);
+        setAusgabeMoeglich(false);
 
         filter = new JLabel(IconManager.getSmallIcon("filter"));
         filter.setToolTipText(I18n.get("InputFiltered"));
@@ -88,8 +81,8 @@ abstract class ASelectionlistPrinter extends APrinter<ASelectionlistPrinter.Opti
         panel.add(filter, CC.xy(2, 2));
         panel.add(new JLabel(I18n.get("SortBy")), CC.xy(4, 2));
         panel.add(order, CC.xy(6, 2));
-        panel.add(preview, CC.xy(8, 2));
-        panel.add(print, CC.xy(10, 2));
+        panel.add(getPreviewButton(), CC.xy(8, 2));
+        panel.add(getPrintButton(), CC.xy(10, 2));
     }
 
     @Override
@@ -113,8 +106,7 @@ abstract class ASelectionlistPrinter extends APrinter<ASelectionlistPrinter.Opti
                 break;
             }
         }
-        print.setEnabled(b);
-        preview.setEnabled(b);
+        setAusgabeMoeglich(b);
         order.setEnabled(b);
         filter.setVisible(b && wk.isFilterActive());
     }

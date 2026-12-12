@@ -26,8 +26,6 @@ import de.df.jutils.print.printables.JTablePrintable;
 class ZWResultsPrinter extends APrinter<ZWResultsPrinter.Optionen> {
 
     private JPanel panel = null;
-    private JButton print = null;
-    private JButton preview = null;
     private JLabel warning = null;
     private JLabel filter = null;
     private JUnterschriftAuswahl unterschrift = null;
@@ -59,12 +57,7 @@ class ZWResultsPrinter extends APrinter<ZWResultsPrinter.Optionen> {
                 "4dlu:grow,fill:default,4dlu,fill:default,4dlu,fill:default,"
                         + "4dlu,fill:default,4dlu,fill:default,4dlu",
                 "4dlu,fill:default,4dlu"));
-
-        print = createPrintButton();
-        print.setEnabled(false);
-
-        preview = createPreviewButton();
-        preview.setEnabled(false);
+        setAusgabeMoeglich(false);
 
         warning = new JLabel(IconManager.getSmallIcon("warn"));
         warning.setToolTipText(I18n.get("InputNotComplete"));
@@ -79,8 +72,8 @@ class ZWResultsPrinter extends APrinter<ZWResultsPrinter.Optionen> {
         panel.add(filter, CC.xy(2, 2));
         panel.add(warning, CC.xy(4, 2));
         panel.add(unterschrift, CC.xy(6, 2));
-        panel.add(preview, CC.xy(8, 2));
-        panel.add(print, CC.xy(10, 2));
+        panel.add(getPreviewButton(), CC.xy(8, 2));
+        panel.add(getPrintButton(), CC.xy(10, 2));
     }
 
 
@@ -101,15 +94,14 @@ class ZWResultsPrinter extends APrinter<ZWResultsPrinter.Optionen> {
             result = filteredwk.getSchwimmer().stream().anyMatch(t -> t.getAK().hasHLW());
         }
 
-        print.setEnabled(result);
-        preview.setEnabled(result);
+        setAusgabeMoeglich(result);
         unterschrift.setEnabled(result);
         checkWarning(filteredwk);
         filter.setVisible(result && wk.isFilterActive());
     }
 
     <T extends ASchwimmer> void checkWarning(AWettkampf<T> wk) {
-        warning.setVisible(preview.isEnabled() && !wk.isHlwComplete());
+        warning.setVisible(getPreviewButton().isEnabled() && !wk.isHlwComplete());
     }
 
     Printable getPrintable(boolean[][] selected, UnaryOperator<Printable> unterschrift) {

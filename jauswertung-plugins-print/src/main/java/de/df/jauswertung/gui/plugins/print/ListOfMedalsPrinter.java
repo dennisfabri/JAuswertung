@@ -5,7 +5,6 @@ import java.awt.Font;
 import java.awt.print.Printable;
 import java.util.LinkedList;
 
-import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
@@ -36,8 +35,6 @@ import de.df.jutils.util.StringTools;
 class ListOfMedalsPrinter extends APrinter<Boolean> {
 
     private JPanel panel;
-    private JButton print;
-    private JButton preview;
     private JLabel filter;
     private JCheckBox bigPrint;
 
@@ -54,12 +51,7 @@ class ListOfMedalsPrinter extends APrinter<Boolean> {
     private void initGUI() {
         bigPrint = new JCheckBox("Schrift vergößern");
         bigPrint.setEnabled(false);
-
-        print = createPrintButton();
-        print.setEnabled(false);
-
-        preview = createPreviewButton();
-        preview.setEnabled(false);
+        setAusgabeMoeglich(false);
 
         filter = new JLabel(IconManager.getSmallIcon("filter"));
         filter.setToolTipText(I18n.get("InputFiltered"));
@@ -72,16 +64,15 @@ class ListOfMedalsPrinter extends APrinter<Boolean> {
 
         panel.add(bigPrint, CC.xy(2, 2));
         panel.add(filter, CC.xy(4, 2));
-        panel.add(preview, CC.xy(6, 2));
-        panel.add(print, CC.xy(8, 2));
+        panel.add(getPreviewButton(), CC.xy(6, 2));
+        panel.add(getPrintButton(), CC.xy(8, 2));
     }
 
     @SuppressWarnings("rawtypes")
     void checkMeldungen(AWettkampf wk) {
         boolean b = wk.hasSchwimmer() && !wk.isHeatBased();
         bigPrint.setEnabled(b);
-        print.setEnabled(b);
-        preview.setEnabled(b);
+        setAusgabeMoeglich(b);
         filter.setVisible(b && core.getWettkampf().isFilterActive());
     }
 

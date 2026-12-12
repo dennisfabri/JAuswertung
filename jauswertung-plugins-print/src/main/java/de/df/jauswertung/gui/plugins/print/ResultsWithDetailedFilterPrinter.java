@@ -7,7 +7,6 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.function.Consumer;
 
-import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
@@ -38,8 +37,6 @@ class ResultsWithDetailedFilterPrinter extends APrinter<ResultsWithDetailedFilte
     WarningPlugin warn = null;
 
     private JPanel panel = null;
-    private JButton print = null;
-    private JButton preview = null;
     private JResultsSelectionButton diszipline = null;
     private JLabel warning = null;
     private JLabel filter = null;
@@ -73,12 +70,7 @@ class ResultsWithDetailedFilterPrinter extends APrinter<ResultsWithDetailedFilte
                         "4dlu:grow,fill:default,4dlu,fill:default,4dlu,fill:default,"
                                 + "4dlu,fill:default,4dlu,fill:default,4dlu,fill:default,4dlu",
                         "4dlu,fill:default,4dlu"));
-
-        print = createPrintButton();
-        print.setEnabled(false);
-
-        preview = createPreviewButton();
-        preview.setEnabled(false);
+        setAusgabeMoeglich(false);
 
         warning = new JLabel(IconManager.getSmallIcon("warn"));
         warning.setToolTipText(I18n.get("InputNotCompleteOrSelected"));
@@ -108,8 +100,8 @@ class ResultsWithDetailedFilterPrinter extends APrinter<ResultsWithDetailedFilte
         panel.add(warning, CC.xy(4, 2));
         panel.add(unterschrift, CC.xy(6, 2));
         panel.add(diszipline, CC.xy(8, 2));
-        panel.add(preview, CC.xy(10, 2));
-        panel.add(print, CC.xy(12, 2));
+        panel.add(getPreviewButton(), CC.xy(10, 2));
+        panel.add(getPrintButton(), CC.xy(12, 2));
     }
 
     @Override
@@ -138,8 +130,7 @@ class ResultsWithDetailedFilterPrinter extends APrinter<ResultsWithDetailedFilte
         }
 
         diszipline.setEnabled(result);
-        print.setEnabled(result);
-        preview.setEnabled(result);
+        setAusgabeMoeglich(result);
         unterschrift.setEnabled(result);
         checkWarning(filteredwk);
         filter.setVisible(result && wk.isFilterActive());
@@ -149,7 +140,7 @@ class ResultsWithDetailedFilterPrinter extends APrinter<ResultsWithDetailedFilte
     void checkWarning(AWettkampf wk) {
         @SuppressWarnings("unchecked")
         boolean check = !ResultSelectionUtils.IsCompleteSelection(wk, diszipline.getSelection(wk));
-        warning.setVisible(preview.isEnabled() && check);
+        warning.setVisible(getPreviewButton().isEnabled() && check);
     }
 
     /**

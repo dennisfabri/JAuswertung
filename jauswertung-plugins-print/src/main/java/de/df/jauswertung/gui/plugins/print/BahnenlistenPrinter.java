@@ -4,7 +4,6 @@ import static de.df.jauswertung.daten.PropertyConstants.HEATS_LANES;
 
 import java.awt.print.Printable;
 
-import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JPanel;
 
@@ -25,8 +24,6 @@ import de.df.jutils.print.printables.MultiplePrintable;
 class BahnenlistenPrinter extends APrinter<BahnenlistenPrinter.Optionen> {
 
     private JPanel panel;
-    private JButton print;
-    private JButton preview;
     private JComboBox<String> number = null;
 
     public BahnenlistenPrinter(IPluginManager window, CorePlugin plugin) {
@@ -39,19 +36,15 @@ class BahnenlistenPrinter extends APrinter<BahnenlistenPrinter.Optionen> {
                 "4dlu,fill:default,4dlu");
         panel = new JPanel(layout);
 
-        print = createPrintButton();
-        preview = createPreviewButton();
-
         number = new JComboBox<>();
         number.addItem(I18n.get("AllLanes"));
 
         number.setEnabled(false);
-        print.setEnabled(false);
-        preview.setEnabled(false);
+        setAusgabeMoeglich(false);
 
         panel.add(number, CC.xy(2, 2));
-        panel.add(preview, CC.xy(4, 2));
-        panel.add(print, CC.xy(6, 2));
+        panel.add(getPreviewButton(), CC.xy(4, 2));
+        panel.add(getPrintButton(), CC.xy(6, 2));
     }
 
     @SuppressWarnings("rawtypes")
@@ -84,8 +77,7 @@ class BahnenlistenPrinter extends APrinter<BahnenlistenPrinter.Optionen> {
             }
         }
         number.setEnabled(b);
-        print.setEnabled(b);
-        preview.setEnabled(b);
+        setAusgabeMoeglich(b);
     }
 
     @Override

@@ -4,7 +4,6 @@ import java.awt.print.Printable;
 import java.util.function.Consumer;
 
 import javax.swing.DefaultComboBoxModel;
-import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
@@ -42,8 +41,6 @@ public class PenaltylistePrinter extends APrinter<PenaltylistePrinter.Optionen> 
     }
 
     private JPanel panel;
-    private JButton print;
-    private JButton preview;
     private JLabel warning;
     private JLabel filter;
     private JCheckBox kurz;
@@ -62,9 +59,6 @@ public class PenaltylistePrinter extends APrinter<PenaltylistePrinter.Optionen> 
                 "4dlu,fill:default,4dlu");
         panel = new JPanel(layout);
 
-        print = createPrintButton();
-        preview = createPreviewButton();
-
         disziplin = new JComboBox(new Object[] { I18n.get("All") });
         disziplin.setEnabled(false);
 
@@ -78,22 +72,20 @@ public class PenaltylistePrinter extends APrinter<PenaltylistePrinter.Optionen> 
 
         kurz = new JCheckBox(I18n.get("Shortform"));
 
-        print.setEnabled(false);
-        preview.setEnabled(false);
+        setAusgabeMoeglich(false);
 
         panel.add(filter, CC.xy(2, 2));
         panel.add(warning, CC.xy(4, 2));
         panel.add(kurz, CC.xy(6, 2));
         panel.add(disziplin, CC.xy(8, 2));
-        panel.add(preview, CC.xy(10, 2));
-        panel.add(print, CC.xy(12, 2));
+        panel.add(getPreviewButton(), CC.xy(10, 2));
+        panel.add(getPrintButton(), CC.xy(12, 2));
     }
 
     @SuppressWarnings({ "unchecked" })
     private void checkPenalties(@SuppressWarnings("rawtypes") AWettkampf wk) {
         boolean b = PenaltyUtils.hasPenalties(wk) && !wk.isHeatBased();
-        print.setEnabled(b);
-        preview.setEnabled(b);
+        setAusgabeMoeglich(b);
         disziplin.setEnabled(b);
         kurz.setEnabled(b);
         warning.setVisible(b && !wk.isCompetitionComplete());

@@ -1,6 +1,7 @@
 package de.df.jauswertung.gui.plugins.print;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.ArgumentMatchers.eq;
@@ -120,6 +121,22 @@ class APrinterTest {
         creator.getValue().create();
 
         assertEquals(List.of("requestSelection DRUCK", "captureSelection true", "create 1 false"), drucker.ablauf);
+    }
+
+    @Test
+    void knoepfeLoesenDruckUndVorschauAusUndWerdenGemeinsamGesperrt() throws Exception {
+        Testdrucker drucker = new Testdrucker();
+        drucker.abbrechen = true;
+
+        aufDemEdt(() -> {
+            drucker.getPrintButton().doClick();
+            drucker.getPreviewButton().doClick();
+            drucker.setAusgabeMoeglich(false);
+        });
+
+        assertEquals(List.of("requestSelection DRUCK", "requestSelection VORSCHAU"), drucker.ablauf);
+        assertFalse(drucker.getPrintButton().isEnabled());
+        assertFalse(drucker.getPreviewButton().isEnabled());
     }
 
     @Test
