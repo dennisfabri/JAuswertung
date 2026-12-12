@@ -26,6 +26,7 @@ import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.util.EditMode;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
+import de.df.jauswertung.gui.util.JWarnsymbolPanel;
 import de.df.jauswertung.gui.util.OWUtils;
 import de.df.jauswertung.util.ResultUtils;
 import de.df.jutils.gui.layout.FormLayoutUtils;
@@ -217,7 +218,7 @@ abstract class APrinter<S> implements Printer {
         elemente.addAll(getBedienelemente());
         elemente.add(previewButton);
         elemente.add(printButton);
-        JPanel result = new JPanel(new FormLayout(FormLayoutUtils.createLayoutString(elemente.size(), 4, "4dlu:grow", "4dlu"),
+        JPanel result = new JWarnsymbolPanel(new FormLayout(FormLayoutUtils.createLayoutString(elemente.size(), 4, "4dlu:grow", "4dlu"),
                 FormLayoutUtils.createLayoutString(1)));
         for (int x = 0; x < elemente.size(); x++) {
             result.add(elemente.get(x), CC.xy(2 + 2 * x, 2));
