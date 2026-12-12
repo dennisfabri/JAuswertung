@@ -19,23 +19,19 @@ import de.df.jutils.gui.jtable.JTableUtils;
 import de.df.jutils.gui.window.JSelectionDialog;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
-import de.df.jutils.print.PrintExecutor;
 import de.df.jutils.print.PrintManager;
-import de.df.jutils.print.api.PrintableCreator;
 import de.df.jutils.print.printables.JTablePrintable;
 
 import javax.swing.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.print.Printable;
 import java.util.LinkedList;
+import java.util.function.Consumer;
 
-class RegisteredTimesPrinter implements Printer {
+class RegisteredTimesPrinter extends APrinter<boolean[]> {
 
     static final DataTableUtils.RegistrationDetails DETAILS = DataTableUtils.RegistrationDetails.WITHOUT_IMPORT_ID;
 
     private final CorePlugin core;
-    private final IPluginManager controller;
 
     private JPanel panel;
     private JButton print;
@@ -47,18 +43,16 @@ class RegisteredTimesPrinter implements Printer {
     private JSelectionDialog selection = null;
 
     public RegisteredTimesPrinter(IPluginManager window, CorePlugin plugin) {
+        super(window, I18n.get("Meldezeiten"));
         core = plugin;
-        controller = window;
         initGUI();
     }
 
     private void initGUI() {
-        print = new JButton(I18n.get("Print"), IconManager.getSmallIcon("print"));
-        print.addActionListener(new PrintActionListener());
+        print = createPrintButton();
         print.setEnabled(false);
 
-        preview = new JButton(I18n.get("Preview"));
-        preview.addActionListener(new PreviewActionListener());
+        preview = createPreviewButton();
         preview.setEnabled(false);
 
         filter = new JLabel(IconManager.getSmallIcon("filter"));
@@ -145,16 +139,6 @@ class RegisteredTimesPrinter implements Printer {
                                               I18n.get("Meldezeiten"));
     }
 
-    void print() {
-        checkDialog();
-        selection.setVisible(true);
-        if (selection.isAccepted()) {
-            final boolean[] selected = selection.getSelection();
-            PrintExecutor.print(() -> getPrintable(selected), I18n.get("Meldezeiten"), true,
-                                controller.getWindow());
-        }
-    }
-
     private void checkDialog() {
         if (((AWettkampf<?>) core.getWettkampf()) instanceof EinzelWettkampf) {
             if (einzel == null) {
@@ -199,43 +183,22 @@ class RegisteredTimesPrinter implements Printer {
         return sc;
     }
 
-    void preview() {
+    @Override
+    protected boolean[] captureState() {
+        return null;
+    }
+
+    @Override
+    protected void requestState(Ausgabe ausgabe, Consumer<boolean[]> weiter) {
         checkDialog();
         selection.setVisible(true);
         if (selection.isAccepted()) {
-            PrintableCreator pc = new MeldezeitenPC(selection.getSelection());
-            PrintExecutor.preview(controller.getWindow(), pc, I18n.get("Meldezeiten"), IconManager.getIconBundle(),
-                                  IconManager.getTitleImages());
+            weiter.accept(selection.getSelection());
         }
     }
 
-    private final class MeldezeitenPC implements PrintableCreator {
-
-        private final boolean[] selected;
-
-        public MeldezeitenPC(boolean[] s) {
-            selected = s;
-        }
-
-        @Override
-        public Printable create() {
-            return getPrintable(selected);
-        }
-    }
-
-    final class PrintActionListener implements ActionListener {
-
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            print();
-        }
-    }
-
-    final class PreviewActionListener implements ActionListener {
-
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            preview();
-        }
+    @Override
+    protected Printable create(boolean[] state) {
+        return getPrintable(state);
     }
 }
