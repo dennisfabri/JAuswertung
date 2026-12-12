@@ -1,9 +1,8 @@
 package de.df.jauswertung.gui.plugins.print;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.print.Printable;
 import java.util.LinkedList;
+import java.util.function.Consumer;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -23,14 +22,11 @@ import de.df.jauswertung.util.ZielrichterentscheidUtils;
 import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
-import de.df.jutils.print.PrintExecutor;
 import de.df.jutils.print.PrintManager;
-import de.df.jutils.print.api.PrintableCreator;
 
-public class ZielrichterentscheidPrinter implements Printer {
+public class ZielrichterentscheidPrinter extends APrinter<Void> {
 
     CorePlugin core;
-    IPluginManager controller;
 
     private JPanel panel;
     private JButton print;
@@ -38,8 +34,8 @@ public class ZielrichterentscheidPrinter implements Printer {
     private JLabel filter;
 
     public ZielrichterentscheidPrinter(IPluginManager window, CorePlugin plugin) {
+        super(window, I18n.get("Zielrichterentscheide"));
         core = plugin;
-        controller = window;
         initGUI();
     }
 
@@ -48,10 +44,8 @@ public class ZielrichterentscheidPrinter implements Printer {
                 "4dlu,fill:default,4dlu");
         panel = new JPanel(layout);
 
-        print = new JButton(I18n.get("Print"), IconManager.getSmallIcon("print"));
-        print.addActionListener(new PrintActionListener());
-        preview = new JButton(I18n.get("Preview"));
-        preview.addActionListener(new PreviewActionListener());
+        print = createPrintButton();
+        preview = createPreviewButton();
 
         filter = new JLabel(IconManager.getSmallIcon("filter"));
         filter.setToolTipText(I18n.get("InputFiltered"));
@@ -101,29 +95,20 @@ public class ZielrichterentscheidPrinter implements Printer {
                 I18n.get("ZielrichterentscheideFehlerhaftDrucken.Note"));
     }
 
-    final class PrintActionListener implements ActionListener {
-
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            if (!checkWettkampf(controller.getWindow(), core.getFilteredWettkampf())) {
-                return;
-            }
-
-            PrintExecutor.print(() -> getPrintable(), I18n.get("Zielrichterentscheide"), controller.getWindow());
+    @Override
+    protected void requestState(Ausgabe ausgabe, Consumer<Void> weiter) {
+        if (checkWettkampf(controller.getWindow(), core.getFilteredWettkampf())) {
+            super.requestState(ausgabe, weiter);
         }
     }
 
-    final class PreviewActionListener implements ActionListener {
+    @Override
+    protected Void captureState() {
+        return null;
+    }
 
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            if (!checkWettkampf(controller.getWindow(), core.getFilteredWettkampf())) {
-                return;
-            }
-
-            PrintableCreator pc = ZielrichterentscheidPrinter.this::getPrintable;
-            PrintExecutor.preview(controller.getWindow(), pc, I18n.get("Zielrichterentscheide"),
-                    IconManager.getIconBundle(), IconManager.getTitleImages());
-        }
+    @Override
+    protected Printable create(Void state) {
+        return getPrintable();
     }
 }

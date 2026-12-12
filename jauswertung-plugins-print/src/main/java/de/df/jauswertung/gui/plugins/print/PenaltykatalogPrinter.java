@@ -1,7 +1,5 @@
 package de.df.jauswertung.gui.plugins.print;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.print.Printable;
 import java.util.Date;
 
@@ -14,24 +12,20 @@ import com.jgoodies.forms.layout.FormLayout;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.print.PenaltyCatalogPrintable;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
-import de.df.jutils.print.PrintExecutor;
 import de.df.jutils.print.PrintManager;
-import de.df.jutils.print.api.PrintableCreator;
 
-class PenaltykatalogPrinter implements Printer {
+class PenaltykatalogPrinter extends APrinter<Void> {
 
     CorePlugin core = null;
-    IPluginManager controller = null;
 
     private JPanel panel = null;
 
     public PenaltykatalogPrinter(IPluginManager window, CorePlugin plugin) {
+        super(window, I18n.get("PenaltyCatalog"));
         core = plugin;
-        controller = window;
         initGUI();
     }
 
@@ -40,11 +34,9 @@ class PenaltykatalogPrinter implements Printer {
         panel = new JPanel(new FormLayout("4dlu:grow,fill:default,4dlu,fill:default," + "4dlu,fill:default,4dlu",
                 "4dlu,fill:default,4dlu"));
 
-        JButton print = new JButton(I18n.get("Print"), IconManager.getSmallIcon("print"));
-        print.addActionListener(new PrintActionListener());
+        JButton print = createPrintButton();
 
-        JButton preview = new JButton(I18n.get("Preview"));
-        preview.addActionListener(new PreviewActionListener());
+        JButton preview = createPreviewButton();
 
         panel.add(preview, CC.xy(4, 2));
         panel.add(print, CC.xy(6, 2));
@@ -79,21 +71,13 @@ class PenaltykatalogPrinter implements Printer {
                 I18n.get("PenaltyCatalog"));
     }
 
-    final class PrintActionListener implements ActionListener {
-
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            PrintExecutor.print(() -> getPrintable(), I18n.get("PenaltyCatalog"), true, controller.getWindow());
-        }
+    @Override
+    protected Void captureState() {
+        return null;
     }
 
-    final class PreviewActionListener implements ActionListener {
-
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            PrintableCreator pc = PenaltykatalogPrinter.this::getPrintable;
-            PrintExecutor.preview(controller.getWindow(), pc, I18n.get("PenaltyCatalog"), IconManager.getIconBundle(),
-                    IconManager.getTitleImages());
-        }
+    @Override
+    protected Printable create(Void state) {
+        return getPrintable();
     }
 }
