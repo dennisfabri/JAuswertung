@@ -28,6 +28,7 @@ import de.df.jauswertung.util.ergebnis.ResultCalculator;
 import de.df.jauswertung.util.ergebnis.SchwimmerResult;
 import de.df.jutils.gui.jtable.ExtendedTableModel;
 import de.df.jutils.gui.layout.FormLayoutUtils;
+import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.print.PrintExecutor;
@@ -165,6 +166,10 @@ class ListOfMedalsPrinter implements Printer {
     }
 
     private JComponent[] getResults(ExtendedTableModel[] etm, int versteckteSpalte, boolean big) {
+        return EDTUtils.executeOnEDTwithReturn(() -> createResults(etm, versteckteSpalte, big));
+    }
+
+    private JComponent[] createResults(ExtendedTableModel[] etm, int versteckteSpalte, boolean big) {
 
         JComponent[] result = new JComponent[etm.length];
         for (int x = 0; x < etm.length; x++) {

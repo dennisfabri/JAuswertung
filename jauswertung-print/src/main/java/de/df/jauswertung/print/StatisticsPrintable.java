@@ -12,6 +12,7 @@ import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.print.util.StatisticsUtils;
 import de.df.jauswertung.util.SearchUtils;
 import de.df.jauswertung.util.Utils;
+import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.print.printables.ComponentListPrintable2;
 import de.df.jutils.print.printables.MultiplePrintable;
 
@@ -23,8 +24,9 @@ public class StatisticsPrintable<T extends ASchwimmer> extends MultiplePrintable
 
     private static <T extends ASchwimmer> Printable createStatisticsPage(LinkedList<T> swimmer, Regelwerk aks,
             String title) {
-        return new ComponentListPrintable2(false, StatisticsUtils.createStatistics(swimmer, aks, title, true),
-                StatisticsUtils.getStarts(swimmer, aks, true));
+        return EDTUtils.executeOnEDTwithReturn(
+                () -> new ComponentListPrintable2(false, StatisticsUtils.createStatistics(swimmer, aks, title, true),
+                        StatisticsUtils.getStarts(swimmer, aks, true)));
     }
 
     private static <T extends ASchwimmer> Printable createOverviewLVPage(AWettkampf<T> wk, String title) {
@@ -42,7 +44,7 @@ public class StatisticsPrintable<T extends ASchwimmer> extends MultiplePrintable
     }
 
     private static <T extends ASchwimmer> Printable createOverviewPage(AWettkampf<T> wk, String title) {
-        LinkedList<JComponent> ps = StatisticsUtils.createOverviewPage(wk, 30, true);
+        LinkedList<JComponent> ps = EDTUtils.executeOnEDTwithReturn(() -> StatisticsUtils.createOverviewPage(wk, 30, true));
 
         return new ComponentListPrintable2(false, ps.toArray(new JComponent[ps.size()]));
     }

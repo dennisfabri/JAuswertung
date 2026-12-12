@@ -29,6 +29,7 @@ import de.df.jutils.gui.border.ExtendedLineBorder;
 import de.df.jutils.gui.jtable.JPrintTable;
 import de.df.jutils.gui.jtable.JTableUtils;
 import de.df.jutils.gui.renderer.AlignmentCellRenderer;
+import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.printables.ComponentPackingPrintable;
 import de.df.jutils.util.StringTools;
@@ -40,10 +41,9 @@ public final class SprecherlistePrintable<T extends ASchwimmer> extends Componen
     public SprecherlistePrintable(AWettkampf<T> wk, boolean showDisciplines, boolean showTimes, boolean showQuali,
                                   boolean showNotes, boolean showOrganisation,
                                   boolean showYearOfBirth) {
-        super(5, 10, false,
-              getPanels(wk, showDisciplines, showTimes, showQuali, showNotes, showOrganisation || wk.isEinzel(),
-                        showYearOfBirth && wk.isEinzel(),
-                        wk.isMultiline()));
+        super(5, 10, false, EDTUtils.executeOnEDTwithReturn(
+                () -> getPanels(wk, showDisciplines, showTimes, showQuali, showNotes,
+                        showOrganisation || wk.isEinzel(), showYearOfBirth && wk.isEinzel(), wk.isMultiline())));
     }
 
     private static boolean sindMannschaftsnamenEindeutig(MannschaftWettkampf mwk) {

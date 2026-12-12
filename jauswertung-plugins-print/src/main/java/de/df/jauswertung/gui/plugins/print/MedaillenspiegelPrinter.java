@@ -19,6 +19,7 @@ import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.util.CompetitionUtils;
 import de.df.jutils.gui.jtable.JTableUtils;
+import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.print.PrintExecutor;
@@ -89,11 +90,15 @@ class MedaillenspiegelPrinter implements Printer {
     }
 
     Printable getPrintable() {
-        JTable result = new JTable(
-                new MedalTableModel(CompetitionUtils.generateMedaillenspiegel(core.getFilteredWettkampf())));
-        JTableUtils.setAlignmentRenderer(result, new int[] { SwingConstants.RIGHT, SwingConstants.LEFT },
-                SwingConstants.CENTER);
-        JTableUtils.setPreferredCellWidths(result);
+        MedalTableModel model = new MedalTableModel(
+                CompetitionUtils.generateMedaillenspiegel(core.getFilteredWettkampf()));
+        JTable result = EDTUtils.executeOnEDTwithReturn(() -> {
+            JTable table = new JTable(model);
+            JTableUtils.setAlignmentRenderer(table, new int[] { SwingConstants.RIGHT, SwingConstants.LEFT },
+                    SwingConstants.CENTER);
+            JTableUtils.setPreferredCellWidths(table);
+            return table;
+        });
         return PrintManager.getFinalPrintable(
                 PrintManager.getPrintable(result, (String) null, JTablePrintable.OPT_ALL, true, true),
                 core.getLastChangedDate(),

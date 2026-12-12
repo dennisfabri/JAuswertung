@@ -264,6 +264,10 @@ public final class TableHeatUtils {
     }
 
     public static <T extends ASchwimmer> JTable getLaufeinteilungTabelle(final AWettkampf<T> wk) {
+        return EDTUtils.executeOnEDTwithReturn(() -> getLaufeinteilungTabelleOnEdt(wk));
+    }
+
+    private static <T extends ASchwimmer> JTable getLaufeinteilungTabelleOnEdt(final AWettkampf<T> wk) {
         if (wk == null) {
             return null;
         }
@@ -553,6 +557,10 @@ public final class TableHeatUtils {
     }
 
     public static <T extends ASchwimmer> JTable[] getLaufeinteilungTabellen(final AWettkampf<T> wk) {
+        return EDTUtils.executeOnEDTwithReturn(() -> getLaufeinteilungTabellenOnEdt(wk));
+    }
+
+    private static <T extends ASchwimmer> JTable[] getLaufeinteilungTabellenOnEdt(final AWettkampf<T> wk) {
         if (wk == null) {
             return null;
         }
@@ -582,6 +590,10 @@ public final class TableHeatUtils {
     }
 
     public static <T extends ASchwimmer> JTable[] getLaufeinteilungTabellenJeAK(final AWettkampf<T> wk) {
+        return EDTUtils.executeOnEDTwithReturn(() -> getLaufeinteilungTabellenJeAKOnEdt(wk));
+    }
+
+    private static <T extends ASchwimmer> JTable[] getLaufeinteilungTabellenJeAKOnEdt(final AWettkampf<T> wk) {
         if (wk == null) {
             return null;
         }
@@ -612,6 +624,10 @@ public final class TableHeatUtils {
     }
 
     public static <T extends ASchwimmer> JTable[] getLaufeinteilungTabellenJeGliederung(final AWettkampf<T> wk) {
+        return EDTUtils.executeOnEDTwithReturn(() -> getLaufeinteilungTabellenJeGliederungOnEdt(wk));
+    }
+
+    private static <T extends ASchwimmer> JTable[] getLaufeinteilungTabellenJeGliederungOnEdt(final AWettkampf<T> wk) {
         if (wk == null) {
             return null;
         }
@@ -948,6 +964,10 @@ public final class TableHeatUtils {
     }
 
     public static <T extends ASchwimmer> JTable[] getLaufeinteilungKompaktTabellen(final AWettkampf<T> wk) {
+        return EDTUtils.executeOnEDTwithReturn(() -> getLaufeinteilungKompaktTabellenOnEdt(wk));
+    }
+
+    private static <T extends ASchwimmer> JTable[] getLaufeinteilungKompaktTabellenOnEdt(final AWettkampf<T> wk) {
         if (wk == null) {
             return null;
         }

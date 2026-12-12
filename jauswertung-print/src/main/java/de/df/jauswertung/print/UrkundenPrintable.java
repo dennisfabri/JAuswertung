@@ -21,6 +21,7 @@ import de.df.jauswertung.print.util.GraphUtils;
 import de.df.jauswertung.util.ergebnis.ResultCalculator;
 import de.df.jauswertung.util.ergebnis.Results;
 import de.df.jauswertung.util.ergebnis.SchwimmerResult;
+import de.df.jutils.gui.util.EDTUtils;
 
 public class UrkundenPrintable<T extends ASchwimmer> implements Printable {
 
@@ -147,6 +148,11 @@ public class UrkundenPrintable<T extends ASchwimmer> implements Printable {
             return NO_SUCH_PAGE;
         }
 
+        EDTUtils.executeOnEDT(() -> printPage(graphics, pageFormat, pageIndex));
+        return PAGE_EXISTS;
+    }
+
+    private void printPage(Graphics graphics, PageFormat pageFormat, int pageIndex) {
         UrkundenSeite seite = new UrkundenSeite();
         GraphUtils.populateGraph(seite, cells, IDS, eintraege[pageIndex]);
 
@@ -158,6 +164,5 @@ public class UrkundenPrintable<T extends ASchwimmer> implements Printable {
         } finally {
             g2d.dispose();
         }
-        return PAGE_EXISTS;
     }
 }

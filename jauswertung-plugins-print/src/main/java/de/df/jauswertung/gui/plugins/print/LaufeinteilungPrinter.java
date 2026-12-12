@@ -25,9 +25,11 @@ import de.df.jauswertung.print.PrintUtils;
 import de.df.jauswertung.util.SearchUtils;
 import de.df.jutils.gui.jtable.ExtendedTableModel;
 import de.df.jutils.gui.jtable.JPrintTable;
+import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.print.PrintExecutor;
+import de.df.jutils.print.blocks.PrintBlock;
 import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.api.PrintableCreator;
 import de.df.jutils.print.printables.ComponentListPrintable;
@@ -108,7 +110,7 @@ class LaufeinteilungPrinter implements Printer {
             // Altersklasse
             AWettkampf<?> wk = core.getWettkampf();
             JTable[] tables = TableHeatUtils.getLaufeinteilungTabellenJeAK(wk);
-            Component[] titles = new Component[tables.length];
+            PrintBlock[] titles = new PrintBlock[tables.length];
             int ak = 0;
             int male = -1;
             for (int x = 0; x < tables.length; x++) {
@@ -123,7 +125,7 @@ class LaufeinteilungPrinter implements Printer {
                 }
                 TableModel tm = tables[x].getModel();
                 if (tm instanceof ExtendedTableModel) {
-                    titles[x] = PrintUtils.createHeaderPanel(wk.getRegelwerk(), wk.getRegelwerk().getAk(ak), male == 1,
+                    titles[x] = PrintUtils.createHeaderBlock(wk.getRegelwerk(), wk.getRegelwerk().getAk(ak), male == 1,
                             false, true);
                 } else {
                     titles[x] = null;
@@ -155,26 +157,31 @@ class LaufeinteilungPrinter implements Printer {
         default: {
             // Läufe
             JTable[] tables = TableHeatUtils.getLaufeinteilungTabellen(core.getWettkampf());
-            Component[] components = new Component[tables.length];
-            for (int x = 0; x < tables.length; x++) {
-                if (PrintManager.getFont() != null) {
-                    tables[x].setFont(PrintManager.getFont());
-                    tables[x].getTableHeader().setFont(PrintManager.getFont());
-                }
-                JPrintTable.initPrintableJTable(tables[x]);
-                FormLayout layout = new FormLayout("fill:default:grow", "fill:default,0dlu,fill:default");
-                JPanel p = new JPanel(layout);
-
-                p.add(tables[x].getTableHeader(), CC.xy(1, 1));
-                p.add(tables[x], CC.xy(1, 3));
-                components[x] = p;
-            }
+            Component[] components = EDTUtils.executeOnEDTwithReturn(() -> createHeatPanels(tables));
             internal = new ComponentListPrintable(components);
             break;
         }
         }
         return PrintManager.getFinalPrintable(internal, core.getLastChangedDate(), I18n.get("Heatarrangement"),
                 I18n.get("Heatarrangement"));
+    }
+
+    private static Component[] createHeatPanels(JTable[] tables) {
+        Component[] components = new Component[tables.length];
+        for (int x = 0; x < tables.length; x++) {
+            if (PrintManager.getFont() != null) {
+                tables[x].setFont(PrintManager.getFont());
+                tables[x].getTableHeader().setFont(PrintManager.getFont());
+            }
+            JPrintTable.initPrintableJTable(tables[x]);
+            FormLayout layout = new FormLayout("fill:default:grow", "fill:default,0dlu,fill:default");
+            JPanel p = new JPanel(layout);
+
+            p.add(tables[x].getTableHeader(), CC.xy(1, 1));
+            p.add(tables[x], CC.xy(1, 3));
+            components[x] = p;
+        }
+        return components;
     }
 
     void print() {

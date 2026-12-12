@@ -29,6 +29,7 @@ import de.df.jutils.gui.border.ExtendedLineBorder;
 import de.df.jutils.gui.jtable.JPrintTable;
 import de.df.jutils.gui.jtable.JTableUtils;
 import de.df.jutils.gui.renderer.AlignmentCellRenderer;
+import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.printables.ComponentPackingPrintable;
 import de.df.jutils.util.StringTools;
@@ -39,7 +40,8 @@ public final class RecorderPrintable<T extends ASchwimmer> extends ComponentPack
 
     public RecorderPrintable(AWettkampf<T> wk, boolean showDisciplines, boolean showTimes, boolean showQuali,
             boolean showOrganisation) {
-        super(5, -1, false, getPanels(wk, showDisciplines, showTimes, showQuali, showOrganisation || wk.isEinzel()));
+        super(5, -1, false, EDTUtils.executeOnEDTwithReturn(
+                () -> getPanels(wk, showDisciplines, showTimes, showQuali, showOrganisation || wk.isEinzel())));
     }
 
     private static <T extends ASchwimmer> Component[] getPanels(AWettkampf<T> wk, boolean showDisciplines,

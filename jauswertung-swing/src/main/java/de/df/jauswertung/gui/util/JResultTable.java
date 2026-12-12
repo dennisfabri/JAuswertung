@@ -193,6 +193,12 @@ public final class JResultTable extends JGroupableTable {
 
     public static JResultTable getResultTable(Altersklasse ak, int anzahl, boolean hlw, boolean einzel, boolean print,
                                               int qualification, String zwtext) {
+        return EDTUtils.executeOnEDTwithReturn(
+                () -> createResultTable(ak, anzahl, hlw, einzel, print, qualification, zwtext));
+    }
+
+    private static JResultTable createResultTable(Altersklasse ak, int anzahl, boolean hlw, boolean einzel,
+                                                  boolean print, int qualification, String zwtext) {
         String[] headers = new String[getColumnCount(anzahl, hlw, einzel, qualification)];
         headers[RANK_OFFSET] = I18n.get("RankShort");
         headers[NAME_OFFSET] = I18n.get("Name");
@@ -302,9 +308,33 @@ public final class JResultTable extends JGroupableTable {
         return result;
     }
 
+    public static <T extends ASchwimmer> JResultTable getResultTable(AWettkampf<T> wk, Altersklasse ak,
+                                                                     boolean maennlich, boolean[] select, boolean print, boolean hlw, int qualification,
+                                                                     Results<ASchwimmer> results) {
+        @SuppressWarnings("rawtypes")
+        AWettkampf w = wk;
+        JResultTable result = getResultTable(ak, ak.getDiszAnzahl(), ak.hasHLW(), w instanceof EinzelWettkampf, print,
+                                             qualification, wk.getRegelwerk().getZusatzwertungShort());
+        result.showResult(wk, ak, maennlich, select, hlw, qualification, results);
+        return result;
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public static <T extends ASchwimmer> Results<ASchwimmer> calculateResults(AWettkampf<T> wk, Altersklasse ak,
+                                                                              boolean maennlich, boolean[] select, boolean hlw) {
+        AWettkampf w = wk;
+        return new Results<ASchwimmer>(ResultCalculator.getResults(w, ak, maennlich, select, hlw));
+    }
+
     public <T extends ASchwimmer> void updateResult(AWettkampf<T> w, @SuppressWarnings("hiding") Altersklasse ak,
                                                     @SuppressWarnings("hiding") boolean male, @SuppressWarnings("hiding") boolean[] select, boolean hlw,
                                                     @SuppressWarnings("hiding") int qualification) {
+        showResult(w, ak, male, select, hlw, qualification, null);
+    }
+
+    private <T extends ASchwimmer> void showResult(AWettkampf<T> w, @SuppressWarnings("hiding") Altersklasse ak,
+                                                   @SuppressWarnings("hiding") boolean male, @SuppressWarnings("hiding") boolean[] select, boolean hlw,
+                                                   @SuppressWarnings("hiding") int qualification, Results<ASchwimmer> calculated) {
         synchronized (this) {
             this.wk = w;
             einzel = wk instanceof EinzelWettkampf;
@@ -314,7 +344,7 @@ public final class JResultTable extends JGroupableTable {
                 Arrays.fill(select, true);
             }
 
-            resultUpdater.setData(w, ak, male, select, hlw, qualification);
+            resultUpdater.setData(w, ak, male, select, hlw, qualification, calculated);
         }
         EDTUtils.executeOnEDT(resultUpdater);
     }
@@ -483,9 +513,12 @@ public final class JResultTable extends JGroupableTable {
 
     class ResultUpdater implements Runnable {
 
+        private Results<ASchwimmer> calculated;
+
         @SuppressWarnings("rawtypes")
         public void setData(AWettkampf wk, Altersklasse ak, boolean maennlich, boolean[] select, boolean hlw,
-                            int qualification) {
+                            int qualification, Results<ASchwimmer> calculated) {
+            this.calculated = calculated;
             JResultTable.this.wk = wk;
             JResultTable.this.ak = ak;
             JResultTable.this.maennlich = maennlich;
@@ -513,14 +546,11 @@ public final class JResultTable extends JGroupableTable {
 
             boolean onlyRanks = FormelManager.getInstance().get(wk.getRegelwerk().getFormelID()).getDataType()
                     .equals(DataType.RANK);
-            setTimes(!onlyRanks);
-            if (print) {
-                setShowRanks(printRanksInResults || onlyRanks);
-            } else {
-                setShowRanks(onlyRanks);
-            }
+            showTimes = !onlyRanks;
+            showRanks = print ? printRanksInResults || onlyRanks : onlyRanks;
 
-            results = new Results<ASchwimmer>(ResultCalculator.getResults(wk, ak, maennlich, select, showZW));
+            results = calculated != null ? calculated : calculateResults(wk, ak, maennlich, select, showZW);
+            calculated = null;
 
             if (disziplinen != null) {
                 for (int x = 0; x < disziplinen.length; x++) {

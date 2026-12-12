@@ -43,6 +43,7 @@ import de.df.jauswertung.print.PrintUtils;
 import de.df.jauswertung.util.SearchUtils;
 import de.df.jauswertung.util.vergleicher.ZeitenVergleicher;
 import de.df.jutils.gui.jtable.JTableUtils;
+import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.print.PrintExecutor;
@@ -271,18 +272,20 @@ class BrokenRecordsPrinter implements Printer {
         TableModel tm = new DefaultTableModel(result.toArray(new Object[result.size()][0]),
                 new Object[] { I18n.get("Name"), I18n.get("Organisation"), "",
                         I18n.get("AgeGroup"), I18n.get("Time"), "", I18n.get("Discipline"), I18n.get("Rec-Value") });
-        JTable table = new JTable(tm);
-        if (PrintUtils.printOmitOrganisationForTeams && (((AWettkampf) wk) instanceof MannschaftWettkampf)) {
-            JTableUtils.hideColumnAndRemoveData(table, 1);
-        }
-        return table;
+        return EDTUtils.executeOnEDTwithReturn(() -> {
+            JTable table = new JTable(tm);
+            if (PrintUtils.printOmitOrganisationForTeams && (((AWettkampf) wk) instanceof MannschaftWettkampf)) {
+                JTableUtils.hideColumnAndRemoveData(table, 1);
+            }
+            return table;
+        });
     }
 
     @SuppressWarnings({ "rawtypes", "unchecked" })
     Printable getPrintable(AWettkampf wk, int index, boolean onlyValid) {
-        return new JTablePrintable(getData(wk, index, onlyValid), JTablePrintable.OPT_ALL,
-                true, PrintMode.FIT_WIDTH, true,
-                PrintManager.getFont());
+        JTable table = getData(wk, index, onlyValid);
+        return EDTUtils.executeOnEDTwithReturn(() -> new JTablePrintable(table, JTablePrintable.OPT_ALL, true,
+                PrintMode.FIT_WIDTH, true, PrintManager.getFont()));
     }
 
     void print() {
