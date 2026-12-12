@@ -23,6 +23,7 @@ import com.l2fprod.common.tasks.JTaskPaneGroup;
 import de.df.jauswertung.daten.Mannschaft;
 import de.df.jauswertung.daten.MannschaftWettkampf;
 import de.df.jauswertung.daten.Mannschaftsmitglied;
+import de.df.jauswertung.daten.PropertyConstants;
 import de.df.jauswertung.gui.UpdateEventConstants;
 import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.util.I18n;
@@ -230,12 +231,11 @@ class JTeammembersBarcodeScanPanel extends JPanel {
                 s.getMannschaftsmitglied(x).clear();
             }
 
-            if (s.isMannschaftsmitgliederComplete()) {
-                signalZWOk();
-            } else if (s.isMannschaftsmitgliederComplete()) {
-                signalZWDNS();
-            } else {
-                signalZWNok();
+            boolean strikt = wk.getBooleanProperty(PropertyConstants.NAMENTLICHE_MELDUNG_STRIKT, false);
+            switch (MannschaftsmitgliederStatus.von(s, team, strikt)) {
+            case Vollstaendig -> signalZWOk();
+            case Namen -> signalZWDNS();
+            case Unvollstaendig -> signalZWNok();
             }
 
             StringBuilder sb = new StringBuilder();
