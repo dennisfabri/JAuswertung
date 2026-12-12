@@ -49,6 +49,7 @@ import de.df.jauswertung.util.SearchUtils;
 import de.df.jauswertung.util.Utils;
 import de.df.jauswertung.util.ergebnis.DataType;
 import de.df.jauswertung.util.ergebnis.FormelManager;
+import de.df.jauswertung.util.ergebnis.Results;
 import de.df.jutils.gui.border.ExtendedLineBorder;
 import de.df.jutils.gui.jtable.JPrintTable;
 import de.df.jutils.gui.jtable.JTableUtils;
@@ -119,10 +120,7 @@ public final class PrintUtils {
             Altersklasse ak = aks.getAk(y);
             if (ak.hasMehrkampfwertung()) {
                 for (int a = 0; a < 2; a++) {
-                    GetFullPrintable<T> gfp = new GetFullPrintable<>(wk, ak, a == 1, reducedview, points,
-                                                                     qualification);
-                    EDTUtils.executeOnEDT(gfp);
-                    Printable p = gfp.printable;
+                    Printable p = getFullPrintable(wk, ak, a == 1, reducedview, points, printChecksum, qualification);
                     if (p != null) {
                         ps.addLast(p);
                     }
@@ -149,10 +147,7 @@ public final class PrintUtils {
             Altersklasse ak = aks.getAk(y);
             if (ak.hasMehrkampfwertung()) {
                 for (int a = 0; a < 2; a++) {
-                    GetFullPrintable<T> gfp = new GetFullPrintable<>(wk, ak, a == 1, reducedview, points,
-                                                                     qualification);
-                    EDTUtils.executeOnEDT(gfp);
-                    Printable p = gfp.printable;
+                    Printable p = getFullPrintable(wk, ak, a == 1, reducedview, points, printChecksum, qualification);
                     if (p != null) {
                         ps.addLast(p);
                     }
@@ -167,10 +162,7 @@ public final class PrintUtils {
                 Altersklasse ak = akx.getAk(y);
                 if (ak.hasMehrkampfwertung()) {
                     for (int a = 0; a < 2; a++) {
-                        GetFullPrintable<T> gfp = new GetFullPrintable<>(wkx, ak, a == 1, reducedview, points,
-                                                                         qualification);
-                        EDTUtils.executeOnEDT(gfp);
-                        Printable p = gfp.printable;
+                        Printable p = getFullPrintable(wkx, ak, a == 1, reducedview, points, printChecksum, qualification);
                         if (p != null) {
                             ps.addLast(p);
                         }
@@ -202,34 +194,6 @@ public final class PrintUtils {
         return PrintManager.getPrintable(table,
                                          titel + (wk.getCurrentFilterIndex() > 0 ? " (" + wk.getCurrentFilter().getName() + ")" : ""),
                                          JTablePrintable.OPT_ALL, true, true);
-    }
-
-    private static class GetFullPrintable<T extends ASchwimmer> implements Runnable {
-
-        private AWettkampf<T> wk;
-        private Altersklasse ak;
-        private boolean male;
-        private boolean reducedview;
-        private boolean points;
-        private boolean checksum;
-        private int qualification;
-
-        Printable printable;
-
-        public GetFullPrintable(AWettkampf<T> w, Altersklasse a, boolean m, boolean reducedview, boolean points,
-                                int qualification) {
-            wk = w;
-            ak = a;
-            male = m;
-            this.reducedview = reducedview;
-            this.points = points;
-            this.checksum = printChecksum;
-        }
-
-        @Override
-        public void run() {
-            printable = getFullPrintable(wk, ak, male, reducedview, points, checksum, qualification);
-        }
     }
 
     public static <T extends ASchwimmer> LinkedList<Printable> getIntermediateResults(boolean[][] selected,
@@ -269,8 +233,7 @@ public final class PrintUtils {
             for (int a = 0; a < 2; a++) {
                 if (selected[a][y]) {
                     final boolean male = a == 1;
-                    Printable p = EDTUtils.executeOnEDTwithReturn(
-                            () -> getFullPrintable(wk, ak, male, reducedview, points, printChecksum, qualification));
+                    Printable p = getFullPrintable(wk, ak, male, reducedview, points, printChecksum, qualification);
                     if (p != null) {
                         ps.addLast(p);
                     }
@@ -302,10 +265,10 @@ public final class PrintUtils {
         }
 
         boolean hlw = wk.isHlwComplete(wk.getRegelwerk().getIndex(ak.getName()), male);
-        JResultTable tm = JResultTable.getResultTable(wk, ak, male, select, true, hlw, qualification);
-
-        return getResultsPrintable(wk, ak, male, reducedview, points, checksum, qualification, tm,
-                                   I18n.get("IntermediateResults"));
+        Results<ASchwimmer> results = JResultTable.calculateResults(wk, ak, male, select, hlw);
+        return EDTUtils.executeOnEDTwithReturn(() -> getResultsPrintable(wk, ak, male, reducedview, points, checksum,
+                qualification, JResultTable.getResultTable(wk, ak, male, select, true, hlw, qualification, results),
+                I18n.get("IntermediateResults")));
     }
 
     public static TextGridBlock createHeaderBlock(Regelwerk aks, Altersklasse ak, boolean male, boolean reducedview,
@@ -354,8 +317,10 @@ public final class PrintUtils {
             return null;
         }
 
-        JResultTable tm = JResultTable.getResultTable(wk, ak, male, true, true, qualification);
-        return getResultsPrintable(wk, ak, male, reducedview, points, checksum, qualification, tm, I18n.get("Results"));
+        Results<ASchwimmer> results = JResultTable.calculateResults(wk, ak, male, null, true);
+        return EDTUtils.executeOnEDTwithReturn(() -> getResultsPrintable(wk, ak, male, reducedview, points, checksum,
+                qualification, JResultTable.getResultTable(wk, ak, male, null, true, true, qualification, results),
+                I18n.get("Results")));
     }
 
     private static <T extends ASchwimmer> Printable getResultsPrintable(AWettkampf<T> wk,
