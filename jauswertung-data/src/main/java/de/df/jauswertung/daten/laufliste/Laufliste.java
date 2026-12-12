@@ -400,7 +400,6 @@ public class Laufliste<T extends ASchwimmer> {
                 }
             }
 
-            // Disziplinen abwechselnd in der Mitte und am Ende einfï¿½gen
             int size = disciplines[x / 2].size();
             if (x % 2 == 0) {
                 disciplines[x / 2].addAll(size / 2, temp);
@@ -700,8 +699,6 @@ public class Laufliste<T extends ASchwimmer> {
 
         boolean dsmmode = startDSMMode();
 
-        // Schwimmer nach Altersklassen trennen und anschlieï¿½end sortieren,
-        // um sie besser verarbeiten zu kï¿½nnen
         LinkedList<T>[][] schwimmer = new LinkedList[startgruppen.length][2];
         for (int sg = 0; sg < schwimmer.length; sg++) {
             schwimmer[sg][0] = SearchUtils.getSchwimmer(wk, startgruppen[sg], false);
@@ -721,7 +718,6 @@ public class Laufliste<T extends ASchwimmer> {
         boolean rotierenJeAK = wk.getIntegerProperty(PropertyConstants.HEATS_SORTING_ORDER) == Reihenfolge.Regelwerk
                 .getValue();
 
-        // Schwimmer auf die Lï¿½ufe verteilen
         LinkedList<Lauf<T>>[][][] laeufe = new LinkedList[startgruppen.length][3][0];
         for (int sg = 0; sg < startgruppen.length; sg++) {
             Altersklasse akx = wk.getRegelwerk().getAKsForStartgroup(startgruppen[sg]).getFirst();
@@ -760,7 +756,6 @@ public class Laufliste<T extends ASchwimmer> {
 
         boolean mixedInFront = wk.getBooleanProperty(HEATS_MIXED_IN_FRONT);
 
-        // Lï¿½ufe zu einer Laufliste zusammenfï¿½hren
         for (Einteilung anAufteilung : aufteilung) {
             int sg = anAufteilung.getStartgruppe();
             boolean male = anAufteilung.isMaennlich();
@@ -925,7 +920,7 @@ public class Laufliste<T extends ASchwimmer> {
             case ILSPoolVorlauf:
             case ILSOpenWater:
             case ILSOpenWaterVorlauf:
-                // Vorsortierung zufï¿½llig. So dass bei fehlenden Zeiten der Zufall
+                // Vorsortierung zufällig. So dass bei fehlenden Zeiten der Zufall
                 // entscheidet
             case ZufallJeDisziplin:
             case Zufall:
@@ -933,7 +928,6 @@ public class Laufliste<T extends ASchwimmer> {
                 break;
         }
 
-        // Normale und Schwimmer "auï¿½er Konkurrenz" trennen?
         if (wk.getBooleanProperty(HEATS_NOT_COMPETING_MIXED) || dsmmode) {
             schwimmer.sort((o1, o2) -> {
                 if (o1.isAusserKonkurrenz() == o2.isAusserKonkurrenz()) {
@@ -1048,7 +1042,6 @@ public class Laufliste<T extends ASchwimmer> {
                 break;
         }
 
-        // Normale und Schwimmer "auï¿½er Konkurrenz" trennen?
         if ((wk.getBooleanProperty(HEATS_NOT_COMPETING_MIXED)) || (dsmmode)) {
             schwimmer.sort((Comparator<ASchwimmer>) (o1, o2) -> {
                 if (o1.isAusserKonkurrenz() == o2.isAusserKonkurrenz()) {
@@ -1126,17 +1119,16 @@ public class Laufliste<T extends ASchwimmer> {
 
         boolean mixedHeats = wk.getBooleanProperty(HEATS_MIXED);
 
-        // Dï¿½rfen Lï¿½ufe gemischt werden?
         if (mixedHeats) {
-            // Wenn ja: ï¿½berprï¿½fung, ob sich das Zusammenlegen lohnt
+            // Überprüfung, ob sich das Zusammenlegen lohnt
             int b = getBahnen(laneSelection, bahnen);
             int s1 = schwimmer[0].size() % b;
             int s2 = schwimmer[1].size() % b;
             if ((s1 + s2 <= b) && (s1 + s2 > 0) && (s2 > 0) && (s1 > 0)) {
                 // Wenn es sich lohnt: Aufteilen
                 // 1. Gemischter Lauf mit den schlechtesten Schwimmern
-                // 2. Weibliche Lï¿½ufe
-                // 3. Mï¿½nnliche Lï¿½ufe
+                // 2. Weibliche Läufe
+                // 3. Männliche Läufe
                 LinkedList<T> l1 = new LinkedList<>(schwimmer[0]);
                 LinkedList<T> l2 = new LinkedList<>(schwimmer[1]);
                 LinkedList<T> rest1 = new LinkedList<>();
@@ -1150,7 +1142,7 @@ public class Laufliste<T extends ASchwimmer> {
 
                 // 1.
                 // Restliche Teilnehmer erst einzeln einsortieren,
-                // anschlieï¿½end Lï¿½ufe zusammenfassen
+                // anschließend Läufe zusammenfassen
                 // -> Bessere Verteilung auf die Bahnen
                 startgruppeVerteilen(wk,
                                      result[2],
@@ -1295,7 +1287,7 @@ public class Laufliste<T extends ASchwimmer> {
         }
 
         if (wk.getBooleanProperty(HEATS_AVOID_ALMOST_EMPTY)) {
-            // Verbesserte Verteilung auf die letzten beiden Lï¿½ufe
+            // Verbesserte Verteilung auf die letzten beiden Läufe
             boolean fastestHeatUntouched = wk.getBooleanProperty(HEATS_AAE_FASTEST_HEAT_UNTOUCHED, false);
             if ((lauf.getAnzahl() < lauf.getBenutzbareBahnenAnzahl() - 2)
                     && (ll.size() >= (fastestHeatUntouched ? 3 : 2))) {
@@ -1349,8 +1341,8 @@ public class Laufliste<T extends ASchwimmer> {
         }
 
         // Einteilung in drei Gruppen:
-        // Gruppe 1: Die schnellsten drei Lï¿½ufe
-        // Gruppe 2: Restliche Lï¿½ufe
+        // Gruppe 1: Die schnellsten drei Läufe
+        // Gruppe 2: Restliche Läufe
         // Gruppe 3: Letzter Lauf (Vermeidung von leerem Lauf)
         int size1;
         int size2;
@@ -1392,13 +1384,13 @@ public class Laufliste<T extends ASchwimmer> {
         int secondheats = amount - firstheats - (size3 > 0 ? 1 : 0);
         int pos = 0;
         ListIterator<T> li = schwimmer.listIterator();
-        // ersten drei lï¿½ufe nach ILS gleichmï¿½ï¿½ig befï¿½llen
+        // Gruppe 1 nach ILS gleichmäßig befüllen
         for (int x = 0; x < size1; x++) {
             ll[pos].addSchwimmer(li.next(), disziplin);
             pos = (pos + 1) % firstheats;
         }
 
-        // restliche lï¿½ufe nach sortierung auffï¿½llen
+        // Gruppe 2 nach Sortierung auffüllen
         pos = firstheats;
         for (int x = 0; x < size2; x++) {
             ll[pos].addSchwimmer(li.next(), disziplin);
@@ -1407,7 +1399,6 @@ public class Laufliste<T extends ASchwimmer> {
             }
         }
         pos = firstheats + secondheats;
-        // letzten lauf fï¿½llen
         for (int x = 0; x < size3; x++) {
             ll[pos].addSchwimmer(li.next(), disziplin);
         }
@@ -1447,9 +1438,9 @@ public class Laufliste<T extends ASchwimmer> {
         }
 
         // Verteilung wie folgt:
-        // - Gleiche Gliederung auf unterschiedliche Lï¿½ufe verteilen
-        // - Alle Lï¿½ufe gleichmï¿½ï¿½ig besetzen
-        // - Zufï¿½llige Reihenfolge in den Lï¿½ufen
+        // - Gleiche Gliederung auf unterschiedliche Läufe verteilen
+        // - Alle Läufe gleichmäßig besetzen
+        // - Zufällige Reihenfolge in den Läufen
         // - Immer in Bahn 1 anfangen
 
         LinkedList<String> gliederung = wk.getGliederungenMitQGliederung();
