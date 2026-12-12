@@ -199,13 +199,13 @@ class WeitermeldungPrinter extends APrinter<WeitermeldungPrinter.Optionen> {
     }
 
     @Override
-    protected Optionen captureState() {
+    protected Optionen captureSelection() {
         return new Optionen(null, alltimes.isSelected());
     }
 
     @Override
-    protected void requestState(Ausgabe ausgabe, Consumer<Optionen> weiter) {
-        boolean alleZeiten = captureState().alleZeiten();
+    protected void requestSelection(Ausgabe ausgabe, Consumer<Optionen> weiter) {
+        boolean alleZeiten = captureSelection().alleZeiten();
         checkDialog();
         selection.setVisible(true);
         if (selection.isAccepted()) {
@@ -214,7 +214,7 @@ class WeitermeldungPrinter extends APrinter<WeitermeldungPrinter.Optionen> {
     }
 
     @Override
-    protected Printable create(Optionen state) {
-        return getPrintable(state.spalten(), state.alleZeiten());
+    protected Printable create(Optionen selection) {
+        return getPrintable(selection.spalten(), selection.alleZeiten());
     }
 }

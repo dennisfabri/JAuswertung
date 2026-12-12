@@ -74,12 +74,12 @@ class PropertiesPrinter extends APrinter<Void> {
     }
 
     @Override
-    protected Void captureState() {
+    protected Void captureSelection() {
         return null;
     }
 
     @Override
-    protected Printable create(Void state) {
+    protected Printable create(Void selection) {
         return getPrintable();
     }
 }

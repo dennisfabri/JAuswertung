@@ -92,23 +92,23 @@ public class ProtocolPrinter extends APrinter<Void> {
     }
 
     @Override
-    protected void requestState(Ausgabe ausgabe, Consumer<Void> weiter) {
+    protected void requestSelection(Ausgabe ausgabe, Consumer<Void> weiter) {
         if (!ZielrichterentscheidPrinter.checkWettkampf(controller.getWindow(), core.getWettkampf())) {
             return;
         }
         if (!WertungsgruppenPruefung.pruefe(controller.getWindow(), core.getFilteredWettkampf())) {
             return;
         }
-        super.requestState(ausgabe, weiter);
+        super.requestSelection(ausgabe, weiter);
     }
 
     @Override
-    protected Void captureState() {
+    protected Void captureSelection() {
         return null;
     }
 
     @Override
-    protected Printable create(Void state) {
+    protected Printable create(Void selection) {
         return getPrintable();
     }
 }

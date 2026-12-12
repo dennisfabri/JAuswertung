@@ -80,12 +80,12 @@ class ZieleinlaufkartenPrinter extends APrinter<PageMode> {
     }
 
     @Override
-    protected PageMode captureState() {
+    protected PageMode captureSelection() {
         return getMode();
     }
 
     @Override
-    protected Printable create(PageMode state) {
-        return getPrintable(state);
+    protected Printable create(PageMode selection) {
+        return getPrintable(selection);
     }
 }

@@ -178,12 +178,12 @@ abstract class AFilledKartenPrinter extends APrinter<AFilledKartenPrinter.Option
 
     @Override
     @SuppressWarnings("rawtypes")
-    protected Optionen captureState() {
+    protected Optionen captureSelection() {
         return new Optionen(new AWettkampf[] { core.getWettkampf() }, getMode(), getBahn(), allheats, minheat, maxheat);
     }
 
     @Override
-    protected void requestState(Ausgabe ausgabe, Consumer<Optionen> weiter) {
+    protected void requestSelection(Ausgabe ausgabe, Consumer<Optionen> weiter) {
         AWettkampf<?> wk = core.getWettkampf();
         if (wk.isHeatBased()) {
             OWUtils.showRoundMultiSelector(controller.getWindow(), wk, "Laufliste auswählen",
@@ -194,13 +194,13 @@ abstract class AFilledKartenPrinter extends APrinter<AFilledKartenPrinter.Option
                                                }
                                            });
         } else if (setPrintAllHeats(wk)) {
-            weiter.accept(captureState());
+            weiter.accept(captureSelection());
         }
     }
 
     @Override
-    protected Printable create(Optionen state) {
-        return getPrintable(state.wettkaempfe(), state.modus(), PrintUtils.printEmptyCards, state.alleLaeufe(),
-                            state.ersterLauf(), state.letzterLauf(), state.bahn());
+    protected Printable create(Optionen selection) {
+        return getPrintable(selection.wettkaempfe(), selection.modus(), PrintUtils.printEmptyCards, selection.alleLaeufe(),
+                            selection.ersterLauf(), selection.letzterLauf(), selection.bahn());
     }
 }

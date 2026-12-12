@@ -166,13 +166,13 @@ public class PenaltylistePrinter extends APrinter<PenaltylistePrinter.Optionen> 
     }
 
     @Override
-    protected Optionen captureState() {
+    protected Optionen captureSelection() {
         return new Optionen(null, disziplin.getSelectedIndex(), kurz.isSelected());
     }
 
     @Override
-    protected void requestState(Ausgabe ausgabe, Consumer<Optionen> weiter) {
-        Optionen optionen = captureState();
+    protected void requestSelection(Ausgabe ausgabe, Consumer<Optionen> weiter) {
+        Optionen optionen = captureSelection();
         nachAuswahl = auswahl -> weiter.accept(optionen.mitAuswahl(auswahl));
         initDialogs();
         JSelectionDialog dialog = ausgabe == Ausgabe.DRUCK ? printDialog : previewDialog;
@@ -186,7 +186,7 @@ public class PenaltylistePrinter extends APrinter<PenaltylistePrinter.Optionen> 
     }
 
     @Override
-    protected Printable create(Optionen state) {
-        return getPrintable(state.auswahl(), state.disziplin(), state.kurz());
+    protected Printable create(Optionen selection) {
+        return getPrintable(selection.auswahl(), selection.disziplin(), selection.kurz());
     }
 }

@@ -11,10 +11,10 @@ import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.print.PrintExecutor;
 
 /**
- * Printer whose print and preview read their options once on the EDT ({@link #captureState()}) and build the
- * printout in the background only from that state ({@link #create(Object)}).
+ * Printer whose print and preview read their selection once on the EDT ({@link #captureSelection()}) and build the
+ * printout in the background only from that selection ({@link #create(Object)}).
  *
- * @param <S> the options of one printout
+ * @param <S> the selection of one printout
  */
 abstract class APrinter<S> implements Printer {
 
@@ -43,37 +43,37 @@ abstract class APrinter<S> implements Printer {
     }
 
     /**
-     * Reads the options of the printout from the widgets. Runs on the EDT.
+     * Reads the selection of the printout from the widgets. Runs on the EDT.
      */
-    protected abstract S captureState();
+    protected abstract S captureSelection();
 
     /**
      * Builds the printout. Runs in the background and must not touch Swing widgets.
      */
-    protected abstract Printable create(S state);
+    protected abstract Printable create(S selection);
 
     /**
-     * Determines the state of one print or preview and hands it to {@code weiter}; not calling it cancels the
+     * Determines the selection of one print or preview and hands it to {@code weiter}; not calling it cancels the
      * output. Override to ask the user first, e.g. in a selection dialog.
      */
-    protected void requestState(Ausgabe ausgabe, Consumer<S> weiter) {
-        weiter.accept(captureState());
+    protected void requestSelection(Ausgabe ausgabe, Consumer<S> weiter) {
+        weiter.accept(captureSelection());
     }
 
     final void print() {
-        requestState(Ausgabe.DRUCK, this::print);
+        requestSelection(Ausgabe.DRUCK, this::print);
     }
 
     final void preview() {
-        requestState(Ausgabe.VORSCHAU, this::preview);
+        requestSelection(Ausgabe.VORSCHAU, this::preview);
     }
 
-    final void print(S state) {
-        PrintExecutor.print(() -> create(state), jobname(), true, controller.getWindow());
+    final void print(S selection) {
+        PrintExecutor.print(() -> create(selection), jobname(), true, controller.getWindow());
     }
 
-    final void preview(S state) {
-        PrintExecutor.preview(controller.getWindow(), () -> create(state), jobname(), IconManager.getIconBundle(),
+    final void preview(S selection) {
+        PrintExecutor.preview(controller.getWindow(), () -> create(selection), jobname(), IconManager.getIconBundle(),
                 IconManager.getTitleImages());
     }
 

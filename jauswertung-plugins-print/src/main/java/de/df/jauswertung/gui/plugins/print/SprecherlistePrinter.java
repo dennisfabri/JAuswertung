@@ -148,18 +148,18 @@ class SprecherlistePrinter extends APrinter<SprecherlistePrinter.Optionen> {
     }
 
     @Override
-    protected Optionen captureState() {
+    protected Optionen captureSelection() {
         return new Optionen(null, columns.getSelectedIndex() % 2 != 0, columns.getSelectedIndex() > 1);
     }
 
     @Override
-    protected void requestState(Ausgabe ausgabe, Consumer<Optionen> weiter) {
+    protected void requestSelection(Ausgabe ausgabe, Consumer<Optionen> weiter) {
         AWettkampf<?> wk = core.getWettkampf();
         if (!wk.isHeatBased()) {
-            super.requestState(ausgabe, weiter);
+            super.requestSelection(ausgabe, weiter);
             return;
         }
-        Optionen optionen = captureState();
+        Optionen optionen = captureSelection();
         OWUtils.showRoundMultiSelector(controller.getWindow(), wk, "Laufliste auswählen", "Laufliste zum Drucken auswählen", EditMode.READ, t -> {
             if (t != null && t.length > 0) {
                 weiter.accept(new Optionen(t, optionen.disziplinen(), optionen.zeiten()));
@@ -168,10 +168,10 @@ class SprecherlistePrinter extends APrinter<SprecherlistePrinter.Optionen> {
     }
 
     @Override
-    protected Printable create(Optionen state) {
-        if (state.runden() == null) {
-            return getPrintable(core.getWettkampf(), getName(), false, state.disziplinen(), state.zeiten());
+    protected Printable create(Optionen selection) {
+        if (selection.runden() == null) {
+            return getPrintable(core.getWettkampf(), getName(), false, selection.disziplinen(), selection.zeiten());
         }
-        return getPrintable(getCompetitions(state.runden()), getName(), false, state.disziplinen(), state.zeiten());
+        return getPrintable(getCompetitions(selection.runden()), getName(), false, selection.disziplinen(), selection.zeiten());
     }
 }

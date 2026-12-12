@@ -135,12 +135,12 @@ class RegisteredTeamnamesPrinter extends APrinter<String> {
     }
 
     @Override
-    protected String captureState() {
+    protected String captureSelection() {
         return getSelectedGliederung();
     }
 
     @Override
-    protected Printable create(String state) {
-        return getPrintable(state);
+    protected Printable create(String selection) {
+        return getPrintable(selection);
     }
 }

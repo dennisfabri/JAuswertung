@@ -133,18 +133,18 @@ abstract class ALauflistenPrinter extends APrinter<ALauflistenPrinter.Optionen> 
     }
 
     @Override
-    protected Optionen captureState() {
+    protected Optionen captureSelection() {
         return new Optionen(null, comments.isSelected());
     }
 
     @Override
-    protected void requestState(Ausgabe ausgabe, Consumer<Optionen> weiter) {
+    protected void requestSelection(Ausgabe ausgabe, Consumer<Optionen> weiter) {
         AWettkampf<?> wk = core.getWettkampf();
         if (!wk.isHeatBased()) {
-            super.requestState(ausgabe, weiter);
+            super.requestSelection(ausgabe, weiter);
             return;
         }
-        Optionen optionen = captureState();
+        Optionen optionen = captureSelection();
         OWUtils.showRoundMultiSelector(controller.getWindow(), wk, "Laufliste auswählen", "Laufliste zum Drucken auswählen", EditMode.READ, t -> {
             if (t != null && t.length > 0) {
                 weiter.accept(new Optionen(t, optionen.notizen()));
@@ -153,10 +153,10 @@ abstract class ALauflistenPrinter extends APrinter<ALauflistenPrinter.Optionen> 
     }
 
     @Override
-    protected Printable create(Optionen state) {
-        if (state.runden() == null) {
-            return getPrintable(core.getWettkampf(), getName(), state.notizen(), false, showTimes);
+    protected Printable create(Optionen selection) {
+        if (selection.runden() == null) {
+            return getPrintable(core.getWettkampf(), getName(), selection.notizen(), false, showTimes);
         }
-        return getPrintable(getCompetitions(state.runden()), getName(), state.notizen(), false, showTimes);
+        return getPrintable(getCompetitions(selection.runden()), getName(), selection.notizen(), false, showTimes);
     }
 }

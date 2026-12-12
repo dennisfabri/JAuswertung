@@ -184,12 +184,12 @@ class RegisteredTimesPrinter extends APrinter<boolean[]> {
     }
 
     @Override
-    protected boolean[] captureState() {
+    protected boolean[] captureSelection() {
         return null;
     }
 
     @Override
-    protected void requestState(Ausgabe ausgabe, Consumer<boolean[]> weiter) {
+    protected void requestSelection(Ausgabe ausgabe, Consumer<boolean[]> weiter) {
         checkDialog();
         selection.setVisible(true);
         if (selection.isAccepted()) {
@@ -198,7 +198,7 @@ class RegisteredTimesPrinter extends APrinter<boolean[]> {
     }
 
     @Override
-    protected Printable create(boolean[] state) {
-        return getPrintable(state);
+    protected Printable create(boolean[] selection) {
+        return getPrintable(selection);
     }
 }

@@ -307,8 +307,8 @@ class ListOfMedalsPerDisciplinePrinter extends APrinter<ListOfMedalsPerDisciplin
     }
 
     @Override
-    protected void requestState(Ausgabe ausgabe, Consumer<Optionen> weiter) {
-        Optionen optionen = captureState();
+    protected void requestSelection(Ausgabe ausgabe, Consumer<Optionen> weiter) {
+        Optionen optionen = captureSelection();
         if (optionen.index() < 0 && !WertungsgruppenPruefung.pruefe(controller.getWindow(), core.getFilteredWettkampf(),
                 optionen.auswahl().toString())) {
             return;
@@ -317,12 +317,12 @@ class ListOfMedalsPerDisciplinePrinter extends APrinter<ListOfMedalsPerDisciplin
     }
 
     @Override
-    protected Optionen captureState() {
+    protected Optionen captureSelection() {
         return new Optionen(indices[agegroup.getSelectedIndex()], agegroup.getSelectedItem(), bigPrint.isSelected());
     }
 
     @Override
-    protected Printable create(Optionen state) {
-        return getPrintable(state.index(), state.auswahl(), state.gross());
+    protected Printable create(Optionen selection) {
+        return getPrintable(selection.index(), selection.auswahl(), selection.gross());
     }
 }

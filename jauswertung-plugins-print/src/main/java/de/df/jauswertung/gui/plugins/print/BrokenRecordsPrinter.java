@@ -298,12 +298,12 @@ class BrokenRecordsPrinter extends APrinter<BrokenRecordsPrinter.Optionen> {
     }
 
     @Override
-    protected Optionen captureState() {
+    protected Optionen captureSelection() {
         return new Optionen(agegroup.getSelectedIndex(), allRecords.getSelectedIndex() == 1);
     }
 
     @Override
-    protected Printable create(Optionen state) {
-        return getPrintable(state.altersklasse(), state.nurGueltige());
+    protected Printable create(Optionen selection) {
+        return getPrintable(selection.altersklasse(), selection.nurGueltige());
     }
 }

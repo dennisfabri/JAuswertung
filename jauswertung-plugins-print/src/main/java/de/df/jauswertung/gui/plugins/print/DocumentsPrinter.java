@@ -109,12 +109,12 @@ class DocumentsPrinter extends APrinter<boolean[][]> {
     }
 
     @Override
-    protected boolean[][] captureState() {
+    protected boolean[][] captureSelection() {
         return null;
     }
 
     @Override
-    protected void requestState(Ausgabe ausgabe, Consumer<boolean[][]> weiter) {
+    protected void requestSelection(Ausgabe ausgabe, Consumer<boolean[][]> weiter) {
         nachAuswahl = weiter;
         initDialogs();
         JSelectionDialog dialog = ausgabe == Ausgabe.DRUCK ? printDialog : previewDialog;
@@ -125,7 +125,7 @@ class DocumentsPrinter extends APrinter<boolean[][]> {
     }
 
     @Override
-    protected Printable create(boolean[][] state) {
-        return GraphUtils.getPrintable(core.getFilteredWettkampf(), state, false);
+    protected Printable create(boolean[][] selection) {
+        return GraphUtils.getPrintable(core.getFilteredWettkampf(), selection, false);
     }
 }

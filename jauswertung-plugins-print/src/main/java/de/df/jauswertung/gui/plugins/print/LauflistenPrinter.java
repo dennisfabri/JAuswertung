@@ -97,15 +97,15 @@ class LauflistenPrinter extends APrinter<OWSelection[]> {
     }
 
     @Override
-    protected OWSelection[] captureState() {
+    protected OWSelection[] captureSelection() {
         return null;
     }
 
     @Override
-    protected void requestState(Ausgabe ausgabe, Consumer<OWSelection[]> weiter) {
+    protected void requestSelection(Ausgabe ausgabe, Consumer<OWSelection[]> weiter) {
         AWettkampf<?> wk = core.getWettkampf();
         if (!wk.isHeatBased()) {
-            super.requestState(ausgabe, weiter);
+            super.requestSelection(ausgabe, weiter);
             return;
         }
         OWUtils.showRoundMultiSelector(controller.getWindow(), wk, "Laufliste auswählen", "Laufliste zum Drucken auswählen",
@@ -118,12 +118,12 @@ class LauflistenPrinter extends APrinter<OWSelection[]> {
 
     @Override
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    protected Printable create(OWSelection[] state) {
-        if (state == null) {
+    protected Printable create(OWSelection[] selection) {
+        if (selection == null) {
             return getPrintable(core.getWettkampf());
         }
         ArrayList<AWettkampf> wkx = new ArrayList<>();
-        for (OWSelection s : state) {
+        for (OWSelection s : selection) {
             wkx.add(createCompetitionFor(s));
         }
         return getPrintable((AWettkampf<ASchwimmer>[]) wkx.toArray(new AWettkampf[wkx.size()]));

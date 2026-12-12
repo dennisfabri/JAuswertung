@@ -132,12 +132,12 @@ class GesamtwertungPrinter extends APrinter<Boolean> {
     }
 
     @Override
-    protected Boolean captureState() {
+    protected Boolean captureSelection() {
         return type.getSelectedIndex() > 0;
     }
 
     @Override
-    protected Printable create(Boolean state) {
-        return getPrintable(state);
+    protected Printable create(Boolean selection) {
+        return getPrintable(selection);
     }
 }

@@ -378,13 +378,13 @@ abstract class APerDisciplinePrinter extends APrinter<APerDisciplinePrinter.Opti
     }
 
     @Override
-    protected Optionen captureState() {
+    protected Optionen captureSelection() {
         return new Optionen(null, indices[agegroup.getSelectedIndex()], agegroup.getSelectedItem(), null);
     }
 
     @Override
     @SuppressWarnings("rawtypes")
-    protected void requestState(Ausgabe ausgabe, Consumer<Optionen> weiter) {
+    protected void requestSelection(Ausgabe ausgabe, Consumer<Optionen> weiter) {
         AWettkampf<?> wk = core.getWettkampf();
         if (wk.isHeatBased()) {
             OWUtils.showRoundMultiSelector(controller.getWindow(), wk, "Ergebnis auswählen",
@@ -398,7 +398,7 @@ abstract class APerDisciplinePrinter extends APrinter<APerDisciplinePrinter.Opti
         if (!pruefeWertungsgruppe()) {
             return;
         }
-        Optionen optionen = captureState();
+        Optionen optionen = captureSelection();
         AWettkampf w = getWettkampf(optionen.altersklasse(), optionen.wertung());
         if (w == null) {
             DialogUtils.warn(controller.getWindow(), I18n.get("Title.NoParticipantsForResultgroup"),
@@ -424,10 +424,10 @@ abstract class APerDisciplinePrinter extends APrinter<APerDisciplinePrinter.Opti
     }
 
     @Override
-    protected Printable create(Optionen state) {
-        if (state.runden() != null) {
-            return getPrintable(state.runden());
+    protected Printable create(Optionen selection) {
+        if (selection.runden() != null) {
+            return getPrintable(selection.runden());
         }
-        return getPrintable(getWettkampf(state.altersklasse(), state.wertung()), 0, 0, state.auswahl());
+        return getPrintable(getWettkampf(selection.altersklasse(), selection.wertung()), 0, 0, selection.auswahl());
     }
 }

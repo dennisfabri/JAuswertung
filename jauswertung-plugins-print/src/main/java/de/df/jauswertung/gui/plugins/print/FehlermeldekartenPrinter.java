@@ -72,12 +72,12 @@ class FehlermeldekartenPrinter extends APrinter<PageMode> {
     }
 
     @Override
-    protected PageMode captureState() {
+    protected PageMode captureSelection() {
         return getMode();
     }
 
     @Override
-    protected Printable create(PageMode state) {
-        return new FehlermeldekartenPrintable(state);
+    protected Printable create(PageMode selection) {
+        return new FehlermeldekartenPrintable(selection);
     }
 }

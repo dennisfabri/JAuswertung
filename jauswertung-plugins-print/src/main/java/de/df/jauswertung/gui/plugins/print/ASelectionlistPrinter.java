@@ -248,13 +248,13 @@ abstract class ASelectionlistPrinter extends APrinter<ASelectionlistPrinter.Opti
     }
 
     @Override
-    protected Optionen captureState() {
+    protected Optionen captureSelection() {
         return new Optionen(null, order.getSelectedIndex());
     }
 
     @Override
-    protected void requestState(Ausgabe ausgabe, Consumer<Optionen> weiter) {
-        Optionen optionen = captureState();
+    protected void requestSelection(Ausgabe ausgabe, Consumer<Optionen> weiter) {
+        Optionen optionen = captureSelection();
         if (optionen.sortierung() == NACH_LAUFEINTEILUNG) {
             weiter.accept(optionen);
             return;
@@ -267,10 +267,10 @@ abstract class ASelectionlistPrinter extends APrinter<ASelectionlistPrinter.Opti
     }
 
     @Override
-    protected Printable create(Optionen state) {
-        if (state.sortierung() == NACH_LAUFEINTEILUNG) {
+    protected Printable create(Optionen selection) {
+        if (selection.sortierung() == NACH_LAUFEINTEILUNG) {
             return getPrintable();
         }
-        return getPrintable(state.spalten(), state.sortierung());
+        return getPrintable(selection.spalten(), selection.sortierung());
     }
 }

@@ -87,12 +87,12 @@ class StartkartenPrinter extends APrinter<StartkartenPrinter.Optionen> {
     }
 
     @Override
-    protected Optionen captureState() {
+    protected Optionen captureSelection() {
         return new Optionen(getMode(), etime.isSelected());
     }
 
     @Override
-    protected Printable create(Optionen state) {
-        return getPrintable(state.seitenmodus(), state.elektronischeZeitnahme());
+    protected Printable create(Optionen selection) {
+        return getPrintable(selection.seitenmodus(), selection.elektronischeZeitnahme());
     }
 }

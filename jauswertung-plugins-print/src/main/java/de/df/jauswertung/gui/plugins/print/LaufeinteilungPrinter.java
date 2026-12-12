@@ -144,12 +144,12 @@ class LaufeinteilungPrinter extends APrinter<Integer> {
     }
 
     @Override
-    protected Integer captureState() {
+    protected Integer captureSelection() {
         return selection.getSelectedIndex();
     }
 
     @Override
-    protected Printable create(Integer state) {
-        return getPrintable(state);
+    protected Printable create(Integer selection) {
+        return getPrintable(selection);
     }
 }

@@ -192,13 +192,13 @@ class RegistrationPrinter extends APrinter<RegistrationPrinter.Optionen> {
     }
 
     @Override
-    protected Optionen captureState() {
+    protected Optionen captureSelection() {
         return new Optionen(null, order.getSelectedIndex());
     }
 
     @Override
-    protected void requestState(Ausgabe ausgabe, Consumer<Optionen> weiter) {
-        Optionen optionen = captureState();
+    protected void requestSelection(Ausgabe ausgabe, Consumer<Optionen> weiter) {
+        Optionen optionen = captureSelection();
         checkDialog();
         selection.setVisible(true);
         if (selection.isAccepted()) {
@@ -207,7 +207,7 @@ class RegistrationPrinter extends APrinter<RegistrationPrinter.Optionen> {
     }
 
     @Override
-    protected Printable create(Optionen state) {
-        return getPrintable(state.spalten(), state.sortierung());
+    protected Printable create(Optionen selection) {
+        return getPrintable(selection.spalten(), selection.sortierung());
     }
 }

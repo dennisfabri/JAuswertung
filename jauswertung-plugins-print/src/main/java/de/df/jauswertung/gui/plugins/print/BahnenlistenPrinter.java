@@ -134,12 +134,12 @@ class BahnenlistenPrinter extends APrinter<BahnenlistenPrinter.Optionen> {
     }
 
     @Override
-    protected Optionen captureState() {
+    protected Optionen captureSelection() {
         return new Optionen(number.getSelectedIndex(), number.getItemCount());
     }
 
     @Override
-    protected Printable create(Optionen state) {
-        return getPrintable(state.bahn(), state.anzahl());
+    protected Printable create(Optionen selection) {
+        return getPrintable(selection.bahn(), selection.anzahl());
     }
 }

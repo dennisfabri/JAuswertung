@@ -41,22 +41,22 @@ class APrinterTest {
         }
 
         @Override
-        protected Integer captureState() {
-            ablauf.add("captureState " + SwingUtilities.isEventDispatchThread());
+        protected Integer captureSelection() {
+            ablauf.add("captureSelection " + SwingUtilities.isEventDispatchThread());
             return auswahl.getSelectedIndex();
         }
 
         @Override
-        protected Printable create(Integer state) {
-            ablauf.add("create " + state + " " + SwingUtilities.isEventDispatchThread());
+        protected Printable create(Integer selection) {
+            ablauf.add("create " + selection + " " + SwingUtilities.isEventDispatchThread());
             return mock(Printable.class);
         }
 
         @Override
-        protected void requestState(Ausgabe ausgabe, Consumer<Integer> weiter) {
-            ablauf.add("requestState " + ausgabe);
+        protected void requestSelection(Ausgabe ausgabe, Consumer<Integer> weiter) {
+            ablauf.add("requestSelection " + ausgabe);
             if (!abbrechen) {
-                super.requestState(ausgabe, weiter);
+                super.requestSelection(ausgabe, weiter);
             }
         }
 
@@ -101,7 +101,7 @@ class APrinterTest {
         });
         creator.getValue().create();
 
-        assertEquals(List.of("requestState VORSCHAU", "captureState true", "create 1 false"), drucker.ablauf);
+        assertEquals(List.of("requestSelection VORSCHAU", "captureSelection true", "create 1 false"), drucker.ablauf);
     }
 
     @Test
@@ -119,7 +119,7 @@ class APrinterTest {
         });
         creator.getValue().create();
 
-        assertEquals(List.of("requestState DRUCK", "captureState true", "create 1 false"), drucker.ablauf);
+        assertEquals(List.of("requestSelection DRUCK", "captureSelection true", "create 1 false"), drucker.ablauf);
     }
 
     @Test
@@ -135,6 +135,6 @@ class APrinterTest {
             }
         });
 
-        assertEquals(List.of("requestState DRUCK", "requestState VORSCHAU"), drucker.ablauf);
+        assertEquals(List.of("requestSelection DRUCK", "requestSelection VORSCHAU"), drucker.ablauf);
     }
 }

@@ -185,12 +185,12 @@ class ListOfMedalsPrinter extends APrinter<Boolean> {
     }
 
     @Override
-    protected Boolean captureState() {
+    protected Boolean captureSelection() {
         return bigPrint.isSelected();
     }
 
     @Override
-    protected Printable create(Boolean state) {
-        return getPrintable(state);
+    protected Printable create(Boolean selection) {
+        return getPrintable(selection);
     }
 }

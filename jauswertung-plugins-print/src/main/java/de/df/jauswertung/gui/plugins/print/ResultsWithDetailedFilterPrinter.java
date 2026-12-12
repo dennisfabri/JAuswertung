@@ -230,19 +230,19 @@ class ResultsWithDetailedFilterPrinter extends APrinter<ResultsWithDetailedFilte
     }
 
     @Override
-    protected Optionen captureState() {
+    protected Optionen captureSelection() {
         return optionen(ResultSelectionUtils.getResultWettkampf(core.getFilteredWettkampf()));
     }
 
     @Override
-    protected void requestState(Ausgabe ausgabe, Consumer<Optionen> weiter) {
-        nachAuswahl = auswahl -> weiter.accept(captureState().mitAuswahl(auswahl));
+    protected void requestSelection(Ausgabe ausgabe, Consumer<Optionen> weiter) {
+        nachAuswahl = auswahl -> weiter.accept(captureSelection().mitAuswahl(auswahl));
         initDialogs();
         showSelectionDialog(ausgabe == Ausgabe.DRUCK ? printDialog : previewDialog);
     }
 
     @Override
-    protected Printable create(Optionen state) {
-        return getPrintable(state.auswahl(), state.basis(), state.disziplinen(), state.unterschrift());
+    protected Printable create(Optionen selection) {
+        return getPrintable(selection.auswahl(), selection.basis(), selection.disziplinen(), selection.unterschrift());
     }
 }

@@ -205,12 +205,12 @@ class BrokenLimitsPrinter extends APrinter<Integer> {
     }
 
     @Override
-    protected Integer captureState() {
+    protected Integer captureSelection() {
         return agegroup.getSelectedIndex();
     }
 
     @Override
-    protected Printable create(Integer state) {
-        return getPrintable(state);
+    protected Printable create(Integer selection) {
+        return getPrintable(selection);
     }
 }

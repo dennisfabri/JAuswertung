@@ -282,19 +282,19 @@ class ResultsPrinter extends APrinter<ResultsPrinter.Optionen> {
     }
 
     @Override
-    protected Optionen captureState() {
+    protected Optionen captureSelection() {
         return new Optionen(null, discipline.getSelectedIndex(), discipline.getItemCount(), unterschrift.getUnterschrift());
     }
 
     @Override
-    protected void requestState(Ausgabe ausgabe, Consumer<Optionen> weiter) {
-        nachAuswahl = auswahl -> weiter.accept(captureState().mitAuswahl(auswahl));
+    protected void requestSelection(Ausgabe ausgabe, Consumer<Optionen> weiter) {
+        nachAuswahl = auswahl -> weiter.accept(captureSelection().mitAuswahl(auswahl));
         initDialogs();
         showSelectionDialog(ausgabe == Ausgabe.DRUCK ? printDialog : previewDialog);
     }
 
     @Override
-    protected Printable create(Optionen state) {
-        return getPrintable(state.auswahl(), state.disziplin(), state.disziplinen(), state.unterschrift());
+    protected Printable create(Optionen selection) {
+        return getPrintable(selection.auswahl(), selection.disziplin(), selection.disziplinen(), selection.unterschrift());
     }
 }
