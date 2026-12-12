@@ -63,6 +63,32 @@ public final class DataTableUtils {
         }
     }
 
+    public enum Meldespalte {
+        STARTNUMMER("Startnumber"),
+        NACHNAME("FamilyName"),
+        VORNAME("FirstName"),
+        JAHRGANG("YearOfBirth"),
+        NAME("Name"),
+        GLIEDERUNG("Organisation"),
+        QUALIFIKATIONSEBENE("Qualifikationsebene"),
+        ALTERSKLASSE("AgeGroup"),
+        GESCHLECHT("Sex"),
+        MELDEPLATZ("ReportedRank"),
+        MELDEPUNKTE("ReportedPoints"),
+        PROTOKOLL("Protocol"),
+        AUSSER_KONKURRENZ("AusserKonkurrenz"),
+        BEMERKUNG("Comment"),
+        STARTUNTERLAGENKONTROLLE("Startunterlagenkontrolle"),
+        QUALIFIKATION("Qualification"),
+        MANNSCHAFTSMITGLIEDER("Teammembers");
+
+        private final String key;
+
+        Meldespalte(String key) {
+            this.key = key;
+        }
+    }
+
     private DataTableUtils() {
         // Nothing to do
     }
@@ -1227,6 +1253,35 @@ public final class DataTableUtils {
         row.addLast(bahnIndex + 1);
         row.addLast(I18n.getRound(round, isFinal));
         return row.toArray();
+    }
+
+    public static SelectionConstructor registrationColumnSelection(RegistrationDetails detail, boolean einzel,
+                                                                   Set<Meldespalte> vorauswahl) {
+        List<Meldespalte> spalten = new ArrayList<>();
+        spalten.add(Meldespalte.STARTNUMMER);
+        if (einzel) {
+            spalten.addAll(List.of(Meldespalte.NACHNAME, Meldespalte.VORNAME, Meldespalte.JAHRGANG));
+        } else {
+            spalten.add(Meldespalte.NAME);
+        }
+        spalten.addAll(List.of(Meldespalte.GLIEDERUNG, Meldespalte.QUALIFIKATIONSEBENE, Meldespalte.ALTERSKLASSE,
+                               Meldespalte.GESCHLECHT));
+        if (detail.includeRegistration) {
+            spalten.addAll(List.of(Meldespalte.MELDEPLATZ, Meldespalte.MELDEPUNKTE, Meldespalte.PROTOKOLL,
+                                   Meldespalte.AUSSER_KONKURRENZ, Meldespalte.BEMERKUNG));
+        }
+        if (detail.includeQualificationDetails) {
+            spalten.addAll(List.of(Meldespalte.STARTUNTERLAGENKONTROLLE, Meldespalte.QUALIFIKATION));
+        }
+        if (detail.includeTeamMembers && !einzel) {
+            spalten.add(Meldespalte.MANNSCHAFTSMITGLIEDER);
+        }
+
+        SelectionConstructor sc = new SelectionConstructor();
+        for (Meldespalte spalte : spalten) {
+            sc.add(I18n.get(spalte.key), vorauswahl.contains(spalte));
+        }
+        return sc;
     }
 
     public static <T extends ASchwimmer> ExtendedTableModel registration(AWettkampf<T> wk, LinkedList<T> schwimmer,

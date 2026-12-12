@@ -22,8 +22,32 @@ final class RegistrationColumns {
     private RegistrationColumns() {
     }
 
-    static int count(boolean einzel, RegistrationDetails details) {
-        return table(einzel, details, null).getColumnCount();
+    private static final String DISZIPLIN = "A";
+
+    static int selectableCount(boolean einzel, RegistrationDetails details) {
+        ExtendedTableModel tm = table(einzel, details, null);
+        String disziplinspalte = I18n.getDisziplinShort(DISZIPLIN);
+        int count = 0;
+        for (int x = 0; x < tm.getColumnCount(); x++) {
+            if (!disziplinspalte.equals(tm.getColumnName(x))) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    static List<String> preselected(SelectionConstructor sc) {
+        List<String> result = new ArrayList<>();
+        for (int x = 0; x < sc.getTexts().length; x++) {
+            if (sc.getValues()[x]) {
+                result.add(sc.getTexts()[x]);
+            }
+        }
+        return result;
+    }
+
+    static List<String> texts(String... keys) {
+        return Arrays.stream(keys).map(I18n::get).toList();
     }
 
     static List<String> titlesWithout(boolean einzel, RegistrationDetails details, SelectionConstructor sc,
@@ -42,12 +66,20 @@ final class RegistrationColumns {
 
     @SuppressWarnings({ "rawtypes", "unchecked" })
     private static ExtendedTableModel table(boolean einzel, RegistrationDetails details, boolean[] selected) {
-        Disziplin[] disziplinen = { new Disziplin("A", 1, 50, 1) };
+        Disziplin[] disziplinen = { new Disziplin(DISZIPLIN, 1, 50, 1) };
         Altersklasse ak = new Altersklasse("AK", new Disziplin[][] { disziplinen, disziplinen }, false);
         Regelwerk regelwerk = new Regelwerk(1, einzel, "");
         regelwerk.setAk(0, ak);
-        AWettkampf wk = einzel ? new EinzelWettkampf(regelwerk, new Strafen())
-                : new MannschaftWettkampf(regelwerk, new Strafen());
+        AWettkampf wk;
+        if (einzel) {
+            EinzelWettkampf ewk = new EinzelWettkampf(regelwerk, new Strafen());
+            ewk.addSchwimmer(ewk.createTeilnehmer("", "Nachname", "Vorname", 2000, false, "Gliederung", 0, ""));
+            wk = ewk;
+        } else {
+            MannschaftWettkampf mwk = new MannschaftWettkampf(regelwerk, new Strafen());
+            mwk.addSchwimmer(mwk.createMannschaft("Mannschaft", false, "Gliederung", 0, ""));
+            wk = mwk;
+        }
         return DataTableUtils.registration(wk, null, details, selected, false, null);
     }
 }

@@ -1,6 +1,7 @@
 package de.df.jauswertung.gui.plugins.print;
 
 import java.awt.print.Printable;
+import java.util.Collections;
 import java.util.EnumSet;
 import java.util.function.Consumer;
 import java.util.LinkedList;
@@ -17,6 +18,7 @@ import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.util.CompetitionUtils;
 import de.df.jauswertung.util.DataTableUtils;
+import de.df.jauswertung.util.DataTableUtils.Meldespalte;
 import de.df.jauswertung.util.SelectionConstructor;
 import de.df.jutils.gui.jtable.ExtendedTableModel;
 import de.df.jutils.gui.jtable.JTableUtils;
@@ -29,6 +31,9 @@ import de.df.jutils.print.PrintManager;
 class RegistrationPrinter extends APrinter<RegistrationPrinter.Optionen> {
 
     static final DataTableUtils.RegistrationDetails DETAILS = DataTableUtils.RegistrationDetails.SHORT;
+    static final Set<Meldespalte> VORAUSWAHL = Collections.unmodifiableSet(EnumSet.of(Meldespalte.STARTNUMMER,
+            Meldespalte.NACHNAME, Meldespalte.VORNAME, Meldespalte.JAHRGANG, Meldespalte.NAME, Meldespalte.GLIEDERUNG,
+            Meldespalte.ALTERSKLASSE, Meldespalte.GESCHLECHT, Meldespalte.MELDEPUNKTE));
 
     private JComboBox<String> order;
 
@@ -125,7 +130,7 @@ class RegistrationPrinter extends APrinter<RegistrationPrinter.Optionen> {
     private void checkDialog() {
         if (((AWettkampf) core.getWettkampf()) instanceof EinzelWettkampf) {
             if (einzel == null) {
-                SelectionConstructor sc = columnSelection(true);
+                SelectionConstructor sc = DataTableUtils.registrationColumnSelection(DETAILS, true, VORAUSWAHL);
                 einzel = new JSelectionDialog(controller.getWindow(), I18n.get("Registrations"), sc.getTexts(),
                                               sc.getValues(), false,
                                               IconManager.getIconBundle());
@@ -133,37 +138,13 @@ class RegistrationPrinter extends APrinter<RegistrationPrinter.Optionen> {
             selection = einzel;
         } else {
             if (mannschaft == null) {
-                SelectionConstructor sc = columnSelection(false);
+                SelectionConstructor sc = DataTableUtils.registrationColumnSelection(DETAILS, false, VORAUSWAHL);
                 mannschaft = new JSelectionDialog(controller.getWindow(), I18n.get("Registrations"), sc.getTexts(),
                                                   sc.getValues(), false,
                                                   IconManager.getIconBundle());
             }
             selection = mannschaft;
         }
-    }
-
-    static SelectionConstructor columnSelection(boolean einzel) {
-        SelectionConstructor sc = new SelectionConstructor();
-        sc.add(I18n.get("Startnumber"), true);
-        if (einzel) {
-            sc.add(I18n.get("FamilyName"), true);
-            sc.add(I18n.get("FirstName"), true);
-            sc.add(I18n.get("YearOfBirth"), true);
-        } else {
-            sc.add(I18n.get("Name"), true);
-        }
-        sc.add(I18n.get("Organisation"), true);
-        sc.add(I18n.get("Qualifikationsebene"), false);
-        sc.add(I18n.get("AgeGroup"), true);
-        sc.add(I18n.get("Sex"), true);
-        sc.add(I18n.get("ReportedRank"), false);
-        sc.add(I18n.get("ReportedPoints"), true);
-        sc.add(I18n.get("Protocol"), false);
-        sc.add(I18n.get("AusserKonkurrenz"), false);
-        sc.add(I18n.get("Comment"), false);
-        sc.add(I18n.get("Startunterlagenkontrolle"), false);
-        sc.add(I18n.get("Qualification"), false);
-        return sc;
     }
 
     record Optionen(boolean[] spalten, int sortierung) {

@@ -31,6 +31,7 @@ import de.df.jauswertung.daten.regelwerk.Disziplin;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Strafen;
 import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.util.DataTableUtils;
 import de.df.jauswertung.util.ergebnis.FormelILS;
 import de.df.jutils.plugin.IPluginManager;
 
@@ -148,7 +149,9 @@ class DruckerEdtTest {
     @Test
     void startpass() throws Exception {
         StartpassPrinter p = aufDemEdt(() -> new StartpassPrinter(mock(IPluginManager.class), core));
-        boolean[] alle = new boolean[ASelectionlistPrinter.columnSelection(true).getTexts().length];
+        boolean[] alle = new boolean[DataTableUtils
+                .registrationColumnSelection(ASelectionlistPrinter.DETAILS, true, ASelectionlistPrinter.VORAUSWAHL)
+                .getTexts().length];
         Arrays.fill(alle, true);
         pruefen(() -> p.create(new ASelectionlistPrinter.Optionen(alle, 2)));
     }
