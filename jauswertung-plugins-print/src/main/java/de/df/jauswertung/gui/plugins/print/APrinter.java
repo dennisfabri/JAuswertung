@@ -32,6 +32,17 @@ abstract class APrinter<S> implements Printer {
     }
 
     /**
+     * Uses {@link #getName()} as the name of the print job.
+     */
+    protected APrinter(IPluginManager controller) {
+        this(controller, null);
+    }
+
+    private String jobname() {
+        return jobname == null ? getName() : jobname;
+    }
+
+    /**
      * Reads the options of the printout from the widgets. Runs on the EDT.
      */
     protected abstract S captureState();
@@ -58,11 +69,11 @@ abstract class APrinter<S> implements Printer {
     }
 
     final void print(S state) {
-        PrintExecutor.print(() -> create(state), jobname, true, controller.getWindow());
+        PrintExecutor.print(() -> create(state), jobname(), true, controller.getWindow());
     }
 
     final void preview(S state) {
-        PrintExecutor.preview(controller.getWindow(), () -> create(state), jobname, IconManager.getIconBundle(),
+        PrintExecutor.preview(controller.getWindow(), () -> create(state), jobname(), IconManager.getIconBundle(),
                 IconManager.getTitleImages());
     }
 
