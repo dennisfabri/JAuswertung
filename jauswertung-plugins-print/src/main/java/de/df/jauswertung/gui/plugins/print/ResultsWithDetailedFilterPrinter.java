@@ -8,12 +8,14 @@ import java.util.List;
 import java.util.function.Consumer;
 import java.util.EnumSet;
 import java.util.Set;
+import java.util.stream.Stream;
 
 import javax.swing.JComponent;
 
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
+import de.df.jauswertung.daten.regelwerk.Wertungsgruppe;
 import de.df.jauswertung.daten.regelwerk.WertungsgruppeException;
 import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.plugins.WarningPlugin;
@@ -71,7 +73,7 @@ class ResultsWithDetailedFilterPrinter extends APrinter<ResultsWithDetailedFilte
         });
         diszipline.addItemListener(e -> {
             if (e.getStateChange() == ItemEvent.DESELECTED) {
-                checkWarning(getAuswahlWettkampf());
+                checkWarning(wettkampfFuerFreigabe(core.getFilteredWettkampf()));
             }
         });
 
@@ -111,11 +113,26 @@ class ResultsWithDetailedFilterPrinter extends APrinter<ResultsWithDetailedFilte
         diszipline.setEnabled(result);
         setAusgabeMoeglich(result);
         unterschrift.setEnabled(result);
-        checkWarning(result ? getAuswahlWettkampf() : filteredwk);
+        if (result) {
+            checkWarning(wettkampfFuerFreigabe(filteredwk));
+        } else {
+            zeigeUnvollstaendig(false);
+            diszipline.setFreigabeUnvollstaendig(false);
+        }
         zeigeFilter(result && wk.isFilterActive());
     }
 
     @SuppressWarnings("rawtypes")
+    /**
+     * The release button numbers age groups like the result competition, which only differs by the age groups that
+     * scoring groups with a multi-event ranking add; copying is only needed for those.
+     */
+    private AWettkampf<?> wettkampfFuerFreigabe(AWettkampf<?> filteredwk) {
+        boolean zusaetzlicheAltersklassen = Stream.of(filteredwk.getRegelwerk().getWertungsgruppen())
+                .anyMatch(Wertungsgruppe::isProtokollMitMehrkampfwertung);
+        return zusaetzlicheAltersklassen ? getAuswahlWettkampf() : filteredwk;
+    }
+
     void checkWarning(AWettkampf<?> wk) {
         AgegroupResultSelection[] auswahl = diszipline.getSelection(wk);
         zeigeUnvollstaendig(

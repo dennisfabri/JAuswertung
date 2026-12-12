@@ -318,7 +318,7 @@ public class JResultsSelectionButton extends JToggleButton {
     public AgegroupResultSelection[] getSelection(AWettkampf wk) {
         LinkedList<AgegroupResultSelection> result = new LinkedList<>();
         Regelwerk aks = wk.getRegelwerk();
-        for (int x = 0; x < indizes.length; x++) {
+        for (int x = 0; x < Math.min(indizes.length, aks.size()); x++) {
             if (indizes[x] >= 0) {
                 result.addAll(getResultForAgegroup(indizes[x], x, aks.getAk(x)));
             }
