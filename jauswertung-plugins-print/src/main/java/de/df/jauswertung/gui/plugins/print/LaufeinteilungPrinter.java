@@ -103,7 +103,6 @@ class LaufeinteilungPrinter implements Printer {
         Printable internal = null;
         switch (selectedIndex) {
         case 1: {
-            // Altersklasse
             AWettkampf<?> wk = core.getWettkampf();
             JTable[] tables = TableHeatUtils.getLaufeinteilungTabellenJeAK(wk);
             PrintBlock[] titles = new PrintBlock[tables.length];
@@ -131,7 +130,6 @@ class LaufeinteilungPrinter implements Printer {
             break;
         }
         case 2: {
-            // Gliederung
             AWettkampf<?> wk = core.getWettkampf();
             JTable[] tables = TableHeatUtils.getLaufeinteilungTabellenJeGliederung(wk);
             String[] titles = new String[tables.length];
@@ -143,15 +141,12 @@ class LaufeinteilungPrinter implements Printer {
             break;
         }
         case 3: {
-            // Kompakt
             AWettkampf<?> wk = core.getWettkampf();
             JTable table = TableHeatUtils.getLaufeinteilungTabelle(wk);
-            // SimpleTableModel etm = (SimpleTableModel) table.getModel();
             internal = PrintManager.getPrintable(table, (String) null, JTablePrintable.OPT_ALL, true, true);
             break;
         }
         default: {
-            // Läufe
             JTable[] tables = TableHeatUtils.getLaufeinteilungTabellen(core.getWettkampf());
             internal = LaufTabellenPrintable.aus(tables);
             break;
