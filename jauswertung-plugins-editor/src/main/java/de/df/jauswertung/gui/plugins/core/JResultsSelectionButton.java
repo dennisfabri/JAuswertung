@@ -4,6 +4,9 @@ import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.LinkedList;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
 
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
@@ -25,6 +28,7 @@ import de.df.jauswertung.util.SearchUtils;
 import de.df.jutils.gui.DropDownIcon;
 import de.df.jutils.gui.border.BorderUtils;
 import de.df.jutils.gui.layout.FormLayoutUtils;
+import de.df.jutils.swing.icons.Icons;
 
 public class JResultsSelectionButton extends JToggleButton {
 
@@ -40,6 +44,8 @@ public class JResultsSelectionButton extends JToggleButton {
     private JLabel[] sexes = new JLabel[0];
     private JLabel[] parts = new JLabel[0];
     private int[] indizes = new int[0];
+
+    private boolean freigabeUnvollstaendig;
 
     private JCheckBox[][] selection = new JCheckBox[0][0];
     private JCheckBox[] hlw = new JCheckBox[0];
@@ -307,6 +313,24 @@ public class JResultsSelectionButton extends JToggleButton {
         super.setEnabled(enabled);
     }
 
+
+    public void setFreigabeUnvollstaendig(boolean unvollstaendig) {
+        freigabeUnvollstaendig = unvollstaendig;
+        setToolTipText(I18n.getToolTip(unvollstaendig ? "DataFilterSelectionIncomplete" : "DataFilterSelection"));
+        repaint();
+    }
+
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        if (freigabeUnvollstaendig && isEnabled()) {
+            int size = getHeight() * 2 / 3;
+            Graphics2D g2 = (Graphics2D) g.create();
+            g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+            g2.drawImage(Icons.getWarningIcon().getImage(), 0, getHeight() - size, size, size, null);
+            g2.dispose();
+        }
+    }
 
     @SuppressWarnings("rawtypes")
     public AgegroupResultSelection[] getSelection(AWettkampf wk) {

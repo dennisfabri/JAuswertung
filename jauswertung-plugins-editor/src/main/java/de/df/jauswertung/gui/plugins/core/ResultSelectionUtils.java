@@ -51,6 +51,23 @@ public class ResultSelectionUtils {
         return true;
     }
 
+    public static <T extends ASchwimmer> boolean IsSelectedInputComplete(AWettkampf<T> wk,
+            AgegroupResultSelection[] selection) {
+        for (AgegroupResultSelection ag : selection) {
+            boolean[] times = ag.getTimes();
+            for (int disz = 0; disz < times.length; disz++) {
+                if (times[disz] && !wk.isDisciplineComplete(disz, ag.getAk(), ag.isMale())) {
+                    return false;
+                }
+            }
+            if (ag.hasZusatzwertung() && wk.getRegelwerk().getAk(ag.getAk()).hasHLW()
+                    && !wk.isHlwComplete(ag.getAk(), ag.isMale())) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     /**
      * The competition with each scoring group that has a multi-event ranking in the protocol as an additional age
      * group; its swimmers also stay in their own age groups.

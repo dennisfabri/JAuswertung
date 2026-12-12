@@ -127,6 +127,38 @@ class ResultSelectionUtilsTest {
         assertThrows(WertungsgruppeException.class, () -> ResultSelectionUtils.getResultWettkampf(wk));
     }
 
+    @Test
+    void freigegebeneVollstaendigeEingabenSindVollstaendig() {
+        AgegroupResultSelection[] auswahl = { freigabe(0, false, true, false), freigabe(1, true, true, false) };
+
+        assertTrue(ResultSelectionUtils.IsSelectedInputComplete(wk, auswahl));
+    }
+
+    @Test
+    void freigegebeneDisziplinMitFehlenderZeitIstUnvollstaendig() {
+        AgegroupResultSelection[] auswahl = { freigabe(0, true, false, false) };
+
+        assertFalse(ResultSelectionUtils.IsSelectedInputComplete(wk, auswahl));
+    }
+
+    @Test
+    void freigegebeneZusatzwertungOhnePunkteIstUnvollstaendig() {
+        AgegroupResultSelection[] auswahl = { freigabe(1, false, false, true) };
+
+        assertFalse(ResultSelectionUtils.IsSelectedInputComplete(wk, auswahl));
+    }
+
+    @Test
+    void ohneFreigabeFehltNichts() {
+        assertTrue(ResultSelectionUtils.IsSelectedInputComplete(wk, new AgegroupResultSelection[0]));
+    }
+
+    private static AgegroupResultSelection freigabe(int ak, boolean disziplinA, boolean disziplinB,
+            boolean zusatzwertung) {
+        boolean[] zeiten = { disziplinA, disziplinB };
+        return new AgegroupResultSelection(ak, false, zeiten, zeiten.clone(), zusatzwertung);
+    }
+
     private static <T extends ASchwimmer> List<String> ergebnis(AWettkampf<T> wk, Altersklasse ak) {
         return Stream.of(ResultCalculator.getResults(wk, ak, false))
                 .map(r -> r.getPlace() + " " + ((Teilnehmer) r.getSchwimmer()).getNachname() + " " + r.getPoints())

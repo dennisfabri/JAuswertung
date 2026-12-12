@@ -61,7 +61,6 @@ class ResultsWithDetailedFilterPrinter extends APrinter<ResultsWithDetailedFilte
 
     private void initGUI() {
         setAusgabeMoeglich(false);
-        setUnvollstaendigHinweis("InputNotCompleteOrSelected");
         diszipline = new JResultsSelectionButton(new IWettkampfProvider() {
 
             @Override
@@ -112,15 +111,16 @@ class ResultsWithDetailedFilterPrinter extends APrinter<ResultsWithDetailedFilte
         diszipline.setEnabled(result);
         setAusgabeMoeglich(result);
         unterschrift.setEnabled(result);
-        checkWarning(filteredwk);
+        checkWarning(result ? getAuswahlWettkampf() : filteredwk);
         zeigeFilter(result && wk.isFilterActive());
     }
 
     @SuppressWarnings("rawtypes")
-    void checkWarning(AWettkampf wk) {
-        @SuppressWarnings("unchecked")
-        boolean check = !ResultSelectionUtils.IsCompleteSelection(wk, diszipline.getSelection(wk));
-        zeigeUnvollstaendig(getPreviewButton().isEnabled() && check);
+    void checkWarning(AWettkampf<?> wk) {
+        AgegroupResultSelection[] auswahl = diszipline.getSelection(wk);
+        zeigeUnvollstaendig(
+                getPreviewButton().isEnabled() && !ResultSelectionUtils.IsSelectedInputComplete(wk, auswahl));
+        diszipline.setFreigabeUnvollstaendig(!ResultSelectionUtils.IsCompleteSelection(wk, auswahl));
     }
 
     /**
