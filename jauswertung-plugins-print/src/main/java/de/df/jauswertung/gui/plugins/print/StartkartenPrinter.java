@@ -1,7 +1,5 @@
 package de.df.jauswertung.gui.plugins.print;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.print.Printable;
 
 import javax.swing.JButton;
@@ -15,25 +13,21 @@ import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.print.StartkartenPrintable;
 import de.df.jutils.gui.layout.FormLayoutUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.print.PageMode;
-import de.df.jutils.print.PrintExecutor;
-import de.df.jutils.print.api.PrintableCreator;
 
-class StartkartenPrinter implements Printer {
+class StartkartenPrinter extends APrinter<StartkartenPrinter.Optionen> {
 
-    IPluginManager controller;
 
     private JPanel panel;
     private JComboBox<String> pages;
     private JCheckBox etime;
 
     public StartkartenPrinter(IPluginManager window) {
-        controller = window;
+        super(window, I18n.get("Startkarten"));
         initGUI();
     }
 
@@ -44,10 +38,8 @@ class StartkartenPrinter implements Printer {
                 FormLayoutUtils.createLayoutString(1));
         panel = new JPanel(layout);
 
-        JButton empty = new JButton(I18n.get("Print"), IconManager.getSmallIcon("print"));
-        empty.addActionListener(new EmptyActionListener());
-        JButton preview = new JButton(I18n.get("Preview"));
-        preview.addActionListener(new PreviewActionListener());
+        JButton empty = createPrintButton();
+        JButton preview = createPreviewButton();
 
         etime = new JCheckBox(I18n.get("ElektronischeZeitnahme"));
 
@@ -77,10 +69,6 @@ class StartkartenPrinter implements Printer {
         // Nothing to do
     }
 
-    Printable getPrintable() {
-        return getPrintable(getMode(), etime.isSelected());
-    }
-
     Printable getPrintable(PageMode mode, boolean withEtime) {
         StartkartenPrintable sp = new StartkartenPrintable((AWettkampf[]) null, mode, false, true, 0, 0);
         sp.setEtime(withEtime);
@@ -95,24 +83,16 @@ class StartkartenPrinter implements Printer {
         };
     }
 
-    final class EmptyActionListener implements ActionListener {
-
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            final PageMode mode = getMode();
-            final boolean withEtime = etime.isSelected();
-            PrintExecutor.print(() -> getPrintable(mode, withEtime), I18n.get("Startkarten"), true,
-                    controller.getWindow());
-        }
+    record Optionen(PageMode seitenmodus, boolean elektronischeZeitnahme) {
     }
 
-    final class PreviewActionListener implements ActionListener {
+    @Override
+    protected Optionen captureState() {
+        return new Optionen(getMode(), etime.isSelected());
+    }
 
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            PrintableCreator pc = StartkartenPrinter.this::getPrintable;
-            PrintExecutor.preview(controller.getWindow(), pc, I18n.get("Startkarten"), IconManager.getIconBundle(),
-                    IconManager.getTitleImages());
-        }
+    @Override
+    protected Printable create(Optionen state) {
+        return getPrintable(state.seitenmodus(), state.elektronischeZeitnahme());
     }
 }

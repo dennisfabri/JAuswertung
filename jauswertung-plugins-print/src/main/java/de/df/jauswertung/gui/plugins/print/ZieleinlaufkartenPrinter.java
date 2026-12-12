@@ -1,7 +1,5 @@
 package de.df.jauswertung.gui.plugins.print;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.print.Printable;
 
 import javax.swing.JButton;
@@ -14,24 +12,20 @@ import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.print.ZieleinlaufkartenPrintable;
 import de.df.jutils.gui.layout.FormLayoutUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.print.PageMode;
-import de.df.jutils.print.PrintExecutor;
-import de.df.jutils.print.api.PrintableCreator;
 
-class ZieleinlaufkartenPrinter implements Printer {
+class ZieleinlaufkartenPrinter extends APrinter<PageMode> {
 
-    IPluginManager controller;
 
     private JPanel panel;
     private JComboBox pages;
 
     public ZieleinlaufkartenPrinter(IPluginManager parent) {
-        controller = parent;
+        super(parent, I18n.get("Zieleinlaufkarten"));
         initGUI();
     }
 
@@ -41,10 +35,8 @@ class ZieleinlaufkartenPrinter implements Printer {
                 FormLayoutUtils.createLayoutString(1));
         panel = new JPanel(layout);
 
-        JButton empty = new JButton(I18n.get("Print"), IconManager.getSmallIcon("print"));
-        empty.addActionListener(new EmptyActionListener());
-        JButton preview = new JButton(I18n.get("Preview"));
-        preview.addActionListener(new PreviewActionListener());
+        JButton empty = createPrintButton();
+        JButton preview = createPreviewButton();
 
         pages = new JComboBox(new String[] { "1", "2", "4" });
         pages.setSelectedIndex(2);
@@ -71,10 +63,6 @@ class ZieleinlaufkartenPrinter implements Printer {
         // Nothing to do
     }
 
-    Printable getPrintable() {
-        return getPrintable(getMode());
-    }
-
     @SuppressWarnings("rawtypes")
     Printable getPrintable(PageMode mode) {
         return new ZieleinlaufkartenPrintable(mode);
@@ -91,20 +79,13 @@ class ZieleinlaufkartenPrinter implements Printer {
         }
     }
 
-    final class EmptyActionListener implements ActionListener {
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            final PageMode mode = getMode();
-            PrintExecutor.print(() -> getPrintable(mode), I18n.get("Zieleinlaufkarten"), true, controller.getWindow());
-        }
+    @Override
+    protected PageMode captureState() {
+        return getMode();
     }
 
-    final class PreviewActionListener implements ActionListener {
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            PrintableCreator pc = ZieleinlaufkartenPrinter.this::getPrintable;
-            PrintExecutor.preview(controller.getWindow(), pc, I18n.get("Zieleinlaufkarten"),
-                    IconManager.getIconBundle(), IconManager.getTitleImages());
-        }
+    @Override
+    protected Printable create(PageMode state) {
+        return getPrintable(state);
     }
 }
