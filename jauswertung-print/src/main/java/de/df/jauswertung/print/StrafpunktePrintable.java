@@ -34,6 +34,7 @@ import de.df.jauswertung.util.SearchUtils;
 import de.df.jauswertung.util.Utils;
 import de.df.jutils.gui.border.ExtendedLineBorder;
 import de.df.jutils.gui.layout.FormLayoutUtils;
+import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.printables.ComponentPagePrintable;
 
@@ -269,7 +270,7 @@ public final class StrafpunktePrintable<T extends ASchwimmer> implements Printab
             return NO_SUCH_PAGE;
         }
 
-        ComponentPagePrintable.printComponent(getPanel(), g, pf);
+        ComponentPagePrintable.printComponent(EDTUtils.executeOnEDTwithReturn(this::getPanel), g, pf);
         return PAGE_EXISTS;
     }
 }

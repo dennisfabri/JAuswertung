@@ -19,6 +19,7 @@ import de.df.jutils.gui.jtable.JGroupableTable;
 import de.df.jutils.gui.jtable.JTableUtils;
 import de.df.jutils.gui.jtable.SimpleTableModel;
 import de.df.jutils.gui.renderer.AlignmentCellRenderer;
+import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.util.StringTools;
 
 public final class TableUtils {
@@ -33,6 +34,11 @@ public final class TableUtils {
         if (tm == null) {
             return null;
         }
+        return EDTUtils.executeOnEDTwithReturn(() -> createGesamtwertungsTabelle(wettkampf, tm));
+    }
+
+    @SuppressWarnings("rawtypes")
+    private static JTable createGesamtwertungsTabelle(AWettkampf wettkampf, TableModel tm) {
         JGroupableTable t = new JGroupableTable(tm);
         if (tm instanceof ExtendedTableModel) {
             ExtendedTableModel etm = (ExtendedTableModel) tm;

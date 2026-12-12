@@ -28,6 +28,7 @@ import de.df.jauswertung.gui.util.JResultTable;
 import de.df.jauswertung.util.SearchUtils;
 import de.df.jutils.gui.JIcon;
 import de.df.jutils.gui.layout.FormLayoutUtils;
+import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.printables.ComponentPagePrintable;
 
@@ -35,7 +36,7 @@ final class FirstPagePrintable extends ComponentPagePrintable {
 
     @SuppressWarnings("rawtypes")
     public FirstPagePrintable(AWettkampf wk) {
-        super(createPage(wk));
+        super(EDTUtils.executeOnEDTwithReturn(() -> createPage(wk)));
     }
 
     private static JLabel createLabel(String text) {

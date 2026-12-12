@@ -193,6 +193,12 @@ public final class JResultTable extends JGroupableTable {
 
     public static JResultTable getResultTable(Altersklasse ak, int anzahl, boolean hlw, boolean einzel, boolean print,
                                               int qualification, String zwtext) {
+        return EDTUtils.executeOnEDTwithReturn(
+                () -> createResultTable(ak, anzahl, hlw, einzel, print, qualification, zwtext));
+    }
+
+    private static JResultTable createResultTable(Altersklasse ak, int anzahl, boolean hlw, boolean einzel,
+                                                  boolean print, int qualification, String zwtext) {
         String[] headers = new String[getColumnCount(anzahl, hlw, einzel, qualification)];
         headers[RANK_OFFSET] = I18n.get("RankShort");
         headers[NAME_OFFSET] = I18n.get("Name");

@@ -436,7 +436,11 @@ public final class PrintUtils {
                 }
             }
         }
+        AWettkampf<T> kopie = wk;
+        return EDTUtils.executeOnEDTwithReturn(() -> createSchnellsteZeitenTables(kopie));
+    }
 
+    private static <T extends ASchwimmer> JComponent[] createSchnellsteZeitenTables(AWettkampf<T> wk) {
         LinkedList<JComponent> mp = new LinkedList<>();
         Regelwerk aks = wk.getRegelwerk();
         for (int x = 0; x < aks.size(); x++) {
@@ -660,11 +664,14 @@ public final class PrintUtils {
         if (!wk.hasLaufliste()) {
             return null;
         }
-        JTable t = getLaufuebersichtTable(wk);
-        if (t == null) {
-            return null;
-        }
-        return new JTablePrintable(t, JTablePrintable.OPT_ALL, true, PrintMode.FIT_WIDTH, true, PrintManager.getFont());
+        return EDTUtils.executeOnEDTwithReturn(() -> {
+            JTable t = getLaufuebersichtTable(wk);
+            if (t == null) {
+                return null;
+            }
+            return new JTablePrintable(t, JTablePrintable.OPT_ALL, true, PrintMode.FIT_WIDTH, true,
+                    PrintManager.getFont());
+        });
     }
 
     public static <T extends ASchwimmer> JPrintTable getLaufuebersichtTable(AWettkampf<T> wk) {
@@ -792,6 +799,6 @@ public final class PrintUtils {
         }
 
         TableModel model = new DefaultTableModel(data, titles);
-        return new JTable(model);
+        return EDTUtils.executeOnEDTwithReturn(() -> new JTable(model));
     }
 }

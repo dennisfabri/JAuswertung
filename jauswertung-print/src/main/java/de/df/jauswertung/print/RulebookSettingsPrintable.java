@@ -9,6 +9,7 @@ import de.df.jauswertung.util.ergebnis.Formel;
 import de.df.jauswertung.util.ergebnis.FormelManager;
 import de.df.jutils.gui.layout.FormLayoutUtils;
 import de.df.jutils.gui.layout.SimpleFormBuilder;
+import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.printables.ComponentListPrintable2;
 import de.df.jutils.print.printables.HeaderFooterPrintable;
@@ -21,7 +22,7 @@ import java.text.MessageFormat;
 public class RulebookSettingsPrintable extends HeaderFooterPrintable {
 
     public RulebookSettingsPrintable(Regelwerk aks, boolean header) {
-        super(new ComponentListPrintable2(false, generateEntries(aks)),
+        super(new ComponentListPrintable2(false, EDTUtils.executeOnEDTwithReturn(() -> generateEntries(aks))),
                 header ? new MessageFormat(I18n.get("RulebookSettings")) : null, null, null);
     }
 

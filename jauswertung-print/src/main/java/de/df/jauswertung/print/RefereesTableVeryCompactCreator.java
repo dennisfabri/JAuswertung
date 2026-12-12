@@ -18,6 +18,7 @@ import de.df.jauswertung.daten.kampfrichter.KampfrichterPosition;
 import de.df.jauswertung.daten.kampfrichter.KampfrichterStufe;
 import de.df.jauswertung.daten.kampfrichter.KampfrichterVerwaltung;
 import de.df.jauswertung.gui.util.I18n;
+import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.printables.ComponentListPrintable2;
 
@@ -90,6 +91,15 @@ public final class RefereesTableVeryCompactCreator {
         }
 
         String[] entries = createTable(kt);
+        String style = css;
+        Component[] components = EDTUtils.executeOnEDTwithReturn(() -> createPanels(entries, style));
+
+        // return new XHTMLPrintable(panel);
+
+        return new ComponentListPrintable2(false, components);
+    }
+
+    private static Component[] createPanels(String[] entries, String css) {
         List<Component> components = new ArrayList<>();
         for (String entry : entries) {
             XHTMLPanel panel = new XHTMLPanel();
@@ -97,9 +107,6 @@ public final class RefereesTableVeryCompactCreator {
             panel.relayout();
             components.add(panel);
         }
-
-        // return new XHTMLPrintable(panel);
-
-        return new ComponentListPrintable2(false, components.toArray(new Component[components.size()]));
+        return components.toArray(new Component[components.size()]);
     }
 }

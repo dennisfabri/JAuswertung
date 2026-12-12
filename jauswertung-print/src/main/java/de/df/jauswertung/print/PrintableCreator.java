@@ -18,6 +18,7 @@ import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.gui.penalties.PenaltyUIUtils;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.util.CompetitionUtils;
+import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.printables.ComponentListPrintable2;
 import de.df.jutils.print.printables.ComponentPackingPrintable;
@@ -50,18 +51,9 @@ public class PrintableCreator {
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public static Printable createPenaltiesPrintable(AWettkampf wk, int index, boolean[][] selected, boolean kurz) {
-        JPanel[] panels = PenaltyUIUtils.getPenalties(wk, index, selected, !PrintUtils.printDidNotStart, kurz);
-        if (panels == null) {
+        Component[] cs = EDTUtils.executeOnEDTwithReturn(() -> createPenaltyPanels(wk, index, selected, kurz));
+        if (cs == null) {
             return EmptyPrintable.Instance;
-        }
-
-        Component[] cs = new Component[panels.length];
-        for (int x = 0; x < panels.length; x++) {
-            panels[x].setOpaque(false);
-            panels[x].setForeground(Color.BLACK);
-            panels[x].setBackground(Color.WHITE);
-            panels[x].setBorder(new LineBorder(Color.BLACK, 1));
-            cs[x] = panels[x];
         }
         Printable p = null;
         if (kurz) {
@@ -71,6 +63,23 @@ public class PrintableCreator {
         }
 
         return PrintManager.getHeaderPrintable(p, penaltiesTitle(wk));
+    }
+
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    private static Component[] createPenaltyPanels(AWettkampf wk, int index, boolean[][] selected, boolean kurz) {
+        JPanel[] panels = PenaltyUIUtils.getPenalties(wk, index, selected, !PrintUtils.printDidNotStart, kurz);
+        if (panels == null) {
+            return null;
+        }
+        Component[] cs = new Component[panels.length];
+        for (int x = 0; x < panels.length; x++) {
+            panels[x].setOpaque(false);
+            panels[x].setForeground(Color.BLACK);
+            panels[x].setBackground(Color.WHITE);
+            panels[x].setBorder(new LineBorder(Color.BLACK, 1));
+            cs[x] = panels[x];
+        }
+        return cs;
     }
 
     @SuppressWarnings("rawtypes")

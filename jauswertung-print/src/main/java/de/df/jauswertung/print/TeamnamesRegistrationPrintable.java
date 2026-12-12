@@ -36,6 +36,7 @@ import de.df.jutils.gui.border.ExtendedLineBorder;
 import de.df.jutils.gui.jtable.JPrintTable;
 import de.df.jutils.gui.jtable.JTableUtils;
 import de.df.jutils.gui.layout.FormLayoutUtils;
+import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.printables.ComponentListPrintable;
 
@@ -47,7 +48,7 @@ public class TeamnamesRegistrationPrintable extends ComponentListPrintable {
     }
 
     private TeamnamesRegistrationPrintable(String title, Regelwerk rw, LinkedList<Mannschaft> teams, String exportId) {
-        super(20, -1, false, createPages(title, rw, teams, exportId));
+        super(20, -1, false, EDTUtils.executeOnEDTwithReturn(() -> createPages(title, rw, teams, exportId)));
     }
 
     private static LinkedList<Mannschaft> getTeams(MannschaftWettkampf wk, String gliederung) {
