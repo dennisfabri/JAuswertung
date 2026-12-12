@@ -1,13 +1,23 @@
 package de.df.jauswertung.gui.plugins.print;
 
 import java.awt.print.Printable;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.function.BiFunction;
 import java.util.function.Consumer;
 
 import javax.swing.JButton;
 
+import de.df.jauswertung.daten.ASchwimmer;
+import de.df.jauswertung.daten.AWettkampf;
+import de.df.jauswertung.daten.laufliste.OWSelection;
+import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.util.EditMode;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
+import de.df.jauswertung.gui.util.OWUtils;
+import de.df.jauswertung.util.ResultUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.print.PrintExecutor;
 
@@ -70,6 +80,54 @@ abstract class APrinter<S> implements Printer {
      */
     protected void requestSelection(Ausgabe ausgabe, Consumer<S> weiter) {
         weiter.accept(captureSelection());
+    }
+
+    /**
+     * In a heat-based competition the user first chooses the rounds; {@code mitRunden} adds them to the selection read
+     * from the widgets. Otherwise the selection read from the widgets is used.
+     */
+    protected final void requestSelectionJeRunde(Ausgabe ausgabe, Consumer<S> weiter,
+            BiFunction<S, OWSelection[], S> mitRunden) {
+        S selection = captureSelection();
+        if (!core.getWettkampf().isHeatBased()) {
+            weiter.accept(selection);
+            return;
+        }
+        waehleRunden(runden -> weiter.accept(mitRunden.apply(selection, runden)));
+    }
+
+    protected final void waehleRunden(Consumer<OWSelection[]> weiter) {
+        waehleRunden("Laufliste auswählen", "Laufliste zum Drucken auswählen", weiter);
+    }
+
+    protected final void waehleRunden(String titel, String text, Consumer<OWSelection[]> weiter) {
+        OWUtils.showRoundMultiSelector(controller.getWindow(), core.getWettkampf(), titel, text, EditMode.READ,
+                runden -> {
+                    if (runden != null && runden.length > 0) {
+                        weiter.accept(runden);
+                    }
+                });
+    }
+
+    protected final OWSelection[] inRundenfolge(OWSelection[] runden) {
+        Regelwerk regelwerk = core.getWettkampf().getRegelwerk();
+        OWSelection[] sortiert = runden.clone();
+        Arrays.sort(sortiert, Comparator.comparingInt(regelwerk::getRundenId));
+        return sortiert;
+    }
+
+    protected <T extends ASchwimmer> AWettkampf<T> createCompetitionFor(OWSelection runde) {
+        AWettkampf<T> wk = core.getWettkampf();
+        return ResultUtils.createCompetitionFor(wk, runde);
+    }
+
+    @SuppressWarnings("rawtypes")
+    protected final AWettkampf[] createCompetitionsFor(OWSelection[] runden) {
+        AWettkampf[] wettkaempfe = new AWettkampf[runden.length];
+        for (int x = 0; x < runden.length; x++) {
+            wettkaempfe[x] = createCompetitionFor(runden[x]);
+        }
+        return wettkaempfe;
     }
 
     final void print() {

@@ -2,7 +2,6 @@ package de.df.jauswertung.gui.plugins.print;
 
 import java.awt.print.Printable;
 import java.util.ArrayList;
-import java.util.List;
 import java.util.function.Consumer;
 
 import javax.swing.JButton;
@@ -18,7 +17,6 @@ import de.df.jauswertung.daten.laufliste.OWSelection;
 import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.util.*;
 import de.df.jauswertung.print.PrintUtils;
-import de.df.jauswertung.util.ResultUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.print.PrintManager;
@@ -89,11 +87,6 @@ class LauflistenPrinter extends APrinter<OWSelection[]> {
         return PrintManager.getFinalPrintable(p, wk.getLastChangedDate(), I18n.get("Laufliste"), I18n.get("Laufliste"));
     }
 
-    <T extends ASchwimmer> AWettkampf<T> createCompetitionFor(OWSelection t) {
-        AWettkampf<T> cwk = core.getWettkampf();
-        return ResultUtils.createCompetitionFor(cwk, t);
-    }
-
     @Override
     protected OWSelection[] captureSelection() {
         return null;
@@ -101,29 +94,15 @@ class LauflistenPrinter extends APrinter<OWSelection[]> {
 
     @Override
     protected void requestSelection(Ausgabe ausgabe, Consumer<OWSelection[]> weiter) {
-        AWettkampf<?> wk = core.getWettkampf();
-        if (!wk.isHeatBased()) {
-            super.requestSelection(ausgabe, weiter);
-            return;
-        }
-        OWUtils.showRoundMultiSelector(controller.getWindow(), wk, "Laufliste auswählen", "Laufliste zum Drucken auswählen",
-                                       EditMode.READ, t -> {
-                                           if (t != null) {
-                                               weiter.accept(t);
-                                           }
-                                       });
+        requestSelectionJeRunde(ausgabe, weiter, (keine, runden) -> runden);
     }
 
     @Override
-    @SuppressWarnings({ "unchecked", "rawtypes" })
+    @SuppressWarnings("unchecked")
     protected Printable create(OWSelection[] selection) {
         if (selection == null) {
             return getPrintable(core.getWettkampf());
         }
-        List<AWettkampf> wkx = new ArrayList<>();
-        for (OWSelection s : selection) {
-            wkx.add(createCompetitionFor(s));
-        }
-        return getPrintable((AWettkampf<ASchwimmer>[]) wkx.toArray(new AWettkampf[wkx.size()]));
+        return getPrintable((AWettkampf<ASchwimmer>[]) createCompetitionsFor(selection));
     }
 }

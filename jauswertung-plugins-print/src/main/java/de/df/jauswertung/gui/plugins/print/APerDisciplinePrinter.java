@@ -330,7 +330,8 @@ abstract class APerDisciplinePrinter extends APrinter<APerDisciplinePrinter.Opti
         return getPrintable(wk, t.round, qualification, selection);
     }
 
-    <T extends ASchwimmer> AWettkampf<T> createCompetitionFor(OWSelection t) {
+    @Override
+    protected <T extends ASchwimmer> AWettkampf<T> createCompetitionFor(OWSelection t) {
         AWettkampf<T> cwk = core.getWettkampf();
         AWettkampf<T> wkx = ResultUtils.createCompetitionFor(cwk, t);
         if (!t.isFinal) {
@@ -384,12 +385,8 @@ abstract class APerDisciplinePrinter extends APrinter<APerDisciplinePrinter.Opti
     protected void requestSelection(Ausgabe ausgabe, Consumer<Optionen> weiter) {
         AWettkampf<?> wk = core.getWettkampf();
         if (wk.isHeatBased()) {
-            OWUtils.showRoundMultiSelector(controller.getWindow(), wk, "Ergebnis auswählen",
-                                           "Ergebnis zum Drucken auswählen", EditMode.READ, t -> {
-                                               if (t != null) {
-                                                   weiter.accept(new Optionen(t, 0, null, null));
-                                               }
-                                           });
+            waehleRunden("Ergebnis auswählen", "Ergebnis zum Drucken auswählen",
+                         t -> weiter.accept(new Optionen(t, 0, null, null)));
             return;
         }
         if (!pruefeWertungsgruppe()) {

@@ -2,8 +2,6 @@ package de.df.jauswertung.gui.plugins.print;
 
 import java.awt.print.Printable;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Comparator;
 import java.util.function.Consumer;
 
 import javax.swing.JButton;
@@ -17,12 +15,9 @@ import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.laufliste.OWSelection;
 import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.util.EditMode;
 import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.gui.util.OWUtils;
 import de.df.jauswertung.print.PrintUtils;
 import de.df.jauswertung.print.SprecherlistePrintable;
-import de.df.jauswertung.util.ResultUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.print.PrintManager;
@@ -102,30 +97,6 @@ abstract class ALauflistenPrinter extends APrinter<ALauflistenPrinter.Optionen> 
                                               header);
     }
 
-    <T extends ASchwimmer> AWettkampf<T> createCompetitionFor(OWSelection t) {
-        AWettkampf<T> cwk = core.getWettkampf();
-        return ResultUtils.createCompetitionFor(cwk, t);
-    }
-
-    @SuppressWarnings("unchecked")
-    <T extends ASchwimmer> AWettkampf<T>[] getCompetitions(OWSelection[] t) {
-        Arrays.sort(t, new Comparator<OWSelection>() {
-            @Override
-            public int compare(OWSelection o1, OWSelection o2) {
-                AWettkampf<T> cwk = core.getWettkampf();
-                int pos1 = cwk.getRegelwerk().getRundenId(o1);
-                int pos2 = cwk.getRegelwerk().getRundenId(o2);
-                return pos1 - pos2;
-            }
-        });
-
-        ArrayList<AWettkampf<?>> wkx = new ArrayList<>();
-        for (OWSelection s : t) {
-            wkx.add(createCompetitionFor(s));
-        }
-        return wkx.toArray(new AWettkampf[wkx.size()]);
-    }
-
     record Optionen(OWSelection[] runden, boolean notizen) {
     }
 
@@ -136,17 +107,7 @@ abstract class ALauflistenPrinter extends APrinter<ALauflistenPrinter.Optionen> 
 
     @Override
     protected void requestSelection(Ausgabe ausgabe, Consumer<Optionen> weiter) {
-        AWettkampf<?> wk = core.getWettkampf();
-        if (!wk.isHeatBased()) {
-            super.requestSelection(ausgabe, weiter);
-            return;
-        }
-        Optionen optionen = captureSelection();
-        OWUtils.showRoundMultiSelector(controller.getWindow(), wk, "Laufliste auswählen", "Laufliste zum Drucken auswählen", EditMode.READ, t -> {
-            if (t != null && t.length > 0) {
-                weiter.accept(new Optionen(t, optionen.notizen()));
-            }
-        });
+        requestSelectionJeRunde(ausgabe, weiter, (optionen, runden) -> new Optionen(runden, optionen.notizen()));
     }
 
     @Override
@@ -154,6 +115,7 @@ abstract class ALauflistenPrinter extends APrinter<ALauflistenPrinter.Optionen> 
         if (selection.runden() == null) {
             return getPrintable(core.getWettkampf(), getName(), selection.notizen(), false, showTimes);
         }
-        return getPrintable(getCompetitions(selection.runden()), getName(), selection.notizen(), false, showTimes);
+        return getPrintable(createCompetitionsFor(inRundenfolge(selection.runden())), getName(), selection.notizen(), false,
+                            showTimes);
     }
 }
