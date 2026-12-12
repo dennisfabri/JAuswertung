@@ -258,7 +258,6 @@ public final class PrintUtils {
                 return getFullPrintable(wk, ak, male, reducedview, points, checksum, qualification);
             }
             int index = wk.getRegelwerk().getIndex(ak.getName());
-            // max = wk.getToDisciplineComplete(index, male);
             for (int x = 0; x < ak.getDiszAnzahl(); x++) {
                 select[x] = wk.isDisciplineComplete(x, index, male);
             }
