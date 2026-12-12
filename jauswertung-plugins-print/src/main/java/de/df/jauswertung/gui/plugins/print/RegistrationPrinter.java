@@ -16,23 +16,19 @@ import de.df.jutils.gui.jtable.JTableUtils;
 import de.df.jutils.gui.window.JSelectionDialog;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
-import de.df.jutils.print.PrintExecutor;
 import de.df.jutils.print.PrintManager;
-import de.df.jutils.print.api.PrintableCreator;
 import de.df.jutils.print.printables.JTablePrintable;
 
 import javax.swing.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.print.Printable;
 import java.util.LinkedList;
+import java.util.function.Consumer;
 
-class RegistrationPrinter implements Printer {
+class RegistrationPrinter extends APrinter<RegistrationPrinter.Optionen> {
 
     static final DataTableUtils.RegistrationDetails DETAILS = DataTableUtils.RegistrationDetails.SHORT;
 
     private final CorePlugin core;
-    private final IPluginManager controller;
 
     private JPanel panel;
     private JButton print;
@@ -45,18 +41,16 @@ class RegistrationPrinter implements Printer {
     private JSelectionDialog selection = null;
 
     public RegistrationPrinter(IPluginManager window, CorePlugin plugin) {
+        super(window, I18n.get("Registrations"));
         core = plugin;
-        controller = window;
         initGUI();
     }
 
     private void initGUI() {
-        print = new JButton(I18n.get("Print"), IconManager.getSmallIcon("print"));
-        print.addActionListener(new PrintActionListener());
+        print = createPrintButton();
         print.setEnabled(false);
 
-        preview = new JButton(I18n.get("Preview"));
-        preview.addActionListener(new PreviewActionListener());
+        preview = createPreviewButton();
         preview.setEnabled(false);
 
         filter = new JLabel(IconManager.getSmallIcon("filter"));
@@ -143,25 +137,10 @@ class RegistrationPrinter implements Printer {
         return table;
     }
 
-    Printable getPrintable(boolean[] selected) {
-        return getPrintable(selected, order.getSelectedIndex());
-    }
-
     Printable getPrintable(boolean[] selected, int sortOrder) {
         Printable p = PrintManager.getPrintable(getTable(selected, sortOrder), null, JTablePrintable.OPT_ALL, true, true);
         return PrintManager.getFinalPrintable(p, core.getLastChangedDate(), I18n.get("Registrations"),
                                               I18n.get("Registrations"));
-    }
-
-    void print() {
-        checkDialog();
-        selection.setVisible(true);
-        if (selection.isAccepted()) {
-            final boolean[] selected = selection.getSelection();
-            final int sortOrder = order.getSelectedIndex();
-            PrintExecutor.print(() -> getPrintable(selected, sortOrder), I18n.get("Registrations"), true,
-                                controller.getWindow());
-        }
     }
 
     @SuppressWarnings("rawtypes")
@@ -209,43 +188,26 @@ class RegistrationPrinter implements Printer {
         return sc;
     }
 
-    void preview() {
+    record Optionen(boolean[] spalten, int sortierung) {
+    }
+
+    @Override
+    protected Optionen captureSelection() {
+        return new Optionen(null, order.getSelectedIndex());
+    }
+
+    @Override
+    protected void requestSelection(Ausgabe ausgabe, Consumer<Optionen> weiter) {
+        Optionen optionen = captureSelection();
         checkDialog();
         selection.setVisible(true);
         if (selection.isAccepted()) {
-            PrintableCreator pc = new MeldelistenPC(selection.getSelection());
-            PrintExecutor.preview(controller.getWindow(), pc, I18n.get("Registrations"), IconManager.getIconBundle(),
-                                  IconManager.getTitleImages());
+            weiter.accept(new Optionen(selection.getSelection(), optionen.sortierung()));
         }
     }
 
-    private final class MeldelistenPC implements PrintableCreator {
-
-        private final boolean[] selected;
-
-        public MeldelistenPC(boolean[] selection) {
-            this.selected = selection;
-        }
-
-        @Override
-        public Printable create() {
-            return getPrintable(selected);
-        }
-    }
-
-    final class PrintActionListener implements ActionListener {
-
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            print();
-        }
-    }
-
-    final class PreviewActionListener implements ActionListener {
-
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            preview();
-        }
+    @Override
+    protected Printable create(Optionen selection) {
+        return getPrintable(selection.spalten(), selection.sortierung());
     }
 }

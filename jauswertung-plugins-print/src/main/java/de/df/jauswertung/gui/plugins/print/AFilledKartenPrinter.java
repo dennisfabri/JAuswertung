@@ -2,8 +2,6 @@ package de.df.jauswertung.gui.plugins.print;
 
 import static de.df.jauswertung.daten.PropertyConstants.HEATS_LANES;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.print.Printable;
 import java.util.function.Consumer;
 
@@ -27,15 +25,12 @@ import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.print.PageMode;
-import de.df.jutils.print.PrintExecutor;
-import de.df.jutils.print.api.PrintableCreator;
 
-abstract class AFilledKartenPrinter implements Printer {
+abstract class AFilledKartenPrinter extends APrinter<AFilledKartenPrinter.Optionen> {
 
     static final int ALLE_BAHNEN = 0;
 
     CorePlugin core;
-    IPluginManager controller;
 
     private JPanel panel;
     private JButton print;
@@ -51,8 +46,8 @@ abstract class AFilledKartenPrinter implements Printer {
     private int maxheat = 0;
 
     AFilledKartenPrinter(IPluginManager pm, CorePlugin plugin, String text, boolean bahnauswahl) {
+        super(pm, text);
         core = plugin;
-        controller = pm;
         this.text = text;
         this.bahnauswahl = bahnauswahl;
         initGUI();
@@ -65,10 +60,8 @@ abstract class AFilledKartenPrinter implements Printer {
                 FormLayoutUtils.createLayoutString(1));
         panel = new JPanel(layout);
 
-        print = new JButton(I18n.get("Print"), IconManager.getSmallIcon("print"));
-        print.addActionListener(new PrintActionListener());
-        preview = new JButton(I18n.get("Preview"));
-        preview.addActionListener(new PreviewActionListener());
+        print = createPrintButton();
+        preview = createPreviewButton();
 
         pages = new JComboBox<>(new String[]{"1", "2", "4"});
         pages.setSelectedIndex(2);
@@ -152,13 +145,6 @@ abstract class AFilledKartenPrinter implements Printer {
     protected abstract Printable getPrintable(AWettkampf[] wk, PageMode mode, boolean printEmptyCards, boolean allheats,
                                               int minheat, int maxheat, int bahn);
 
-    @SuppressWarnings("rawtypes")
-    private PrintableCreator createPrintableCreator(AWettkampf[] wks, boolean all, int min, int max) {
-        PageMode mode = getMode();
-        int bahn = getBahn();
-        return () -> getPrintable(wks, mode, PrintUtils.printEmptyCards, all, min, max, bahn);
-    }
-
     <T extends ASchwimmer> boolean setPrintAllHeats(AWettkampf<T> wk) {
         JDetailsDialog<T> details = new JDetailsDialog<>(controller.getWindow(), wk, text);
         EDTUtils.setVisible(details, true);
@@ -185,49 +171,36 @@ abstract class AFilledKartenPrinter implements Printer {
         return wk;
     }
 
-    final class PrintActionListener implements ActionListener {
+    @SuppressWarnings("rawtypes")
+    record Optionen(AWettkampf[] wettkaempfe, PageMode modus, int bahn, boolean alleLaeufe, int ersterLauf,
+            int letzterLauf) {
+    }
 
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            AWettkampf<?> wk = core.getWettkampf();
-            if (wk.isHeatBased()) {
-                Consumer<OWSelection[]> cb = t -> {
-                    if (t != null) {
-                        PrintExecutor.print(createPrintableCreator(createCompetitionsFor(t), true, 0, 0), text, true,
-                                            controller.getWindow());
-                    }
-                };
-                OWUtils.showRoundMultiSelector(controller.getWindow(), wk, "Laufliste auswählen",
-                                               "Laufliste zum Drucken auswählen",
-                                               EditMode.READ, cb);
-            } else if (setPrintAllHeats(wk)) {
-                PrintExecutor.print(createPrintableCreator(new AWettkampf[]{wk}, allheats, minheat, maxheat), text,
-                                    true, controller.getWindow());
-            }
+    @Override
+    @SuppressWarnings("rawtypes")
+    protected Optionen captureSelection() {
+        return new Optionen(new AWettkampf[] { core.getWettkampf() }, getMode(), getBahn(), allheats, minheat, maxheat);
+    }
+
+    @Override
+    protected void requestSelection(Ausgabe ausgabe, Consumer<Optionen> weiter) {
+        AWettkampf<?> wk = core.getWettkampf();
+        if (wk.isHeatBased()) {
+            OWUtils.showRoundMultiSelector(controller.getWindow(), wk, "Laufliste auswählen",
+                                           "Laufliste zum Drucken auswählen", EditMode.READ, t -> {
+                                               if (t != null) {
+                                                   weiter.accept(new Optionen(createCompetitionsFor(t), getMode(),
+                                                                              getBahn(), true, 0, 0));
+                                               }
+                                           });
+        } else if (setPrintAllHeats(wk)) {
+            weiter.accept(captureSelection());
         }
     }
 
-    final class PreviewActionListener implements ActionListener {
-
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            AWettkampf<?> wk = core.getWettkampf();
-            if (wk.isHeatBased()) {
-                Consumer<OWSelection[]> cb = t -> {
-                    if (t != null) {
-                        PrintExecutor.preview(controller.getWindow(),
-                                              createPrintableCreator(createCompetitionsFor(t), true, 0, 0), text,
-                                              IconManager.getIconBundle(), IconManager.getTitleImages());
-                    }
-                };
-                OWUtils.showRoundMultiSelector(controller.getWindow(), wk, "Laufliste auswählen",
-                                               "Laufliste zum Drucken auswählen",
-                                               EditMode.READ, cb);
-            } else if (setPrintAllHeats(wk)) {
-                PrintExecutor.preview(controller.getWindow(),
-                                      createPrintableCreator(new AWettkampf[]{wk}, allheats, minheat, maxheat), text,
-                                      IconManager.getIconBundle(), IconManager.getTitleImages());
-            }
-        }
+    @Override
+    protected Printable create(Optionen selection) {
+        return getPrintable(selection.wettkaempfe(), selection.modus(), PrintUtils.printEmptyCards, selection.alleLaeufe(),
+                            selection.ersterLauf(), selection.letzterLauf(), selection.bahn());
     }
 }

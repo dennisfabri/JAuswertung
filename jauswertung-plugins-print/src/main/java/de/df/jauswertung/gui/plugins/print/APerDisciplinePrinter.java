@@ -23,9 +23,7 @@ import de.df.jauswertung.util.ergebnis.FormelILSOutdoor;
 import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
-import de.df.jutils.print.PrintExecutor;
 import de.df.jutils.print.PrintManager;
-import de.df.jutils.print.api.PrintableCreator;
 import de.df.jutils.print.printables.MultiplePrintable;
 import lombok.extern.slf4j.Slf4j;
 import org.lisasp.swing.filechooser.FileChooserUtils;
@@ -43,10 +41,9 @@ import java.util.function.Consumer;
 import static de.df.jauswertung.gui.UpdateEventConstants.*;
 
 @Slf4j
-abstract class APerDisciplinePrinter implements Printer {
+abstract class APerDisciplinePrinter extends APrinter<APerDisciplinePrinter.Optionen> {
 
     private CorePlugin core = null;
-    private IPluginManager controller = null;
 
     private JPanel panel = null;
     private JButton print = null;
@@ -60,30 +57,28 @@ abstract class APerDisciplinePrinter implements Printer {
 
     private int[] indices = new int[0];
 
-    private final PreviewCB previewcb = new PreviewCB();
-    private final PrintCB printcb = new PrintCB();
+    private Consumer<boolean[][]> nachAuswahl = auswahl -> {
+    };
 
     private JSelectionDialog previewDialog = null;
     private JSelectionDialog printDialog = null;
 
     public APerDisciplinePrinter(IPluginManager window, CorePlugin plugin, boolean hasHeader) {
+        super(window, I18n.get("Einzelwertung"));
         core = plugin;
-        controller = window;
         this.hasHeader = hasHeader;
         initGUI();
     }
 
     private void initGUI() {
-        print = new JButton(I18n.get("Print"), IconManager.getSmallIcon("print"));
-        print.addActionListener(new PrintActionListener());
+        print = createPrintButton();
         print.setEnabled(false);
 
         export = new JButton(I18n.get("Export"));
         export.addActionListener(new ExportActionListener());
         export.setEnabled(false);
 
-        preview = new JButton(I18n.get("Preview"));
-        preview.addActionListener(new PreviewActionListener());
+        preview = createPreviewButton();
         preview.setEnabled(false);
 
         warning = new JLabel(IconManager.getSmallIcon("warn"));
@@ -267,10 +262,6 @@ abstract class APerDisciplinePrinter implements Printer {
         return ResultUtils.generateEinzelwertungswettkampf(wk, wg, false);
     }
 
-    private Printable getPrintable(boolean[][] selected) {
-        return getPrintable(getWettkampf(), 0, 0, selected);
-    }
-
     @SuppressWarnings("rawtypes")
     protected abstract LinkedList<Printable> getPrintable(boolean[][] selected, AWettkampf wk, int qualification);
 
@@ -342,70 +333,6 @@ abstract class APerDisciplinePrinter implements Printer {
         return getPrintable(wk, t.round, qualification, selection);
     }
 
-    void printResults(boolean[][] selection) {
-        int index = indices[agegroup.getSelectedIndex()];
-        Object selectedItem = agegroup.getSelectedItem();
-        PrintExecutor.print(() -> getPrintable(getWettkampf(index, selectedItem), 0, 0, selection),
-                            I18n.get("Einzelwertung"), true, controller.getWindow());
-    }
-
-    private class PPrintableCreator implements PrintableCreator {
-
-        private final boolean[][] selection;
-
-        public PPrintableCreator(boolean[][] selection) {
-            this.selection = selection;
-        }
-
-        @Override
-        public Printable create() {
-            return getPrintable(selection);
-        }
-    }
-
-    void previewResults(boolean[][] selection) {
-        PrintExecutor.preview(controller.getWindow(), new PPrintableCreator(selection), I18n.get("Einzelwertung"),
-                              IconManager.getIconBundle(), IconManager.getTitleImages());
-    }
-
-    @SuppressWarnings("rawtypes")
-    void showPreviewSelectionDialog() {
-        if (!pruefeWertungsgruppe()) {
-            return;
-        }
-        AWettkampf w = getWettkampf();
-        if (w == null) {
-            DialogUtils.warn(controller.getWindow(), I18n.get("Title.NoParticipantsForResultgroup"),
-                             I18n.get("Information.NoParticipantsForResultgroup"),
-                             I18n.get("Note.NoParticipantsForResultgroup"));
-            return;
-        }
-        if (previewDialog == null) {
-            previewDialog = createPreviewDialog(w);
-        }
-        previewDialog.setCompetition(w);
-        previewDialog.setVisible(true);
-    }
-
-    @SuppressWarnings("rawtypes")
-    void showPrintSelectionDialog() {
-        if (!pruefeWertungsgruppe()) {
-            return;
-        }
-        AWettkampf w = getWettkampf();
-        if (w == null) {
-            DialogUtils.warn(controller.getWindow(), I18n.get("Title.NoParticipantsForResultgroup"),
-                             I18n.get("Information.NoParticipantsForResultgroup"),
-                             I18n.get("Note.NoParticipantsForResultgroup"));
-            return;
-        }
-        if (printDialog == null) {
-            printDialog = createPrintDialog(w);
-        }
-        printDialog.setCompetition(w);
-        printDialog.setVisible(true);
-    }
-
     <T extends ASchwimmer> AWettkampf<T> createCompetitionFor(OWSelection t) {
         AWettkampf<T> cwk = core.getWettkampf();
         AWettkampf<T> wkx = ResultUtils.createCompetitionFor(cwk, t);
@@ -413,29 +340,6 @@ abstract class APerDisciplinePrinter implements Printer {
             wkx.getRegelwerk().setFormelID(cwk.getDataType() == DataType.RANK ? FormelILSOutdoor.ID : FormelILS.ID);
         }
         return wkx;
-    }
-
-    final class PrintActionListener implements ActionListener {
-
-        <T extends ASchwimmer> void printResult(OWSelection[] t) {
-            PrintExecutor.print(() -> getPrintable(t), I18n.get("Einzelwertung"), true, controller.getWindow());
-        }
-
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            AWettkampf<?> wk = core.getWettkampf();
-            if (wk.isHeatBased()) {
-                Consumer<OWSelection[]> cb = t -> {
-                    if (t != null) {
-                        printResult(t);
-                    }
-                };
-                OWUtils.showRoundMultiSelector(controller.getWindow(), wk, "Ergebnis auswählen",
-                                               "Ergebnis zum Drucken auswählen", EditMode.READ, cb);
-            } else {
-                showPrintSelectionDialog();
-            }
-        }
     }
 
     final class ExportActionListener implements ActionListener {
@@ -454,68 +358,76 @@ abstract class APerDisciplinePrinter implements Printer {
         }
     }
 
-    final class PreviewActionListener implements ActionListener {
-
-        class PPrintableCreator implements PrintableCreator {
-
-            private final OWSelection[] selection;
-
-            public PPrintableCreator(AWettkampf<?> wk, OWSelection[] selection) {
-                this.selection = selection;
-            }
-
-            @Override
-            public Printable create() {
-                return getPrintable(selection);
-            }
-        }
-
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            AWettkampf<?> wk = core.getWettkampf();
-            if (wk.isHeatBased()) {
-                Consumer<OWSelection[]> cb = t -> {
-                    if (t != null) {
-                        PrintExecutor.preview(controller.getWindow(), new PPrintableCreator(wk, t),
-                                              I18n.get("Einzelwertung"), IconManager.getIconBundle(),
-                                              IconManager.getTitleImages());
-                    }
-                };
-                OWUtils.showRoundMultiSelector(controller.getWindow(), wk, "Ergebnis auswählen",
-                                               "Ergebnis zum Drucken auswählen", EditMode.READ, cb);
-            } else {
-                showPreviewSelectionDialog();
-            }
-        }
-    }
-
-    final class PrintCB implements JSelectionDialog.PrintCallBack {
-
-        @Override
-        public void print(boolean[][] selected) {
-            printResults(selected);
-        }
-
-    }
-
-    final class PreviewCB implements JSelectionDialog.PrintCallBack {
-
-        @Override
-        public void print(boolean[][] selected) {
-            previewResults(selected);
-        }
-
-    }
-
     @SuppressWarnings("rawtypes")
     private JSelectionDialog createPrintDialog(AWettkampf wk) {
-        return new JSelectionDialog(controller.getWindow(), wk, printcb, I18n.get("Print"),
+        return new JSelectionDialog(controller.getWindow(), wk, auswahl -> nachAuswahl.accept(auswahl), I18n.get("Print"),
                                     JSelectionDialog.MODE_DISCIPLINE_SELECTION);
     }
 
     @SuppressWarnings("rawtypes")
     private JSelectionDialog createPreviewDialog(AWettkampf wk) {
-        return new JSelectionDialog(controller.getWindow(), wk, previewcb, I18n.get("Preview"),
+        return new JSelectionDialog(controller.getWindow(), wk, auswahl -> nachAuswahl.accept(auswahl), I18n.get("Preview"),
                                     JSelectionDialog.MODE_DISCIPLINE_SELECTION);
+    }
+
+    record Optionen(OWSelection[] runden, int altersklasse, Object wertung, boolean[][] auswahl) {
+
+        Optionen mitAuswahl(boolean[][] neueAuswahl) {
+            return new Optionen(runden, altersklasse, wertung, neueAuswahl);
+        }
+    }
+
+    @Override
+    protected Optionen captureSelection() {
+        return new Optionen(null, indices[agegroup.getSelectedIndex()], agegroup.getSelectedItem(), null);
+    }
+
+    @Override
+    @SuppressWarnings("rawtypes")
+    protected void requestSelection(Ausgabe ausgabe, Consumer<Optionen> weiter) {
+        AWettkampf<?> wk = core.getWettkampf();
+        if (wk.isHeatBased()) {
+            OWUtils.showRoundMultiSelector(controller.getWindow(), wk, "Ergebnis auswählen",
+                                           "Ergebnis zum Drucken auswählen", EditMode.READ, t -> {
+                                               if (t != null) {
+                                                   weiter.accept(new Optionen(t, 0, null, null));
+                                               }
+                                           });
+            return;
+        }
+        if (!pruefeWertungsgruppe()) {
+            return;
+        }
+        Optionen optionen = captureSelection();
+        AWettkampf w = getWettkampf(optionen.altersklasse(), optionen.wertung());
+        if (w == null) {
+            DialogUtils.warn(controller.getWindow(), I18n.get("Title.NoParticipantsForResultgroup"),
+                             I18n.get("Information.NoParticipantsForResultgroup"),
+                             I18n.get("Note.NoParticipantsForResultgroup"));
+            return;
+        }
+        nachAuswahl = auswahl -> weiter.accept(optionen.mitAuswahl(auswahl));
+        JSelectionDialog dialog;
+        if (ausgabe == Ausgabe.DRUCK) {
+            if (printDialog == null) {
+                printDialog = createPrintDialog(w);
+            }
+            dialog = printDialog;
+        } else {
+            if (previewDialog == null) {
+                previewDialog = createPreviewDialog(w);
+            }
+            dialog = previewDialog;
+        }
+        dialog.setCompetition(w);
+        dialog.setVisible(true);
+    }
+
+    @Override
+    protected Printable create(Optionen selection) {
+        if (selection.runden() != null) {
+            return getPrintable(selection.runden());
+        }
+        return getPrintable(getWettkampf(selection.altersklasse(), selection.wertung()), 0, 0, selection.auswahl());
     }
 }

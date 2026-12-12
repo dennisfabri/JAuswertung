@@ -1,7 +1,5 @@
 package de.df.jauswertung.gui.plugins.print;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.print.Printable;
 import java.util.LinkedList;
 
@@ -22,16 +20,13 @@ import de.df.jauswertung.print.PrintUtils;
 import de.df.jauswertung.util.Utils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
-import de.df.jutils.print.PrintExecutor;
 import de.df.jutils.print.PrintManager;
-import de.df.jutils.print.api.PrintableCreator;
 
-class GesamtwertungPrinter implements Printer {
+class GesamtwertungPrinter extends APrinter<Boolean> {
 
     private static final String TITLE = "GroupEvaluation";
     
     CorePlugin core = null;
-    IPluginManager controller = null;
 
     private JPanel panel = null;
     private JButton print = null;
@@ -41,8 +36,8 @@ class GesamtwertungPrinter implements Printer {
     private JComboBox<String> type = null;
 
     public GesamtwertungPrinter(IPluginManager window, CorePlugin plugin) {
+        super(window, I18n.get(TITLE));
         core = plugin;
-        controller = window;
         initGUI();
     }
 
@@ -53,12 +48,10 @@ class GesamtwertungPrinter implements Printer {
                         + ",4dlu,fill:default,4dlu,fill:default,4dlu",
                 "4dlu,fill:default,4dlu"));
 
-        print = new JButton(I18n.get("Print"), IconManager.getSmallIcon("print"));
-        print.addActionListener(new PrintActionListener());
+        print = createPrintButton();
         print.setEnabled(false);
 
-        preview = new JButton(I18n.get("Preview"));
-        preview.addActionListener(new PreviewActionListener());
+        preview = createPreviewButton();
         preview.setEnabled(false);
 
         warning = new JLabel(IconManager.getSmallIcon("warn"));
@@ -122,10 +115,6 @@ class GesamtwertungPrinter implements Printer {
         preview.setEnabled(result);
     }
 
-    Printable getPrintable() {
-        return getPrintable(type.getSelectedIndex() > 0);
-    }
-
     Printable getPrintable(boolean byQualifikationsebene) {
         AWettkampf<ASchwimmer> wk = Utils.copy(core.getFilteredWettkampf());
         if (byQualifikationsebene) {
@@ -142,23 +131,13 @@ class GesamtwertungPrinter implements Printer {
                 I18n.get(TITLE));
     }
 
-    final class PrintActionListener implements ActionListener {
-
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            boolean byQualifikationsebene = type.getSelectedIndex() > 0;
-            PrintExecutor.print(() -> getPrintable(byQualifikationsebene), I18n.get(TITLE), true,
-                    controller.getWindow());
-        }
+    @Override
+    protected Boolean captureSelection() {
+        return type.getSelectedIndex() > 0;
     }
 
-    final class PreviewActionListener implements ActionListener {
-
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            PrintableCreator pc = GesamtwertungPrinter.this::getPrintable;
-            PrintExecutor.preview(controller.getWindow(), pc, I18n.get(TITLE), IconManager.getIconBundle(),
-                    IconManager.getTitleImages());
-        }
+    @Override
+    protected Printable create(Boolean selection) {
+        return getPrintable(selection);
     }
 }

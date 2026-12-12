@@ -1,7 +1,5 @@
 package de.df.jauswertung.gui.plugins.print;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.print.Printable;
 
 import javax.swing.JButton;
@@ -18,21 +16,18 @@ import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.print.PropertiesTableCreator;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
-import de.df.jutils.print.PrintExecutor;
 import de.df.jutils.print.PrintManager;
-import de.df.jutils.print.api.PrintableCreator;
 
-class PropertiesPrinter implements Printer {
+class PropertiesPrinter extends APrinter<Void> {
 
     CorePlugin core = null;
-    IPluginManager controller = null;
 
     private JLabel filter;
     private JPanel panel = null;
 
     public PropertiesPrinter(IPluginManager window, CorePlugin plugin) {
+        super(window, I18n.get("CompetitionInformation"));
         core = plugin;
-        controller = window;
         initGUI();
     }
 
@@ -41,11 +36,9 @@ class PropertiesPrinter implements Printer {
         panel = new JPanel(new FormLayout("4dlu:grow,fill:default,4dlu,fill:default," + "4dlu,fill:default,4dlu",
                 "4dlu,fill:default,4dlu"));
 
-        JButton print = new JButton(I18n.get("Print"), IconManager.getSmallIcon("print"));
-        print.addActionListener(new PrintActionListener());
+        JButton print = createPrintButton();
 
-        JButton preview = new JButton(I18n.get("Preview"));
-        preview.addActionListener(new PreviewActionListener());
+        JButton preview = createPreviewButton();
 
         filter = new JLabel(IconManager.getSmallIcon("filter"));
         filter.setToolTipText(I18n.get("InputFiltered"));
@@ -80,21 +73,13 @@ class PropertiesPrinter implements Printer {
                 I18n.get("CompetitionInformation"), I18n.get("CompetitionInformation"));
     }
 
-    final class PrintActionListener implements ActionListener {
-
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            PrintExecutor.print(() -> getPrintable(), I18n.get("CompetitionInformation"), true, controller.getWindow());
-        }
+    @Override
+    protected Void captureSelection() {
+        return null;
     }
 
-    final class PreviewActionListener implements ActionListener {
-
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            PrintableCreator pc = PropertiesPrinter.this::getPrintable;
-            PrintExecutor.preview(controller.getWindow(), pc, I18n.get("CompetitionInformation"),
-                    IconManager.getIconBundle(), IconManager.getTitleImages());
-        }
+    @Override
+    protected Printable create(Void selection) {
+        return getPrintable();
     }
 }

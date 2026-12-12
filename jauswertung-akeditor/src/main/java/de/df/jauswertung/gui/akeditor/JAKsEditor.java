@@ -51,7 +51,6 @@ import de.df.jutils.gui.util.WindowUtils;
 import de.df.jutils.gui.window.JAboutDialog;
 import de.df.jutils.print.PrintExecutor;
 import de.df.jutils.print.PrintManager;
-import de.df.jutils.print.api.PrintableCreator;
 
 public class JAKsEditor extends JGlassFrame {
 
@@ -495,12 +494,9 @@ public class JAKsEditor extends JGlassFrame {
     }
 
     void preview() {
-        PrintExecutor.preview(this, new AKPC(), I18n.get("Rulebook"), IconManager.getIconBundle(),
+        Regelwerk a = getRegelwerkForPrint();
+        PrintExecutor.preview(this, () -> getPrintable(a), I18n.get("Rulebook"), IconManager.getIconBundle(),
                 IconManager.getTitleImages());
-    }
-
-    Printable getPrintable() {
-        return getPrintable(getRegelwerkForPrint());
     }
 
     private Regelwerk getRegelwerkForPrint() {
@@ -520,14 +516,6 @@ public class JAKsEditor extends JGlassFrame {
         super.setVisible(b);
         if (!b && (callback != null)) {
             SwingUtilities.invokeLater(() -> callback.accept(JAKsEditor.this));
-        }
-    }
-
-    class AKPC implements PrintableCreator {
-
-        @Override
-        public Printable create() {
-            return getPrintable();
         }
     }
 

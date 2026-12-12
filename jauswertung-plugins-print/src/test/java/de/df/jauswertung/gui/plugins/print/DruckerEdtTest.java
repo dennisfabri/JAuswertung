@@ -150,7 +150,7 @@ class DruckerEdtTest {
         StartpassPrinter p = aufDemEdt(() -> new StartpassPrinter(mock(IPluginManager.class), core));
         boolean[] alle = new boolean[ASelectionlistPrinter.columnSelection(true).getTexts().length];
         Arrays.fill(alle, true);
-        pruefen(() -> p.getPrintable(alle));
+        pruefen(() -> p.create(new ASelectionlistPrinter.Optionen(alle, 2)));
     }
 
     @Test

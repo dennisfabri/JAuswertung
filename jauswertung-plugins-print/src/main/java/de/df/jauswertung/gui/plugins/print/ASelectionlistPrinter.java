@@ -1,11 +1,10 @@
 package de.df.jauswertung.gui.plugins.print;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.print.Printable;
 import java.util.Collections;
 import java.util.LinkedList;
 import java.util.ListIterator;
+import java.util.function.Consumer;
 
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -36,17 +35,15 @@ import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.gui.window.JSelectionDialog;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
-import de.df.jutils.print.PrintExecutor;
 import de.df.jutils.print.PrintManager;
-import de.df.jutils.print.api.PrintableCreator;
 import de.df.jutils.print.printables.JTablePrintable;
 
-abstract class ASelectionlistPrinter implements Printer {
+abstract class ASelectionlistPrinter extends APrinter<ASelectionlistPrinter.Optionen> {
 
+    private static final int NACH_LAUFEINTEILUNG = 4;
     static final DataTableUtils.RegistrationDetails DETAILS = DataTableUtils.RegistrationDetails.SHORT_WITH_TEAMMEMBERS;
 
     private CorePlugin core;
-    private IPluginManager controller;
 
     private String title;
     private ISelection selector;
@@ -62,8 +59,8 @@ abstract class ASelectionlistPrinter implements Printer {
     private JSelectionDialog selection = null;
 
     public ASelectionlistPrinter(IPluginManager window, CorePlugin plugin, String title, ISelection selector) {
+        super(window, title);
         core = plugin;
-        controller = window;
 
         this.title = title;
         this.selector = selector;
@@ -72,12 +69,10 @@ abstract class ASelectionlistPrinter implements Printer {
     }
 
     private void initGUI() {
-        print = new JButton(I18n.get("Print"), IconManager.getSmallIcon("print"));
-        print.addActionListener(new PrintActionListener());
+        print = createPrintButton();
         print.setEnabled(false);
 
-        preview = new JButton(I18n.get("Preview"));
-        preview.addActionListener(new PreviewActionListener());
+        preview = createPreviewButton();
         preview.setEnabled(false);
 
         filter = new JLabel(IconManager.getSmallIcon("filter"));
@@ -197,28 +192,10 @@ abstract class ASelectionlistPrinter implements Printer {
         return PrintManager.getFinalPrintable(p, core.getLastChangedDate(), title, title);
     }
 
-    Printable getPrintable(boolean[] selected) {
-        return getPrintable(selected, order.getSelectedIndex());
-    }
-
     private Printable getPrintable(boolean[] selected, int sortOrder) {
         Printable p = PrintManager.getPrintable(getTable(selected, sortOrder), (String) null, JTablePrintable.OPT_ALL,
                 true, true);
         return PrintManager.getFinalPrintable(p, core.getLastChangedDate(), title, title);
-    }
-
-    void print() {
-        if (order.getSelectedIndex() == 4) {
-            PrintExecutor.print(new LaufeinteilungPC(), title, true, controller.getWindow());
-        } else {
-            checkDialog();
-            selection.setVisible(true);
-            if (selection.isAccepted()) {
-                boolean[] selected = selection.getSelection();
-                int sortOrder = order.getSelectedIndex();
-                PrintExecutor.print(() -> getPrintable(selected, sortOrder), title, true, controller.getWindow());
-            }
-        }
     }
 
     private void checkDialog() {
@@ -266,60 +243,33 @@ abstract class ASelectionlistPrinter implements Printer {
         return sc;
     }
 
-    void preview() {
-        if (order.getSelectedIndex() == 4) {
-            PrintableCreator pc = new LaufeinteilungPC();
-            PrintExecutor.preview(controller.getWindow(), pc, title, IconManager.getIconBundle(),
-                    IconManager.getTitleImages());
-        } else {
-            checkDialog();
-            selection.setVisible(true);
-            if (selection.isAccepted()) {
-                PrintableCreator pc = new MeldelistenPC(selection.getSelection());
-                PrintExecutor.preview(controller.getWindow(), pc, title, IconManager.getIconBundle(),
-                        IconManager.getTitleImages());
-            }
+    record Optionen(boolean[] spalten, int sortierung) {
+    }
+
+    @Override
+    protected Optionen captureSelection() {
+        return new Optionen(null, order.getSelectedIndex());
+    }
+
+    @Override
+    protected void requestSelection(Ausgabe ausgabe, Consumer<Optionen> weiter) {
+        Optionen optionen = captureSelection();
+        if (optionen.sortierung() == NACH_LAUFEINTEILUNG) {
+            weiter.accept(optionen);
+            return;
+        }
+        checkDialog();
+        selection.setVisible(true);
+        if (selection.isAccepted()) {
+            weiter.accept(new Optionen(selection.getSelection(), optionen.sortierung()));
         }
     }
 
-    private final class MeldelistenPC implements PrintableCreator {
-
-        private boolean[] selected;
-
-        public MeldelistenPC(boolean[] selection) {
-            this.selected = selection;
-        }
-
-        @Override
-        public Printable create() {
-            return getPrintable(selected);
-        }
-    }
-
-    private final class LaufeinteilungPC implements PrintableCreator {
-
-        public LaufeinteilungPC() {
-        }
-
-        @Override
-        public Printable create() {
+    @Override
+    protected Printable create(Optionen selection) {
+        if (selection.sortierung() == NACH_LAUFEINTEILUNG) {
             return getPrintable();
         }
-    }
-
-    final class PrintActionListener implements ActionListener {
-
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            print();
-        }
-    }
-
-    final class PreviewActionListener implements ActionListener {
-
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            preview();
-        }
+        return getPrintable(selection.spalten(), selection.sortierung());
     }
 }

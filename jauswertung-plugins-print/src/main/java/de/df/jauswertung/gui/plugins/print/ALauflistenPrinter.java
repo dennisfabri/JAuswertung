@@ -1,7 +1,5 @@
 package de.df.jauswertung.gui.plugins.print;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.print.Printable;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -21,22 +19,18 @@ import de.df.jauswertung.daten.laufliste.OWSelection;
 import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.util.EditMode;
 import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.gui.util.OWUtils;
 import de.df.jauswertung.print.PrintUtils;
 import de.df.jauswertung.print.SprecherlistePrintable;
 import de.df.jauswertung.util.ResultUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
-import de.df.jutils.print.PrintExecutor;
 import de.df.jutils.print.PrintManager;
-import de.df.jutils.print.api.PrintableCreator;
 import de.df.jutils.print.printables.MultiplePrintable;
 
-abstract class ALauflistenPrinter implements Printer {
+abstract class ALauflistenPrinter extends APrinter<ALauflistenPrinter.Optionen> {
 
     CorePlugin core;
-    IPluginManager controller;
 
     private JPanel panel;
     private JButton print;
@@ -46,8 +40,8 @@ abstract class ALauflistenPrinter implements Printer {
     private final boolean showTimes;
 
     public ALauflistenPrinter(IPluginManager window, CorePlugin plugin, boolean showTimes, boolean allowNoteSelection) {
+        super(window);
         core = plugin;
-        controller = window;
 
         this.showTimes = showTimes;
 
@@ -59,10 +53,8 @@ abstract class ALauflistenPrinter implements Printer {
                                            "4dlu,fill:default,4dlu");
         panel = new JPanel(layout);
 
-        print = new JButton(I18n.get("Print"), IconManager.getSmallIcon("print"));
-        print.addActionListener(new PrintActionListener());
-        preview = new JButton(I18n.get("Preview"));
-        preview.addActionListener(new PreviewActionListener());
+        print = createPrintButton();
+        preview = createPreviewButton();
         comments = new JCheckBox(I18n.get("ColumnForNotes"));
 
         comments.setEnabled(false);
@@ -137,66 +129,34 @@ abstract class ALauflistenPrinter implements Printer {
         return wkx.toArray(new AWettkampf[wkx.size()]);
     }
 
-    final class PrintActionListener implements ActionListener {
-
-        <T extends ASchwimmer> void printLaufliste(OWSelection[] t, boolean withComments) {
-            PrintExecutor.print(() -> getPrintable(getCompetitions(t), getName(), withComments, false, showTimes), getName(),
-                                true, controller.getWindow());
-        }
-
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            AWettkampf<?> wk = core.getWettkampf();
-            if (wk.isHeatBased()) {
-                Consumer<OWSelection[]> cb = t -> {
-                    if (t != null && t.length > 0) {
-                        printLaufliste(t, comments.isSelected());
-                    }
-                };
-                OWUtils.showRoundMultiSelector(controller.getWindow(), wk, "Laufliste auswählen",
-                                               "Laufliste zum Drucken auswählen",
-                                               EditMode.READ, cb);
-            } else {
-                boolean withComments = comments.isSelected();
-                PrintExecutor.print(() -> getPrintable(core.getWettkampf(), getName(), withComments, false, showTimes),
-                                    getName(), true, controller.getWindow());
-            }
-        }
+    record Optionen(OWSelection[] runden, boolean notizen) {
     }
 
-    final class PreviewActionListener implements ActionListener {
+    @Override
+    protected Optionen captureSelection() {
+        return new Optionen(null, comments.isSelected());
+    }
 
-        class PPrintableCreator implements PrintableCreator {
-
-            private AWettkampf<?>[] wkx;
-
-            public PPrintableCreator(AWettkampf<?>[] wk) {
-                this.wkx = wk;
-            }
-
-            @Override
-            public Printable create() {
-                return getPrintable(wkx, getName(), comments.isSelected(), false, showTimes);
-            }
+    @Override
+    protected void requestSelection(Ausgabe ausgabe, Consumer<Optionen> weiter) {
+        AWettkampf<?> wk = core.getWettkampf();
+        if (!wk.isHeatBased()) {
+            super.requestSelection(ausgabe, weiter);
+            return;
         }
-
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            AWettkampf<?> wk = core.getWettkampf();
-            if (wk.isHeatBased()) {
-                Consumer<OWSelection[]> cb = t -> {
-                    if (t != null && t.length > 0) {
-                        PrintExecutor.preview(controller.getWindow(), new PPrintableCreator(getCompetitions(t)),
-                                              getName(), IconManager.getIconBundle(), IconManager.getTitleImages());
-                    }
-                };
-                OWUtils.showRoundMultiSelector(controller.getWindow(), wk, "Laufliste auswählen",
-                                               "Laufliste zum Drucken auswählen",
-                                               EditMode.READ, cb);
-            } else {
-                PrintExecutor.preview(controller.getWindow(), new PPrintableCreator(new AWettkampf[]{wk}), getName(),
-                                      IconManager.getIconBundle(), IconManager.getTitleImages());
+        Optionen optionen = captureSelection();
+        OWUtils.showRoundMultiSelector(controller.getWindow(), wk, "Laufliste auswählen", "Laufliste zum Drucken auswählen", EditMode.READ, t -> {
+            if (t != null && t.length > 0) {
+                weiter.accept(new Optionen(t, optionen.notizen()));
             }
+        });
+    }
+
+    @Override
+    protected Printable create(Optionen selection) {
+        if (selection.runden() == null) {
+            return getPrintable(core.getWettkampf(), getName(), selection.notizen(), false, showTimes);
         }
+        return getPrintable(getCompetitions(selection.runden()), getName(), selection.notizen(), false, showTimes);
     }
 }

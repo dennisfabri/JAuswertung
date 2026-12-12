@@ -8,8 +8,6 @@ import static de.df.jauswertung.gui.UpdateEventConstants.REASON_NEW_TN;
 import static de.df.jauswertung.gui.UpdateEventConstants.REASON_NEW_WK;
 import static de.df.jauswertung.gui.UpdateEventConstants.REASON_POINTS_CHANGED;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.print.Printable;
 import java.util.Collections;
 import java.util.LinkedList;
@@ -46,16 +44,13 @@ import de.df.jutils.gui.jtable.JTableUtils;
 import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
-import de.df.jutils.print.PrintExecutor;
 import de.df.jutils.print.PrintManager;
-import de.df.jutils.print.api.PrintableCreator;
 import de.df.jutils.print.printables.JTablePrintable;
 import de.df.jutils.util.StringTools;
 
-class BrokenRecordsPrinter implements Printer {
+class BrokenRecordsPrinter extends APrinter<BrokenRecordsPrinter.Optionen> {
 
     CorePlugin core;
-    private IPluginManager controller;
 
     private JPanel panel;
     private JButton print;
@@ -66,18 +61,16 @@ class BrokenRecordsPrinter implements Printer {
     private JComboBox<String> allRecords;
 
     public BrokenRecordsPrinter(IPluginManager window, CorePlugin plugin) {
+        super(window, I18n.get("BrokenRecords"));
         core = plugin;
-        controller = window;
         initGUI();
     }
 
     private void initGUI() {
-        print = new JButton(I18n.get("Print"), IconManager.getSmallIcon("print"));
-        print.addActionListener(new PrintActionListener());
+        print = createPrintButton();
         print.setEnabled(false);
 
-        preview = new JButton(I18n.get("Preview"));
-        preview.addActionListener(new PreviewActionListener());
+        preview = createPreviewButton();
         preview.setEnabled(false);
 
         filter = new JLabel(IconManager.getSmallIcon("filter"));
@@ -187,10 +180,6 @@ class BrokenRecordsPrinter implements Printer {
         checkMeldungen(filteredwk, due.getChangeReason());
     }
 
-    Printable getPrintable() {
-        return getPrintable(agegroup.getSelectedIndex(), allRecords.getSelectedIndex() == 1);
-    }
-
     Printable getPrintable(int index, boolean onlyValid) {
         Printable p = getPrintable(core.getFilteredWettkampf(), index, onlyValid);
         return PrintManager.getFinalPrintable(p, core.getLastChangedDate(), getName(), getName());
@@ -288,45 +277,6 @@ class BrokenRecordsPrinter implements Printer {
                 PrintMode.FIT_WIDTH, true, PrintManager.getFont()));
     }
 
-    void print() {
-        int index = agegroup.getSelectedIndex();
-        boolean onlyValid = allRecords.getSelectedIndex() == 1;
-        PrintExecutor.print(() -> getPrintable(index, onlyValid), getName(), true, controller.getWindow());
-    }
-
-    void preview() {
-        PrintExecutor.preview(controller.getWindow(), new ListOfMedalsPC(), getName(), IconManager.getIconBundle(),
-                IconManager.getTitleImages());
-    }
-
-    private final class ListOfMedalsPC implements PrintableCreator {
-
-        public ListOfMedalsPC() {
-            // Nothing to do
-        }
-
-        @Override
-        public Printable create() {
-            return getPrintable();
-        }
-    }
-
-    final class PrintActionListener implements ActionListener {
-
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            print();
-        }
-    }
-
-    final class PreviewActionListener implements ActionListener {
-
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            preview();
-        }
-    }
-
     @SuppressWarnings("rawtypes")
     void checkWarning(AWettkampf wk) {
         boolean check = false;
@@ -342,5 +292,18 @@ class BrokenRecordsPrinter implements Printer {
         boolean b = checkRecords(wk, index, allRecords.getSelectedIndex() == 1);
         print.setEnabled(b);
         preview.setEnabled(b);
+    }
+
+    record Optionen(int altersklasse, boolean nurGueltige) {
+    }
+
+    @Override
+    protected Optionen captureSelection() {
+        return new Optionen(agegroup.getSelectedIndex(), allRecords.getSelectedIndex() == 1);
+    }
+
+    @Override
+    protected Printable create(Optionen selection) {
+        return getPrintable(selection.altersklasse(), selection.nurGueltige());
     }
 }

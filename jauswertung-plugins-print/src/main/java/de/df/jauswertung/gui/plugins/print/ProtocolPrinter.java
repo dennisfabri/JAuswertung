@@ -1,9 +1,8 @@
 package de.df.jauswertung.gui.plugins.print;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.print.Printable;
 import java.text.MessageFormat;
+import java.util.function.Consumer;
 
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -21,14 +20,11 @@ import de.df.jauswertung.gui.util.WertungsgruppenPruefung;
 import de.df.jauswertung.print.ProtocolPrintable;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
-import de.df.jutils.print.PrintExecutor;
 import de.df.jutils.print.PrintManager;
-import de.df.jutils.print.api.PrintableCreator;
 
-public class ProtocolPrinter implements Printer {
+public class ProtocolPrinter extends APrinter<Void> {
 
     CorePlugin core;
-    IPluginManager controller;
 
     private JPanel panel;
     private JButton print;
@@ -37,8 +33,8 @@ public class ProtocolPrinter implements Printer {
     private JLabel warning;
 
     public ProtocolPrinter(IPluginManager window, CorePlugin plugin) {
+        super(window, I18n.get("Protocol"));
         core = plugin;
-        controller = window;
         initGUI();
     }
 
@@ -48,10 +44,8 @@ public class ProtocolPrinter implements Printer {
                 "4dlu,fill:default,4dlu");
         panel = new JPanel(layout);
 
-        print = new JButton(I18n.get("Print"), IconManager.getSmallIcon("print"));
-        print.addActionListener(new PrintActionListener());
-        preview = new JButton(I18n.get("Preview"));
-        preview.addActionListener(new PreviewActionListener());
+        print = createPrintButton();
+        preview = createPreviewButton();
 
         print.setEnabled(false);
         preview.setEnabled(false);
@@ -97,34 +91,24 @@ public class ProtocolPrinter implements Printer {
                 I18n.get("Protocol"));
     }
 
-    final class PrintActionListener implements ActionListener {
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            if (!ZielrichterentscheidPrinter.checkWettkampf(controller.getWindow(), core.getWettkampf())) {
-                return;
-            }
-            if (!WertungsgruppenPruefung.pruefe(controller.getWindow(), core.getFilteredWettkampf())) {
-                return;
-            }
-
-            PrintExecutor.print(() -> getPrintable(), I18n.get("Protocol"), controller.getWindow());
+    @Override
+    protected void requestSelection(Ausgabe ausgabe, Consumer<Void> weiter) {
+        if (!ZielrichterentscheidPrinter.checkWettkampf(controller.getWindow(), core.getWettkampf())) {
+            return;
         }
+        if (!WertungsgruppenPruefung.pruefe(controller.getWindow(), core.getFilteredWettkampf())) {
+            return;
+        }
+        super.requestSelection(ausgabe, weiter);
     }
 
-    final class PreviewActionListener implements ActionListener {
+    @Override
+    protected Void captureSelection() {
+        return null;
+    }
 
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            if (!ZielrichterentscheidPrinter.checkWettkampf(controller.getWindow(), core.getWettkampf())) {
-                return;
-            }
-            if (!WertungsgruppenPruefung.pruefe(controller.getWindow(), core.getFilteredWettkampf())) {
-                return;
-            }
-
-            PrintableCreator pc = ProtocolPrinter.this::getPrintable;
-            PrintExecutor.preview(controller.getWindow(), pc, I18n.get("Protocol"), IconManager.getIconBundle(),
-                    IconManager.getTitleImages());
-        }
+    @Override
+    protected Printable create(Void selection) {
+        return getPrintable();
     }
 }

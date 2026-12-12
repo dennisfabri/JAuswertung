@@ -1,9 +1,8 @@
 package de.df.jauswertung.gui.plugins.print;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.print.Printable;
 import java.util.function.UnaryOperator;
+import java.util.function.Consumer;
 
 import javax.swing.*;
 
@@ -20,15 +19,13 @@ import de.df.jauswertung.util.DataTableUtils;
 import de.df.jutils.gui.jtable.ExtendedTableModel;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
-import de.df.jutils.print.PrintExecutor;
 import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.printables.EmptyPrintable;
 import de.df.jutils.print.printables.JTablePrintable;
 
-class ZWResultsPrinter implements Printer {
+class ZWResultsPrinter extends APrinter<ZWResultsPrinter.Optionen> {
 
     private CorePlugin core = null;
-    private IPluginManager controller = null;
 
     private JPanel panel = null;
     private JButton print = null;
@@ -39,21 +36,23 @@ class ZWResultsPrinter implements Printer {
 
     private JSelectionDialog printDialog = null;
     private JSelectionDialog previewDialog = null;
+    private Consumer<boolean[][]> nachAuswahl = auswahl -> {
+    };
 
     @SuppressWarnings("rawtypes")
     private void initDialogs() {
         if (printDialog == null) {
             AWettkampf wk = core.getFilteredWettkampf();
-            printDialog = new JSelectionDialog(controller.getWindow(), wk, new PrintCB(), I18n.get("Print"),
-                    JSelectionDialog.MODE_AK_SELECTION);
-            previewDialog = new JSelectionDialog(controller.getWindow(), wk, new PreviewCB(), I18n.get("Preview"),
-                    JSelectionDialog.MODE_AK_SELECTION);
+            printDialog = new JSelectionDialog(controller.getWindow(), wk,
+                    auswahl -> nachAuswahl.accept(auswahl), I18n.get("Print"), JSelectionDialog.MODE_AK_SELECTION);
+            previewDialog = new JSelectionDialog(controller.getWindow(), wk,
+                    auswahl -> nachAuswahl.accept(auswahl), I18n.get("Preview"), JSelectionDialog.MODE_AK_SELECTION);
         }
     }
 
     public ZWResultsPrinter(IPluginManager window, CorePlugin plugin) {
+        super(window, I18n.get("ZWResults"));
         core = plugin;
-        controller = window;
         initGUI();
     }
 
@@ -64,12 +63,10 @@ class ZWResultsPrinter implements Printer {
                         + "4dlu,fill:default,4dlu,fill:default,4dlu",
                 "4dlu,fill:default,4dlu"));
 
-        print = new JButton(I18n.get("Print"), IconManager.getSmallIcon("print"));
-        print.addActionListener(new PrintActionListener());
+        print = createPrintButton();
         print.setEnabled(false);
 
-        preview = new JButton(I18n.get("Preview"));
-        preview.addActionListener(new PreviewActionListener());
+        preview = createPreviewButton();
         preview.setEnabled(false);
 
         warning = new JLabel(IconManager.getSmallIcon("warn"));
@@ -130,64 +127,30 @@ class ZWResultsPrinter implements Printer {
         return PrintManager.getFinalPrintable(p, wk.getLastChangedDate(), I18n.get("ZWResults"), I18n.get("ZWResults"));
     }
 
-    void printResults(boolean[][] selection) {
-        final UnaryOperator<Printable> mitUnterschrift = unterschrift.getUnterschrift();
-        PrintExecutor.print(() -> getPrintable(selection, mitUnterschrift), I18n.get("ZWResults"), true,
-                controller.getWindow());
+    record Optionen(boolean[][] auswahl, UnaryOperator<Printable> unterschrift) {
+
+        Optionen mitAuswahl(boolean[][] neueAuswahl) {
+            return new Optionen(neueAuswahl, unterschrift);
+        }
     }
 
-    void previewResults(boolean[][] selection) {
-        final UnaryOperator<Printable> mitUnterschrift = unterschrift.getUnterschrift();
-        PrintExecutor.preview(controller.getWindow(), () -> getPrintable(selection, mitUnterschrift),
-                I18n.get("ZWResults"),
-                IconManager.getIconBundle(), IconManager.getTitleImages());
+    @Override
+    protected Optionen captureSelection() {
+        return new Optionen(null, unterschrift.getUnterschrift());
     }
 
-    void showPreviewSelectionDialog() {
+    @Override
+    protected void requestSelection(Ausgabe ausgabe, Consumer<Optionen> weiter) {
+        nachAuswahl = auswahl -> weiter.accept(captureSelection().mitAuswahl(auswahl));
         initDialogs();
-        previewDialog.setCompetition(core.getFilteredWettkampf());
-        previewDialog.setDiscipline(ASchwimmer.DISCIPLINE_NUMBER_ZW);
-        previewDialog.setVisible(true);
+        JSelectionDialog dialog = ausgabe == Ausgabe.DRUCK ? printDialog : previewDialog;
+        dialog.setCompetition(core.getFilteredWettkampf());
+        dialog.setDiscipline(ASchwimmer.DISCIPLINE_NUMBER_ZW);
+        dialog.setVisible(true);
     }
 
-    void showPrintSelectionDialog() {
-        initDialogs();
-        printDialog.setCompetition(core.getFilteredWettkampf());
-        printDialog.setDiscipline(ASchwimmer.DISCIPLINE_NUMBER_ZW);
-        printDialog.setVisible(true);
-    }
-
-    final class PrintActionListener implements ActionListener {
-
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            showPrintSelectionDialog();
-        }
-    }
-
-    final class PreviewActionListener implements ActionListener {
-
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            showPreviewSelectionDialog();
-        }
-    }
-
-    final class PrintCB implements JSelectionDialog.PrintCallBack {
-
-        @Override
-        public void print(boolean[][] selected) {
-            printResults(selected);
-        }
-
-    }
-
-    final class PreviewCB implements JSelectionDialog.PrintCallBack {
-
-        @Override
-        public void print(boolean[][] selected) {
-            previewResults(selected);
-        }
-
+    @Override
+    protected Printable create(Optionen selection) {
+        return getPrintable(selection.auswahl(), selection.unterschrift());
     }
 }
