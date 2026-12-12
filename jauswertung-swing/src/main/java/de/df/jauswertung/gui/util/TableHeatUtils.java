@@ -943,24 +943,25 @@ public final class TableHeatUtils {
             titel[2] = I18n.get("AgeGroup");
             for (int y = 0; y < diszAnzahl; y++) {
                 titel[3 + y] = I18n.get("Lane");
-                models[x].heats[y] = "-";
-                for (SchwimmerInfo aTable : table) {
-                    try {
-                        String s = aTable.getLauf(y);
-                        if ((s != null) && (!s.equals("-"))) {
-                            models[x].heats[y] = s;
-                        }
-                        // break;
-                    } catch (IndexOutOfBoundsException ioobe) {
-                        ioobe.printStackTrace();
-                        // Nothing to do
-                    }
-                }
+                models[x].heats[y] = laufnummer(table, y);
             }
             models[x].model = new SimpleTableModel(data, titel);
         }
 
         return models;
+    }
+
+    private static String laufnummer(SchwimmerInfo[] lauf, int disziplin) {
+        String nummer = "-";
+        for (SchwimmerInfo si : lauf) {
+            if (disziplin < si.getLaufCount()) {
+                String s = si.getLauf(disziplin);
+                if ((s != null) && (!s.equals("-"))) {
+                    nummer = s;
+                }
+            }
+        }
+        return nummer;
     }
 
     public static <T extends ASchwimmer> JTable[] getLaufeinteilungKompaktTabellen(final AWettkampf<T> wk) {
@@ -1068,13 +1069,11 @@ public final class TableHeatUtils {
             for (int z = 0; z < count; z++) {
                 String[] names = new String[table.length];
                 for (int y = 0; y < table.length; y++) {
-                    try {
+                    if ((table[y] != null) && (z < table[y].getLaufCount())) {
                         names[y] = table[y].getLauf(z);
-                        if ((names[y] == null) || (names[y].equals("-"))) {
+                        if ((names[y] != null) && names[y].equals("-")) {
                             names[y] = null;
                         }
-                    } catch (IndexOutOfBoundsException | NullPointerException ioobe) {
-                        names[y] = null;
                     }
                 }
                 for (int y = 0; y < names.length - 1; y++) {
