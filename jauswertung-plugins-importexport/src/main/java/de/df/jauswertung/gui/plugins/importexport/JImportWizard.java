@@ -519,50 +519,21 @@ class JImportWizard extends JWizardFrame implements FinishListener, CancelListen
 
                 AWettkampf<?> wk = core.getWettkampf();
 
+                results = null;
                 String filename = file.getText().trim();
                 if (!filename.isEmpty()) {
                     String[] names = filename.split(";");
-                    processFiles(wk, names, display);
+                    results = importiere(JImportWizard.this,
+                                         () -> ImportManager.importData(getSelectedImportType(), names,
+                                                                        format.getSelectedItemname(), wk,
+                                                                        s -> insertText(s)),
+                                         display);
                 }
                 if (getWizard().isCurrentPage(JProgressPage.this)) {
                     getWizard().setNextButtonEnabled(results != null);
                 }
             }
 
-            void processFiles(AWettkampf<?> wk, String[] names, boolean display) {
-                try {
-                    results = ImportManager.importData(getSelectedImportType(), names,
-                                                       format.getSelectedItemname(), wk,
-                                                       s -> insertText(s));
-                } catch (TableEntryException tee) {
-                    if (display) {
-                        DialogUtils.warn(JImportWizard.this, getEntryErrorTitle(tee), tee.getData(), null);
-                    }
-                    results = null;
-                } catch (TableFormatException tfe) {
-                    if (display) {
-                        String sb = I18n.get("TheFollowingRequiredFieldsWereNotFound") +
-                                ImportUtils.indizesToNames(tfe.getData(), "");
-                        DialogUtils.warn(JImportWizard.this, I18n.get("Error"), sb,
-                                         I18n.get("CheckColumnheaders"));
-                    }
-                    results = null;
-                } catch (TableException e) {
-                    log.info("Problem while importing data", e);
-                    DialogUtils.warn(JImportWizard.this, I18n.get("Error"), e.getMessage(), I18n.get("CheckFile"));
-                } catch (NotSupportedException | NotEnabledException e) {
-                    log.info("Problem while importing data", e);
-                    DialogUtils.warn(JImportWizard.this, I18n.get("Error"), e.toString(), null);
-                } catch (IOException e) {
-                    log.info("Problem while importing data", e);
-                    DialogUtils.warn(JImportWizard.this, I18n.get("Error"), I18n.get("ReadErrorOccured"),
-                                     I18n.get("CheckFile"));
-                } catch (OldExcelFormatException | LeftoverDataException old) {
-                    log.info("Problem while importing data", old);
-                    DialogUtils.warn(JImportWizard.this, I18n.get("Error"), I18n.get("ReadErrorOccured"),
-                                     I18n.get("OldFileExcelFormat"));
-                }
-            }
         }
 
         private class TextRunnable implements Runnable {
@@ -719,6 +690,48 @@ class JImportWizard extends JWizardFrame implements FinishListener, CancelListen
     @Override
     public void cancel() {
         setVisible(false);
+    }
+
+    interface Importaufruf {
+        Object importiere() throws TableEntryException, TableFormatException, TableException, IOException;
+    }
+
+    static Object importiere(Window parent, Importaufruf aufruf, boolean display) {
+        try {
+            return aufruf.importiere();
+        } catch (TableEntryException tee) {
+            if (display) {
+                DialogUtils.warn(parent, getEntryErrorTitle(tee), tee.getData(), null);
+            }
+        } catch (TableFormatException tfe) {
+            if (display) {
+                String sb = I18n.get("TheFollowingRequiredFieldsWereNotFound") +
+                        ImportUtils.indizesToNames(tfe.getData(), "");
+                DialogUtils.warn(parent, I18n.get("Error"), sb, I18n.get("CheckColumnheaders"));
+            }
+        } catch (TableException e) {
+            log.info("Problem while importing data", e);
+            if (display) {
+                DialogUtils.warn(parent, I18n.get("Error"), e.getMessage(), I18n.get("CheckFile"));
+            }
+        } catch (NotSupportedException | NotEnabledException e) {
+            log.info("Problem while importing data", e);
+            if (display) {
+                DialogUtils.warn(parent, I18n.get("Error"), e.toString(), null);
+            }
+        } catch (IOException e) {
+            log.info("Problem while importing data", e);
+            if (display) {
+                DialogUtils.warn(parent, I18n.get("Error"), I18n.get("ReadErrorOccured"), I18n.get("CheckFile"));
+            }
+        } catch (OldExcelFormatException | LeftoverDataException old) {
+            log.info("Problem while importing data", old);
+            if (display) {
+                DialogUtils.warn(parent, I18n.get("Error"), I18n.get("ReadErrorOccured"),
+                                 I18n.get("OldFileExcelFormat"));
+            }
+        }
+        return null;
     }
 
     static String getEntryErrorTitle(TableEntryException tee) {
