@@ -202,7 +202,7 @@ public class RecordsUpdater {
                 String agegroup = sheet[row][1].toString().trim();
                 boolean male = ImportUtils.getMaennlich(null, sheet[row][2].toString().trim(), 2, row, title, "");
                 String discipline = sheet[row][3].toString().trim();
-                int time = getTime(sheet[row][4], "", title, row, 4);
+                int time = ImportUtils.getZeit(sheet[row], 4, row, title, "");
                 String name = sheet[row][5].toString().trim();
 
                 records.add(new Record(competition, agegroup, male, discipline, time, name, team));
@@ -210,51 +210,5 @@ public class RecordsUpdater {
         }
 
         return records;
-    }
-
-    private static int getTime(Object o, String file, String sheet, int row, int column) {
-        int result;
-        try {
-            if (o instanceof String) {
-                try {
-                    o = Double.parseDouble((String) o);
-                } catch (RuntimeException re) {
-                    // Nothing to do
-                }
-            }
-            if (o instanceof Number) {
-                double d = ((Number) o).doubleValue();
-                if (d < 0.1) {
-                    if (d < 0) {
-                        d = 0;
-                    } else {
-                        d = d * 24 * 60 * 60 * 100;
-                    }
-                } else {
-                    if (d < 100) {
-                        d *= 100;
-                    }
-                }
-                while (d >= 60 * 60 * 100) {
-                    d -= 60 * 60 * 100;
-                }
-                result = (int) Math.round(d);
-            } else {
-                String s = o.toString().toLowerCase().trim();
-                if (s.equals("+") || s.equals("x") || s.isEmpty()) {
-                    result = 0;
-                } else {
-                    if (s.equals("-")) {
-                        result = 0;
-                    } else {
-                        result = getTime(s, file, sheet, row, column);
-                    }
-                }
-            }
-        } catch (RuntimeException e) {
-            e.printStackTrace();
-            throw new RuntimeException("Dummy", e);
-        }
-        return result;
     }
 }

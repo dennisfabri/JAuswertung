@@ -19,7 +19,6 @@ Findings that need a decision before they can be resolved have a *Decide* sectio
 | --- | --- | --- | --- |
 | [Heat chunking in TableHeatUtils is copied three times](table-heat-chunking.md) | Low | S | Splitting into heats and merging sparse tables is repeated in `TableHeatUtils` |
 | [Sex labels are looked up by hand with different fallbacks](sex-labels-by-hand.md) | Low | S | Several places bypass the `I18n` sex helpers; `TimeLimitsPlugin` falls back to English |
-| [RecordsUpdater's copy of the time parser recurses forever](records-updater-time-parser.md) | Low | S | Developer tool: text times end in `StackOverflowError` |
 | [PrinterCollection exists twice](printer-collection-twice.md) | Low | S | Two `PrinterCollection` classes with different `Printer` interfaces |
 | [Referee table creators are copied](referees-table-creators.md) | Low | S | `RefereesTableCreator` and `RefereesTableCompactCreator` share code and hard-code "Stufe" |
 | [JAuswertung re-implements jutils helpers](reimplemented-jutils-helpers.md) | Low | S | `Check.format` and `BugReport.asReadableUnit` duplicate `StringTools` |
