@@ -2,8 +2,6 @@ package de.df.jauswertung.gui.plugins.print;
 
 import java.awt.print.Printable;
 
-
-
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.gui.plugins.CorePlugin;
@@ -14,13 +12,8 @@ import de.df.jutils.print.PrintManager;
 
 public class BestzeitenPrinter extends APrinter<Void> {
 
-
     public BestzeitenPrinter(IPluginManager window, CorePlugin plugin) {
         super(window, plugin, I18n.get("SchnellsteZeiten"));
-        initGUI();
-    }
-
-    private void initGUI() {
     }
 
     @Override

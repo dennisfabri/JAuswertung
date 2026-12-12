@@ -12,9 +12,9 @@ import static org.mockito.Mockito.when;
 
 import java.awt.print.Printable;
 import java.lang.reflect.InvocationTargetException;
-import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Consumer;
+import java.util.List;
 
 import javax.swing.SwingUtilities;
 
@@ -31,8 +31,8 @@ import de.df.jauswertung.gui.util.EditMode;
 import de.df.jauswertung.gui.util.OWUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
-import de.df.jutils.print.PrintExecutor;
 import de.df.jutils.print.api.PrintableCreator;
+import de.df.jutils.print.PrintExecutor;
 
 class APrinterRundenTest {
 
@@ -84,10 +84,12 @@ class APrinterRundenTest {
         ArgumentCaptor<PrintableCreator> creator = ArgumentCaptor.forClass(PrintableCreator.class);
 
         aufDemEdt(() -> {
-            try (MockedStatic<OWUtils> ow = rundenwahl(new OWSelection[] { mock(OWSelection.class), mock(OWSelection.class) });
+            OWSelection[] runden = { mock(OWSelection.class), mock(OWSelection.class) };
+            try (MockedStatic<OWUtils> ow = rundenwahl(runden);
                     MockedStatic<PrintExecutor> executor = mockStatic(PrintExecutor.class)) {
                 drucker.preview();
-                executor.verify(() -> PrintExecutor.preview(any(), creator.capture(), eq("Rundenjob"), any(), anyList()));
+                executor.verify(
+                        () -> PrintExecutor.preview(any(), creator.capture(), eq("Rundenjob"), any(), anyList()));
             }
         });
         creator.getValue().create();

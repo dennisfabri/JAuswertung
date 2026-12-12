@@ -1,43 +1,42 @@
 package de.df.jauswertung.gui.plugins.print;
 
 import static de.df.jauswertung.gui.UpdateEventConstants.REASON_AKS_CHANGED;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_FILTERS_CHANGED;
 import static de.df.jauswertung.gui.UpdateEventConstants.REASON_FILTER_SELECTION;
+import static de.df.jauswertung.gui.UpdateEventConstants.REASON_FILTERS_CHANGED;
 import static de.df.jauswertung.gui.UpdateEventConstants.REASON_LOAD_WK;
 import static de.df.jauswertung.gui.UpdateEventConstants.REASON_NEW_TN;
 import static de.df.jauswertung.gui.UpdateEventConstants.REASON_NEW_WK;
 import static de.df.jauswertung.gui.UpdateEventConstants.REASON_POINTS_CHANGED;
 
 import java.awt.print.Printable;
+import java.util.EnumSet;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.EnumSet;
 import java.util.Set;
 
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JComboBox;
+import javax.swing.JComponent;
 import javax.swing.JTable;
 import javax.swing.JTable.PrintMode;
+import javax.swing.table.TableModel;
 
-
-import de.df.jauswertung.util.TimelimitUtils;
-import de.df.jauswertung.util.DataTableUtils;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.MannschaftWettkampf;
-import de.df.jauswertung.daten.Timelimits;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
+import de.df.jauswertung.daten.Timelimits;
 import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.print.PrintUtils;
+import de.df.jauswertung.util.DataTableUtils;
+import de.df.jauswertung.util.TimelimitUtils;
 import de.df.jutils.gui.jtable.JTableUtils;
 import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
-import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.printables.JTablePrintable;
-import javax.swing.table.TableModel;
-import javax.swing.JComponent;
+import de.df.jutils.print.PrintManager;
 
 class BrokenLimitsPrinter extends APrinter<Integer> {
 

@@ -8,7 +8,6 @@ import java.util.List;
 import javax.swing.JComboBox;
 import javax.swing.JComponent;
 
-
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.gui.plugins.CorePlugin;
@@ -16,9 +15,9 @@ import de.df.jauswertung.gui.util.BahnenListe;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
-import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.printables.JTablePrintable;
 import de.df.jutils.print.printables.MultiplePrintable;
+import de.df.jutils.print.PrintManager;
 
 class BahnenlistenPrinter extends APrinter<BahnenlistenPrinter.Optionen> {
 

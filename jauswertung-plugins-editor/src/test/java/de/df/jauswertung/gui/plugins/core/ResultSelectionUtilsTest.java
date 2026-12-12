@@ -15,17 +15,17 @@ import org.junit.jupiter.api.Test;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.EinzelWettkampf;
-import de.df.jauswertung.daten.Teilnehmer;
 import de.df.jauswertung.daten.regelwerk.Altersklasse;
 import de.df.jauswertung.daten.regelwerk.Disziplin;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Strafen;
 import de.df.jauswertung.daten.regelwerk.Wertungsgruppe;
 import de.df.jauswertung.daten.regelwerk.WertungsgruppeException;
+import de.df.jauswertung.daten.Teilnehmer;
 import de.df.jauswertung.util.CompetitionUtils;
-import de.df.jauswertung.util.SearchUtils;
 import de.df.jauswertung.util.ergebnis.FormelDLRG2007;
 import de.df.jauswertung.util.ergebnis.ResultCalculator;
+import de.df.jauswertung.util.SearchUtils;
 
 class ResultSelectionUtilsTest {
 

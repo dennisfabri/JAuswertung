@@ -4,9 +4,8 @@ import java.awt.print.Printable;
 import java.util.List;
 
 import javax.swing.JComboBox;
-import javax.swing.JLabel;
 import javax.swing.JComponent;
-
+import javax.swing.JLabel;
 
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.gui.util.I18n;

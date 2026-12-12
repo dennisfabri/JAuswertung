@@ -3,9 +3,9 @@ package de.df.jauswertung.gui.plugins.print;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.print.Printable;
+import java.util.EnumSet;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.EnumSet;
 import java.util.Set;
 
 import javax.swing.JCheckBox;
@@ -22,16 +22,16 @@ import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.print.PrintUtils;
 import de.df.jauswertung.print.PseudoTable;
-import de.df.jauswertung.util.Utils;
 import de.df.jauswertung.util.ergebnis.ResultCalculator;
 import de.df.jauswertung.util.ergebnis.SchwimmerResult;
+import de.df.jauswertung.util.Utils;
 import de.df.jutils.gui.jtable.ExtendedTableModel;
 import de.df.jutils.gui.layout.FormLayoutUtils;
 import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
-import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.printables.ComponentListPrintable2;
+import de.df.jutils.print.PrintManager;
 import de.df.jutils.util.StringTools;
 
 class ListOfMedalsPrinter extends APrinter<Boolean> {

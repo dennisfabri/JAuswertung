@@ -9,7 +9,6 @@ import java.awt.print.Printable;
 
 import javax.swing.JTable;
 
-
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.util.I18n;
@@ -19,7 +18,6 @@ import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.print.PrintManager;
 
 class LaufeinteilungKompaktPrinter extends APrinter<Void> {
-
 
     public LaufeinteilungKompaktPrinter(IPluginManager window, CorePlugin plugin) {
         super(window, plugin, I18n.get("HeatarrangementCompact"));

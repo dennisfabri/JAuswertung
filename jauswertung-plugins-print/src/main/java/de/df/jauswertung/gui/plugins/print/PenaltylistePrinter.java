@@ -1,9 +1,9 @@
 package de.df.jauswertung.gui.plugins.print;
 
 import java.awt.print.Printable;
+import java.util.EnumSet;
 import java.util.function.Consumer;
 import java.util.List;
-import java.util.EnumSet;
 import java.util.Set;
 
 import javax.swing.DefaultComboBoxModel;
@@ -11,11 +11,10 @@ import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JComponent;
 
-
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.UpdateEventConstants;
 import de.df.jauswertung.gui.penalties.PenaltyUtils;
 import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.UpdateEventConstants;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;

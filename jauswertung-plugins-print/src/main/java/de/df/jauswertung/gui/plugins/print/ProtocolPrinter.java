@@ -2,11 +2,9 @@ package de.df.jauswertung.gui.plugins.print;
 
 import java.awt.print.Printable;
 import java.text.MessageFormat;
-import java.util.function.Consumer;
 import java.util.EnumSet;
+import java.util.function.Consumer;
 import java.util.Set;
-
-
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
@@ -19,7 +17,6 @@ import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.print.PrintManager;
 
 public class ProtocolPrinter extends APrinter<Void> {
-
 
     public ProtocolPrinter(IPluginManager window, CorePlugin plugin) {
         super(window, plugin, I18n.get("Protocol"));

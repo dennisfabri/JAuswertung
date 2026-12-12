@@ -2,35 +2,34 @@ package de.df.jauswertung.gui.plugins.print;
 
 import java.awt.event.ItemEvent;
 import java.awt.print.Printable;
+import java.util.EnumSet;
+import java.util.function.Consumer;
 import java.util.function.UnaryOperator;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.function.Consumer;
-import java.util.EnumSet;
 import java.util.Set;
 import java.util.stream.Stream;
 
 import javax.swing.JComponent;
 
-
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.regelwerk.Wertungsgruppe;
 import de.df.jauswertung.daten.regelwerk.WertungsgruppeException;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.plugins.WarningPlugin;
 import de.df.jauswertung.gui.plugins.core.AgegroupResultSelection;
 import de.df.jauswertung.gui.plugins.core.IWettkampfProvider;
 import de.df.jauswertung.gui.plugins.core.JResultsSelectionButton;
 import de.df.jauswertung.gui.plugins.core.ResultSelectionUtils;
+import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.WarningPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.WertungsgruppenPruefung;
 import de.df.jauswertung.print.PrintUtils;
 import de.df.jauswertung.util.SearchUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
-import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.printables.MultiplePrintable;
+import de.df.jutils.print.PrintManager;
 
 class ResultsWithDetailedFilterPrinter extends APrinter<ResultsWithDetailedFilterPrinter.Optionen> {
 

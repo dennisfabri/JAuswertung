@@ -2,8 +2,6 @@ package de.df.jauswertung.gui.plugins.print;
 
 import java.awt.print.Printable;
 
-
-
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.gui.plugins.CorePlugin;
@@ -15,13 +13,8 @@ import de.df.jutils.print.PrintManager;
 
 public class RefereePrinter extends APrinter<Void> {
 
-
     public RefereePrinter(IPluginManager window, CorePlugin plugin) {
         super(window, plugin, I18n.get("Referees"));
-        initGUI();
-    }
-
-    private void initGUI() {
     }
 
     @Override

@@ -3,8 +3,6 @@ package de.df.jauswertung.gui.plugins.print;
 import java.awt.print.Printable;
 import java.util.Date;
 
-
-
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.util.I18n;
@@ -15,16 +13,9 @@ import de.df.jutils.print.PrintManager;
 
 class PenaltykatalogPrinter extends APrinter<Void> {
 
-
     public PenaltykatalogPrinter(IPluginManager window, CorePlugin plugin) {
         super(window, plugin, I18n.get("PenaltyCatalog"));
-        initGUI();
     }
-
-    private void initGUI() {
-
-    }
-
 
     @Override
     public String getName() {

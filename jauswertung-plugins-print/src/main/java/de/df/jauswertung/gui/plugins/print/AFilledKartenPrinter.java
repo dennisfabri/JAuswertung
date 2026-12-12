@@ -3,14 +3,13 @@ package de.df.jauswertung.gui.plugins.print;
 import static de.df.jauswertung.daten.PropertyConstants.HEATS_LANES;
 
 import java.awt.print.Printable;
+import java.util.ArrayList;
 import java.util.function.Consumer;
 import java.util.List;
-import java.util.ArrayList;
 
 import javax.swing.JComboBox;
-import javax.swing.JLabel;
 import javax.swing.JComponent;
-
+import javax.swing.JLabel;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;

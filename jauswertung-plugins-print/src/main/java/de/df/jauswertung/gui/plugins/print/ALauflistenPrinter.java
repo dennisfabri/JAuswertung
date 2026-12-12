@@ -8,7 +8,6 @@ import java.util.List;
 import javax.swing.JCheckBox;
 import javax.swing.JComponent;
 
-
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.laufliste.OWSelection;
@@ -18,8 +17,8 @@ import de.df.jauswertung.print.PrintUtils;
 import de.df.jauswertung.print.SprecherlistePrintable;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
-import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.printables.MultiplePrintable;
+import de.df.jutils.print.PrintManager;
 
 abstract class ALauflistenPrinter extends APrinter<ALauflistenPrinter.Optionen> {
 
@@ -98,7 +97,7 @@ abstract class ALauflistenPrinter extends APrinter<ALauflistenPrinter.Optionen> 
         if (selection.runden() == null) {
             return getPrintable(core.getWettkampf(), getName(), selection.notizen(), false, showTimes);
         }
-        return getPrintable(createCompetitionsFor(inRundenfolge(selection.runden())), getName(), selection.notizen(), false,
-                            showTimes);
+        return getPrintable(createCompetitionsFor(inRundenfolge(selection.runden())), getName(), selection.notizen(),
+                false, showTimes);
     }
 }

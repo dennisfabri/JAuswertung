@@ -4,11 +4,10 @@ import java.awt.print.Printable;
 import java.util.List;
 
 import javax.swing.JComboBox;
+import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JTable;
 import javax.swing.table.TableModel;
-import javax.swing.JComponent;
-
 
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.gui.plugins.CorePlugin;
@@ -20,8 +19,8 @@ import de.df.jutils.gui.jtable.ExtendedTableModel;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.print.blocks.PrintBlock;
-import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.printables.JTablePrintable;
+import de.df.jutils.print.PrintManager;
 
 class LaufeinteilungPrinter extends APrinter<Integer> {
 

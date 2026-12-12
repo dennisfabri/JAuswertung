@@ -1,8 +1,8 @@
 package de.df.jauswertung.gui.plugins.core;
 
-import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.Insets;
 import java.util.LinkedList;
 
 import javax.swing.JButton;
@@ -23,8 +23,8 @@ import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.gui.util.JWarnsymbolPanel;
 import de.df.jauswertung.util.SearchUtils;
-import de.df.jutils.gui.DropDownIcon;
 import de.df.jutils.gui.border.BorderUtils;
+import de.df.jutils.gui.DropDownIcon;
 import de.df.jutils.gui.layout.FormLayoutUtils;
 
 public class JResultsSelectionButton extends JToggleButton {
@@ -307,7 +307,6 @@ public class JResultsSelectionButton extends JToggleButton {
         }
         super.setEnabled(enabled);
     }
-
 
     public void setFreigabeUnvollstaendig(boolean unvollstaendig) {
         setToolTipText(I18n.getToolTip(unvollstaendig ? "DataFilterSelectionIncomplete" : "DataFilterSelection"));

@@ -1,5 +1,14 @@
 package de.df.jauswertung.gui.plugins.print;
 
+import java.awt.print.Printable;
+import java.util.EnumSet;
+import java.util.function.Consumer;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Set;
+
+import javax.swing.*;
+
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.EinzelWettkampf;
@@ -14,17 +23,8 @@ import de.df.jutils.gui.jtable.JTableUtils;
 import de.df.jutils.gui.window.JSelectionDialog;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
-import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.printables.JTablePrintable;
-
-import javax.swing.*;
-import javax.swing.JComponent;
-import java.awt.print.Printable;
-import java.util.LinkedList;
-import java.util.function.Consumer;
-import java.util.List;
-import java.util.EnumSet;
-import java.util.Set;
+import de.df.jutils.print.PrintManager;
 
 class RegistrationPrinter extends APrinter<RegistrationPrinter.Optionen> {
 

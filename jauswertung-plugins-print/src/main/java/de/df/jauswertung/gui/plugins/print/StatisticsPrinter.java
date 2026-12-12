@@ -4,8 +4,6 @@ import java.awt.print.Printable;
 import java.util.EnumSet;
 import java.util.Set;
 
-
-
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.gui.plugins.CorePlugin;
@@ -16,7 +14,6 @@ import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.print.PrintManager;
 
 class StatisticsPrinter extends APrinter<Void> {
-
 
     public StatisticsPrinter(IPluginManager window, CorePlugin plugin) {
         super(window, plugin, I18n.get("Statistics"));

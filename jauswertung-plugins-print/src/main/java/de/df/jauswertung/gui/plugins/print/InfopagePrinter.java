@@ -4,8 +4,6 @@ import static de.df.jauswertung.daten.PropertyConstants.INFOPAGE;
 
 import java.awt.print.Printable;
 
-
-
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.gui.plugins.CorePlugin;
@@ -16,13 +14,8 @@ import de.df.jutils.print.PrintManager;
 
 public class InfopagePrinter extends APrinter<Void> {
 
-
     public InfopagePrinter(IPluginManager window, CorePlugin plugin) {
         super(window, plugin, I18n.get("Infopage"));
-        initGUI();
-    }
-
-    private void initGUI() {
     }
 
     @Override

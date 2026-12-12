@@ -12,11 +12,11 @@ import static org.mockito.Mockito.mockStatic;
 
 import java.awt.print.Printable;
 import java.lang.reflect.InvocationTargetException;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.EnumSet;
+import java.util.function.Consumer;
 import java.util.List;
 import java.util.Set;
-import java.util.concurrent.CopyOnWriteArrayList;
-import java.util.function.Consumer;
 
 import javax.swing.JComboBox;
 import javax.swing.JComponent;
@@ -33,8 +33,8 @@ import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
-import de.df.jutils.print.PrintExecutor;
 import de.df.jutils.print.api.PrintableCreator;
+import de.df.jutils.print.PrintExecutor;
 
 class APrinterTest {
 

@@ -1,15 +1,14 @@
 package de.df.jauswertung.gui.plugins.print;
 
 import java.awt.print.Printable;
+import java.util.EnumSet;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.EnumSet;
 import java.util.Set;
 
 import javax.swing.JComboBox;
-import javax.swing.JLabel;
 import javax.swing.JComponent;
-
+import javax.swing.JLabel;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
@@ -44,7 +43,6 @@ class GesamtwertungPrinter extends APrinter<Boolean> {
     protected Set<Symbol> getSymbole() {
         return EnumSet.allOf(Symbol.class);
     }
-
 
     @Override
     protected List<JComponent> getBedienelemente() {

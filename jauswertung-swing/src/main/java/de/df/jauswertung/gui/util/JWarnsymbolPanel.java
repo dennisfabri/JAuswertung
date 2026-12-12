@@ -62,7 +62,8 @@ public class JWarnsymbolPanel extends JPanel {
             if (child instanceof JComponent c && c.isVisible() && c.isEnabled() && hatWarnung(c)) {
                 Icon icon = symbol.get();
                 int ueberstand = icon.getIconWidth() / 4;
-                icon.paintIcon(this, g, c.getX() - ueberstand, c.getY() + c.getHeight() - icon.getIconHeight() + ueberstand);
+                int unten = c.getY() + c.getHeight() + ueberstand;
+                icon.paintIcon(this, g, c.getX() - ueberstand, unten - icon.getIconHeight());
             }
         }
     }

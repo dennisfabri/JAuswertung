@@ -1,5 +1,23 @@
 package de.df.jauswertung.gui.plugins.print;
 
+import static de.df.jauswertung.gui.UpdateEventConstants.*;
+
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.print.Printable;
+import java.io.FileOutputStream;
+import java.text.MessageFormat;
+import java.util.EnumSet;
+import java.util.function.Consumer;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Set;
+
+import javax.swing.*;
+
+import org.lisasp.swing.filechooser.FileChooserUtils;
+import org.lisasp.swing.filechooser.filefilter.SimpleFileFilter;
+
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.laufliste.OWSelection;
@@ -13,33 +31,16 @@ import de.df.jauswertung.gui.util.OWUtils;
 import de.df.jauswertung.gui.util.WertungsgruppenPruefung;
 import de.df.jauswertung.io.ExportManager;
 import de.df.jauswertung.io.ImportExportTypes;
-import de.df.jauswertung.util.ResultUtils;
 import de.df.jauswertung.util.ergebnis.DataType;
 import de.df.jauswertung.util.ergebnis.FormelILS;
 import de.df.jauswertung.util.ergebnis.FormelILSOutdoor;
+import de.df.jauswertung.util.ResultUtils;
 import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
-import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.printables.MultiplePrintable;
+import de.df.jutils.print.PrintManager;
 import lombok.extern.slf4j.Slf4j;
-import org.lisasp.swing.filechooser.FileChooserUtils;
-import org.lisasp.swing.filechooser.filefilter.SimpleFileFilter;
-
-import javax.swing.*;
-import javax.swing.JComponent;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.awt.print.Printable;
-import java.io.FileOutputStream;
-import java.text.MessageFormat;
-import java.util.LinkedList;
-import java.util.function.Consumer;
-import java.util.List;
-import java.util.EnumSet;
-import java.util.Set;
-
-import static de.df.jauswertung.gui.UpdateEventConstants.*;
 
 @Slf4j
 abstract class APerDisciplinePrinter extends APrinter<APerDisciplinePrinter.Optionen> {
@@ -328,7 +329,8 @@ abstract class APerDisciplinePrinter extends APrinter<APerDisciplinePrinter.Opti
                         export(t);
                     }
                 };
-                OWUtils.showRoundSelector(controller.getWindow(), wk, I18n.get("SelectResult"), I18n.get("SelectResultToPrint"), EditMode.READ, cb);
+                OWUtils.showRoundSelector(controller.getWindow(), wk, I18n.get("SelectResult"),
+                        I18n.get("SelectResultToPrint"), EditMode.READ, cb);
             }
         }
     }

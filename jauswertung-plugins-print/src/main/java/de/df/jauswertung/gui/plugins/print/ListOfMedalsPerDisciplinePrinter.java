@@ -1,7 +1,21 @@
 package de.df.jauswertung.gui.plugins.print;
 
+import static de.df.jauswertung.gui.UpdateEventConstants.*;
+
+import java.awt.*;
+import java.awt.print.Printable;
+import java.util.ArrayList;
+import java.util.EnumSet;
+import java.util.function.Consumer;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Set;
+
+import javax.swing.*;
+
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
+
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Wertungsgruppe;
@@ -10,30 +24,17 @@ import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.WertungsgruppenPruefung;
 import de.df.jauswertung.print.PrintUtils;
 import de.df.jauswertung.print.PseudoTable;
-import de.df.jauswertung.util.ResultUtils;
 import de.df.jauswertung.util.ergebnis.ResultCalculator;
 import de.df.jauswertung.util.ergebnis.SchwimmerResult;
+import de.df.jauswertung.util.ResultUtils;
 import de.df.jutils.gui.jtable.ExtendedTableModel;
 import de.df.jutils.gui.layout.FormLayoutUtils;
 import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
-import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.printables.ComponentListPrintable2;
+import de.df.jutils.print.PrintManager;
 import de.df.jutils.util.StringTools;
-
-import javax.swing.*;
-import javax.swing.JComponent;
-import java.awt.*;
-import java.awt.print.Printable;
-import java.util.ArrayList;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.function.Consumer;
-import java.util.EnumSet;
-import java.util.Set;
-
-import static de.df.jauswertung.gui.UpdateEventConstants.*;
 
 class ListOfMedalsPerDisciplinePrinter extends APrinter<ListOfMedalsPerDisciplinePrinter.Optionen> {
 
@@ -154,7 +155,8 @@ class ListOfMedalsPerDisciplinePrinter extends APrinter<ListOfMedalsPerDisciplin
                 }
                 break;
         }
-        zeigeUnvollstaendig(APerDisciplinePrinter.istUnvollstaendig(wk, check, index, agegroup) && getPreviewButton().isEnabled());
+        zeigeUnvollstaendig(
+                APerDisciplinePrinter.istUnvollstaendig(wk, check, index, agegroup) && getPreviewButton().isEnabled());
     }
 
     @Override

@@ -5,10 +5,10 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.EnumSet;
-import java.util.List;
-import java.util.Set;
 import java.util.function.BiFunction;
 import java.util.function.Consumer;
+import java.util.List;
+import java.util.Set;
 
 import javax.swing.JButton;
 import javax.swing.JComponent;
@@ -151,6 +151,10 @@ abstract class APrinter<S> implements Printer {
         return sortiert;
     }
 
+    /**
+     * Subclasses may override this, e.g. to change the scoring; {@link #createCompetitionsFor(OWSelection[])} builds
+     * every round with it.
+     */
     protected <T extends ASchwimmer> AWettkampf<T> createCompetitionFor(OWSelection runde) {
         AWettkampf<T> wk = core.getWettkampf();
         return ResultUtils.createCompetitionFor(wk, runde);
@@ -218,8 +222,9 @@ abstract class APrinter<S> implements Printer {
         elemente.addAll(getBedienelemente());
         elemente.add(previewButton);
         elemente.add(printButton);
-        JPanel result = new JWarnsymbolPanel(new FormLayout(FormLayoutUtils.createLayoutString(elemente.size(), 4, "4dlu:grow", "4dlu"),
-                FormLayoutUtils.createLayoutString(1)));
+        JPanel result = new JWarnsymbolPanel(
+                new FormLayout(FormLayoutUtils.createLayoutString(elemente.size(), 4, "4dlu:grow", "4dlu"),
+                        FormLayoutUtils.createLayoutString(1)));
         for (int x = 0; x < elemente.size(); x++) {
             result.add(elemente.get(x), CC.xy(2 + 2 * x, 2));
         }
