@@ -1098,7 +1098,7 @@ public class ImportUtils {
                 wk != null ? wk.getRegelwerk().getTranslation("female", I18n.get("female")) : null,
                 wk != null ? wk.getRegelwerk().getTranslation("femaleShort", I18n.get("femaleShort")) : null);
         GenderIdentifier male = new GenderIdentifier(
-                "m", "mï¿½nnlich", "mï¿½nnl.",
+                "m", "männlich", "männl.",
                 "m", "male",
                 "1", "true",
                 I18n.get("male"),
