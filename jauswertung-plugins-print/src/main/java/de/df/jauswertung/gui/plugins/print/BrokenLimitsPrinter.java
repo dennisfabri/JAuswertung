@@ -11,10 +11,11 @@ import static de.df.jauswertung.gui.UpdateEventConstants.REASON_POINTS_CHANGED;
 import java.awt.print.Printable;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.EnumSet;
+import java.util.Set;
 
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JComboBox;
-import javax.swing.JLabel;
 import javax.swing.JTable;
 import javax.swing.JTable.PrintMode;
 
@@ -28,7 +29,6 @@ import de.df.jauswertung.daten.Timelimits;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.print.PrintUtils;
 import de.df.jutils.gui.jtable.JTableUtils;
 import de.df.jutils.gui.util.EDTUtils;
@@ -41,8 +41,6 @@ import javax.swing.JComponent;
 
 class BrokenLimitsPrinter extends APrinter<Integer> {
 
-    private JLabel filter;
-    private JLabel warning;
     private JComboBox<String> agegroup;
 
     public BrokenLimitsPrinter(IPluginManager window, CorePlugin plugin) {
@@ -52,15 +50,6 @@ class BrokenLimitsPrinter extends APrinter<Integer> {
 
     private void initGUI() {
         setAusgabeMoeglich(false);
-
-        filter = new JLabel(IconManager.getSmallIcon("filter"));
-        filter.setToolTipText(I18n.get("InputFiltered"));
-        filter.setVisible(false);
-
-        warning = new JLabel(IconManager.getSmallIcon("warn"));
-        warning.setToolTipText(I18n.get("InputNotComplete"));
-        warning.setVisible(false);
-
         agegroup = new JComboBox<>();
         agegroup.addActionListener(e -> {
             if (isUpdating) {
@@ -68,7 +57,11 @@ class BrokenLimitsPrinter extends APrinter<Integer> {
             }
             checkWarning(core.getFilteredWettkampf());
         });
+    }
 
+    @Override
+    protected Set<Symbol> getSymbole() {
+        return EnumSet.allOf(Symbol.class);
     }
 
     private boolean isUpdating = false;
@@ -112,7 +105,7 @@ class BrokenLimitsPrinter extends APrinter<Integer> {
             hasResults = result;
 
             agegroup.setEnabled(result && (agegroup.getItemCount() > 1));
-            filter.setVisible(result && (wk != null) && wk.isFilterActive());
+            zeigeFilter(result && (wk != null) && wk.isFilterActive());
             checkWarning(wk);
         } catch (RuntimeException e) {
             e.printStackTrace();
@@ -123,7 +116,7 @@ class BrokenLimitsPrinter extends APrinter<Integer> {
 
     @Override
     protected List<JComponent> getBedienelemente() {
-        return List.of(filter, warning, agegroup);
+        return List.of(agegroup);
     }
 
     @Override
@@ -174,7 +167,7 @@ class BrokenLimitsPrinter extends APrinter<Integer> {
         } else {
             check = !wk.isCompetitionComplete();
         }
-        warning.setVisible(check);
+        zeigeUnvollstaendig(check);
 
         @SuppressWarnings("unchecked")
         boolean b = checkRecords(wk, index);

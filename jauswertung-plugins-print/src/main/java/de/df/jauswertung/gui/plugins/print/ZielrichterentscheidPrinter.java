@@ -3,11 +3,10 @@ package de.df.jauswertung.gui.plugins.print;
 import java.awt.print.Printable;
 import java.util.LinkedList;
 import java.util.function.Consumer;
-import java.util.List;
+import java.util.EnumSet;
+import java.util.Set;
 
 import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JComponent;
 
 
 import de.df.jauswertung.daten.ASchwimmer;
@@ -15,7 +14,6 @@ import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.Zielrichterentscheid;
 import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.util.ZielrichterentscheidUtils;
 import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.plugin.IPluginManager;
@@ -24,7 +22,6 @@ import de.df.jutils.print.PrintManager;
 
 public class ZielrichterentscheidPrinter extends APrinter<Void> {
 
-    private JLabel filter;
 
     public ZielrichterentscheidPrinter(IPluginManager window, CorePlugin plugin) {
         super(window, plugin, I18n.get("Zielrichterentscheide"));
@@ -32,15 +29,11 @@ public class ZielrichterentscheidPrinter extends APrinter<Void> {
     }
 
     private void initGUI() {
-
-        filter = new JLabel(IconManager.getSmallIcon("filter"));
-        filter.setToolTipText(I18n.get("InputFiltered"));
-        filter.setVisible(false);
     }
 
     @Override
-    protected List<JComponent> getBedienelemente() {
-        return List.of(filter);
+    protected Set<Symbol> getSymbole() {
+        return EnumSet.of(Symbol.FILTER);
     }
 
     @Override
@@ -56,7 +49,7 @@ public class ZielrichterentscheidPrinter extends APrinter<Void> {
         boolean b = !zes[0].isEmpty();
         setAusgabeMoeglich(b);
 
-        filter.setVisible(b && wk.isFilterActive());
+        zeigeFilter(b && wk.isFilterActive());
     }
 
     @SuppressWarnings({})

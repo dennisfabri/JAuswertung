@@ -6,8 +6,9 @@ import java.util.function.UnaryOperator;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.function.Consumer;
+import java.util.EnumSet;
+import java.util.Set;
 
-import javax.swing.JLabel;
 import javax.swing.JComponent;
 
 
@@ -21,7 +22,6 @@ import de.df.jauswertung.gui.plugins.core.IWettkampfProvider;
 import de.df.jauswertung.gui.plugins.core.JResultsSelectionButton;
 import de.df.jauswertung.gui.plugins.core.ResultSelectionUtils;
 import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.gui.util.WertungsgruppenPruefung;
 import de.df.jauswertung.print.PrintUtils;
 import de.df.jauswertung.util.SearchUtils;
@@ -35,8 +35,6 @@ class ResultsWithDetailedFilterPrinter extends APrinter<ResultsWithDetailedFilte
     WarningPlugin warn = null;
 
     private JResultsSelectionButton diszipline = null;
-    private JLabel warning = null;
-    private JLabel filter = null;
     private JUnterschriftAuswahl unterschrift = null;
 
     JSelectionDialog printDialog = null;
@@ -63,15 +61,7 @@ class ResultsWithDetailedFilterPrinter extends APrinter<ResultsWithDetailedFilte
 
     private void initGUI() {
         setAusgabeMoeglich(false);
-
-        warning = new JLabel(IconManager.getSmallIcon("warn"));
-        warning.setToolTipText(I18n.get("InputNotCompleteOrSelected"));
-        warning.setVisible(false);
-
-        filter = new JLabel(IconManager.getSmallIcon("filter"));
-        filter.setToolTipText(I18n.get("InputFiltered"));
-        filter.setVisible(false);
-
+        setUnvollstaendigHinweis("InputNotCompleteOrSelected");
         diszipline = new JResultsSelectionButton(new IWettkampfProvider() {
 
             @Override
@@ -90,8 +80,13 @@ class ResultsWithDetailedFilterPrinter extends APrinter<ResultsWithDetailedFilte
     }
 
     @Override
+    protected Set<Symbol> getSymbole() {
+        return EnumSet.allOf(Symbol.class);
+    }
+
+    @Override
     protected List<JComponent> getBedienelemente() {
-        return List.of(filter, warning, unterschrift, diszipline);
+        return List.of(unterschrift, diszipline);
     }
 
     @Override
@@ -118,14 +113,14 @@ class ResultsWithDetailedFilterPrinter extends APrinter<ResultsWithDetailedFilte
         setAusgabeMoeglich(result);
         unterschrift.setEnabled(result);
         checkWarning(filteredwk);
-        filter.setVisible(result && wk.isFilterActive());
+        zeigeFilter(result && wk.isFilterActive());
     }
 
     @SuppressWarnings("rawtypes")
     void checkWarning(AWettkampf wk) {
         @SuppressWarnings("unchecked")
         boolean check = !ResultSelectionUtils.IsCompleteSelection(wk, diszipline.getSelection(wk));
-        warning.setVisible(getPreviewButton().isEnabled() && check);
+        zeigeUnvollstaendig(getPreviewButton().isEnabled() && check);
     }
 
     /**

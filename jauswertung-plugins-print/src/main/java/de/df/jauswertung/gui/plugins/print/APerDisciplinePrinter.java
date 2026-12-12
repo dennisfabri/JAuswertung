@@ -9,7 +9,6 @@ import de.df.jauswertung.daten.regelwerk.Wertungsgruppe;
 import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.util.EditMode;
 import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.gui.util.OWUtils;
 import de.df.jauswertung.gui.util.WertungsgruppenPruefung;
 import de.df.jauswertung.io.ExportManager;
@@ -37,6 +36,8 @@ import java.text.MessageFormat;
 import java.util.LinkedList;
 import java.util.function.Consumer;
 import java.util.List;
+import java.util.EnumSet;
+import java.util.Set;
 
 import static de.df.jauswertung.gui.UpdateEventConstants.*;
 
@@ -45,8 +46,6 @@ abstract class APerDisciplinePrinter extends APrinter<APerDisciplinePrinter.Opti
 
     private JButton export = null;
     private JComboBox<String> agegroup = null;
-    private JLabel warning = null;
-    private JLabel filter = null;
 
     private final boolean hasHeader;
 
@@ -70,15 +69,6 @@ abstract class APerDisciplinePrinter extends APrinter<APerDisciplinePrinter.Opti
         export = new JButton(I18n.get("Export"));
         export.addActionListener(new ExportActionListener());
         export.setEnabled(false);
-
-        warning = new JLabel(IconManager.getSmallIcon("warn"));
-        warning.setToolTipText(I18n.get("InputNotComplete"));
-        warning.setVisible(false);
-
-        filter = new JLabel(IconManager.getSmallIcon("filter"));
-        filter.setToolTipText(I18n.get("InputFiltered"));
-        filter.setVisible(false);
-
         agegroup = new JComboBox<>();
         agegroup.addItemListener(arg0 -> {
             if (isUpdating) {
@@ -89,8 +79,13 @@ abstract class APerDisciplinePrinter extends APrinter<APerDisciplinePrinter.Opti
     }
 
     @Override
+    protected Set<Symbol> getSymbole() {
+        return EnumSet.allOf(Symbol.class);
+    }
+
+    @Override
     protected List<JComponent> getBedienelemente() {
-        return List.of(filter, warning, agegroup, export);
+        return List.of(agegroup, export);
     }
 
     private boolean isUpdating = false;
@@ -172,10 +167,10 @@ abstract class APerDisciplinePrinter extends APrinter<APerDisciplinePrinter.Opti
             default -> agegroup.getSelectedIndex() >= 0 ? indices[agegroup.getSelectedIndex()] : 0;
         };
 
-        updateAgeGroupSelection(wk, check, index, agegroup, warning, getPreviewButton());
+        zeigeUnvollstaendig(istUnvollstaendig(wk, check, index, agegroup) && getPreviewButton().isEnabled());
     }
 
-    static void updateAgeGroupSelection(AWettkampf<?> wk, boolean check, int index, JComboBox<String> agegroup, JLabel warning, JButton preview) {
+    static boolean istUnvollstaendig(AWettkampf<?> wk, boolean check, int index, JComboBox<String> agegroup) {
         if (index < 0) {
             String wgname = null;
             if (agegroup.getSelectedItem() == null) {
@@ -201,14 +196,14 @@ abstract class APerDisciplinePrinter extends APrinter<APerDisciplinePrinter.Opti
         } else {
             check = !wk.isCompetitionComplete();
         }
-        warning.setVisible(preview.isEnabled() && check);
+        return check;
     }
 
     @Override
     @SuppressWarnings({"rawtypes"})
     public void dataUpdated(UpdateEvent due, AWettkampf wk, AWettkampf filteredwk) {
         boolean result = checkMeldungen(filteredwk, due.getChangeReason());
-        filter.setVisible(result && (wk != null) && wk.isFilterActive());
+        zeigeFilter(result && (wk != null) && wk.isFilterActive());
     }
 
     private boolean pruefeWertungsgruppe() {

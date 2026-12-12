@@ -3,11 +3,12 @@ package de.df.jauswertung.gui.plugins.print;
 import java.awt.print.Printable;
 import java.util.function.Consumer;
 import java.util.List;
+import java.util.EnumSet;
+import java.util.Set;
 
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
-import javax.swing.JLabel;
 import javax.swing.JComponent;
 
 
@@ -16,7 +17,6 @@ import de.df.jauswertung.gui.UpdateEventConstants;
 import de.df.jauswertung.gui.penalties.PenaltyUtils;
 import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.gui.util.IconManager;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.print.PrintManager;
@@ -39,8 +39,6 @@ public class PenaltylistePrinter extends APrinter<PenaltylistePrinter.Optionen> 
         }
     }
 
-    private JLabel warning;
-    private JLabel filter;
     private JCheckBox kurz;
 
     private JComboBox<String> disziplin;
@@ -54,18 +52,14 @@ public class PenaltylistePrinter extends APrinter<PenaltylistePrinter.Optionen> 
 
         disziplin = new JComboBox(new Object[] { I18n.get("All") });
         disziplin.setEnabled(false);
-
-        warning = new JLabel(" ", IconManager.getSmallIcon("warn"), 0);
-        warning.setToolTipText(I18n.get("InputNotComplete"));
-        warning.setVisible(false);
-
-        filter = new JLabel(IconManager.getSmallIcon("filter"));
-        filter.setToolTipText(I18n.get("InputFiltered"));
-        filter.setVisible(false);
-
         kurz = new JCheckBox(I18n.get("Shortform"));
 
         setAusgabeMoeglich(false);
+    }
+
+    @Override
+    protected Set<Symbol> getSymbole() {
+        return EnumSet.allOf(Symbol.class);
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -74,13 +68,13 @@ public class PenaltylistePrinter extends APrinter<PenaltylistePrinter.Optionen> 
         setAusgabeMoeglich(b);
         disziplin.setEnabled(b);
         kurz.setEnabled(b);
-        warning.setVisible(b && !wk.isCompetitionComplete());
-        filter.setVisible(b && core.getWettkampf().isFilterActive());
+        zeigeUnvollstaendig(b && !wk.isCompetitionComplete());
+        zeigeFilter(b && core.getWettkampf().isFilterActive());
     }
 
     @Override
     protected List<JComponent> getBedienelemente() {
-        return List.of(filter, warning, kurz, disziplin);
+        return List.of(kurz, disziplin);
     }
 
     @Override

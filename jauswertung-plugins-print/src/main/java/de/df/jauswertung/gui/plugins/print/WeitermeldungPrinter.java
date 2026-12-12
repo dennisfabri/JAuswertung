@@ -27,12 +27,13 @@ import java.awt.print.Printable;
 import java.util.LinkedList;
 import java.util.function.Consumer;
 import java.util.List;
+import java.util.EnumSet;
+import java.util.Set;
 
 class WeitermeldungPrinter extends APrinter<WeitermeldungPrinter.Optionen> {
 
     static final DataTableUtils.RegistrationDetails DETAILS = DataTableUtils.RegistrationDetails.WITHOUT_IMPORT_ID;
 
-    private JLabel filter;
     private JCheckBox alltimes;
 
     private JSelectionDialog einzel = null;
@@ -46,16 +47,15 @@ class WeitermeldungPrinter extends APrinter<WeitermeldungPrinter.Optionen> {
 
     private void initGUI() {
         setAusgabeMoeglich(false);
-
-        filter = new JLabel(IconManager.getSmallIcon("filter"));
-        filter.setToolTipText(I18n.get("InputFiltered"));
-        filter.setVisible(false);
-
         alltimes = new JCheckBox(I18n.get("PrintAllTimes"));
         alltimes.setToolTipText(I18n.getToolTip("PrintAllTimes"));
         alltimes.setSelected(true);
         alltimes.setEnabled(false);
+    }
 
+    @Override
+    protected Set<Symbol> getSymbole() {
+        return EnumSet.of(Symbol.FILTER);
     }
 
     @SuppressWarnings("rawtypes")
@@ -63,12 +63,12 @@ class WeitermeldungPrinter extends APrinter<WeitermeldungPrinter.Optionen> {
         boolean b = filteredwk.hasSchwimmer() && !wk.isHeatBased();
         alltimes.setEnabled(b);
         setAusgabeMoeglich(b);
-        filter.setVisible(b && wk.isFilterActive());
+        zeigeFilter(b && wk.isFilterActive());
     }
 
     @Override
     protected List<JComponent> getBedienelemente() {
-        return List.of(filter, alltimes);
+        return List.of(alltimes);
     }
 
     @Override

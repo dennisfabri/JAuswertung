@@ -5,6 +5,8 @@ import java.awt.Font;
 import java.awt.print.Printable;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.EnumSet;
+import java.util.Set;
 
 import javax.swing.JCheckBox;
 import javax.swing.JComponent;
@@ -18,7 +20,6 @@ import com.jgoodies.forms.layout.FormLayout;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.print.PrintUtils;
 import de.df.jauswertung.print.PseudoTable;
 import de.df.jauswertung.util.Utils;
@@ -35,7 +36,6 @@ import de.df.jutils.util.StringTools;
 
 class ListOfMedalsPrinter extends APrinter<Boolean> {
 
-    private JLabel filter;
     private JCheckBox bigPrint;
 
     private static final int ORGANISATION = 2;
@@ -52,10 +52,11 @@ class ListOfMedalsPrinter extends APrinter<Boolean> {
         bigPrint = new JCheckBox("Schrift vergößern");
         bigPrint.setEnabled(false);
         setAusgabeMoeglich(false);
+    }
 
-        filter = new JLabel(IconManager.getSmallIcon("filter"));
-        filter.setToolTipText(I18n.get("InputFiltered"));
-        filter.setVisible(false);
+    @Override
+    protected Set<Symbol> getSymbole() {
+        return EnumSet.of(Symbol.FILTER);
     }
 
     @SuppressWarnings("rawtypes")
@@ -63,12 +64,12 @@ class ListOfMedalsPrinter extends APrinter<Boolean> {
         boolean b = wk.hasSchwimmer() && !wk.isHeatBased();
         bigPrint.setEnabled(b);
         setAusgabeMoeglich(b);
-        filter.setVisible(b && core.getWettkampf().isFilterActive());
+        zeigeFilter(b && core.getWettkampf().isFilterActive());
     }
 
     @Override
     protected List<JComponent> getBedienelemente() {
-        return List.of(bigPrint, filter);
+        return List.of(bigPrint);
     }
 
     @Override

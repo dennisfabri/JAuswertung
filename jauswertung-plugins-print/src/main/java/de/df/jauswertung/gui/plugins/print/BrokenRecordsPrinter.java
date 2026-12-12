@@ -12,10 +12,11 @@ import java.awt.print.Printable;
 import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.EnumSet;
+import java.util.Set;
 
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JComboBox;
-import javax.swing.JLabel;
 import javax.swing.JTable;
 import javax.swing.JTable.PrintMode;
 import javax.swing.table.DefaultTableModel;
@@ -33,7 +34,6 @@ import de.df.jauswertung.daten.regelwerk.Strafe;
 import de.df.jauswertung.gui.penalties.PenaltyUtils;
 import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.print.PrintUtils;
 import de.df.jauswertung.util.SearchUtils;
 import de.df.jauswertung.util.vergleicher.ZeitenVergleicher;
@@ -47,8 +47,6 @@ import de.df.jutils.util.StringTools;
 
 class BrokenRecordsPrinter extends APrinter<BrokenRecordsPrinter.Optionen> {
 
-    private JLabel filter;
-    private JLabel warning;
     private JComboBox<String> agegroup;
     private JComboBox<String> allRecords;
 
@@ -59,15 +57,6 @@ class BrokenRecordsPrinter extends APrinter<BrokenRecordsPrinter.Optionen> {
 
     private void initGUI() {
         setAusgabeMoeglich(false);
-
-        filter = new JLabel(IconManager.getSmallIcon("filter"));
-        filter.setToolTipText(I18n.get("InputFiltered"));
-        filter.setVisible(false);
-
-        warning = new JLabel(IconManager.getSmallIcon("warn"));
-        warning.setToolTipText(I18n.get("InputNotComplete"));
-        warning.setVisible(false);
-
         agegroup = new JComboBox<>();
         agegroup.addActionListener(e -> {
             if (isUpdating) {
@@ -82,7 +71,11 @@ class BrokenRecordsPrinter extends APrinter<BrokenRecordsPrinter.Optionen> {
             checkWarning(core.getFilteredWettkampf());
         });
         allRecords.setSelectedIndex(1);
+    }
 
+    @Override
+    protected Set<Symbol> getSymbole() {
+        return EnumSet.allOf(Symbol.class);
     }
 
     private boolean isUpdating = false;
@@ -130,7 +123,7 @@ class BrokenRecordsPrinter extends APrinter<BrokenRecordsPrinter.Optionen> {
 
             agegroup.setEnabled(result && (agegroup.getItemCount() > 1));
             allRecords.setEnabled(result);
-            filter.setVisible(result && (wk != null) && wk.isFilterActive());
+            zeigeFilter(result && (wk != null) && wk.isFilterActive());
             checkWarning(wk);
         } catch (RuntimeException e) {
             e.printStackTrace();
@@ -141,7 +134,7 @@ class BrokenRecordsPrinter extends APrinter<BrokenRecordsPrinter.Optionen> {
 
     @Override
     protected List<JComponent> getBedienelemente() {
-        return List.of(filter, warning, allRecords, agegroup);
+        return List.of(allRecords, agegroup);
     }
 
     @Override
@@ -261,7 +254,7 @@ class BrokenRecordsPrinter extends APrinter<BrokenRecordsPrinter.Optionen> {
         } else {
             check = !wk.isCompetitionComplete();
         }
-        warning.setVisible(check);
+        zeigeUnvollstaendig(check);
 
         @SuppressWarnings("unchecked")
         boolean b = checkRecords(wk, index, allRecords.getSelectedIndex() == 1);

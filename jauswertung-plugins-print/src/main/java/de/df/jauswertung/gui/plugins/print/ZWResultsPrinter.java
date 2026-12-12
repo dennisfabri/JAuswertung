@@ -4,6 +4,8 @@ import java.awt.print.Printable;
 import java.util.function.UnaryOperator;
 import java.util.function.Consumer;
 import java.util.List;
+import java.util.EnumSet;
+import java.util.Set;
 
 import javax.swing.*;
 import javax.swing.JComponent;
@@ -13,7 +15,6 @@ import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.print.PrintUtils;
 import de.df.jauswertung.util.DataTableUtils;
 import de.df.jutils.gui.jtable.ExtendedTableModel;
@@ -25,8 +26,6 @@ import de.df.jutils.print.printables.JTablePrintable;
 
 class ZWResultsPrinter extends APrinter<ZWResultsPrinter.Optionen> {
 
-    private JLabel warning = null;
-    private JLabel filter = null;
     private JUnterschriftAuswahl unterschrift = null;
 
     private JSelectionDialog printDialog = null;
@@ -53,22 +52,18 @@ class ZWResultsPrinter extends APrinter<ZWResultsPrinter.Optionen> {
     private void initGUI() {
 
         setAusgabeMoeglich(false);
-
-        warning = new JLabel(IconManager.getSmallIcon("warn"));
-        warning.setToolTipText(I18n.get("InputNotComplete"));
-        warning.setVisible(false);
-
-        filter = new JLabel(IconManager.getSmallIcon("filter"));
-        filter.setToolTipText(I18n.get("InputFiltered"));
-        filter.setVisible(false);
-
         unterschrift = new JUnterschriftAuswahl("ZWResultsSignature", "ZWResultsWithSignature");
+    }
+
+    @Override
+    protected Set<Symbol> getSymbole() {
+        return EnumSet.allOf(Symbol.class);
     }
 
 
     @Override
     protected List<JComponent> getBedienelemente() {
-        return List.of(filter, warning, unterschrift);
+        return List.of(unterschrift);
     }
 
     @Override
@@ -86,11 +81,11 @@ class ZWResultsPrinter extends APrinter<ZWResultsPrinter.Optionen> {
         setAusgabeMoeglich(result);
         unterschrift.setEnabled(result);
         checkWarning(filteredwk);
-        filter.setVisible(result && wk.isFilterActive());
+        zeigeFilter(result && wk.isFilterActive());
     }
 
     <T extends ASchwimmer> void checkWarning(AWettkampf<T> wk) {
-        warning.setVisible(getPreviewButton().isEnabled() && !wk.isHlwComplete());
+        zeigeUnvollstaendig(getPreviewButton().isEnabled() && !wk.isHlwComplete());
     }
 
     Printable getPrintable(boolean[][] selected, UnaryOperator<Printable> unterschrift) {

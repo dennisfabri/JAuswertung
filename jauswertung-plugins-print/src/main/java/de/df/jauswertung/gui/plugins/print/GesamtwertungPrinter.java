@@ -3,6 +3,8 @@ package de.df.jauswertung.gui.plugins.print;
 import java.awt.print.Printable;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.EnumSet;
+import java.util.Set;
 
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
@@ -13,7 +15,6 @@ import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.print.PrintUtils;
 import de.df.jauswertung.util.Utils;
 import de.df.jutils.plugin.IPluginManager;
@@ -24,8 +25,6 @@ class GesamtwertungPrinter extends APrinter<Boolean> {
 
     private static final String TITLE = "GroupEvaluation";
     
-    private JLabel warning = null;
-    private JLabel filter = null;
     private JComboBox<String> type = null;
 
     public GesamtwertungPrinter(IPluginManager window, CorePlugin plugin) {
@@ -36,24 +35,20 @@ class GesamtwertungPrinter extends APrinter<Boolean> {
     private void initGUI() {
 
         setAusgabeMoeglich(false);
-
-        warning = new JLabel(IconManager.getSmallIcon("warn"));
-        warning.setToolTipText(I18n.get("InputNotComplete"));
-        warning.setVisible(false);
-
-        filter = new JLabel(IconManager.getSmallIcon("filter"));
-        filter.setToolTipText(I18n.get("InputFiltered"));
-        filter.setVisible(false);
-
         type = new JComboBox<>(new String[] { I18n.get("Organization"), I18n.get("Qualifikationsebene") });
         type.setSelectedIndex(0);
         type.addActionListener(arg0 -> dataUpdated(null, core.getWettkampf(), core.getFilteredWettkampf()));
     }
 
+    @Override
+    protected Set<Symbol> getSymbole() {
+        return EnumSet.allOf(Symbol.class);
+    }
+
 
     @Override
     protected List<JComponent> getBedienelemente() {
-        return List.of(filter, warning, new JLabel(I18n.get("GroupBy")), type);
+        return List.of(new JLabel(I18n.get("GroupBy")), type);
     }
 
     @Override
@@ -85,8 +80,8 @@ class GesamtwertungPrinter extends APrinter<Boolean> {
             }
         }
         type.setEnabled(result);
-        warning.setVisible(resultfilter && !filteredwk.isCompetitionComplete());
-        filter.setVisible(resultfilter && wk.isFilterActive());
+        zeigeUnvollstaendig(resultfilter && !filteredwk.isCompetitionComplete());
+        zeigeFilter(resultfilter && wk.isFilterActive());
         setAusgabeMoeglich(result);
     }
 

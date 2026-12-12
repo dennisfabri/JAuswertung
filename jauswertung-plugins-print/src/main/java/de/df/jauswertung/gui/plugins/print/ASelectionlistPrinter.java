@@ -6,6 +6,8 @@ import java.util.LinkedList;
 import java.util.ListIterator;
 import java.util.function.Consumer;
 import java.util.List;
+import java.util.EnumSet;
+import java.util.Set;
 
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
@@ -43,7 +45,6 @@ abstract class ASelectionlistPrinter extends APrinter<ASelectionlistPrinter.Opti
     private String title;
     private ISelection selector;
 
-    private JLabel filter;
     private JComboBox<String> order;
 
     private JSelectionDialog einzel = null;
@@ -61,21 +62,20 @@ abstract class ASelectionlistPrinter extends APrinter<ASelectionlistPrinter.Opti
 
     private void initGUI() {
         setAusgabeMoeglich(false);
-
-        filter = new JLabel(IconManager.getSmallIcon("filter"));
-        filter.setToolTipText(I18n.get("InputFiltered"));
-        filter.setVisible(false);
-
         order = new JComboBox<>(
                 new String[] { I18n.get("Startnumber"), I18n.get("Organisation"), I18n.get("AgeGroup"),
                         I18n.get("Name"), I18n.get("Heat") });
         order.setSelectedIndex(2);
+    }
 
+    @Override
+    protected Set<Symbol> getSymbole() {
+        return EnumSet.of(Symbol.FILTER);
     }
 
     @Override
     protected List<JComponent> getBedienelemente() {
-        return List.of(filter, new JLabel(I18n.get("SortBy")), order);
+        return List.of(new JLabel(I18n.get("SortBy")), order);
     }
 
     @Override
@@ -96,7 +96,7 @@ abstract class ASelectionlistPrinter extends APrinter<ASelectionlistPrinter.Opti
         }
         setAusgabeMoeglich(b);
         order.setEnabled(b);
-        filter.setVisible(b && wk.isFilterActive());
+        zeigeFilter(b && wk.isFilterActive());
     }
 
     @SuppressWarnings({ "unchecked" })

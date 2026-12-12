@@ -8,9 +8,10 @@ import java.awt.print.Printable;
 import java.util.function.UnaryOperator;
 import java.util.List;
 import java.util.function.Consumer;
+import java.util.EnumSet;
+import java.util.Set;
 
 import javax.swing.JComboBox;
-import javax.swing.JLabel;
 import javax.swing.JComponent;
 
 
@@ -21,7 +22,6 @@ import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.plugins.core.ResultSelectionUtils;
 import de.df.jauswertung.gui.plugins.WarningPlugin;
 import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.gui.util.WertungsgruppenPruefung;
 import de.df.jauswertung.print.PrintUtils;
 import de.df.jutils.plugin.IPluginManager;
@@ -34,8 +34,6 @@ class ResultsPrinter extends APrinter<ResultsPrinter.Optionen> {
     WarningPlugin warn = null;
 
     private JComboBox<String> discipline = null;
-    private JLabel warning = null;
-    private JLabel filter = null;
     private JUnterschriftAuswahl unterschrift = null;
 
     private JSelectionDialog printDialog = null;
@@ -62,15 +60,6 @@ class ResultsPrinter extends APrinter<ResultsPrinter.Optionen> {
 
     private void initGUI() {
         setAusgabeMoeglich(false);
-
-        warning = new JLabel(IconManager.getSmallIcon("warn"));
-        warning.setToolTipText(I18n.get("InputNotComplete"));
-        warning.setVisible(false);
-
-        filter = new JLabel(IconManager.getSmallIcon("filter"));
-        filter.setToolTipText(I18n.get("InputFiltered"));
-        filter.setVisible(false);
-
         discipline = new JComboBox<>();
         discipline.addItemListener(arg0 -> {
             if (isUpdating) {
@@ -83,8 +72,13 @@ class ResultsPrinter extends APrinter<ResultsPrinter.Optionen> {
     }
 
     @Override
+    protected Set<Symbol> getSymbole() {
+        return EnumSet.allOf(Symbol.class);
+    }
+
+    @Override
     protected List<JComponent> getBedienelemente() {
-        return List.of(filter, warning, unterschrift, discipline);
+        return List.of(unterschrift, discipline);
     }
 
     @Override
@@ -142,7 +136,7 @@ class ResultsPrinter extends APrinter<ResultsPrinter.Optionen> {
             setAusgabeMoeglich(result);
             unterschrift.setEnabled(result);
             checkWarning(filteredwk);
-            filter.setVisible(result && wk.isFilterActive());
+            zeigeFilter(result && wk.isFilterActive());
         } finally {
             isUpdating = false;
         }
@@ -170,7 +164,7 @@ class ResultsPrinter extends APrinter<ResultsPrinter.Optionen> {
                 }
             }
         }
-        warning.setVisible(getPreviewButton().isEnabled() && check);
+        zeigeUnvollstaendig(getPreviewButton().isEnabled() && check);
     }
 
     <T extends ASchwimmer> Printable getPrintable(boolean[][] selected, int disciplineIndex, int disciplineCount,

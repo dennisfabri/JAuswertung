@@ -2,6 +2,8 @@ package de.df.jauswertung.gui.plugins.print;
 
 import java.awt.print.Printable;
 import java.util.List;
+import java.util.EnumSet;
+import java.util.Set;
 
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JComboBox;
@@ -15,14 +17,12 @@ import de.df.jauswertung.daten.MannschaftWettkampf;
 import de.df.jauswertung.gui.UpdateEventConstants;
 import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.print.TeamnamesRegistrationPrintable;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
 
 class RegisteredTeamnamesPrinter extends APrinter<String> {
 
-    private JLabel filter;
     private JComboBox<String> organisation;
     private DefaultComboBoxModel<String> model = new DefaultComboBoxModel<>();
 
@@ -33,17 +33,16 @@ class RegisteredTeamnamesPrinter extends APrinter<String> {
 
     private void initGUI() {
         setAusgabeMoeglich(false);
-
-        filter = new JLabel(IconManager.getSmallIcon("filter"));
-        filter.setToolTipText(I18n.get("InputFiltered"));
-        filter.setVisible(false);
-
         // order = new JComboBox(new String[] { I18n.get("Startnumber"),
         // I18n.get("Organisation"), I18n.get("AgeGroup"),
         // I18n.get("Name") });
         // order.setSelectedIndex(2);
         organisation = new JComboBox<>(model);
+    }
 
+    @Override
+    protected Set<Symbol> getSymbole() {
+        return EnumSet.of(Symbol.FILTER);
     }
 
     @SuppressWarnings("rawtypes")
@@ -61,13 +60,13 @@ class RegisteredTeamnamesPrinter extends APrinter<String> {
             b = found;
         }
         setAusgabeMoeglich(b);
-        filter.setVisible(b && core.getWettkampf().isFilterActive());
+        zeigeFilter(b && core.getWettkampf().isFilterActive());
         organisation.setEnabled(b);
     }
 
     @Override
     protected List<JComponent> getBedienelemente() {
-        return List.of(filter, new JLabel(I18n.get("Organisation")), organisation);
+        return List.of(new JLabel(I18n.get("Organisation")), organisation);
     }
 
     @Override

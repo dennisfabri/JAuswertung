@@ -4,12 +4,15 @@ import java.awt.print.Printable;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
+import java.util.EnumSet;
 import java.util.List;
+import java.util.Set;
 import java.util.function.BiFunction;
 import java.util.function.Consumer;
 
 import javax.swing.JButton;
 import javax.swing.JComponent;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import com.jgoodies.forms.factories.CC;
@@ -39,6 +42,11 @@ import de.df.jutils.print.PrintExecutor;
  */
 abstract class APrinter<S> implements Printer {
 
+    enum Symbol {
+        FILTER,
+        UNVOLLSTAENDIG
+    }
+
     enum Ausgabe {
         DRUCK,
         VORSCHAU
@@ -49,6 +57,8 @@ abstract class APrinter<S> implements Printer {
     private final String jobname;
     private final JButton printButton;
     private final JButton previewButton;
+    private final JLabel filterSymbol;
+    private final JLabel unvollstaendigSymbol;
     private JPanel panel;
 
     protected APrinter(IPluginManager controller, CorePlugin core, String jobname) {
@@ -59,6 +69,15 @@ abstract class APrinter<S> implements Printer {
         printButton.addActionListener(e -> print());
         previewButton = new JButton(I18n.get("Preview"));
         previewButton.addActionListener(e -> preview());
+        filterSymbol = symbol("filter", "InputFiltered");
+        unvollstaendigSymbol = symbol("warn", "InputNotComplete");
+    }
+
+    private static JLabel symbol(String icon, String hinweis) {
+        JLabel label = new JLabel(IconManager.getSmallIcon(icon));
+        label.setToolTipText(I18n.get(hinweis));
+        label.setVisible(false);
+        return label;
     }
 
     /**
@@ -163,7 +182,16 @@ abstract class APrinter<S> implements Printer {
     }
 
     /**
-     * The printer's own controls, shown in this order before the preview and print buttons.
+     * The icons this printer switches with {@link #zeigeFilter(boolean)} and {@link #zeigeUnvollstaendig(boolean)};
+     * only these take room in the panel.
+     */
+    protected Set<Symbol> getSymbole() {
+        return EnumSet.noneOf(Symbol.class);
+    }
+
+    /**
+     * The printer's own controls, shown in this order between the filter and incomplete icons and the preview and print
+     * buttons.
      */
     protected List<JComponent> getBedienelemente() {
         return List.of();
@@ -178,7 +206,15 @@ abstract class APrinter<S> implements Printer {
     }
 
     private JPanel createPanel() {
-        List<JComponent> elemente = new ArrayList<>(getBedienelemente());
+        List<JComponent> elemente = new ArrayList<>();
+        Set<Symbol> symbole = getSymbole();
+        if (symbole.contains(Symbol.FILTER)) {
+            elemente.add(filterSymbol);
+        }
+        if (symbole.contains(Symbol.UNVOLLSTAENDIG)) {
+            elemente.add(unvollstaendigSymbol);
+        }
+        elemente.addAll(getBedienelemente());
         elemente.add(previewButton);
         elemente.add(printButton);
         JPanel result = new JPanel(new FormLayout(FormLayoutUtils.createLayoutString(elemente.size(), 4, "4dlu:grow", "4dlu"),
@@ -195,6 +231,18 @@ abstract class APrinter<S> implements Printer {
 
     protected final JButton getPreviewButton() {
         return previewButton;
+    }
+
+    protected final void zeigeFilter(boolean filter) {
+        filterSymbol.setVisible(filter);
+    }
+
+    protected final void zeigeUnvollstaendig(boolean unvollstaendig) {
+        unvollstaendigSymbol.setVisible(unvollstaendig);
+    }
+
+    protected final void setUnvollstaendigHinweis(String hinweis) {
+        unvollstaendigSymbol.setToolTipText(I18n.get(hinweis));
     }
 
     protected final void setAusgabeMoeglich(boolean moeglich) {

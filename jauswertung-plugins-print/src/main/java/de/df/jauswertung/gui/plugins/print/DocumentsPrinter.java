@@ -2,17 +2,15 @@ package de.df.jauswertung.gui.plugins.print;
 
 import java.awt.print.Printable;
 import java.util.function.Consumer;
-import java.util.List;
+import java.util.EnumSet;
+import java.util.Set;
 
-import javax.swing.JLabel;
-import javax.swing.JComponent;
 
 
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.PropertyConstants;
 import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.print.util.GraphUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
@@ -20,8 +18,6 @@ import de.df.jutils.plugin.UpdateEvent;
 class DocumentsPrinter extends APrinter<boolean[][]> {
 
 
-    private JLabel warning = null;
-    private JLabel filter = null;
 
     public DocumentsPrinter(IPluginManager window, CorePlugin plugin) {
         super(window, plugin, I18n.get("Documents"));
@@ -31,19 +27,11 @@ class DocumentsPrinter extends APrinter<boolean[][]> {
     private void initGUI() {
 
         setAusgabeMoeglich(false);
-
-        warning = new JLabel(IconManager.getSmallIcon("warn"));
-        warning.setToolTipText(I18n.get("InputNotComplete"));
-        warning.setVisible(false);
-
-        filter = new JLabel(IconManager.getSmallIcon("filter"));
-        filter.setToolTipText(I18n.get("InputFiltered"));
-        filter.setVisible(false);
     }
 
     @Override
-    protected List<JComponent> getBedienelemente() {
-        return List.of(filter, warning);
+    protected Set<Symbol> getSymbole() {
+        return EnumSet.allOf(Symbol.class);
     }
 
     @Override
@@ -64,8 +52,8 @@ class DocumentsPrinter extends APrinter<boolean[][]> {
          * > 0.005) { b = true; break; } } } if (b) { break; } } }
          */
 
-        warning.setVisible(!filteredwk.isCompetitionComplete());
-        filter.setVisible(filteredwk.isFilterActive());
+        zeigeUnvollstaendig(!filteredwk.isCompetitionComplete());
+        zeigeFilter(filteredwk.isFilterActive());
 
         setAusgabeMoeglich(b);
     }

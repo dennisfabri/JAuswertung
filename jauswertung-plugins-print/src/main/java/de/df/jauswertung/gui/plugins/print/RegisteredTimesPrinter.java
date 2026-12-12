@@ -21,17 +21,16 @@ import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.printables.JTablePrintable;
 
 import javax.swing.*;
-import javax.swing.JComponent;
 import java.awt.print.Printable;
 import java.util.LinkedList;
 import java.util.function.Consumer;
-import java.util.List;
+import java.util.EnumSet;
+import java.util.Set;
 
 class RegisteredTimesPrinter extends APrinter<boolean[]> {
 
     static final DataTableUtils.RegistrationDetails DETAILS = DataTableUtils.RegistrationDetails.WITHOUT_IMPORT_ID;
 
-    private JLabel filter;
 
     private JSelectionDialog einzel = null;
     private JSelectionDialog mannschaft = null;
@@ -44,23 +43,18 @@ class RegisteredTimesPrinter extends APrinter<boolean[]> {
 
     private void initGUI() {
         setAusgabeMoeglich(false);
+    }
 
-        filter = new JLabel(IconManager.getSmallIcon("filter"));
-        filter.setToolTipText(I18n.get("InputFiltered"));
-        filter.setVisible(false);
-
+    @Override
+    protected Set<Symbol> getSymbole() {
+        return EnumSet.of(Symbol.FILTER);
     }
 
     @SuppressWarnings("rawtypes")
     void checkMeldungen(AWettkampf wk) {
         boolean b = wk.hasSchwimmer();
         setAusgabeMoeglich(b);
-        filter.setVisible(b && core.getWettkampf().isFilterActive());
-    }
-
-    @Override
-    protected List<JComponent> getBedienelemente() {
-        return List.of(filter);
+        zeigeFilter(b && core.getWettkampf().isFilterActive());
     }
 
     @Override

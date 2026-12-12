@@ -7,7 +7,6 @@ import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Wertungsgruppe;
 import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.gui.util.WertungsgruppenPruefung;
 import de.df.jauswertung.print.PrintUtils;
 import de.df.jauswertung.print.PseudoTable;
@@ -31,14 +30,14 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.function.Consumer;
+import java.util.EnumSet;
+import java.util.Set;
 
 import static de.df.jauswertung.gui.UpdateEventConstants.*;
 
 class ListOfMedalsPerDisciplinePrinter extends APrinter<ListOfMedalsPerDisciplinePrinter.Optionen> {
 
     private JComboBox<String> agegroup = null;
-    private JLabel warning = null;
-    private JLabel filter = null;
     private JCheckBox bigPrint;
 
     private int[] indices = new int[0];
@@ -56,15 +55,6 @@ class ListOfMedalsPerDisciplinePrinter extends APrinter<ListOfMedalsPerDisciplin
         bigPrint = new JCheckBox("Schrift vergößern");
         bigPrint.setEnabled(false);
         setAusgabeMoeglich(false);
-
-        warning = new JLabel(IconManager.getSmallIcon("warn"));
-        warning.setToolTipText(I18n.get("InputNotComplete"));
-        warning.setVisible(false);
-
-        filter = new JLabel(IconManager.getSmallIcon("filter"));
-        filter.setToolTipText(I18n.get("InputFiltered"));
-        filter.setVisible(false);
-
         agegroup = new JComboBox<>();
         agegroup.addItemListener(arg0 -> {
             if (isUpdating) {
@@ -72,6 +62,11 @@ class ListOfMedalsPerDisciplinePrinter extends APrinter<ListOfMedalsPerDisciplin
             }
             checkWarning(core.getFilteredWettkampf());
         });
+    }
+
+    @Override
+    protected Set<Symbol> getSymbole() {
+        return EnumSet.allOf(Symbol.class);
     }
 
     private boolean isUpdating = false;
@@ -159,12 +154,12 @@ class ListOfMedalsPerDisciplinePrinter extends APrinter<ListOfMedalsPerDisciplin
                 }
                 break;
         }
-        APerDisciplinePrinter.updateAgeGroupSelection(wk, check, index, agegroup, warning, getPreviewButton());
+        zeigeUnvollstaendig(APerDisciplinePrinter.istUnvollstaendig(wk, check, index, agegroup) && getPreviewButton().isEnabled());
     }
 
     @Override
     protected List<JComponent> getBedienelemente() {
-        return List.of(bigPrint, filter, warning, agegroup);
+        return List.of(bigPrint, agegroup);
     }
 
     @Override
@@ -176,7 +171,7 @@ class ListOfMedalsPerDisciplinePrinter extends APrinter<ListOfMedalsPerDisciplin
     @SuppressWarnings("rawtypes")
     public void dataUpdated(UpdateEvent due, AWettkampf wk, AWettkampf filteredwk) {
         boolean result = checkMeldungen(filteredwk, due.getChangeReason());
-        filter.setVisible(result && (wk != null) && wk.isFilterActive());
+        zeigeFilter(result && (wk != null) && wk.isFilterActive());
     }
 
     @SuppressWarnings("rawtypes")

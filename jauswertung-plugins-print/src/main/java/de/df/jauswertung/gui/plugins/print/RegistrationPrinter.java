@@ -23,12 +23,13 @@ import java.awt.print.Printable;
 import java.util.LinkedList;
 import java.util.function.Consumer;
 import java.util.List;
+import java.util.EnumSet;
+import java.util.Set;
 
 class RegistrationPrinter extends APrinter<RegistrationPrinter.Optionen> {
 
     static final DataTableUtils.RegistrationDetails DETAILS = DataTableUtils.RegistrationDetails.SHORT;
 
-    private JLabel filter;
     private JComboBox<String> order;
 
     private JSelectionDialog einzel = null;
@@ -42,27 +43,26 @@ class RegistrationPrinter extends APrinter<RegistrationPrinter.Optionen> {
 
     private void initGUI() {
         setAusgabeMoeglich(false);
-
-        filter = new JLabel(IconManager.getSmallIcon("filter"));
-        filter.setToolTipText(I18n.get("InputFiltered"));
-        filter.setVisible(false);
-
         order = new JComboBox<>(new String[]{I18n.get("Startnumber"), I18n.get("Organisation"),
                 I18n.get("AgeGroup"), I18n.get("Name")});
         order.setSelectedIndex(2);
+    }
 
+    @Override
+    protected Set<Symbol> getSymbole() {
+        return EnumSet.of(Symbol.FILTER);
     }
 
     @SuppressWarnings("rawtypes")
     void checkMeldungen(AWettkampf wk) {
         boolean b = wk.hasSchwimmer();
         setAusgabeMoeglich(b);
-        filter.setVisible(b && core.getWettkampf().isFilterActive());
+        zeigeFilter(b && core.getWettkampf().isFilterActive());
     }
 
     @Override
     protected List<JComponent> getBedienelemente() {
-        return List.of(filter, new JLabel(I18n.get("SortBy")), order);
+        return List.of(new JLabel(I18n.get("SortBy")), order);
     }
 
     @Override

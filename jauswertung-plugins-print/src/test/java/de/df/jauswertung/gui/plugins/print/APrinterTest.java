@@ -3,6 +3,7 @@ package de.df.jauswertung.gui.plugins.print;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.ArgumentMatchers.eq;
@@ -11,12 +12,15 @@ import static org.mockito.Mockito.mockStatic;
 
 import java.awt.print.Printable;
 import java.lang.reflect.InvocationTargetException;
+import java.util.EnumSet;
 import java.util.List;
+import java.util.Set;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Consumer;
 
 import javax.swing.JComboBox;
 import javax.swing.JComponent;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
@@ -26,6 +30,7 @@ import org.mockito.MockedStatic;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
+import de.df.jauswertung.gui.util.I18n;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.print.PrintExecutor;
@@ -38,6 +43,7 @@ class APrinterTest {
         final JComboBox<String> auswahl = new JComboBox<>(new String[] { "a", "b", "c" });
         final List<String> ablauf = new CopyOnWriteArrayList<>();
         boolean abbrechen;
+        Set<Symbol> symbole = EnumSet.allOf(Symbol.class);
 
         Testdrucker() {
             super(mock(IPluginManager.class), "Testjob");
@@ -61,6 +67,11 @@ class APrinterTest {
             if (!abbrechen) {
                 super.requestSelection(ausgabe, weiter);
             }
+        }
+
+        @Override
+        protected Set<Symbol> getSymbole() {
+            return symbole;
         }
 
         @Override
@@ -153,7 +164,44 @@ class APrinterTest {
 
         assertSame(panels[0], panels[1]);
         assertEquals(List.of(drucker.auswahl, drucker.getPreviewButton(), drucker.getPrintButton()),
-                List.of(panels[0].getComponents()));
+                List.of(panels[0].getComponents()).subList(2, 5));
+    }
+
+    @Test
+    void ohneSymboleEnthaeltDasPanelNurBedienelementeUndKnoepfe() throws Exception {
+        Testdrucker drucker = new Testdrucker();
+        drucker.symbole = EnumSet.noneOf(APrinter.Symbol.class);
+        JPanel[] panel = new JPanel[1];
+
+        aufDemEdt(() -> panel[0] = drucker.getPanel());
+
+        assertEquals(List.of(drucker.auswahl, drucker.getPreviewButton(), drucker.getPrintButton()),
+                List.of(panel[0].getComponents()));
+    }
+
+    @Test
+    void filterUndUnvollstaendigStehenVorneUndErscheinenNurAufWunsch() throws Exception {
+        Testdrucker drucker = new Testdrucker();
+        JLabel[] symbole = new JLabel[2];
+        boolean[] anfangs = new boolean[2];
+
+        aufDemEdt(() -> {
+            JPanel panel = drucker.getPanel();
+            symbole[0] = (JLabel) panel.getComponent(0);
+            symbole[1] = (JLabel) panel.getComponent(1);
+            anfangs[0] = symbole[0].isVisible();
+            anfangs[1] = symbole[1].isVisible();
+            drucker.zeigeFilter(true);
+            drucker.zeigeUnvollstaendig(true);
+            drucker.setUnvollstaendigHinweis("InputNotCompleteOrSelected");
+        });
+
+        assertFalse(anfangs[0]);
+        assertFalse(anfangs[1]);
+        assertTrue(symbole[0].isVisible());
+        assertTrue(symbole[1].isVisible());
+        assertEquals(I18n.get("InputFiltered"), symbole[0].getToolTipText());
+        assertEquals(I18n.get("InputNotCompleteOrSelected"), symbole[1].getToolTipText());
     }
 
     @Test
