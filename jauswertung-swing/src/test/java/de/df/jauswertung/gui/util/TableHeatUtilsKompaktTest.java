@@ -1,6 +1,7 @@
 package de.df.jauswertung.gui.util;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
@@ -57,6 +58,11 @@ class TableHeatUtilsKompaktTest {
             kopf.add(laufgruppen(tabelle));
         }
         assertEquals(List.of(List.of("1", "Lauf 1", "2", "Lauf 3"), List.of("1", "Lauf 2", "2", " ")), kopf);
+    }
+
+    @Test
+    void kompakteTabellenSindMoeglich() {
+        assertTrue(TableHeatUtils.checkLaufeinteilungKompaktTabellen(wk));
     }
 
     @Test

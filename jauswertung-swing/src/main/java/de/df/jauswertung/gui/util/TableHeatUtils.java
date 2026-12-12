@@ -1069,13 +1069,11 @@ public final class TableHeatUtils {
             for (int z = 0; z < count; z++) {
                 String[] names = new String[table.length];
                 for (int y = 0; y < table.length; y++) {
-                    try {
+                    if ((table[y] != null) && (z < table[y].getLaufCount())) {
                         names[y] = table[y].getLauf(z);
-                        if ((names[y] == null) || (names[y].equals("-"))) {
+                        if ((names[y] != null) && names[y].equals("-")) {
                             names[y] = null;
                         }
-                    } catch (IndexOutOfBoundsException | NullPointerException ioobe) {
-                        names[y] = null;
                     }
                 }
                 for (int y = 0; y < names.length - 1; y++) {
