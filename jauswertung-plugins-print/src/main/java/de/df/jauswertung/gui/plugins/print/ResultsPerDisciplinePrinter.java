@@ -28,7 +28,12 @@ class ResultsPerDisciplinePrinter extends APerDisciplinePrinter {
     }
 
     @Override
-    protected boolean hasExport() {
-        return false;
+    protected boolean bietetExport() {
+        return true;
+    }
+
+    @Override
+    protected boolean hasExport(AWettkampf<?> wk) {
+        return wk.isHeatBased();
     }
 }

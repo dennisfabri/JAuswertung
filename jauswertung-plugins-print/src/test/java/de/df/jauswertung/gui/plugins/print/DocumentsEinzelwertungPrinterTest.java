@@ -3,11 +3,10 @@ package de.df.jauswertung.gui.plugins.print;
 import static de.df.jauswertung.gui.UpdateEventConstants.REASON_LOAD_WK;
 import static de.df.jauswertung.gui.UpdateEventConstants.REASON_PROPERTIES_CHANGED;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 
-import java.awt.Component;
-import java.awt.Container;
 import java.util.Hashtable;
 
 import javax.swing.JButton;
@@ -63,26 +62,12 @@ class DocumentsEinzelwertungPrinterTest {
         assertTrue(button("Preview").isEnabled());
     }
 
-    private JButton button(String key) {
-        JButton button = find(printer.getPanel(), I18n.get(key));
-        if (button == null) {
-            throw new AssertionError("No button " + key);
-        }
-        return button;
+    @Test
+    void zeigtKeinenExportKnopf() {
+        assertNull(Buttons.find(printer.getPanel(), I18n.get("Export")));
     }
 
-    private static JButton find(Container container, String text) {
-        for (Component c : container.getComponents()) {
-            if (c instanceof JButton b && text.equals(b.getText())) {
-                return b;
-            }
-            if (c instanceof Container inner) {
-                JButton b = find(inner, text);
-                if (b != null) {
-                    return b;
-                }
-            }
-        }
-        return null;
+    private JButton button(String key) {
+        return Buttons.button(printer, key);
     }
 }

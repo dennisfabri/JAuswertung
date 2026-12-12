@@ -86,7 +86,10 @@ abstract class APerDisciplinePrinter extends APrinter<APerDisciplinePrinter.Opti
 
     @Override
     protected List<JComponent> getBedienelemente() {
-        return List.of(agegroup, export);
+        if (bietetExport()) {
+            return List.of(agegroup, export);
+        }
+        return List.of(agegroup);
     }
 
     private boolean isUpdating = false;
@@ -148,7 +151,7 @@ abstract class APerDisciplinePrinter extends APrinter<APerDisciplinePrinter.Opti
             boolean printable = result && isPrintable(wk);
             agegroup.setEnabled(result && (agegroup.getItemCount() > 1));
             setAusgabeMoeglich(printable);
-            export.setEnabled(printable && hasExport());
+            export.setEnabled(printable && hasExport(wk));
             checkWarning(wk);
             return result;
         } catch (RuntimeException e) {
@@ -240,7 +243,11 @@ abstract class APerDisciplinePrinter extends APrinter<APerDisciplinePrinter.Opti
     @SuppressWarnings("rawtypes")
     protected abstract LinkedList<Printable> getPrintable(boolean[][] selected, AWettkampf wk, int qualification);
 
-    protected boolean hasExport() {
+    protected boolean bietetExport() {
+        return false;
+    }
+
+    protected boolean hasExport(AWettkampf<?> wk) {
         return false;
     }
 
@@ -260,11 +267,13 @@ abstract class APerDisciplinePrinter extends APrinter<APerDisciplinePrinter.Opti
         try {
             FileOutputStream os = new FileOutputStream(filename);
             if (!ExportManager.export("Microsoft Excel", os, ImportExportTypes.RESULTS, wk, null)) {
-                DialogUtils.inform(controller.getWindow(), "Fehler", "Fehler beim Speichern", "...");
+                DialogUtils.inform(controller.getWindow(), I18n.get("Error"), I18n.get("SaveFailedText", filename),
+                        I18n.get("SaveFailedText.Note"));
             }
             os.close();
         } catch (Exception ex) {
-            DialogUtils.showException(controller.getWindow(), "Fehler", "Fehler beim Speichern", "...", ex);
+            DialogUtils.showException(controller.getWindow(), I18n.get("Error"), I18n.get("SaveFailedText", filename),
+                    I18n.get("SaveFailedText.Note"), ex);
             log.warn("Problem during export", ex);
         }
     }
