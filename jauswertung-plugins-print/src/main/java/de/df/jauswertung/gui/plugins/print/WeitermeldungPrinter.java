@@ -1,6 +1,7 @@
 package de.df.jauswertung.gui.plugins.print;
 
 import java.awt.print.Printable;
+import java.util.Collections;
 import java.util.EnumSet;
 import java.util.function.Consumer;
 import java.util.LinkedList;
@@ -17,6 +18,7 @@ import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.util.DataTableUtils;
+import de.df.jauswertung.util.DataTableUtils.Meldespalte;
 import de.df.jauswertung.util.ResultUtils;
 import de.df.jauswertung.util.SearchUtils;
 import de.df.jauswertung.util.SelectionConstructor;
@@ -33,6 +35,9 @@ import de.df.jutils.print.PrintManager;
 class WeitermeldungPrinter extends APrinter<WeitermeldungPrinter.Optionen> {
 
     static final DataTableUtils.RegistrationDetails DETAILS = DataTableUtils.RegistrationDetails.WITHOUT_IMPORT_ID;
+    static final Set<Meldespalte> VORAUSWAHL = Collections.unmodifiableSet(EnumSet.of(Meldespalte.NACHNAME,
+            Meldespalte.VORNAME, Meldespalte.JAHRGANG, Meldespalte.NAME, Meldespalte.GLIEDERUNG,
+            Meldespalte.QUALIFIKATIONSEBENE, Meldespalte.QUALIFIKATION));
 
     private JCheckBox alltimes;
 
@@ -132,7 +137,7 @@ class WeitermeldungPrinter extends APrinter<WeitermeldungPrinter.Optionen> {
     private void checkDialog() {
         if (((AWettkampf) core.getWettkampf()) instanceof EinzelWettkampf) {
             if (einzel == null) {
-                SelectionConstructor sc = columnSelection(true);
+                SelectionConstructor sc = DataTableUtils.registrationColumnSelection(DETAILS, true, VORAUSWAHL);
                 einzel = new JSelectionDialog(controller.getWindow(),
                                               I18n.get("Weitermeldung"),
                                               sc.getTexts(),
@@ -143,37 +148,13 @@ class WeitermeldungPrinter extends APrinter<WeitermeldungPrinter.Optionen> {
             selection = einzel;
         } else {
             if (mannschaft == null) {
-                SelectionConstructor sc = columnSelection(false);
+                SelectionConstructor sc = DataTableUtils.registrationColumnSelection(DETAILS, false, VORAUSWAHL);
                 mannschaft = new JSelectionDialog(controller.getWindow(), I18n.get("Weitermeldung"), sc.getTexts(),
                                                   sc.getValues(), false,
                                                   IconManager.getIconBundle());
             }
             selection = mannschaft;
         }
-    }
-
-    static SelectionConstructor columnSelection(boolean einzel) {
-        SelectionConstructor sc = new SelectionConstructor();
-        sc.add(I18n.get("Startnumber"), false);
-        if (einzel) {
-            sc.add(I18n.get("FamilyName"), true);
-            sc.add(I18n.get("FirstName"), true);
-            sc.add(I18n.get("YearOfBirth"), true);
-        } else {
-            sc.add(I18n.get("Name"), true);
-        }
-        sc.add(I18n.get("Organisation"), true);
-        sc.add(I18n.get("Qualifikationsebene"), true);
-        sc.add(I18n.get("AgeGroup"), false);
-        sc.add(I18n.get("Sex"), false);
-        sc.add(I18n.get("ReportedRank"), false);
-        sc.add(I18n.get("ReportedPoints"), false);
-        sc.add(I18n.get("Protocol"), false);
-        sc.add(I18n.get("AusserKonkurrenz"), false);
-        sc.add(I18n.get("Comment"), false);
-        sc.add(I18n.get("Startunterlagenkontrolle"), false);
-        sc.add(I18n.get("Qualification"), true);
-        return sc;
     }
 
     record Optionen(boolean[] spalten, boolean alleZeiten) {

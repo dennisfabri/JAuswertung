@@ -118,7 +118,8 @@ class RegisteredTimesPrinter extends APrinter<boolean[]> {
     private void checkDialog() {
         if (((AWettkampf<?>) core.getWettkampf()) instanceof EinzelWettkampf) {
             if (einzel == null) {
-                SelectionConstructor sc = columnSelection(true);
+                SelectionConstructor sc = DataTableUtils.registrationColumnSelection(DETAILS, true,
+                        WeitermeldungPrinter.VORAUSWAHL);
                 einzel = new JSelectionDialog(controller.getWindow(), I18n.get("Registrations"), sc.getTexts(),
                                               sc.getValues(), false,
                                               IconManager.getIconBundle());
@@ -126,37 +127,14 @@ class RegisteredTimesPrinter extends APrinter<boolean[]> {
             selection = einzel;
         } else {
             if (mannschaft == null) {
-                SelectionConstructor sc = columnSelection(false);
+                SelectionConstructor sc = DataTableUtils.registrationColumnSelection(DETAILS, false,
+                        WeitermeldungPrinter.VORAUSWAHL);
                 mannschaft = new JSelectionDialog(controller.getWindow(), I18n.get("Registrations"), sc.getTexts(),
                                                   sc.getValues(), false,
                                                   IconManager.getIconBundle());
             }
             selection = mannschaft;
         }
-    }
-
-    static SelectionConstructor columnSelection(boolean einzel) {
-        SelectionConstructor sc = new SelectionConstructor();
-        sc.add(I18n.get("Startnumber"), false);
-        if (einzel) {
-            sc.add(I18n.get("FamilyName"), true);
-            sc.add(I18n.get("FirstName"), true);
-            sc.add(I18n.get("YearOfBirth"), true);
-        } else {
-            sc.add(I18n.get("Name"), true);
-        }
-        sc.add(I18n.get("Organisation"), true);
-        sc.add(I18n.get("Qualifikationsebene"), true);
-        sc.add(I18n.get("AgeGroup"), false);
-        sc.add(I18n.get("Sex"), false);
-        sc.add(I18n.get("ReportedRank"), false);
-        sc.add(I18n.get("ReportedPoints"), false);
-        sc.add(I18n.get("Protocol"), false);
-        sc.add(I18n.get("AusserKonkurrenz"), false);
-        sc.add(I18n.get("Comment"), false);
-        sc.add(I18n.get("Startunterlagenkontrolle"), false);
-        sc.add(I18n.get("Qualification"), true);
-        return sc;
     }
 
     @Override

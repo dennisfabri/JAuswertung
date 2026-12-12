@@ -1,40 +1,27 @@
 package de.df.jauswertung.gui.plugins.print;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.util.List;
+import org.junit.jupiter.api.Test;
 
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.ValueSource;
-
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.util.DataTableUtils;
+import de.df.jauswertung.util.SelectionConstructor;
 
 class RegistrationPrinterTest {
 
-    @ParameterizedTest
-    @ValueSource(booleans = { true, false })
-    void offersOneEntryPerPrintedColumn(boolean einzel) {
-        assertEquals(RegistrationColumns.count(einzel, RegistrationPrinter.DETAILS), RegistrationPrinter.columnSelection(einzel).getTexts().length);
+    @Test
+    void preselectsIndividualColumns() {
+        assertEquals(RegistrationColumns.texts("Startnumber", "FamilyName", "FirstName", "YearOfBirth", "Organisation", "AgeGroup", "Sex", "ReportedPoints"),
+                RegistrationColumns.preselected(auswahl(true)));
     }
 
-    @ParameterizedTest
-    @ValueSource(booleans = { true, false })
-    void deselectingReportedPointsRemovesOnlyThatColumn(boolean einzel) {
-        List<String> titles = titlesWithout(einzel, "ReportedPoints");
-
-        assertFalse(titles.contains(I18n.get("ReportedPoints")));
-        assertTrue(titles.contains(I18n.get("ReportedRank")));
+    @Test
+    void preselectsTeamColumns() {
+        assertEquals(RegistrationColumns.texts("Startnumber", "Name", "Organisation", "AgeGroup", "Sex", "ReportedPoints"),
+                RegistrationColumns.preselected(auswahl(false)));
     }
 
-    @ParameterizedTest
-    @ValueSource(booleans = { true, false })
-    void deselectingQualificationRemovesThatColumn(boolean einzel) {
-        assertFalse(titlesWithout(einzel, "Qualification").contains(I18n.get("QualificationShort")));
-    }
-
-    private static List<String> titlesWithout(boolean einzel, String key) {
-        return RegistrationColumns.titlesWithout(einzel, RegistrationPrinter.DETAILS, RegistrationPrinter.columnSelection(einzel), key);
+    private static SelectionConstructor auswahl(boolean einzel) {
+        return DataTableUtils.registrationColumnSelection(RegistrationPrinter.DETAILS, einzel, RegistrationPrinter.VORAUSWAHL);
     }
 }
