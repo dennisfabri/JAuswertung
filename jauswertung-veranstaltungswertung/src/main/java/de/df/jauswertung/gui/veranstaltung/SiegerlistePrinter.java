@@ -25,6 +25,7 @@ import de.df.jauswertung.util.GesamtwertungWettkampf;
 import de.df.jauswertung.print.PseudoTable;
 import de.df.jutils.gui.jtable.ExtendedTableModel;
 import de.df.jutils.gui.layout.FormLayoutUtils;
+import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.print.PrintExecutor;
 import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.api.PrintableCreator;
@@ -117,6 +118,10 @@ class SiegerlistePrinter implements Printer {
     }
 
     private static JComponent getResults(ExtendedTableModel etm) {
+        return EDTUtils.executeOnEDTwithReturn(() -> createResults(etm));
+    }
+
+    private static JComponent createResults(ExtendedTableModel etm) {
 
         JLabel title = new JLabel(etm.getName());
         title.setFont(PrintManager.getFont());

@@ -28,6 +28,7 @@ import de.df.jutils.gui.jtable.GroupableTableHeader;
 import de.df.jutils.gui.jtable.JGroupableTable;
 import de.df.jutils.gui.jtable.JTableUtils;
 import de.df.jutils.gui.layout.FormLayoutUtils;
+import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.print.PrintExecutor;
 import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.api.PrintableCreator;
@@ -79,7 +80,12 @@ class ResultsPrinter implements Printer {
         if (tm == null || tm.getRowCount() == 0) {
             return EmptyPrintable.Instance;
         }
+        return EDTUtils.executeOnEDTwithReturn(() -> createGesamtwertungPrintable(ergebnis, tm));
+    }
 
+    @SuppressWarnings("rawtypes")
+    private static Printable createGesamtwertungPrintable(Veranstaltungsergebnis ergebnis, TableModel tm) {
+        AWettkampf wk = ergebnis.wettkampf();
         JGroupableTable t = new JGroupableTable(tm);
         if (tm instanceof ExtendedTableModel etm) {
             GroupableTableHeader gth = (GroupableTableHeader) t.getTableHeader();

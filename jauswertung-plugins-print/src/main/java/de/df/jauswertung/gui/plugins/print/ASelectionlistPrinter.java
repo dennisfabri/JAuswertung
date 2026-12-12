@@ -32,6 +32,7 @@ import de.df.jauswertung.util.Utils;
 import de.df.jutils.gui.jtable.ExtendedTableModel;
 import de.df.jutils.gui.jtable.JTableUtils;
 import de.df.jutils.gui.layout.FormLayoutUtils;
+import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.gui.window.JSelectionDialog;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
@@ -184,9 +185,11 @@ abstract class ASelectionlistPrinter implements Printer {
 
     private JTable getTable(boolean[] selected, int sortOrder) {
         ExtendedTableModel etm = getTableModel(selected, sortOrder);
-        JTable table = new JTable(etm);
-        JTableUtils.setAlignmentRenderer(table, etm.getColumnAlignments(), SwingConstants.LEFT);
-        return table;
+        return EDTUtils.executeOnEDTwithReturn(() -> {
+            JTable table = new JTable(etm);
+            JTableUtils.setAlignmentRenderer(table, etm.getColumnAlignments(), SwingConstants.LEFT);
+            return table;
+        });
     }
 
     private Printable getPrintable() {

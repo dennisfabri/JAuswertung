@@ -37,12 +37,14 @@ import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.print.PrintUtils;
 import de.df.jutils.gui.jtable.JTableUtils;
+import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.print.PrintExecutor;
 import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.api.PrintableCreator;
 import de.df.jutils.print.printables.JTablePrintable;
+import javax.swing.table.TableModel;
 
 class BrokenLimitsPrinter implements Printer {
 
@@ -179,17 +181,21 @@ class BrokenLimitsPrinter implements Printer {
     }
 
     JTable getData(AWettkampf<ASchwimmer> wk, int index) {
-        JTable table = new JTable(DataTableUtils.brokenTimelimits(wk, index));
-        if (PrintUtils.printOmitOrganisationForTeams && (((AWettkampf) wk) instanceof MannschaftWettkampf)) {
-            JTableUtils.hideColumnAndRemoveData(table, 1);
-        }
-        return table;
+        TableModel tm = DataTableUtils.brokenTimelimits(wk, index);
+        return EDTUtils.executeOnEDTwithReturn(() -> {
+            JTable table = new JTable(tm);
+            if (PrintUtils.printOmitOrganisationForTeams && (((AWettkampf) wk) instanceof MannschaftWettkampf)) {
+                JTableUtils.hideColumnAndRemoveData(table, 1);
+            }
+            return table;
+        });
     }
 
     @SuppressWarnings({ "rawtypes", "unchecked" })
     Printable getPrintable(AWettkampf wk, int index) {
-        return new JTablePrintable(getData(wk, index), JTablePrintable.OPT_ALL, true, PrintMode.FIT_WIDTH, true,
-                PrintManager.getFont());
+        JTable table = getData(wk, index);
+        return EDTUtils.executeOnEDTwithReturn(() -> new JTablePrintable(table, JTablePrintable.OPT_ALL, true,
+                PrintMode.FIT_WIDTH, true, PrintManager.getFont()));
     }
 
     void print() {
