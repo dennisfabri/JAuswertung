@@ -1,7 +1,5 @@
 package de.df.jauswertung.gui.plugins.print;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.print.Printable;
 
 import javax.swing.DefaultComboBoxModel;
@@ -23,13 +21,10 @@ import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.print.TeamnamesRegistrationPrintable;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
-import de.df.jutils.print.PrintExecutor;
-import de.df.jutils.print.api.PrintableCreator;
 
-class RegisteredTeamnamesPrinter implements Printer {
+class RegisteredTeamnamesPrinter extends APrinter<String> {
 
     private CorePlugin core;
-    private IPluginManager controller;
 
     private JPanel panel;
     private JButton print;
@@ -39,18 +34,16 @@ class RegisteredTeamnamesPrinter implements Printer {
     private DefaultComboBoxModel<String> model = new DefaultComboBoxModel<>();
 
     public RegisteredTeamnamesPrinter(IPluginManager window, CorePlugin plugin) {
+        super(window, I18n.get("RegisteredTeamnames"));
         core = plugin;
-        controller = window;
         initGUI();
     }
 
     private void initGUI() {
-        print = new JButton(I18n.get("Print"), IconManager.getSmallIcon("print"));
-        print.addActionListener(new PrintActionListener());
+        print = createPrintButton();
         print.setEnabled(false);
 
-        preview = new JButton(I18n.get("Preview"));
-        preview.addActionListener(new PreviewActionListener());
+        preview = createPreviewButton();
         preview.setEnabled(false);
 
         filter = new JLabel(IconManager.getSmallIcon("filter"));
@@ -131,10 +124,6 @@ class RegisteredTeamnamesPrinter implements Printer {
 
     }
 
-    Printable getPrintable() {
-        return getPrintable(getSelectedGliederung());
-    }
-
     private String getSelectedGliederung() {
         return organisation.getSelectedIndex() + 1 == model.getSize() ? null
                 : organisation.getSelectedItem().toString();
@@ -145,42 +134,13 @@ class RegisteredTeamnamesPrinter implements Printer {
         return new TeamnamesRegistrationPrintable(wk, gliederung);
     }
 
-    void print() {
-        final String gliederung = getSelectedGliederung();
-        PrintExecutor.print(() -> getPrintable(gliederung), I18n.get("RegisteredTeamnames"), true,
-                controller.getWindow());
+    @Override
+    protected String captureState() {
+        return getSelectedGliederung();
     }
 
-    void preview() {
-        PrintableCreator pc = new MeldelistenPC();
-        PrintExecutor.preview(controller.getWindow(), pc, I18n.get("RegisteredTeamnames"), IconManager.getIconBundle(),
-                IconManager.getTitleImages());
-    }
-
-    private final class MeldelistenPC implements PrintableCreator {
-
-        public MeldelistenPC() {
-        }
-
-        @Override
-        public Printable create() {
-            return getPrintable();
-        }
-    }
-
-    final class PrintActionListener implements ActionListener {
-
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            print();
-        }
-    }
-
-    final class PreviewActionListener implements ActionListener {
-
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            preview();
-        }
+    @Override
+    protected Printable create(String state) {
+        return getPrintable(state);
     }
 }

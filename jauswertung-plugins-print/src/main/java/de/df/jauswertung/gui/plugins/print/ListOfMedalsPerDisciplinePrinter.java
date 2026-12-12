@@ -19,27 +19,23 @@ import de.df.jutils.gui.layout.FormLayoutUtils;
 import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
-import de.df.jutils.print.PrintExecutor;
 import de.df.jutils.print.PrintManager;
-import de.df.jutils.print.api.PrintableCreator;
 import de.df.jutils.print.printables.ComponentListPrintable2;
 import de.df.jutils.util.StringTools;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.print.Printable;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.function.Consumer;
 
 import static de.df.jauswertung.gui.UpdateEventConstants.*;
 
-class ListOfMedalsPerDisciplinePrinter implements Printer {
+class ListOfMedalsPerDisciplinePrinter extends APrinter<ListOfMedalsPerDisciplinePrinter.Optionen> {
 
     CorePlugin core = null;
-    IPluginManager controller = null;
 
     private JPanel panel = null;
     private JButton print = null;
@@ -56,8 +52,8 @@ class ListOfMedalsPerDisciplinePrinter implements Printer {
     private static final int gapscale = 50;
 
     public ListOfMedalsPerDisciplinePrinter(IPluginManager window, CorePlugin plugin) {
+        super(window, I18n.get("ListOfMedalsPerDiscipline"));
         core = plugin;
-        controller = window;
         initGUI();
     }
 
@@ -65,12 +61,10 @@ class ListOfMedalsPerDisciplinePrinter implements Printer {
         bigPrint = new JCheckBox("Schrift vergößern");
         bigPrint.setEnabled(false);
 
-        print = new JButton(I18n.get("Print"), IconManager.getSmallIcon("print"));
-        print.addActionListener(new PrintActionListener());
+        print = createPrintButton();
         print.setEnabled(false);
 
-        preview = new JButton(I18n.get("Preview"));
-        preview.addActionListener(new PreviewActionListener());
+        preview = createPreviewButton();
         preview.setEnabled(false);
 
         warning = new JLabel(IconManager.getSmallIcon("warn"));
@@ -226,10 +220,6 @@ class ListOfMedalsPerDisciplinePrinter implements Printer {
         return ResultUtils.generateEinzelwertungswettkampf(wk, wg, false);
     }
 
-    Printable getPrintable() {
-        return getPrintable(indices[agegroup.getSelectedIndex()], agegroup.getSelectedItem(), bigPrint.isSelected());
-    }
-
     @SuppressWarnings("rawtypes")
     Printable getPrintable(int index, Object selectedItem, boolean big) {
         AWettkampf wk = getWettkampf(index, selectedItem);
@@ -313,51 +303,26 @@ class ListOfMedalsPerDisciplinePrinter implements Printer {
         return result;
     }
 
-    void print() {
-        int index = indices[agegroup.getSelectedIndex()];
-        Object selectedItem = agegroup.getSelectedItem();
-        if (index < 0 && !WertungsgruppenPruefung.pruefe(controller.getWindow(), core.getFilteredWettkampf(),
-                selectedItem.toString())) {
+    record Optionen(int index, Object auswahl, boolean gross) {
+    }
+
+    @Override
+    protected void requestState(Ausgabe ausgabe, Consumer<Optionen> weiter) {
+        Optionen optionen = captureState();
+        if (optionen.index() < 0 && !WertungsgruppenPruefung.pruefe(controller.getWindow(), core.getFilteredWettkampf(),
+                optionen.auswahl().toString())) {
             return;
         }
-        boolean big = bigPrint.isSelected();
-        PrintExecutor.print(() -> getPrintable(index, selectedItem, big), getName(), true, controller.getWindow());
+        weiter.accept(optionen);
     }
 
-    void preview() {
-        if (indices[agegroup.getSelectedIndex()] < 0 && !WertungsgruppenPruefung.pruefe(controller.getWindow(),
-                core.getFilteredWettkampf(), agegroup.getSelectedItem().toString())) {
-            return;
-        }
-        PrintExecutor.preview(controller.getWindow(), new ListOfMedalsPC(), getName(), IconManager.getIconBundle(),
-                              IconManager.getTitleImages());
+    @Override
+    protected Optionen captureState() {
+        return new Optionen(indices[agegroup.getSelectedIndex()], agegroup.getSelectedItem(), bigPrint.isSelected());
     }
 
-    private final class ListOfMedalsPC implements PrintableCreator {
-
-        public ListOfMedalsPC() {
-            // Nothing to do
-        }
-
-        @Override
-        public Printable create() {
-            return getPrintable();
-        }
-    }
-
-    final class PrintActionListener implements ActionListener {
-
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            print();
-        }
-    }
-
-    final class PreviewActionListener implements ActionListener {
-
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            preview();
-        }
+    @Override
+    protected Printable create(Optionen state) {
+        return getPrintable(state.index(), state.auswahl(), state.gross());
     }
 }

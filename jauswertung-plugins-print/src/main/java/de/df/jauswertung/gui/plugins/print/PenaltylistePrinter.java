@@ -1,8 +1,7 @@
 package de.df.jauswertung.gui.plugins.print;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.print.Printable;
+import java.util.function.Consumer;
 
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JButton;
@@ -22,64 +21,27 @@ import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
-import de.df.jutils.print.PrintExecutor;
 import de.df.jutils.print.PrintManager;
-import de.df.jutils.print.api.PrintableCreator;
 
-public class PenaltylistePrinter implements Printer {
+public class PenaltylistePrinter extends APrinter<PenaltylistePrinter.Optionen> {
 
     private JSelectionDialog printDialog = null;
     private JSelectionDialog previewDialog = null;
+    private Consumer<boolean[][]> nachAuswahl = auswahl -> {
+    };
 
     @SuppressWarnings("rawtypes")
     private void initDialogs() {
         if (printDialog == null) {
             AWettkampf wk = core.getFilteredWettkampf();
-            printDialog = new JSelectionDialog(controller.getWindow(), wk, new PrintCB(), I18n.get("Print"),
-                    JSelectionDialog.MODE_AK_SELECTION);
-            previewDialog = new JSelectionDialog(controller.getWindow(), wk, new PreviewCB(), I18n.get("Preview"),
-                    JSelectionDialog.MODE_AK_SELECTION);
+            printDialog = new JSelectionDialog(controller.getWindow(), wk, auswahl -> nachAuswahl.accept(auswahl),
+                    I18n.get("Print"), JSelectionDialog.MODE_AK_SELECTION);
+            previewDialog = new JSelectionDialog(controller.getWindow(), wk, auswahl -> nachAuswahl.accept(auswahl),
+                    I18n.get("Preview"), JSelectionDialog.MODE_AK_SELECTION);
         }
-    }
-
-    final class PrintCB implements JSelectionDialog.PrintCallBack {
-
-        @Override
-        public void print(boolean[][] selected) {
-            final int index = disziplin.getSelectedIndex();
-            final boolean isKurz = kurz.isSelected();
-            PrintExecutor.print(() -> getPrintable(selected, index, isKurz), I18n.get("Penaltylist"),
-                    controller.getWindow());
-        }
-
-    }
-
-    final class PreviewCB implements JSelectionDialog.PrintCallBack {
-
-        private final class PenaltyPC implements PrintableCreator {
-
-            private final boolean[][] selected;
-
-            public PenaltyPC(boolean[][] s) {
-                selected = s;
-            }
-
-            @Override
-            public Printable create() {
-                return getPrintable(selected);
-            }
-        }
-
-        @Override
-        public void print(boolean[][] selected) {
-            PrintExecutor.preview(controller.getWindow(), new PenaltyPC(selected), I18n.get("Penaltylist"),
-                    IconManager.getIconBundle(), IconManager.getTitleImages());
-        }
-
     }
 
     private CorePlugin core;
-    private IPluginManager controller;
 
     private JPanel panel;
     private JButton print;
@@ -91,8 +53,8 @@ public class PenaltylistePrinter implements Printer {
     private JComboBox<String> disziplin;
 
     public PenaltylistePrinter(IPluginManager window, CorePlugin plugin) {
+        super(window, I18n.get("Penaltylist"));
         core = plugin;
-        controller = window;
         initGUI();
     }
 
@@ -103,10 +65,8 @@ public class PenaltylistePrinter implements Printer {
                 "4dlu,fill:default,4dlu");
         panel = new JPanel(layout);
 
-        print = new JButton(I18n.get("Print"), IconManager.getSmallIcon("print"));
-        print.addActionListener(new PrintActionListener());
-        preview = new JButton(I18n.get("Preview"));
-        preview.addActionListener(new PreviewActionListener());
+        print = createPrintButton();
+        preview = createPreviewButton();
 
         disziplin = new JComboBox(new Object[] { I18n.get("All") });
         disziplin.setEnabled(false);
@@ -191,10 +151,6 @@ public class PenaltylistePrinter implements Printer {
                 selected, kurz);
     }
 
-    Printable getPrintable(boolean[][] selected) {
-        return getPrintable(selected, disziplin.getSelectedIndex(), kurz.isSelected());
-    }
-
     Printable getPrintable(boolean[][] selected, int index, boolean isKurz) {
         return PrintManager.getFinalPrintable(
                 getPrintable(core, index, selected, isKurz),
@@ -202,41 +158,35 @@ public class PenaltylistePrinter implements Printer {
                 I18n.get("Penaltylist"));
     }
 
-    void showPreviewSelectionDialog() {
+    record Optionen(boolean[][] auswahl, int disziplin, boolean kurz) {
+
+        Optionen mitAuswahl(boolean[][] neueAuswahl) {
+            return new Optionen(neueAuswahl, disziplin, kurz);
+        }
+    }
+
+    @Override
+    protected Optionen captureState() {
+        return new Optionen(null, disziplin.getSelectedIndex(), kurz.isSelected());
+    }
+
+    @Override
+    protected void requestState(Ausgabe ausgabe, Consumer<Optionen> weiter) {
+        Optionen optionen = captureState();
+        nachAuswahl = auswahl -> weiter.accept(optionen.mitAuswahl(auswahl));
         initDialogs();
-        int disz = disziplin.getSelectedIndex();
+        JSelectionDialog dialog = ausgabe == Ausgabe.DRUCK ? printDialog : previewDialog;
+        int disz = optionen.disziplin();
         if (disz + 1 == disziplin.getItemCount()) {
             disz = JSelectionDialog.ALL_DISCIPLINES;
         }
-        previewDialog.setCompetition(core.getFilteredWettkampf());
-        previewDialog.setDiscipline(disz);
-        previewDialog.setVisible(true);
+        dialog.setCompetition(core.getFilteredWettkampf());
+        dialog.setDiscipline(disz);
+        dialog.setVisible(true);
     }
 
-    void showPrintSelectionDialog() {
-        initDialogs();
-        int disz = disziplin.getSelectedIndex();
-        if (disz + 1 == disziplin.getItemCount()) {
-            disz = JSelectionDialog.ALL_DISCIPLINES;
-        }
-        printDialog.setCompetition(core.getFilteredWettkampf());
-        printDialog.setDiscipline(disz);
-        printDialog.setVisible(true);
-    }
-
-    class PrintActionListener implements ActionListener {
-
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            showPrintSelectionDialog();
-        }
-    }
-
-    class PreviewActionListener implements ActionListener {
-
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            showPreviewSelectionDialog();
-        }
+    @Override
+    protected Printable create(Optionen state) {
+        return getPrintable(state.auswahl(), state.disziplin(), state.kurz());
     }
 }
