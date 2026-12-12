@@ -40,6 +40,7 @@ import de.df.jutils.print.printables.JTablePrintable;
 
 abstract class ASelectionlistPrinter extends APrinter<ASelectionlistPrinter.Optionen> {
 
+    private static final int NACH_LAUFEINTEILUNG = 4;
     static final DataTableUtils.RegistrationDetails DETAILS = DataTableUtils.RegistrationDetails.SHORT_WITH_TEAMMEMBERS;
 
     private CorePlugin core;
@@ -241,8 +242,6 @@ abstract class ASelectionlistPrinter extends APrinter<ASelectionlistPrinter.Opti
         }
         return sc;
     }
-
-    private static final int NACH_LAUFEINTEILUNG = 4;
 
     record Optionen(boolean[] spalten, int sortierung) {
     }

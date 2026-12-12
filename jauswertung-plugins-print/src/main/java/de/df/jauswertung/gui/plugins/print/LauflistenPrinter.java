@@ -2,6 +2,7 @@ package de.df.jauswertung.gui.plugins.print;
 
 import java.awt.print.Printable;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Consumer;
 
 import javax.swing.JButton;
@@ -122,7 +123,7 @@ class LauflistenPrinter extends APrinter<OWSelection[]> {
         if (selection == null) {
             return getPrintable(core.getWettkampf());
         }
-        ArrayList<AWettkampf> wkx = new ArrayList<>();
+        List<AWettkampf> wkx = new ArrayList<>();
         for (OWSelection s : selection) {
             wkx.add(createCompetitionFor(s));
         }

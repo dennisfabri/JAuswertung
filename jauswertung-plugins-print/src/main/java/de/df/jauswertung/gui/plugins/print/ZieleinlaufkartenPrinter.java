@@ -20,7 +20,6 @@ import de.df.jutils.print.PageMode;
 
 class ZieleinlaufkartenPrinter extends APrinter<PageMode> {
 
-
     private JPanel panel;
     private JComboBox pages;
 

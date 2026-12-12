@@ -21,7 +21,6 @@ import de.df.jutils.print.PageMode;
 
 class StartkartenPrinter extends APrinter<StartkartenPrinter.Optionen> {
 
-
     private JPanel panel;
     private JComboBox<String> pages;
     private JCheckBox etime;
