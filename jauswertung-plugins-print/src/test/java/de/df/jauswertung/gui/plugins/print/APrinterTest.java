@@ -87,7 +87,7 @@ class APrinterTest {
     }
 
     @Test
-    void vorschauBautAusDemAufDemEdtGelesenenZustand() throws Exception {
+    void vorschauBautAusDerAufDemEdtGelesenenAuswahl() throws Exception {
         Testdrucker drucker = new Testdrucker();
         drucker.auswahl.setSelectedIndex(1);
         ArgumentCaptor<PrintableCreator> creator = ArgumentCaptor.forClass(PrintableCreator.class);
@@ -105,7 +105,7 @@ class APrinterTest {
     }
 
     @Test
-    void druckBautAusDemAufDemEdtGelesenenZustand() throws Exception {
+    void druckBautAusDerAufDemEdtGelesenenAuswahl() throws Exception {
         Testdrucker drucker = new Testdrucker();
         drucker.auswahl.setSelectedIndex(1);
         ArgumentCaptor<PrintableCreator> creator = ArgumentCaptor.forClass(PrintableCreator.class);
@@ -123,7 +123,7 @@ class APrinterTest {
     }
 
     @Test
-    void ohneZustandWirdNichtsAusgegeben() throws Exception {
+    void ohneAuswahlWirdNichtsAusgegeben() throws Exception {
         Testdrucker drucker = new Testdrucker();
         drucker.abbrechen = true;
 
