@@ -3,11 +3,11 @@ package de.df.jauswertung.gui.plugins.print;
 import java.awt.print.Printable;
 import java.util.function.UnaryOperator;
 import java.util.function.Consumer;
+import java.util.List;
 
 import javax.swing.*;
+import javax.swing.JComponent;
 
-import com.jgoodies.forms.factories.CC;
-import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
@@ -25,7 +25,6 @@ import de.df.jutils.print.printables.JTablePrintable;
 
 class ZWResultsPrinter extends APrinter<ZWResultsPrinter.Optionen> {
 
-    private JPanel panel = null;
     private JLabel warning = null;
     private JLabel filter = null;
     private JUnterschriftAuswahl unterschrift = null;
@@ -53,10 +52,6 @@ class ZWResultsPrinter extends APrinter<ZWResultsPrinter.Optionen> {
 
     private void initGUI() {
 
-        panel = new JPanel(new FormLayout(
-                "4dlu:grow,fill:default,4dlu,fill:default,4dlu,fill:default,"
-                        + "4dlu,fill:default,4dlu,fill:default,4dlu",
-                "4dlu,fill:default,4dlu"));
         setAusgabeMoeglich(false);
 
         warning = new JLabel(IconManager.getSmallIcon("warn"));
@@ -68,18 +63,12 @@ class ZWResultsPrinter extends APrinter<ZWResultsPrinter.Optionen> {
         filter.setVisible(false);
 
         unterschrift = new JUnterschriftAuswahl("ZWResultsSignature", "ZWResultsWithSignature");
-
-        panel.add(filter, CC.xy(2, 2));
-        panel.add(warning, CC.xy(4, 2));
-        panel.add(unterschrift, CC.xy(6, 2));
-        panel.add(getPreviewButton(), CC.xy(8, 2));
-        panel.add(getPrintButton(), CC.xy(10, 2));
     }
 
 
     @Override
-    public JPanel getPanel() {
-        return panel;
+    protected List<JComponent> getBedienelemente() {
+        return List.of(filter, warning, unterschrift);
     }
 
     @Override

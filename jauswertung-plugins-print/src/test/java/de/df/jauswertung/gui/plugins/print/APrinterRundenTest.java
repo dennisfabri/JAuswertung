@@ -16,7 +16,6 @@ import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Consumer;
 
-import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
 import org.junit.jupiter.api.Test;
@@ -59,11 +58,6 @@ class APrinterRundenTest {
         protected Printable create(String selection) {
             erzeugt.add(selection);
             return mock(Printable.class);
-        }
-
-        @Override
-        public JPanel getPanel() {
-            return null;
         }
 
         @Override

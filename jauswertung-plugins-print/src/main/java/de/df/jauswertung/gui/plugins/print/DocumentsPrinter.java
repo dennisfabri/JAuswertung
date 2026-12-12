@@ -2,12 +2,11 @@ package de.df.jauswertung.gui.plugins.print;
 
 import java.awt.print.Printable;
 import java.util.function.Consumer;
+import java.util.List;
 
 import javax.swing.JLabel;
-import javax.swing.JPanel;
+import javax.swing.JComponent;
 
-import com.jgoodies.forms.factories.CC;
-import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.PropertyConstants;
@@ -20,7 +19,6 @@ import de.df.jutils.plugin.UpdateEvent;
 
 class DocumentsPrinter extends APrinter<boolean[][]> {
 
-    private JPanel panel;
 
     private JLabel warning = null;
     private JLabel filter = null;
@@ -31,10 +29,6 @@ class DocumentsPrinter extends APrinter<boolean[][]> {
     }
 
     private void initGUI() {
-        FormLayout layout = new FormLayout(
-                "4dlu:grow,fill:default,4dlu,fill:default,4dlu," + "fill:default,4dlu,fill:default,4dlu",
-                "4dlu,fill:default,4dlu");
-        panel = new JPanel(layout);
 
         setAusgabeMoeglich(false);
 
@@ -45,16 +39,11 @@ class DocumentsPrinter extends APrinter<boolean[][]> {
         filter = new JLabel(IconManager.getSmallIcon("filter"));
         filter.setToolTipText(I18n.get("InputFiltered"));
         filter.setVisible(false);
-
-        panel.add(filter, CC.xy(2, 2));
-        panel.add(warning, CC.xy(4, 2));
-        panel.add(getPreviewButton(), CC.xy(6, 2));
-        panel.add(getPrintButton(), CC.xy(8, 2));
     }
 
     @Override
-    public JPanel getPanel() {
-        return panel;
+    protected List<JComponent> getBedienelemente() {
+        return List.of(filter, warning);
     }
 
     @Override

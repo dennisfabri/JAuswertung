@@ -4,20 +4,19 @@ import static de.df.jauswertung.daten.PropertyConstants.HEATS_LANES;
 
 import java.awt.print.Printable;
 import java.util.function.Consumer;
+import java.util.List;
+import java.util.ArrayList;
 
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
-import javax.swing.JPanel;
+import javax.swing.JComponent;
 
-import com.jgoodies.forms.factories.CC;
-import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.util.*;
 import de.df.jauswertung.print.PrintUtils;
-import de.df.jutils.gui.layout.FormLayoutUtils;
 import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
@@ -27,7 +26,6 @@ abstract class AFilledKartenPrinter extends APrinter<AFilledKartenPrinter.Option
 
     static final int ALLE_BAHNEN = 0;
 
-    private JPanel panel;
     private JComboBox<String> pages;
     private JComboBox<String> bahnen;
 
@@ -46,30 +44,28 @@ abstract class AFilledKartenPrinter extends APrinter<AFilledKartenPrinter.Option
     }
 
     private void initGUI() {
-        String bahnenSpalte = bahnauswahl ? "fill:default,4dlu," : "";
-        FormLayout layout = new FormLayout(
-                "4dlu:grow," + bahnenSpalte + "fill:default,4dlu,fill:default,4dlu,fill:default,4dlu,fill:default,4dlu",
-                FormLayoutUtils.createLayoutString(1));
-        panel = new JPanel(layout);
-
         pages = new JComboBox<>(new String[]{"1", "2", "4"});
         pages.setSelectedIndex(2);
 
         pages.setEnabled(false);
         setAusgabeMoeglich(false);
 
-        int spalte = 2;
         if (bahnauswahl) {
             bahnen = new JComboBox<>();
             bahnen.addItem(I18n.get("AllLanes"));
             bahnen.setEnabled(false);
-            panel.add(bahnen, CC.xy(spalte, 2));
-            spalte += 2;
         }
-        panel.add(pages, CC.xy(spalte, 2));
-        panel.add(new JLabel(I18n.get("PerPage")), CC.xy(spalte + 2, 2));
-        panel.add(getPreviewButton(), CC.xy(spalte + 4, 2));
-        panel.add(getPrintButton(), CC.xy(spalte + 6, 2));
+    }
+
+    @Override
+    protected List<JComponent> getBedienelemente() {
+        List<JComponent> elemente = new ArrayList<>();
+        if (bahnauswahl) {
+            elemente.add(bahnen);
+        }
+        elemente.add(pages);
+        elemente.add(new JLabel(I18n.get("PerPage")));
+        return elemente;
     }
 
     @SuppressWarnings("rawtypes")
@@ -104,11 +100,6 @@ abstract class AFilledKartenPrinter extends APrinter<AFilledKartenPrinter.Option
         }
         int index = bahnen.getSelectedIndex();
         return index < 0 || index == bahnen.getItemCount() - 1 ? ALLE_BAHNEN : index + 1;
-    }
-
-    @Override
-    public JPanel getPanel() {
-        return panel;
     }
 
     @Override

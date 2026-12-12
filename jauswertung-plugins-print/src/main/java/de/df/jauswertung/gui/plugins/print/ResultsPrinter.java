@@ -11,10 +11,8 @@ import java.util.function.Consumer;
 
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
-import javax.swing.JPanel;
+import javax.swing.JComponent;
 
-import com.jgoodies.forms.factories.CC;
-import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
@@ -35,7 +33,6 @@ class ResultsPrinter extends APrinter<ResultsPrinter.Optionen> {
 
     WarningPlugin warn = null;
 
-    private JPanel panel = null;
     private JComboBox<String> discipline = null;
     private JLabel warning = null;
     private JLabel filter = null;
@@ -64,11 +61,6 @@ class ResultsPrinter extends APrinter<ResultsPrinter.Optionen> {
     }
 
     private void initGUI() {
-        panel = new JPanel(
-                new FormLayout(
-                        "4dlu:grow,fill:default,4dlu,fill:default,4dlu,fill:default,"
-                                + "4dlu,fill:default,4dlu,fill:default,4dlu,fill:default,4dlu",
-                        "4dlu,fill:default,4dlu"));
         setAusgabeMoeglich(false);
 
         warning = new JLabel(IconManager.getSmallIcon("warn"));
@@ -88,18 +80,11 @@ class ResultsPrinter extends APrinter<ResultsPrinter.Optionen> {
         });
 
         unterschrift = new JUnterschriftAuswahl("ResultsSignature", "ResultsWithSignature");
-
-        panel.add(filter, CC.xy(2, 2));
-        panel.add(warning, CC.xy(4, 2));
-        panel.add(unterschrift, CC.xy(6, 2));
-        panel.add(discipline, CC.xy(8, 2));
-        panel.add(getPreviewButton(), CC.xy(10, 2));
-        panel.add(getPrintButton(), CC.xy(12, 2));
     }
 
     @Override
-    public JPanel getPanel() {
-        return panel;
+    protected List<JComponent> getBedienelemente() {
+        return List.of(filter, warning, unterschrift, discipline);
     }
 
     @Override

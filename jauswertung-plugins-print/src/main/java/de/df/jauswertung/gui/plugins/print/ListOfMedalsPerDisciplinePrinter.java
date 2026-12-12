@@ -24,6 +24,7 @@ import de.df.jutils.print.printables.ComponentListPrintable2;
 import de.df.jutils.util.StringTools;
 
 import javax.swing.*;
+import javax.swing.JComponent;
 import java.awt.*;
 import java.awt.print.Printable;
 import java.util.ArrayList;
@@ -35,7 +36,6 @@ import static de.df.jauswertung.gui.UpdateEventConstants.*;
 
 class ListOfMedalsPerDisciplinePrinter extends APrinter<ListOfMedalsPerDisciplinePrinter.Optionen> {
 
-    private JPanel panel = null;
     private JComboBox<String> agegroup = null;
     private JLabel warning = null;
     private JLabel filter = null;
@@ -72,19 +72,6 @@ class ListOfMedalsPerDisciplinePrinter extends APrinter<ListOfMedalsPerDisciplin
             }
             checkWarning(core.getFilteredWettkampf());
         });
-
-        panel = new JPanel(
-                new FormLayout(
-                        "4dlu:grow,fill:default,4dlu,fill:default,4dlu,fill:default,4dlu,fill:default,"
-                                + "4dlu,fill:default,4dlu,fill:default,4dlu",
-                        "4dlu,fill:default,4dlu"));
-
-        panel.add(bigPrint, CC.xy(2, 2));
-        panel.add(filter, CC.xy(4, 2));
-        panel.add(warning, CC.xy(6, 2));
-        panel.add(agegroup, CC.xy(8, 2));
-        panel.add(getPreviewButton(), CC.xy(10, 2));
-        panel.add(getPrintButton(), CC.xy(12, 2));
     }
 
     private boolean isUpdating = false;
@@ -176,8 +163,8 @@ class ListOfMedalsPerDisciplinePrinter extends APrinter<ListOfMedalsPerDisciplin
     }
 
     @Override
-    public JPanel getPanel() {
-        return panel;
+    protected List<JComponent> getBedienelemente() {
+        return List.of(bigPrint, filter, warning, agegroup);
     }
 
     @Override

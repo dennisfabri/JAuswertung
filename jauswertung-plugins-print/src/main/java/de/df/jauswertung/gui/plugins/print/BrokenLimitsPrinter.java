@@ -15,12 +15,9 @@ import java.util.List;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
-import javax.swing.JPanel;
 import javax.swing.JTable;
 import javax.swing.JTable.PrintMode;
 
-import com.jgoodies.forms.factories.CC;
-import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.util.TimelimitUtils;
 import de.df.jauswertung.util.DataTableUtils;
@@ -40,10 +37,10 @@ import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.printables.JTablePrintable;
 import javax.swing.table.TableModel;
+import javax.swing.JComponent;
 
 class BrokenLimitsPrinter extends APrinter<Integer> {
 
-    private JPanel panel;
     private JLabel filter;
     private JLabel warning;
     private JComboBox<String> agegroup;
@@ -72,15 +69,6 @@ class BrokenLimitsPrinter extends APrinter<Integer> {
             checkWarning(core.getFilteredWettkampf());
         });
 
-        panel = new JPanel(new FormLayout(
-                "4dlu:grow,fill:default,4dlu,fill:default,4dlu,fill:default,4dlu,fill:default,4dlu,fill:default,4dlu",
-                "4dlu,fill:default,4dlu"));
-
-        panel.add(filter, CC.xy(2, 2));
-        panel.add(warning, CC.xy(4, 2));
-        panel.add(agegroup, CC.xy(6, 2));
-        panel.add(getPreviewButton(), CC.xy(8, 2));
-        panel.add(getPrintButton(), CC.xy(10, 2));
     }
 
     private boolean isUpdating = false;
@@ -134,8 +122,8 @@ class BrokenLimitsPrinter extends APrinter<Integer> {
     }
 
     @Override
-    public JPanel getPanel() {
-        return panel;
+    protected List<JComponent> getBedienelemente() {
+        return List.of(filter, warning, agegroup);
     }
 
     @Override

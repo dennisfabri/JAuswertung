@@ -4,11 +4,8 @@ import java.awt.print.Printable;
 import java.util.ArrayList;
 import java.util.function.Consumer;
 
-import javax.swing.JPanel;
 import javax.swing.JTable;
 
-import com.jgoodies.forms.factories.CC;
-import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
@@ -24,7 +21,6 @@ import de.df.jutils.print.printables.MultiplePrintable;
 
 class LaufergebnissePrinter extends APrinter<OWSelection[]> {
 
-    private JPanel panel;
 
     public LaufergebnissePrinter(IPluginManager window, CorePlugin plugin) {
         super(window, plugin, I18n.get("Laufzeiten"));
@@ -32,13 +28,8 @@ class LaufergebnissePrinter extends APrinter<OWSelection[]> {
     }
 
     private void initGUI() {
-        FormLayout layout = new FormLayout("4dlu:grow,fill:default,4dlu,fill:default,4dlu", "4dlu,fill:default,4dlu");
-        panel = new JPanel(layout);
 
         setAusgabeMoeglich(false);
-
-        panel.add(getPreviewButton(), CC.xy(2, 2));
-        panel.add(getPrintButton(), CC.xy(4, 2));
     }
 
     @SuppressWarnings("rawtypes")
@@ -47,11 +38,6 @@ class LaufergebnissePrinter extends APrinter<OWSelection[]> {
 
         boolean b = wk.hasSchwimmer() && wk.hasLaufliste();
         setAusgabeMoeglich(b);
-    }
-
-    @Override
-    public JPanel getPanel() {
-        return panel;
     }
 
     @Override

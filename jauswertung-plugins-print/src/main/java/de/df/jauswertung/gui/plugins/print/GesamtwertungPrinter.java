@@ -2,13 +2,12 @@ package de.df.jauswertung.gui.plugins.print;
 
 import java.awt.print.Printable;
 import java.util.LinkedList;
+import java.util.List;
 
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
-import javax.swing.JPanel;
+import javax.swing.JComponent;
 
-import com.jgoodies.forms.factories.CC;
-import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
@@ -25,7 +24,6 @@ class GesamtwertungPrinter extends APrinter<Boolean> {
 
     private static final String TITLE = "GroupEvaluation";
     
-    private JPanel panel = null;
     private JLabel warning = null;
     private JLabel filter = null;
     private JComboBox<String> type = null;
@@ -37,10 +35,6 @@ class GesamtwertungPrinter extends APrinter<Boolean> {
 
     private void initGUI() {
 
-        panel = new JPanel(new FormLayout(
-                "4dlu:grow,fill:default,4dlu,fill:default," + "4dlu,fill:default,4dlu,fill:default"
-                        + ",4dlu,fill:default,4dlu,fill:default,4dlu",
-                "4dlu,fill:default,4dlu"));
         setAusgabeMoeglich(false);
 
         warning = new JLabel(IconManager.getSmallIcon("warn"));
@@ -54,19 +48,12 @@ class GesamtwertungPrinter extends APrinter<Boolean> {
         type = new JComboBox<>(new String[] { I18n.get("Organization"), I18n.get("Qualifikationsebene") });
         type.setSelectedIndex(0);
         type.addActionListener(arg0 -> dataUpdated(null, core.getWettkampf(), core.getFilteredWettkampf()));
-
-        panel.add(filter, CC.xy(2, 2));
-        panel.add(warning, CC.xy(4, 2));
-        panel.add(new JLabel(I18n.get("GroupBy")), CC.xy(6, 2));
-        panel.add(type, CC.xy(8, 2));
-        panel.add(getPreviewButton(), CC.xy(10, 2));
-        panel.add(getPrintButton(), CC.xy(12, 2));
     }
 
 
     @Override
-    public JPanel getPanel() {
-        return panel;
+    protected List<JComponent> getBedienelemente() {
+        return List.of(filter, warning, new JLabel(I18n.get("GroupBy")), type);
     }
 
     @Override

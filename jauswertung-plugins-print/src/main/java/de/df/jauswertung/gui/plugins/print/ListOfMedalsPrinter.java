@@ -4,6 +4,7 @@ import java.awt.Color;
 import java.awt.Font;
 import java.awt.print.Printable;
 import java.util.LinkedList;
+import java.util.List;
 
 import javax.swing.JCheckBox;
 import javax.swing.JComponent;
@@ -34,7 +35,6 @@ import de.df.jutils.util.StringTools;
 
 class ListOfMedalsPrinter extends APrinter<Boolean> {
 
-    private JPanel panel;
     private JLabel filter;
     private JCheckBox bigPrint;
 
@@ -56,16 +56,6 @@ class ListOfMedalsPrinter extends APrinter<Boolean> {
         filter = new JLabel(IconManager.getSmallIcon("filter"));
         filter.setToolTipText(I18n.get("InputFiltered"));
         filter.setVisible(false);
-
-        FormLayout layout = new FormLayout(
-                "4dlu:grow,fill:default," + "4dlu,fill:default,4dlu,fill:default,4dlu,fill:default,4dlu",
-                "4dlu,fill:default,4dlu");
-        panel = new JPanel(layout);
-
-        panel.add(bigPrint, CC.xy(2, 2));
-        panel.add(filter, CC.xy(4, 2));
-        panel.add(getPreviewButton(), CC.xy(6, 2));
-        panel.add(getPrintButton(), CC.xy(8, 2));
     }
 
     @SuppressWarnings("rawtypes")
@@ -77,8 +67,8 @@ class ListOfMedalsPrinter extends APrinter<Boolean> {
     }
 
     @Override
-    public JPanel getPanel() {
-        return panel;
+    protected List<JComponent> getBedienelemente() {
+        return List.of(bigPrint, filter);
     }
 
     @Override

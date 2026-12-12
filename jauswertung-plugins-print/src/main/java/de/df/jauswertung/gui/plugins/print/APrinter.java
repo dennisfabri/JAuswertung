@@ -1,12 +1,19 @@
 package de.df.jauswertung.gui.plugins.print;
 
 import java.awt.print.Printable;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
+import java.util.List;
 import java.util.function.BiFunction;
 import java.util.function.Consumer;
 
 import javax.swing.JButton;
+import javax.swing.JComponent;
+import javax.swing.JPanel;
+
+import com.jgoodies.forms.factories.CC;
+import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
@@ -18,6 +25,7 @@ import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.gui.util.OWUtils;
 import de.df.jauswertung.util.ResultUtils;
+import de.df.jutils.gui.layout.FormLayoutUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.print.PrintExecutor;
 
@@ -41,6 +49,7 @@ abstract class APrinter<S> implements Printer {
     private final String jobname;
     private final JButton printButton;
     private final JButton previewButton;
+    private JPanel panel;
 
     protected APrinter(IPluginManager controller, CorePlugin core, String jobname) {
         this.controller = controller;
@@ -151,6 +160,33 @@ abstract class APrinter<S> implements Printer {
     final void preview(S selection) {
         PrintExecutor.preview(controller.getWindow(), () -> create(selection), jobname(), IconManager.getIconBundle(),
                 IconManager.getTitleImages());
+    }
+
+    /**
+     * The printer's own controls, shown in this order before the preview and print buttons.
+     */
+    protected List<JComponent> getBedienelemente() {
+        return List.of();
+    }
+
+    @Override
+    public final JPanel getPanel() {
+        if (panel == null) {
+            panel = createPanel();
+        }
+        return panel;
+    }
+
+    private JPanel createPanel() {
+        List<JComponent> elemente = new ArrayList<>(getBedienelemente());
+        elemente.add(previewButton);
+        elemente.add(printButton);
+        JPanel result = new JPanel(new FormLayout(FormLayoutUtils.createLayoutString(elemente.size(), 4, "4dlu:grow", "4dlu"),
+                FormLayoutUtils.createLayoutString(1)));
+        for (int x = 0; x < elemente.size(); x++) {
+            result.add(elemente.get(x), CC.xy(2 + 2 * x, 2));
+        }
+        return result;
     }
 
     protected final JButton getPrintButton() {

@@ -7,10 +7,8 @@ import java.util.function.Consumer;
 
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
-import javax.swing.JPanel;
+import javax.swing.JComponent;
 
-import com.jgoodies.forms.factories.CC;
-import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
@@ -26,7 +24,6 @@ import de.df.jutils.print.printables.MultiplePrintable;
 
 class SprecherlistePrinter extends APrinter<SprecherlistePrinter.Optionen> {
 
-    private JPanel panel;
 
     private JComboBox<String> columns;
 
@@ -36,10 +33,6 @@ class SprecherlistePrinter extends APrinter<SprecherlistePrinter.Optionen> {
     }
 
     private void initGUI() {
-        FormLayout layout = new FormLayout(
-                "4dlu:grow,fill:default,4dlu,fill:default,4dlu,fill:default,4dlu,fill:default,4dlu",
-                "4dlu,fill:default,4dlu");
-        panel = new JPanel(layout);
 
         columns = new JComboBox<>(
                 new String[] { I18n.get("None"), I18n.get("Disciplines"), I18n.get("Meldezeiten"),
@@ -48,11 +41,6 @@ class SprecherlistePrinter extends APrinter<SprecherlistePrinter.Optionen> {
 
         setAusgabeMoeglich(false);
         columns.setEnabled(false);
-
-        panel.add(new JLabel(I18n.get("AdditionalColumns")), CC.xy(2, 2));
-        panel.add(columns, CC.xy(4, 2));
-        panel.add(getPreviewButton(), CC.xy(6, 2));
-        panel.add(getPrintButton(), CC.xy(8, 2));
     }
 
     @SuppressWarnings("rawtypes")
@@ -65,8 +53,8 @@ class SprecherlistePrinter extends APrinter<SprecherlistePrinter.Optionen> {
     }
 
     @Override
-    public JPanel getPanel() {
-        return panel;
+    protected List<JComponent> getBedienelemente() {
+        return List.of(new JLabel(I18n.get("AdditionalColumns")), columns);
     }
 
     @Override

@@ -1,14 +1,13 @@
 package de.df.jauswertung.gui.plugins.print;
 
 import java.awt.print.Printable;
+import java.util.List;
 
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
-import javax.swing.JPanel;
+import javax.swing.JComponent;
 
-import com.jgoodies.forms.factories.CC;
-import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.Mannschaft;
@@ -23,7 +22,6 @@ import de.df.jutils.plugin.UpdateEvent;
 
 class RegisteredTeamnamesPrinter extends APrinter<String> {
 
-    private JPanel panel;
     private JLabel filter;
     private JComboBox<String> organisation;
     private DefaultComboBoxModel<String> model = new DefaultComboBoxModel<>();
@@ -46,17 +44,6 @@ class RegisteredTeamnamesPrinter extends APrinter<String> {
         // order.setSelectedIndex(2);
         organisation = new JComboBox<>(model);
 
-        FormLayout layout = new FormLayout(
-                "0dlu,fill:default,4dlu:grow,fill:default,"
-                        + "4dlu,fill:default,4dlu,fill:default,4dlu,fill:default,4dlu,fill:default,4dlu",
-                "4dlu,fill:default,4dlu");
-        panel = new JPanel(layout);
-
-        panel.add(filter, CC.xy(4, 2));
-        panel.add(new JLabel(I18n.get("Organisation")), CC.xy(6, 2));
-        panel.add(organisation, CC.xy(8, 2));
-        panel.add(getPreviewButton(), CC.xy(10, 2));
-        panel.add(getPrintButton(), CC.xy(12, 2));
     }
 
     @SuppressWarnings("rawtypes")
@@ -79,8 +66,8 @@ class RegisteredTeamnamesPrinter extends APrinter<String> {
     }
 
     @Override
-    public JPanel getPanel() {
-        return panel;
+    protected List<JComponent> getBedienelemente() {
+        return List.of(filter, new JLabel(I18n.get("Organisation")), organisation);
     }
 
     @Override

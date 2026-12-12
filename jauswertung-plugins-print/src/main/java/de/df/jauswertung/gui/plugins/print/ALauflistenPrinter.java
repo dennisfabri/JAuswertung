@@ -3,12 +3,11 @@ package de.df.jauswertung.gui.plugins.print;
 import java.awt.print.Printable;
 import java.util.ArrayList;
 import java.util.function.Consumer;
+import java.util.List;
 
 import javax.swing.JCheckBox;
-import javax.swing.JPanel;
+import javax.swing.JComponent;
 
-import com.jgoodies.forms.factories.CC;
-import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
@@ -24,33 +23,30 @@ import de.df.jutils.print.printables.MultiplePrintable;
 
 abstract class ALauflistenPrinter extends APrinter<ALauflistenPrinter.Optionen> {
 
-    private JPanel panel;
     private JCheckBox comments;
 
     private final boolean showTimes;
+    private final boolean notizspalteWaehlbar;
 
     public ALauflistenPrinter(IPluginManager window, CorePlugin plugin, boolean showTimes, boolean allowNoteSelection) {
         super(window, plugin);
 
         this.showTimes = showTimes;
+        this.notizspalteWaehlbar = allowNoteSelection;
 
-        initGUI(allowNoteSelection);
+        initGUI();
     }
 
-    private void initGUI(boolean allowNoteSelection) {
-        FormLayout layout = new FormLayout("4dlu:grow,fill:default,4dlu,fill:default,4dlu,fill:default,4dlu",
-                                           "4dlu,fill:default,4dlu");
-        panel = new JPanel(layout);
+    private void initGUI() {
         comments = new JCheckBox(I18n.get("ColumnForNotes"));
 
         comments.setEnabled(false);
         setAusgabeMoeglich(false);
+    }
 
-        if (allowNoteSelection) {
-            panel.add(comments, CC.xy(2, 2));
-        }
-        panel.add(getPreviewButton(), CC.xy(4, 2));
-        panel.add(getPrintButton(), CC.xy(6, 2));
+    @Override
+    protected List<JComponent> getBedienelemente() {
+        return notizspalteWaehlbar ? List.of(comments) : List.of();
     }
 
     @SuppressWarnings("rawtypes")
@@ -60,11 +56,6 @@ abstract class ALauflistenPrinter extends APrinter<ALauflistenPrinter.Optionen> 
         boolean b = wk.hasSchwimmer() && wk.hasLaufliste();
         comments.setEnabled(b);
         setAusgabeMoeglich(b);
-    }
-
-    @Override
-    public JPanel getPanel() {
-        return panel;
     }
 
     @Override

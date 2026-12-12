@@ -16,14 +16,12 @@ import java.util.List;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
-import javax.swing.JPanel;
 import javax.swing.JTable;
 import javax.swing.JTable.PrintMode;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableModel;
+import javax.swing.JComponent;
 
-import com.jgoodies.forms.factories.CC;
-import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
@@ -49,7 +47,6 @@ import de.df.jutils.util.StringTools;
 
 class BrokenRecordsPrinter extends APrinter<BrokenRecordsPrinter.Optionen> {
 
-    private JPanel panel;
     private JLabel filter;
     private JLabel warning;
     private JComboBox<String> agegroup;
@@ -86,18 +83,6 @@ class BrokenRecordsPrinter extends APrinter<BrokenRecordsPrinter.Optionen> {
         });
         allRecords.setSelectedIndex(1);
 
-        panel = new JPanel(
-                new FormLayout(
-                        "4dlu:grow,fill:default,4dlu,fill:default,4dlu,fill:default,"
-                                + "4dlu,fill:default,4dlu,fill:default,4dlu,fill:default,4dlu",
-                        "4dlu,fill:default,4dlu"));
-
-        panel.add(filter, CC.xy(2, 2));
-        panel.add(warning, CC.xy(4, 2));
-        panel.add(allRecords, CC.xy(6, 2));
-        panel.add(agegroup, CC.xy(8, 2));
-        panel.add(getPreviewButton(), CC.xy(10, 2));
-        panel.add(getPrintButton(), CC.xy(12, 2));
     }
 
     private boolean isUpdating = false;
@@ -155,8 +140,8 @@ class BrokenRecordsPrinter extends APrinter<BrokenRecordsPrinter.Optionen> {
     }
 
     @Override
-    public JPanel getPanel() {
-        return panel;
+    protected List<JComponent> getBedienelemente() {
+        return List.of(filter, warning, allRecords, agegroup);
     }
 
     @Override

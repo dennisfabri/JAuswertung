@@ -4,10 +4,7 @@ import static de.df.jauswertung.daten.PropertyConstants.INFOPAGE;
 
 import java.awt.print.Printable;
 
-import javax.swing.JPanel;
 
-import com.jgoodies.forms.factories.CC;
-import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
@@ -19,7 +16,6 @@ import de.df.jutils.print.PrintManager;
 
 public class InfopagePrinter extends APrinter<Void> {
 
-    private JPanel panel;
 
     public InfopagePrinter(IPluginManager window, CorePlugin plugin) {
         super(window, plugin, I18n.get("Infopage"));
@@ -27,16 +23,6 @@ public class InfopagePrinter extends APrinter<Void> {
     }
 
     private void initGUI() {
-        FormLayout layout = new FormLayout("4dlu:grow,fill:default,4dlu,fill:default,4dlu", "4dlu,fill:default,4dlu");
-        panel = new JPanel(layout);
-
-        panel.add(getPreviewButton(), CC.xy(2, 2));
-        panel.add(getPrintButton(), CC.xy(4, 2));
-    }
-
-    @Override
-    public JPanel getPanel() {
-        return panel;
     }
 
     @Override

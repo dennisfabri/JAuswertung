@@ -1,7 +1,5 @@
 package de.df.jauswertung.gui.plugins.print;
 
-import com.jgoodies.forms.factories.CC;
-import com.jgoodies.forms.layout.FormLayout;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.laufliste.OWSelection;
@@ -30,6 +28,7 @@ import org.lisasp.swing.filechooser.FileChooserUtils;
 import org.lisasp.swing.filechooser.filefilter.SimpleFileFilter;
 
 import javax.swing.*;
+import javax.swing.JComponent;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.print.Printable;
@@ -37,13 +36,13 @@ import java.io.FileOutputStream;
 import java.text.MessageFormat;
 import java.util.LinkedList;
 import java.util.function.Consumer;
+import java.util.List;
 
 import static de.df.jauswertung.gui.UpdateEventConstants.*;
 
 @Slf4j
 abstract class APerDisciplinePrinter extends APrinter<APerDisciplinePrinter.Optionen> {
 
-    private JPanel panel = null;
     private JButton export = null;
     private JComboBox<String> agegroup = null;
     private JLabel warning = null;
@@ -87,16 +86,11 @@ abstract class APerDisciplinePrinter extends APrinter<APerDisciplinePrinter.Opti
             }
             checkWarning(core.getFilteredWettkampf());
         });
+    }
 
-        panel = new JPanel(new FormLayout("4dlu:grow,fill:default,4dlu,fill:default,4dlu,fill:default,"
-                                                  + "4dlu,fill:default,4dlu,fill:default,4dlu,fill:default,4dlu", "4dlu,fill:default,4dlu"));
-
-        panel.add(filter, CC.xy(2, 2));
-        panel.add(warning, CC.xy(4, 2));
-        panel.add(agegroup, CC.xy(6, 2));
-        panel.add(export, CC.xy(8, 2));
-        panel.add(getPreviewButton(), CC.xy(10, 2));
-        panel.add(getPrintButton(), CC.xy(12, 2));
+    @Override
+    protected List<JComponent> getBedienelemente() {
+        return List.of(filter, warning, agegroup, export);
     }
 
     private boolean isUpdating = false;
@@ -208,11 +202,6 @@ abstract class APerDisciplinePrinter extends APrinter<APerDisciplinePrinter.Opti
             check = !wk.isCompetitionComplete();
         }
         warning.setVisible(preview.isEnabled() && check);
-    }
-
-    @Override
-    public JPanel getPanel() {
-        return panel;
     }
 
     @Override

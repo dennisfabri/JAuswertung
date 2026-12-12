@@ -5,15 +5,14 @@ import java.util.Collections;
 import java.util.LinkedList;
 import java.util.ListIterator;
 import java.util.function.Consumer;
+import java.util.List;
 
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
-import javax.swing.JPanel;
 import javax.swing.JTable;
 import javax.swing.SwingConstants;
+import javax.swing.JComponent;
 
-import com.jgoodies.forms.factories.CC;
-import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
@@ -29,7 +28,6 @@ import de.df.jauswertung.util.SelectionConstructor;
 import de.df.jauswertung.util.Utils;
 import de.df.jutils.gui.jtable.ExtendedTableModel;
 import de.df.jutils.gui.jtable.JTableUtils;
-import de.df.jutils.gui.layout.FormLayoutUtils;
 import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.gui.window.JSelectionDialog;
 import de.df.jutils.plugin.IPluginManager;
@@ -45,7 +43,6 @@ abstract class ASelectionlistPrinter extends APrinter<ASelectionlistPrinter.Opti
     private String title;
     private ISelection selector;
 
-    private JPanel panel;
     private JLabel filter;
     private JComboBox<String> order;
 
@@ -74,20 +71,11 @@ abstract class ASelectionlistPrinter extends APrinter<ASelectionlistPrinter.Opti
                         I18n.get("Name"), I18n.get("Heat") });
         order.setSelectedIndex(2);
 
-        FormLayout layout = new FormLayout(FormLayoutUtils.createLayoutString(5, 4, "4dlu:grow", "4dlu"),
-                FormLayoutUtils.createLayoutString(1));
-        panel = new JPanel(layout);
-
-        panel.add(filter, CC.xy(2, 2));
-        panel.add(new JLabel(I18n.get("SortBy")), CC.xy(4, 2));
-        panel.add(order, CC.xy(6, 2));
-        panel.add(getPreviewButton(), CC.xy(8, 2));
-        panel.add(getPrintButton(), CC.xy(10, 2));
     }
 
     @Override
-    public JPanel getPanel() {
-        return panel;
+    protected List<JComponent> getBedienelemente() {
+        return List.of(filter, new JLabel(I18n.get("SortBy")), order);
     }
 
     @Override

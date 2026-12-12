@@ -2,6 +2,7 @@ package de.df.jauswertung.gui.plugins.print;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.ArgumentMatchers.eq;
@@ -15,6 +16,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Consumer;
 
 import javax.swing.JComboBox;
+import javax.swing.JComponent;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
@@ -62,8 +64,8 @@ class APrinterTest {
         }
 
         @Override
-        public JPanel getPanel() {
-            return null;
+        protected List<JComponent> getBedienelemente() {
+            return List.of(auswahl);
         }
 
         @Override
@@ -137,6 +139,21 @@ class APrinterTest {
         assertEquals(List.of("requestSelection DRUCK", "requestSelection VORSCHAU"), drucker.ablauf);
         assertFalse(drucker.getPrintButton().isEnabled());
         assertFalse(drucker.getPreviewButton().isEnabled());
+    }
+
+    @Test
+    void panelZeigtBedienelementeVorVorschauUndDruck() throws Exception {
+        Testdrucker drucker = new Testdrucker();
+        JPanel[] panels = new JPanel[2];
+
+        aufDemEdt(() -> {
+            panels[0] = drucker.getPanel();
+            panels[1] = drucker.getPanel();
+        });
+
+        assertSame(panels[0], panels[1]);
+        assertEquals(List.of(drucker.auswahl, drucker.getPreviewButton(), drucker.getPrintButton()),
+                List.of(panels[0].getComponents()));
     }
 
     @Test

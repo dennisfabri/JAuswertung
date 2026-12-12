@@ -1,12 +1,11 @@
 package de.df.jauswertung.gui.plugins.print;
 
 import java.awt.print.Printable;
+import java.util.List;
 
 import javax.swing.JLabel;
-import javax.swing.JPanel;
+import javax.swing.JComponent;
 
-import com.jgoodies.forms.factories.CC;
-import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
@@ -20,7 +19,6 @@ import de.df.jutils.print.PrintManager;
 
 class StatisticsPrinter extends APrinter<Void> {
 
-    private JPanel panel;
     private JLabel filter;
 
     public StatisticsPrinter(IPluginManager window, CorePlugin plugin) {
@@ -35,13 +33,6 @@ class StatisticsPrinter extends APrinter<Void> {
         filter.setToolTipText(I18n.get("InputFiltered"));
         filter.setVisible(false);
 
-        FormLayout layout = new FormLayout("4dlu:grow,fill:default," + "4dlu,fill:default,4dlu,fill:default,4dlu",
-                "4dlu,fill:default,4dlu");
-        panel = new JPanel(layout);
-
-        panel.add(filter, CC.xy(2, 2));
-        panel.add(getPreviewButton(), CC.xy(4, 2));
-        panel.add(getPrintButton(), CC.xy(6, 2));
     }
 
     @SuppressWarnings("rawtypes")
@@ -52,8 +43,8 @@ class StatisticsPrinter extends APrinter<Void> {
     }
 
     @Override
-    public JPanel getPanel() {
-        return panel;
+    protected List<JComponent> getBedienelemente() {
+        return List.of(filter);
     }
 
     @Override
