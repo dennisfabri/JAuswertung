@@ -28,8 +28,6 @@ class RegistrationPrinter extends APrinter<RegistrationPrinter.Optionen> {
 
     static final DataTableUtils.RegistrationDetails DETAILS = DataTableUtils.RegistrationDetails.SHORT;
 
-    private final CorePlugin core;
-
     private JPanel panel;
     private JButton print;
     private JButton preview;
@@ -41,8 +39,7 @@ class RegistrationPrinter extends APrinter<RegistrationPrinter.Optionen> {
     private JSelectionDialog selection = null;
 
     public RegistrationPrinter(IPluginManager window, CorePlugin plugin) {
-        super(window, I18n.get("Registrations"));
-        core = plugin;
+        super(window, plugin, I18n.get("Registrations"));
         initGUI();
     }
 

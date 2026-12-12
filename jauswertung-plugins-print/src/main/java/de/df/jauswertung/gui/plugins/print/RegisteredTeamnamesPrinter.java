@@ -24,8 +24,6 @@ import de.df.jutils.plugin.UpdateEvent;
 
 class RegisteredTeamnamesPrinter extends APrinter<String> {
 
-    private CorePlugin core;
-
     private JPanel panel;
     private JButton print;
     private JButton preview;
@@ -34,8 +32,7 @@ class RegisteredTeamnamesPrinter extends APrinter<String> {
     private DefaultComboBoxModel<String> model = new DefaultComboBoxModel<>();
 
     public RegisteredTeamnamesPrinter(IPluginManager window, CorePlugin plugin) {
-        super(window, I18n.get("RegisteredTeamnames"));
-        core = plugin;
+        super(window, plugin, I18n.get("RegisteredTeamnames"));
         initGUI();
     }
 

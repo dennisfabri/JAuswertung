@@ -20,14 +20,11 @@ import de.df.jutils.print.PrintManager;
 
 class PropertiesPrinter extends APrinter<Void> {
 
-    CorePlugin core = null;
-
     private JLabel filter;
     private JPanel panel = null;
 
     public PropertiesPrinter(IPluginManager window, CorePlugin plugin) {
-        super(window, I18n.get("CompetitionInformation"));
-        core = plugin;
+        super(window, plugin, I18n.get("CompetitionInformation"));
         initGUI();
     }
 

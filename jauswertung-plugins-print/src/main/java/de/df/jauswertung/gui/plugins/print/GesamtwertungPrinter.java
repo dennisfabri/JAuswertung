@@ -26,8 +26,6 @@ class GesamtwertungPrinter extends APrinter<Boolean> {
 
     private static final String TITLE = "GroupEvaluation";
     
-    CorePlugin core = null;
-
     private JPanel panel = null;
     private JButton print = null;
     private JButton preview = null;
@@ -36,8 +34,7 @@ class GesamtwertungPrinter extends APrinter<Boolean> {
     private JComboBox<String> type = null;
 
     public GesamtwertungPrinter(IPluginManager window, CorePlugin plugin) {
-        super(window, I18n.get(TITLE));
-        core = plugin;
+        super(window, plugin, I18n.get(TITLE));
         initGUI();
     }
 

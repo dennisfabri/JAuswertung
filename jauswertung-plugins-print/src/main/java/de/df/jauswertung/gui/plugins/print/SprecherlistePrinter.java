@@ -32,8 +32,6 @@ import de.df.jutils.print.printables.MultiplePrintable;
 
 class SprecherlistePrinter extends APrinter<SprecherlistePrinter.Optionen> {
 
-    CorePlugin core;
-
     private JPanel panel;
     private JButton print;
     private JButton preview;
@@ -41,8 +39,7 @@ class SprecherlistePrinter extends APrinter<SprecherlistePrinter.Optionen> {
     private JComboBox<String> columns;
 
     public SprecherlistePrinter(IPluginManager window, CorePlugin plugin) {
-        super(window);
-        core = plugin;
+        super(window, plugin);
         initGUI();
     }
 

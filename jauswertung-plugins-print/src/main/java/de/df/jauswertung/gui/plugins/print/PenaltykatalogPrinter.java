@@ -19,13 +19,10 @@ import de.df.jutils.print.PrintManager;
 
 class PenaltykatalogPrinter extends APrinter<Void> {
 
-    CorePlugin core = null;
-
     private JPanel panel = null;
 
     public PenaltykatalogPrinter(IPluginManager window, CorePlugin plugin) {
-        super(window, I18n.get("PenaltyCatalog"));
-        core = plugin;
+        super(window, plugin, I18n.get("PenaltyCatalog"));
         initGUI();
     }
 

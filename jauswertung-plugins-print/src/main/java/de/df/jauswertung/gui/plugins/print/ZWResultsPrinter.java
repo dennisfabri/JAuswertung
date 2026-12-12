@@ -25,8 +25,6 @@ import de.df.jutils.print.printables.JTablePrintable;
 
 class ZWResultsPrinter extends APrinter<ZWResultsPrinter.Optionen> {
 
-    private CorePlugin core = null;
-
     private JPanel panel = null;
     private JButton print = null;
     private JButton preview = null;
@@ -51,8 +49,7 @@ class ZWResultsPrinter extends APrinter<ZWResultsPrinter.Optionen> {
     }
 
     public ZWResultsPrinter(IPluginManager window, CorePlugin plugin) {
-        super(window, I18n.get("ZWResults"));
-        core = plugin;
+        super(window, plugin, I18n.get("ZWResults"));
         initGUI();
     }
 

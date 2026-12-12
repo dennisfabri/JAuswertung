@@ -19,15 +19,12 @@ import de.df.jutils.print.PrintManager;
 
 public class RefereePrinter extends APrinter<Void> {
 
-    CorePlugin core;
-
     private JPanel panel;
     private JButton print;
     private JButton preview;
 
     public RefereePrinter(IPluginManager window, CorePlugin plugin) {
-        super(window, I18n.get("Referees"));
-        core = plugin;
+        super(window, plugin, I18n.get("Referees"));
         initGUI();
     }
 

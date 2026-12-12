@@ -24,16 +24,13 @@ import de.df.jutils.print.printables.MultiplePrintable;
 
 class BahnenlistenPrinter extends APrinter<BahnenlistenPrinter.Optionen> {
 
-    CorePlugin core;
-
     private JPanel panel;
     private JButton print;
     private JButton preview;
     private JComboBox<String> number = null;
 
     public BahnenlistenPrinter(IPluginManager window, CorePlugin plugin) {
-        super(window, I18n.get("Lanelist"));
-        core = plugin;
+        super(window, plugin, I18n.get("Lanelist"));
         initGUI();
     }
 

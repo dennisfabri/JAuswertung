@@ -27,16 +27,13 @@ import de.df.jutils.print.printables.JTablePrintable;
 
 class LaufeinteilungPrinter extends APrinter<Integer> {
 
-    private CorePlugin core;
-
     private JPanel panel;
     private JButton print;
     private JButton preview;
     private JComboBox<String> selection;
 
     public LaufeinteilungPrinter(IPluginManager window, CorePlugin plugin) {
-        super(window, I18n.get("Heatarrangement"));
-        core = plugin;
+        super(window, plugin, I18n.get("Heatarrangement"));
         initGUI();
     }
 

@@ -35,8 +35,6 @@ import static de.df.jauswertung.gui.UpdateEventConstants.*;
 
 class ListOfMedalsPerDisciplinePrinter extends APrinter<ListOfMedalsPerDisciplinePrinter.Optionen> {
 
-    CorePlugin core = null;
-
     private JPanel panel = null;
     private JButton print = null;
     private JButton preview = null;
@@ -52,8 +50,7 @@ class ListOfMedalsPerDisciplinePrinter extends APrinter<ListOfMedalsPerDisciplin
     private static final int gapscale = 50;
 
     public ListOfMedalsPerDisciplinePrinter(IPluginManager window, CorePlugin plugin) {
-        super(window, I18n.get("ListOfMedalsPerDiscipline"));
-        core = plugin;
+        super(window, plugin, I18n.get("ListOfMedalsPerDiscipline"));
         initGUI();
     }
 

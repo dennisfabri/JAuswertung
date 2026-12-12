@@ -20,15 +20,12 @@ import de.df.jutils.print.PrintManager;
 
 public class InfopagePrinter extends APrinter<Void> {
 
-    CorePlugin core;
-
     private JPanel panel;
     private JButton print;
     private JButton preview;
 
     public InfopagePrinter(IPluginManager window, CorePlugin plugin) {
-        super(window, I18n.get("Infopage"));
-        core = plugin;
+        super(window, plugin, I18n.get("Infopage"));
         initGUI();
     }
 

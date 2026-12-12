@@ -31,8 +31,6 @@ class RegisteredTimesPrinter extends APrinter<boolean[]> {
 
     static final DataTableUtils.RegistrationDetails DETAILS = DataTableUtils.RegistrationDetails.WITHOUT_IMPORT_ID;
 
-    private final CorePlugin core;
-
     private JPanel panel;
     private JButton print;
     private JButton preview;
@@ -43,8 +41,7 @@ class RegisteredTimesPrinter extends APrinter<boolean[]> {
     private JSelectionDialog selection = null;
 
     public RegisteredTimesPrinter(IPluginManager window, CorePlugin plugin) {
-        super(window, I18n.get("Meldezeiten"));
-        core = plugin;
+        super(window, plugin, I18n.get("Meldezeiten"));
         initGUI();
     }
 

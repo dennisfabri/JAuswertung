@@ -34,7 +34,6 @@ import de.df.jutils.print.printables.MultiplePrintable;
 
 class ResultsPrinter extends APrinter<ResultsPrinter.Optionen> {
 
-    CorePlugin core = null;
     WarningPlugin warn = null;
 
     private JPanel panel = null;
@@ -62,8 +61,7 @@ class ResultsPrinter extends APrinter<ResultsPrinter.Optionen> {
     }
 
     public ResultsPrinter(IPluginManager window, CorePlugin plugin, WarningPlugin warn) {
-        super(window, I18n.get("Results"));
-        core = plugin;
+        super(window, plugin, I18n.get("Results"));
         this.warn = warn;
         initGUI();
     }

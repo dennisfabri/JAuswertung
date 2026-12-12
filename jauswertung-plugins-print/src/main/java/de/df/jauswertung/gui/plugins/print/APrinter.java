@@ -5,6 +5,7 @@ import java.util.function.Consumer;
 
 import javax.swing.JButton;
 
+import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
 import de.df.jutils.plugin.IPluginManager;
@@ -26,18 +27,27 @@ abstract class APrinter<S> implements Printer {
     }
 
     protected final IPluginManager controller;
+    protected final CorePlugin core;
     private final String jobname;
 
-    protected APrinter(IPluginManager controller, String jobname) {
+    protected APrinter(IPluginManager controller, CorePlugin core, String jobname) {
         this.controller = controller;
+        this.core = core;
         this.jobname = jobname;
     }
 
     /**
      * Uses {@link #getName()} as the name of the print job.
      */
-    protected APrinter(IPluginManager controller) {
-        this(controller, null);
+    protected APrinter(IPluginManager controller, CorePlugin core) {
+        this(controller, core, null);
+    }
+
+    /**
+     * For printers of empty forms, which need no competition.
+     */
+    protected APrinter(IPluginManager controller, String jobname) {
+        this(controller, null, jobname);
     }
 
     private String jobname() {

@@ -24,15 +24,12 @@ import de.df.jutils.print.PrintManager;
 
 class LaufeinteilungKompaktPrinter extends APrinter<Void> {
 
-    private CorePlugin core;
-
     private JPanel panel;
     private JButton print;
     private JButton preview;
 
     public LaufeinteilungKompaktPrinter(IPluginManager window, CorePlugin plugin) {
-        super(window, I18n.get("HeatarrangementCompact"));
-        core = plugin;
+        super(window, plugin, I18n.get("HeatarrangementCompact"));
         initGUI();
     }
 

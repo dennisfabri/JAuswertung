@@ -27,15 +27,12 @@ import de.df.jutils.print.printables.MultiplePrintable;
 
 class LaufergebnissePrinter extends APrinter<OWSelection[]> {
 
-    CorePlugin core;
-
     private JPanel panel;
     private JButton print;
     private JButton preview;
 
     public LaufergebnissePrinter(IPluginManager window, CorePlugin plugin) {
-        super(window, I18n.get("Laufzeiten"));
-        core = plugin;
+        super(window, plugin, I18n.get("Laufzeiten"));
         initGUI();
     }
 

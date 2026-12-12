@@ -32,8 +32,6 @@ class WeitermeldungPrinter extends APrinter<WeitermeldungPrinter.Optionen> {
 
     static final DataTableUtils.RegistrationDetails DETAILS = DataTableUtils.RegistrationDetails.WITHOUT_IMPORT_ID;
 
-    private final CorePlugin core;
-
     private JPanel panel;
     private JButton print;
     private JButton preview;
@@ -45,8 +43,7 @@ class WeitermeldungPrinter extends APrinter<WeitermeldungPrinter.Optionen> {
     private JSelectionDialog selection = null;
 
     public WeitermeldungPrinter(IPluginManager window, CorePlugin plugin) {
-        super(window, I18n.get("Weitermeldung"));
-        core = plugin;
+        super(window, plugin, I18n.get("Weitermeldung"));
         initGUI();
     }
 

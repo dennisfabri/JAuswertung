@@ -35,7 +35,6 @@ import de.df.jutils.print.printables.MultiplePrintable;
 
 class ResultsWithDetailedFilterPrinter extends APrinter<ResultsWithDetailedFilterPrinter.Optionen> {
 
-    CorePlugin core = null;
     WarningPlugin warn = null;
 
     private JPanel panel = null;
@@ -63,8 +62,7 @@ class ResultsWithDetailedFilterPrinter extends APrinter<ResultsWithDetailedFilte
     }
 
     public ResultsWithDetailedFilterPrinter(IPluginManager window, CorePlugin plugin, WarningPlugin warn) {
-        super(window, I18n.get("Results"));
-        core = plugin;
+        super(window, plugin, I18n.get("Results"));
         this.warn = warn;
         initGUI();
     }

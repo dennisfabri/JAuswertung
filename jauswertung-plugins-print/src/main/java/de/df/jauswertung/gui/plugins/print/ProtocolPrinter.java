@@ -24,8 +24,6 @@ import de.df.jutils.print.PrintManager;
 
 public class ProtocolPrinter extends APrinter<Void> {
 
-    CorePlugin core;
-
     private JPanel panel;
     private JButton print;
     private JLabel filter;
@@ -33,8 +31,7 @@ public class ProtocolPrinter extends APrinter<Void> {
     private JLabel warning;
 
     public ProtocolPrinter(IPluginManager window, CorePlugin plugin) {
-        super(window, I18n.get("Protocol"));
-        core = plugin;
+        super(window, plugin, I18n.get("Protocol"));
         initGUI();
     }
 

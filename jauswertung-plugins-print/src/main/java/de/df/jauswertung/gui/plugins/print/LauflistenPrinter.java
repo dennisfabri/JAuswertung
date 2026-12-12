@@ -27,15 +27,12 @@ import de.df.jutils.print.printables.MultiplePrintable;
 
 class LauflistenPrinter extends APrinter<OWSelection[]> {
 
-    CorePlugin core;
-
     private JPanel panel;
     private JButton print;
     private JButton preview;
 
     public LauflistenPrinter(IPluginManager window, CorePlugin plugin) {
-        super(window, I18n.get("Laufliste"));
-        core = plugin;
+        super(window, plugin, I18n.get("Laufliste"));
         initGUI();
     }
 

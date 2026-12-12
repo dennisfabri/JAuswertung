@@ -44,8 +44,6 @@ import javax.swing.table.TableModel;
 
 class BrokenLimitsPrinter extends APrinter<Integer> {
 
-    CorePlugin core;
-
     private JPanel panel;
     private JButton print;
     private JButton preview;
@@ -54,8 +52,7 @@ class BrokenLimitsPrinter extends APrinter<Integer> {
     private JComboBox<String> agegroup;
 
     public BrokenLimitsPrinter(IPluginManager window, CorePlugin plugin) {
-        super(window, I18n.get("Timelimits"));
-        core = plugin;
+        super(window, plugin, I18n.get("Timelimits"));
         initGUI();
     }
 

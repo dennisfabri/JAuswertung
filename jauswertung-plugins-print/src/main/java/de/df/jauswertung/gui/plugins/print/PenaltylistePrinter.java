@@ -41,8 +41,6 @@ public class PenaltylistePrinter extends APrinter<PenaltylistePrinter.Optionen> 
         }
     }
 
-    private CorePlugin core;
-
     private JPanel panel;
     private JButton print;
     private JButton preview;
@@ -53,8 +51,7 @@ public class PenaltylistePrinter extends APrinter<PenaltylistePrinter.Optionen> 
     private JComboBox<String> disziplin;
 
     public PenaltylistePrinter(IPluginManager window, CorePlugin plugin) {
-        super(window, I18n.get("Penaltylist"));
-        core = plugin;
+        super(window, plugin, I18n.get("Penaltylist"));
         initGUI();
     }
 

@@ -43,8 +43,6 @@ import static de.df.jauswertung.gui.UpdateEventConstants.*;
 @Slf4j
 abstract class APerDisciplinePrinter extends APrinter<APerDisciplinePrinter.Optionen> {
 
-    private CorePlugin core = null;
-
     private JPanel panel = null;
     private JButton print = null;
     private JButton export = null;
@@ -64,8 +62,7 @@ abstract class APerDisciplinePrinter extends APrinter<APerDisciplinePrinter.Opti
     private JSelectionDialog printDialog = null;
 
     public APerDisciplinePrinter(IPluginManager window, CorePlugin plugin, boolean hasHeader) {
-        super(window, I18n.get("Einzelwertung"));
-        core = plugin;
+        super(window, plugin, I18n.get("Einzelwertung"));
         this.hasHeader = hasHeader;
         initGUI();
     }

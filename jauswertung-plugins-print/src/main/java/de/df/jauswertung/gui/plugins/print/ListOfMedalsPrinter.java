@@ -35,8 +35,6 @@ import de.df.jutils.util.StringTools;
 
 class ListOfMedalsPrinter extends APrinter<Boolean> {
 
-    private CorePlugin core;
-
     private JPanel panel;
     private JButton print;
     private JButton preview;
@@ -49,8 +47,7 @@ class ListOfMedalsPrinter extends APrinter<Boolean> {
     private int gapscale = 50;
 
     public ListOfMedalsPrinter(IPluginManager window, CorePlugin plugin) {
-        super(window, I18n.get("ListOfMedals"));
-        core = plugin;
+        super(window, plugin, I18n.get("ListOfMedals"));
         initGUI();
     }
 

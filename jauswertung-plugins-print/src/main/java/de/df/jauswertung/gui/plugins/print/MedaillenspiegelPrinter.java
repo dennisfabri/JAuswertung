@@ -25,16 +25,13 @@ import de.df.jutils.print.printables.JTablePrintable;
 
 class MedaillenspiegelPrinter extends APrinter<Void> {
 
-    private CorePlugin core;
-
     private JPanel panel;
     private JButton print;
     private JButton preview;
     private JLabel filter;
 
     public MedaillenspiegelPrinter(IPluginManager window, CorePlugin plugin) {
-        super(window, I18n.get("OverviewOfMedals"));
-        core = plugin;
+        super(window, plugin, I18n.get("OverviewOfMedals"));
         initGUI();
     }
 

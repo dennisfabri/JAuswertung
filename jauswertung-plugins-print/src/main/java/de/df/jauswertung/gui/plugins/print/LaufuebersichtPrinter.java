@@ -18,15 +18,12 @@ import de.df.jutils.print.PrintManager;
 
 class LaufuebersichtPrinter extends APrinter<Void> {
 
-    private CorePlugin core;
-
     private JPanel panel;
     private JButton print;
     private JButton preview;
 
     public LaufuebersichtPrinter(IPluginManager window, CorePlugin plugin) {
-        super(window, I18n.get("Heatoverview"));
-        core = plugin;
+        super(window, plugin, I18n.get("Heatoverview"));
         initGUI();
     }
 

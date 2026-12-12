@@ -30,8 +30,6 @@ import de.df.jutils.print.printables.MultiplePrintable;
 
 abstract class ALauflistenPrinter extends APrinter<ALauflistenPrinter.Optionen> {
 
-    CorePlugin core;
-
     private JPanel panel;
     private JButton print;
     private JButton preview;
@@ -40,8 +38,7 @@ abstract class ALauflistenPrinter extends APrinter<ALauflistenPrinter.Optionen> 
     private final boolean showTimes;
 
     public ALauflistenPrinter(IPluginManager window, CorePlugin plugin, boolean showTimes, boolean allowNoteSelection) {
-        super(window);
-        core = plugin;
+        super(window, plugin);
 
         this.showTimes = showTimes;
 

@@ -30,8 +30,6 @@ abstract class AFilledKartenPrinter extends APrinter<AFilledKartenPrinter.Option
 
     static final int ALLE_BAHNEN = 0;
 
-    CorePlugin core;
-
     private JPanel panel;
     private JButton print;
     private JButton preview;
@@ -46,8 +44,7 @@ abstract class AFilledKartenPrinter extends APrinter<AFilledKartenPrinter.Option
     private int maxheat = 0;
 
     AFilledKartenPrinter(IPluginManager pm, CorePlugin plugin, String text, boolean bahnauswahl) {
-        super(pm, text);
-        core = plugin;
+        super(pm, plugin, text);
         this.text = text;
         this.bahnauswahl = bahnauswahl;
         initGUI();

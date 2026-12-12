@@ -26,16 +26,13 @@ import de.df.jutils.print.PrintManager;
 
 public class ZielrichterentscheidPrinter extends APrinter<Void> {
 
-    CorePlugin core;
-
     private JPanel panel;
     private JButton print;
     private JButton preview;
     private JLabel filter;
 
     public ZielrichterentscheidPrinter(IPluginManager window, CorePlugin plugin) {
-        super(window, I18n.get("Zielrichterentscheide"));
-        core = plugin;
+        super(window, plugin, I18n.get("Zielrichterentscheide"));
         initGUI();
     }
 

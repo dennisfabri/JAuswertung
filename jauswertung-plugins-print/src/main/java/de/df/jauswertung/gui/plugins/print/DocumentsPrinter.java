@@ -21,8 +21,6 @@ import de.df.jutils.plugin.UpdateEvent;
 
 class DocumentsPrinter extends APrinter<boolean[][]> {
 
-    CorePlugin core;
-
     private JPanel panel;
     private JButton print;
     private JButton preview;
@@ -31,8 +29,7 @@ class DocumentsPrinter extends APrinter<boolean[][]> {
     private JLabel filter = null;
 
     public DocumentsPrinter(IPluginManager window, CorePlugin plugin) {
-        super(window, I18n.get("Documents"));
-        core = plugin;
+        super(window, plugin, I18n.get("Documents"));
         initGUI();
     }
 

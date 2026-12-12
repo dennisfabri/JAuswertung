@@ -43,8 +43,6 @@ abstract class ASelectionlistPrinter extends APrinter<ASelectionlistPrinter.Opti
     private static final int NACH_LAUFEINTEILUNG = 4;
     static final DataTableUtils.RegistrationDetails DETAILS = DataTableUtils.RegistrationDetails.SHORT_WITH_TEAMMEMBERS;
 
-    private CorePlugin core;
-
     private String title;
     private ISelection selector;
 
@@ -59,8 +57,7 @@ abstract class ASelectionlistPrinter extends APrinter<ASelectionlistPrinter.Opti
     private JSelectionDialog selection = null;
 
     public ASelectionlistPrinter(IPluginManager window, CorePlugin plugin, String title, ISelection selector) {
-        super(window, title);
-        core = plugin;
+        super(window, plugin, title);
 
         this.title = title;
         this.selector = selector;

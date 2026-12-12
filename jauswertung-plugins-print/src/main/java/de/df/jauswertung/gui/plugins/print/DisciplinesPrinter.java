@@ -22,15 +22,12 @@ import de.df.jutils.print.printables.JTablePrintable;
 
 public class DisciplinesPrinter extends APrinter<Void> {
 
-    CorePlugin core;
-
     private JPanel panel;
     private JButton print;
     private JButton preview;
 
     public DisciplinesPrinter(IPluginManager window, CorePlugin plugin) {
-        super(window, I18n.get("Disciplines"));
-        core = plugin;
+        super(window, plugin, I18n.get("Disciplines"));
         initGUI();
     }
 

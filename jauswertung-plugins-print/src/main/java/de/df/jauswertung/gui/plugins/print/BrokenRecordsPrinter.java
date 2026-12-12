@@ -50,8 +50,6 @@ import de.df.jutils.util.StringTools;
 
 class BrokenRecordsPrinter extends APrinter<BrokenRecordsPrinter.Optionen> {
 
-    CorePlugin core;
-
     private JPanel panel;
     private JButton print;
     private JButton preview;
@@ -61,8 +59,7 @@ class BrokenRecordsPrinter extends APrinter<BrokenRecordsPrinter.Optionen> {
     private JComboBox<String> allRecords;
 
     public BrokenRecordsPrinter(IPluginManager window, CorePlugin plugin) {
-        super(window, I18n.get("BrokenRecords"));
-        core = plugin;
+        super(window, plugin, I18n.get("BrokenRecords"));
         initGUI();
     }
 

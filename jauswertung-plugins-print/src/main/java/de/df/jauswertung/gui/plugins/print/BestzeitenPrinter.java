@@ -18,15 +18,12 @@ import de.df.jutils.print.PrintManager;
 
 public class BestzeitenPrinter extends APrinter<Void> {
 
-    CorePlugin core;
-
     private JPanel panel;
     private JButton print;
     private JButton preview;
 
     public BestzeitenPrinter(IPluginManager window, CorePlugin plugin) {
-        super(window, I18n.get("SchnellsteZeiten"));
-        core = plugin;
+        super(window, plugin, I18n.get("SchnellsteZeiten"));
         initGUI();
     }
 
