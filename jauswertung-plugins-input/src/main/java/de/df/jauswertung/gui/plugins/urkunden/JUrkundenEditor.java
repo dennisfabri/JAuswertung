@@ -5,7 +5,6 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.Insets;
-import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.print.PageFormat;
@@ -15,8 +14,8 @@ import java.util.Hashtable;
 
 import javax.swing.JButton;
 import javax.swing.JDialog;
+import javax.swing.JEditorPane;
 import javax.swing.JFrame;
-import javax.swing.JLabel;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
@@ -26,8 +25,10 @@ import javax.swing.JScrollPane;
 import javax.swing.JSeparator;
 import javax.swing.JToggleButton;
 import javax.swing.JToolBar;
+import javax.swing.ScrollPaneConstants;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
+import javax.swing.UIManager;
 import javax.swing.border.CompoundBorder;
 import javax.swing.border.EmptyBorder;
 
@@ -110,6 +111,7 @@ public class JUrkundenEditor<T extends ASchwimmer> extends JFrame {
 
         WindowUtils.setReferenceSize(this, 800, 600);
         UIStateUtils.uistatemanage(parent, this, I18n.get("Documenteditor"));
+        UIStateUtils.managePosition(this, help, "JUrkundenEditor.Help");
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -158,17 +160,21 @@ public class JUrkundenEditor<T extends ASchwimmer> extends JFrame {
                 super.setVisible(b);
             }
         };
-        JLabel label = new JLabel(I18n.get("Documents.Help"));
-        label.setBorder(new EmptyBorder(5, 5, 5, 5));
+        JEditorPane text = new JEditorPane("text/html", I18n.get("Documents.Help"));
+        text.setEditable(false);
+        text.setFocusable(false);
+        text.setCaretPosition(0);
+        text.putClientProperty(JEditorPane.HONOR_DISPLAY_PROPERTIES, Boolean.TRUE);
+        text.setFont(UIManager.getFont("Label.font"));
+        text.setBackground(UIManager.getColor("Label.background"));
+        text.setBorder(new EmptyBorder(5, 5, 5, 5));
 
-        help.add(label);
-        help.pack();
-        Dimension d = Toolkit.getDefaultToolkit().getScreenSize();
-        help.setLocation(d.width - help.getWidth() - 50, (d.height - help.getHeight()) / 2);
-        UIStateUtils.managePosition(null, help, "JUrkundenEditor.Help");
-
+        JScrollPane scroller = new JScrollPane(text, ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED,
+                ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        scroller.setBorder(null);
+        help.add(scroller);
         help.setResizable(false);
-        WindowUtils.packWhenOpened(help);
+        WindowUtils.safePack(help);
     }
 
     private void initPopup() {
