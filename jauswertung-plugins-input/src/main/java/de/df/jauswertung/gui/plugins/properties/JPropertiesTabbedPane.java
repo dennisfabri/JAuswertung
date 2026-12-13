@@ -14,6 +14,7 @@ import de.df.jutils.gui.JWarningTextField;
 import de.df.jutils.gui.border.BorderUtils;
 import de.df.jutils.gui.layout.SimpleFormBuilder;
 import de.df.jutils.gui.util.DialogUtils;
+import de.df.jutils.gui.util.UIUtils;
 import de.df.jutils.gui.util.WindowUtils;
 import de.df.jutils.gui.window.JOptionsDialog;
 
@@ -396,8 +397,8 @@ public final class JPropertiesTabbedPane extends JTabbedPane {
         init();
         addChangeListeners();
 
-        addTab(I18n.get("Competition"), createWettkampfPanel());
-        addTab(I18n.get("LocationOfCompetition"), createOrtPanel());
+        addTab(I18n.get("Competition"), UIUtils.surroundWithScroller(createWettkampfPanel(), false, true));
+        addTab(I18n.get("LocationOfCompetition"), UIUtils.surroundWithScroller(createOrtPanel(), false, true));
         addTab(I18n.get("Infopage"), createInformationPanel());
         addTab(I18n.get("Logo"), createImagePanel());
         addTab(I18n.get("LiveUpload"), createUploadPanel());

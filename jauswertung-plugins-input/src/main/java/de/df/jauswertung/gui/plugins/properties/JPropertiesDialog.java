@@ -19,7 +19,6 @@ public final class JPropertiesDialog extends JOptionsDialog {
         properties = new JPropertiesTabbedPane(this);
         setContent(properties);
         pack();
-        setSize(Math.max(getWidth(), 650), Math.max(getHeight(), 800));
         UIStateUtils.uistatemanage(parent, this, "JPropertiesDialog");
     }
 
