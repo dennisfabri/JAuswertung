@@ -84,14 +84,10 @@ class JKampfrichterPositionPanel extends JPanel {
 
             @Override
             public void keyTyped(KeyEvent arg0) {
-                // TODO Auto-generated method stub
-
             }
 
             @Override
             public void keyReleased(KeyEvent arg0) {
-                // TODO Auto-generated method stub
-
             }
 
             @Override
@@ -140,7 +136,6 @@ class JKampfrichterPositionPanel extends JPanel {
             }
         }
         if (px < 0) {
-            // Position not found
             return;
         }
         if (moveUp) {
@@ -290,7 +285,7 @@ class JKampfrichterPositionPanel extends JPanel {
             public void paintComponent(Graphics g) {
                 Color start = ColorUtils.calculateColor(UIManager.getColor("Panel.background"),
                                                         Color.BLACK,
-                                                        0.1); // UIManager.getColor("InternalFrame.activeTitleBackground");
+                                                        0.1);
                 Color end = UIManager.getColor("InternalFrame.activeTitleGradient");
 
                 if (start == null) {
@@ -319,14 +314,12 @@ class JKampfrichterPositionPanel extends JPanel {
             parent.moveUp(position);
             changed = true;
         });
-        // up.setToolTipText(I18n.getToolTip("EditRefereeposition"));
 
         down = new JTransparentButton(IconManager.getSmallIcon("down"));
         down.addActionListener(e -> {
             parent.moveDown(position);
             changed = true;
         });
-        // down.setToolTipText(I18n.getToolTip("EditRefereeposition"));
 
         edit = new JTransparentButton(IconManager.getSmallIcon("edit"));
         edit.addActionListener(e -> {
@@ -503,12 +496,6 @@ class JKampfrichterPositionPanel extends JPanel {
     }
 
     class RemoveListener implements ActionListener {
-
-        // private final int row;
-
-        public RemoveListener() {
-            // this.row = row;
-        }
 
         @Override
         public void actionPerformed(ActionEvent e) {
