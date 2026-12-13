@@ -109,7 +109,7 @@ public class JUrkundenEditor<T extends ASchwimmer> extends JFrame {
 
         init();
 
-        WindowUtils.setReferenceSize(this, 800, 600);
+        WindowUtils.setReferenceSize(this, parent, 800, 600);
         UIStateUtils.uistatemanage(parent, this, I18n.get("Documenteditor"));
         UIStateUtils.uistatemanage(this, help, "JUrkundenEditor.Help");
     }

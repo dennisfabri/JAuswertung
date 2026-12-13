@@ -57,7 +57,7 @@ class JKampfrichterManager extends JGlassFrame {
         }
         initGUI();
         initMenu();
-        WindowUtils.setReferenceSize(this, 800, 600);
+        WindowUtils.setReferenceSize(this, parent, 800, 600);
         UIStateUtils.uistatemanage(parent, this, "JKampfrichterManager");
 
         WindowUtils.addEscapeAction(this, () -> {
