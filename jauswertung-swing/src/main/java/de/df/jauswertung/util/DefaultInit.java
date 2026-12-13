@@ -1,7 +1,6 @@
 package de.df.jauswertung.util;
 
 import de.df.jauswertung.gui.util.I18n;
-import de.df.jutils.gui.util.UIStateUtils;
 import de.df.jutils.print.PrintManager;
 import org.jdesktop.swinghelper.debug.CheckThreadViolationRepaintManager;
 import org.lisasp.swing.filechooser.platform.PlatformFileChooser;
@@ -40,7 +39,6 @@ public final class DefaultInit {
         }
         SystemStreamsToLog.install();
 
-        UIStateUtils.initUIState();
         PlatformFileChooser.initialize();
 
         SwingUtilities.invokeLater(() -> {
