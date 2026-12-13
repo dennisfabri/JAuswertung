@@ -5,6 +5,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.HashMap;
 import java.util.LinkedList;
+import java.util.List;
 import java.util.ListIterator;
 import java.util.Map;
 
@@ -32,7 +33,7 @@ public class MOptionenPlugin extends ANullPlugin {
     private JTabbedPane tabs;
     private final Map<JPanel, JScrollPane> scrollers = new HashMap<>();
 
-    private LinkedList<OptionsPlugin> plugins;
+    private List<OptionsPlugin> plugins;
 
     private JMenuItem[] menu;
 
@@ -57,7 +58,7 @@ public class MOptionenPlugin extends ANullPlugin {
 
     private void initDialog() {
         if (dialog == null) {
-            LinkedList<OptionsPlugin> plugs = plugins;
+            List<OptionsPlugin> plugs = plugins;
             plugins = new LinkedList<>();
             tabs = new JTabbedPane();
             ListIterator<OptionsPlugin> li = plugs.listIterator();
