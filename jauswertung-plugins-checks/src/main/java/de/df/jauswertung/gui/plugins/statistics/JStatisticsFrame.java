@@ -29,8 +29,7 @@ class JStatisticsFrame extends JGlassFrame {
         setIconImages(IconManager.getTitleImages());
         this.parent = parent;
         init(preparePanels(core));
-        pack();
-        setSize(Math.max(getWidth(), 800), Math.max(getHeight(), 600));
+        WindowUtils.setReferenceSize(this, 800, 600);
         UIStateUtils.uistatemanage(parent, this, "JStatisticsFrame");
         WindowUtils.addEscapeAction(this, () -> {
             if (isEnabled()) {

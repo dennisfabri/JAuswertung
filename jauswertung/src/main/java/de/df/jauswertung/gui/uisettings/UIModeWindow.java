@@ -58,9 +58,7 @@ public class UIModeWindow extends JFrame {
         setTitle("Grafikbeschleunigung konfigurieren");
         setIconImages(IconManager.getTitleImages());
 
-        pack();
-        setMinimumSize(this.getSize());
-        WindowUtils.checkMinimumSize(this);
+        WindowUtils.safePack(this);
         WindowUtils.center(this);
     }
 

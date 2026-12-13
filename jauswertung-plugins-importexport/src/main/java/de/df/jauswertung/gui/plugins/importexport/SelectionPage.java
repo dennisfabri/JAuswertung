@@ -13,6 +13,7 @@ import de.df.jutils.gui.jtable.ColumnGroup;
 import de.df.jutils.gui.jtable.GroupableTableHeader;
 import de.df.jutils.gui.jtable.JGroupableTable;
 import de.df.jutils.gui.jtable.JTableUtils;
+import de.df.jutils.gui.util.TableUtils;
 import de.df.jutils.gui.wizard.AWizardPage;
 import de.df.jutils.gui.wizard.PageSwitchListener;
 import de.df.jutils.gui.wizard.UpdateListener;
@@ -66,7 +67,6 @@ public class SelectionPage extends AWizardPage implements PageSwitchListener, Up
         this.resultSupplier = resultSupplier;
         this.resultConsumer = resultConsumer;
 
-        scroller.setPreferredSize(new Dimension(900, 500));
         panel.add(scroller, BorderLayout.CENTER);
     }
 
@@ -186,6 +186,7 @@ public class SelectionPage extends AWizardPage implements PageSwitchListener, Up
         applyRoundGrouping();
         installHeaderButtons();
         table.setFillsViewportHeight(true);
+        TableUtils.setVisibleRows(table, 12);
         scroller.setViewportView(table);
         publishSelection(getSelectedEntries());
     }

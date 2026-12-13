@@ -23,6 +23,7 @@ import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.gui.util.UIStateUtils;
 import de.df.jutils.gui.util.UIUtils;
+import de.df.jutils.gui.util.WindowUtils;
 import de.df.jutils.util.StringTools;
 
 import javax.swing.*;
@@ -270,11 +271,7 @@ class JSchwimmerEditieren<T extends ASchwimmer> extends JDialog {
         } else {
             setTitle(I18n.get("EditTeam"));
         }
-        // setResizable(false);
         addWindowListener(new WindowCloseListener());
-
-        // disciplinePanel.setBorder(BorderUtils.createLabeledBorder(I18n
-        // .get("DisciplineSelectionAndTimes")));
 
         SimpleFormBuilder sfb = new SimpleFormBuilder(true);
 
@@ -318,11 +315,8 @@ class JSchwimmerEditieren<T extends ASchwimmer> extends JDialog {
         panel.add(tabs, CC.xy(2, 2));
         panel.add(createButtonPanel(delete), CC.xy(2, 4));
 
-        JScrollPane scroll = new JScrollPane(panel);
-        scroll.setBorder(null);
-
         Container px = getContentPane();
-        px.add(scroll);
+        px.add(panel);
 
         pack();
 
@@ -331,6 +325,7 @@ class JSchwimmerEditieren<T extends ASchwimmer> extends JDialog {
         UIStateUtils.uistatemanage(parent, this, "JSchwimmerEditieren");
 
         setSize(Math.max(size.width, getWidth()), Math.max(size.height, getHeight()));
+        WindowUtils.fitToScreen(this);
     }
 
     private JPanel createButtonPanel(boolean delete) {

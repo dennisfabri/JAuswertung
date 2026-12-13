@@ -14,7 +14,7 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-import javax.swing.JTextPane;
+import javax.swing.JTextArea;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 import javax.swing.event.ChangeListener;
@@ -41,6 +41,8 @@ import de.df.jutils.gui.util.WindowUtils;
 
 class JKampfrichterPositionPanel extends JPanel {
 
+    private static final int COLUMNS = 15;
+
     private String position;
     private KampfrichterEinheit einheit;
 
@@ -53,7 +55,7 @@ class JKampfrichterPositionPanel extends JPanel {
 
     private JWarningTextField[] names = new JWarningTextField[0];
     private JWarningTextField[] glds = new JWarningTextField[0];
-    private JTextPane[] texts = new JTextPane[0];
+    private JTextArea[] texts = new JTextArea[0];
     private JKariStufenButton[] levels = new JKariStufenButton[0];
     private JButton[] delete = new JButton[0];
 
@@ -82,14 +84,10 @@ class JKampfrichterPositionPanel extends JPanel {
 
             @Override
             public void keyTyped(KeyEvent arg0) {
-                // TODO Auto-generated method stub
-
             }
 
             @Override
             public void keyReleased(KeyEvent arg0) {
-                // TODO Auto-generated method stub
-
             }
 
             @Override
@@ -138,7 +136,6 @@ class JKampfrichterPositionPanel extends JPanel {
             }
         }
         if (px < 0) {
-            // Position not found
             return;
         }
         if (moveUp) {
@@ -159,10 +156,12 @@ class JKampfrichterPositionPanel extends JPanel {
         }
     }
 
-    private JTextPane createTextPane() {
-        JTextPane tp = new JTextPane();
-        WindowUtils.addTraversalKeys(tp);
-        return tp;
+    private JTextArea createTextArea() {
+        JTextArea ta = new JTextArea(0, COLUMNS);
+        ta.setLineWrap(true);
+        ta.setWrapStyleWord(true);
+        WindowUtils.addTraversalKeys(ta);
+        return ta;
     }
 
     String getPosition() {
@@ -217,7 +216,7 @@ class JKampfrichterPositionPanel extends JPanel {
 
         names = new JWarningTextField[karis.length];
         glds = new JWarningTextField[karis.length];
-        texts = new JTextPane[karis.length];
+        texts = new JTextArea[karis.length];
         levels = new JKariStufenButton[karis.length];
         delete = new JButton[karis.length];
 
@@ -286,7 +285,7 @@ class JKampfrichterPositionPanel extends JPanel {
             public void paintComponent(Graphics g) {
                 Color start = ColorUtils.calculateColor(UIManager.getColor("Panel.background"),
                                                         Color.BLACK,
-                                                        0.1); // UIManager.getColor("InternalFrame.activeTitleBackground");
+                                                        0.1);
                 Color end = UIManager.getColor("InternalFrame.activeTitleGradient");
 
                 if (start == null) {
@@ -315,14 +314,12 @@ class JKampfrichterPositionPanel extends JPanel {
             parent.moveUp(position);
             changed = true;
         });
-        // up.setToolTipText(I18n.getToolTip("EditRefereeposition"));
 
         down = new JTransparentButton(IconManager.getSmallIcon("down"));
         down.addActionListener(e -> {
             parent.moveDown(position);
             changed = true;
         });
-        // down.setToolTipText(I18n.getToolTip("EditRefereeposition"));
 
         edit = new JTransparentButton(IconManager.getSmallIcon("edit"));
         edit.addActionListener(e -> {
@@ -384,16 +381,16 @@ class JKampfrichterPositionPanel extends JPanel {
     private void createRow(int x, String name, String gliederung, String bemerkung, KampfrichterStufe stufe,
                            boolean enabled) {
         names[x] = new JWarningTextField(name);
-        names[x].setColumns(20);
+        names[x].setColumns(COLUMNS);
         names[x].getDocument().addDocumentListener(documentListener);
         names[x].addKeyListener(keyListener);
         names[x].setAutoSelectAll(true);
         glds[x] = new JWarningTextField(gliederung);
-        glds[x].setColumns(20);
+        glds[x].setColumns(COLUMNS);
         glds[x].getDocument().addDocumentListener(documentListener);
         glds[x].addKeyListener(keyListener);
         glds[x].setAutoSelectAll(true);
-        texts[x] = createTextPane();
+        texts[x] = createTextArea();
         texts[x].setText(bemerkung);
         texts[x].getDocument().addDocumentListener(documentListener);
         texts[x].addKeyListener(keyListener);
@@ -411,7 +408,7 @@ class JKampfrichterPositionPanel extends JPanel {
 
         JWarningTextField[] namesNew = new JWarningTextField[length];
         JWarningTextField[] gldsNew = new JWarningTextField[length];
-        JTextPane[] textsNew = new JTextPane[length];
+        JTextArea[] textsNew = new JTextArea[length];
         JKariStufenButton[] levelsNew = new JKariStufenButton[length];
         JButton[] deleteNew = new JButton[length];
 
@@ -459,7 +456,7 @@ class JKampfrichterPositionPanel extends JPanel {
 
         JWarningTextField[] namesNew = new JWarningTextField[length];
         JWarningTextField[] gldsNew = new JWarningTextField[length];
-        JTextPane[] textsNew = new JTextPane[length];
+        JTextArea[] textsNew = new JTextArea[length];
         JKariStufenButton[] levelsNew = new JKariStufenButton[length];
         JButton[] deleteNew = new JButton[length];
 
@@ -499,12 +496,6 @@ class JKampfrichterPositionPanel extends JPanel {
     }
 
     class RemoveListener implements ActionListener {
-
-        // private final int row;
-
-        public RemoveListener() {
-            // this.row = row;
-        }
 
         @Override
         public void actionPerformed(ActionEvent e) {

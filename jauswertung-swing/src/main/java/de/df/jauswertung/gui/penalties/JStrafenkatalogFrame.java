@@ -18,7 +18,6 @@ import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
 import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.gui.util.UIStateUtils;
-import de.df.jutils.gui.util.WindowUtils;
 
 class JStrafenkatalogFrame extends JFrame {
 
@@ -46,7 +45,7 @@ class JStrafenkatalogFrame extends JFrame {
 
         initListeners();
 
-        WindowUtils.setSize(this, 800, 600);
+        pack();
         UIStateUtils.uistatemanage(parent, this, "JStrafenkatalogFrame");
     }
 

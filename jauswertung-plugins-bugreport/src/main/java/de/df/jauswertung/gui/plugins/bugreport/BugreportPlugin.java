@@ -6,7 +6,6 @@ import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.util.BetaFeature;
 import de.df.jutils.gui.util.EDTUtils;
-import de.df.jutils.gui.util.WindowUtils;
 import de.df.jutils.plugin.AFeature;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
@@ -21,7 +20,6 @@ public class BugreportPlugin extends AFeature {
 
     public BugreportPlugin() {
         br = new JBugReport(null);
-        WindowUtils.center(br);
     }
 
     @Override

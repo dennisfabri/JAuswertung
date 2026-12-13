@@ -1,7 +1,6 @@
 package de.df.jauswertung.gui.akeditor;
 
 import java.awt.BorderLayout;
-import java.awt.Dimension;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.LinkedList;
@@ -115,7 +114,7 @@ class AKsEditorPanel extends JPanel {
                 mousePressed(me);
             }
         });
-        liste.setPreferredSize(new Dimension(Math.max(liste.getPreferredSize().width, 100), 50));
+        liste.setVisibleRowCount(15);
         liste.setSelectedIndex(0);
     }
 

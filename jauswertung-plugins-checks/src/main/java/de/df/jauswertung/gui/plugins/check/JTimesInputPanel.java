@@ -94,8 +94,8 @@ public class JTimesInputPanel extends JGlassPanel<JPanel> {
         container = new JPanel(layout);
 
         disciplines = new JList<>();
-        disciplines.setMinimumSize(new Dimension(100, 10));
-        disciplines.setPreferredSize(new Dimension(100, 10));
+        disciplines.setVisibleRowCount(5);
+        disciplines.setFixedCellWidth(100);
         disciplines.setCellRenderer(new DisciplineListRenderer());
         disciplines.addListSelectionListener(e -> {
             layout.show(container, "" + disciplines.getSelectedIndex());

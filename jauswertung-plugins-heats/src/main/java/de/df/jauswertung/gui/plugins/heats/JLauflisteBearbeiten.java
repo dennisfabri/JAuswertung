@@ -55,6 +55,7 @@ import de.df.jutils.gui.plaf.GradientTaskPaneGroupUI;
 import de.df.jutils.gui.renderer.ComfortListCellRenderer;
 import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.gui.util.EDTUtils;
+import de.df.jutils.gui.util.TableUtils;
 import de.df.jutils.gui.util.UIStateUtils;
 import de.df.jutils.gui.util.WindowUtils;
 import de.df.jutils.print.PrintExecutor;
@@ -151,8 +152,7 @@ class JLauflisteBearbeiten<T extends ASchwimmer> extends JFrame {
             initDragAndDrop();
         }
 
-        WindowUtils.setSize(this, 800, 600);
-        WindowUtils.checkMinimumSize(this);
+        pack();
         WindowUtils.center(this, parent);
         WindowUtils.maximize(this);
         setSplitter();
@@ -603,7 +603,7 @@ class JLauflisteBearbeiten<T extends ASchwimmer> extends JFrame {
         vergabeliste = new JList<>(new HeatListModel<T>(wk));
         vergabeliste.setCellRenderer(new ComfortListCellRenderer());
         vergabeliste.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        // DataTipManager.get().register(vergabeliste);
+        vergabeliste.setVisibleRowCount(15);
 
         vergabeliste.addMouseListener(new MouseAdapter() {
             @Override
@@ -634,6 +634,7 @@ class JLauflisteBearbeiten<T extends ASchwimmer> extends JFrame {
         JTableUtils.setAlternatingTableCellRenderer(tabelle);
         JTableUtils.setPreferredCellWidths(tabelle);
         JTableUtils.setPreferredRowHeight(tabelle);
+        TableUtils.setVisibleRows(tabelle, 15);
 
         tabelle.setShowGrid(true);
 

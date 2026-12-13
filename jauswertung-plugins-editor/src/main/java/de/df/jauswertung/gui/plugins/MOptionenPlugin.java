@@ -3,16 +3,21 @@ package de.df.jauswertung.gui.plugins;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.HashMap;
 import java.util.LinkedList;
+import java.util.List;
 import java.util.ListIterator;
+import java.util.Map;
 
 import javax.swing.JMenuItem;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 import javax.swing.JTabbedPane;
 
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
 import de.df.jutils.gui.util.UIStateUtils;
+import de.df.jutils.gui.util.UIUtils;
 import de.df.jutils.gui.util.WindowUtils;
 import de.df.jutils.gui.window.JOptionsDialog;
 import de.df.jutils.plugin.ANullPlugin;
@@ -26,8 +31,9 @@ public class MOptionenPlugin extends ANullPlugin {
 
     private JOptionsDialog dialog;
     private JTabbedPane tabs;
+    private final Map<JPanel, JScrollPane> scrollers = new HashMap<>();
 
-    private LinkedList<OptionsPlugin> plugins;
+    private List<OptionsPlugin> plugins;
 
     private JMenuItem[] menu;
 
@@ -52,7 +58,7 @@ public class MOptionenPlugin extends ANullPlugin {
 
     private void initDialog() {
         if (dialog == null) {
-            LinkedList<OptionsPlugin> plugs = plugins;
+            List<OptionsPlugin> plugs = plugins;
             plugins = new LinkedList<>();
             tabs = new JTabbedPane();
             ListIterator<OptionsPlugin> li = plugs.listIterator();
@@ -79,7 +85,9 @@ public class MOptionenPlugin extends ANullPlugin {
                 return;
             }
             for (JPanel aP : p) {
-                tabs.add(aP);
+                JScrollPane scroller = UIUtils.surroundWithScroller(aP, false, true);
+                scrollers.put(aP, scroller);
+                tabs.addTab(aP.getName(), scroller);
                 tabs.setToolTipTextAt(tabs.getTabCount() - 1, aP.getToolTipText());
             }
         }
@@ -95,7 +103,10 @@ public class MOptionenPlugin extends ANullPlugin {
             if (tabs != null) {
                 JPanel[] p = plugin.getPanels();
                 for (JPanel aP : p) {
-                    tabs.remove(aP);
+                    JScrollPane scroller = scrollers.remove(aP);
+                    if (scroller != null) {
+                        tabs.remove(scroller);
+                    }
                 }
                 dialog.pack();
             }
@@ -172,12 +183,9 @@ public class MOptionenPlugin extends ANullPlugin {
         initDialog();
         Dimension size = dialog.getSize();
         dialog.pack();
-        // There are some problems with JFontChooser, which lead to a to small
-        // height.
-        if (dialog.getHeight() + 50 > size.height) {
-            size.height = dialog.getHeight() + 50;
-        }
+        size.height = Math.max(size.height, dialog.getHeight());
         dialog.setSize(size);
+        WindowUtils.fitToScreen(dialog);
         dialog.setChanged(false);
         dialog.setVisible(true);
     }

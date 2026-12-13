@@ -67,7 +67,6 @@ class JZielrichterentscheidFrame<T extends ASchwimmer> extends JOptionsFrame {
 
         initGUI();
         pack();
-        setSize(Math.max(getWidth(), 500), Math.max(getHeight(), 400));
         UIStateUtils.uistatemanage(parent, this, "JZielrichterentscheidDialog");
     }
 
@@ -77,6 +76,7 @@ class JZielrichterentscheidFrame<T extends ASchwimmer> extends JOptionsFrame {
         editor = new JZielrichterentscheidPanel<>(this);
 
         liste.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        liste.setVisibleRowCount(12);
         liste.setCellRenderer(new ZielrichterentscheidListCellRenderer());
 
         FormLayout layout = new FormLayout("4dlu,fill:default,4dlu,fill:default:grow,4dlu",

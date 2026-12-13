@@ -8,6 +8,7 @@ import de.df.jauswertung.util.SearchUtils;
 import de.df.jutils.gui.jtable.JTableUtils;
 import de.df.jutils.gui.jtable.SimpleTableModel;
 import de.df.jutils.gui.layout.FormLayoutUtils;
+import de.df.jutils.gui.util.TableUtils;
 import de.df.jutils.gui.util.UIStateUtils;
 import de.df.jutils.gui.util.UIUtils;
 
@@ -45,7 +46,6 @@ public class JDisciplineSelector extends JFrame {
         setIconImages(IconManager.getTitleImages());
         buildUI(text, multiselect);
         pack();
-        setMinimumSize(new Dimension(400, 300));
         UIStateUtils.uistatemanage(this, "JDisciplineSelector");
     }
 
@@ -118,6 +118,7 @@ public class JDisciplineSelector extends JFrame {
             table.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
         }
         JTableUtils.setAlternatingTableCellRenderer(table);
+        TableUtils.setVisibleRows(table, 12);
 
         table.addMouseListener(new MouseAdapter() {
             @Override
@@ -132,6 +133,7 @@ public class JDisciplineSelector extends JFrame {
     private void updateTableModel() {
         table.setModel(new SimpleTableModel(buildTableData(), new Object[]{"Id", "Altersklasse", "Disziplin", "Runde", "Anzahl"}));
         JTableUtils.setAlternatingTableCellRenderer(table);
+        TableUtils.setVisibleRows(table, 12);
     }
 
     private JPanel createButtons() {

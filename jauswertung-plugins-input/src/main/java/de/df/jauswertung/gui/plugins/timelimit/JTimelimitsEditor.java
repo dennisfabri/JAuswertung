@@ -1,6 +1,5 @@
 package de.df.jauswertung.gui.plugins.timelimit;
 
-import java.awt.Dimension;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.function.Consumer;
@@ -68,6 +67,7 @@ class JTimelimitsEditor extends JFrame {
 
         model = new ModifiableListModel<>(limits);
         entries = new JList<>(model);
+        entries.setVisibleRowCount(15);
         entries.addMouseListener(new MouseAdapter() {
 
             @Override
@@ -92,8 +92,6 @@ class JTimelimitsEditor extends JFrame {
         add(panel, CC.xy(4, 2));
 
         add(FormLayoutUtils.createButtonsPanel(ok, cancel), CC.xy(4, 4, "right,fill"));
-
-        setMinimumSize(new Dimension(600, 400));
 
         pack();
         UIStateUtils.uistatemanage(this);

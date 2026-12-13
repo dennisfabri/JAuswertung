@@ -1,7 +1,6 @@
 package de.df.jauswertung.gui.plugins.aselection;
 
 import java.awt.BorderLayout;
-import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.util.LinkedList;
 
@@ -67,8 +66,7 @@ class JSelectionFrame extends JGlassFrame {
         initGUI();
         add(getButtons(), BorderLayout.SOUTH);
 
-        setMinimumSize(new Dimension(800, 600));
-        pack();
+        WindowUtils.setReferenceSize(this, 800, 600);
         UIStateUtils.uistatemanage(parent, this, "JSelectionFrame");
 
         WindowUtils.addEscapeAction(this, this::doOk);
@@ -107,7 +105,6 @@ class JSelectionFrame extends JGlassFrame {
                 JScrollPane scr = new JScrollPane(panels[x]);
                 scr.setBorder(null);
                 scr.getVerticalScrollBar().setUnitIncrement(10);
-                scr.setPreferredSize(new Dimension(800, 600));
                 scr.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
                 tabs.add(wk.getRegelwerk().getAk(x).getName(), scr);
             }

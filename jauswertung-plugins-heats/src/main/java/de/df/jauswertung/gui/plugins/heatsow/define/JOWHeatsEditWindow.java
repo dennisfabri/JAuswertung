@@ -1,6 +1,5 @@
 package de.df.jauswertung.gui.plugins.heatsow.define;
 
-import java.awt.Dimension;
 import java.awt.event.WindowEvent;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -55,7 +54,6 @@ public class JOWHeatsEditWindow<T extends ASchwimmer> extends JFrame {
         buildMenu();
         buildUI(wk);
         pack();
-        setMinimumSize(new Dimension(400, 300));
         UIStateUtils.uistatemanage(this, "JOWHeatsEditWindow");
     }
 
@@ -112,6 +110,7 @@ public class JOWHeatsEditWindow<T extends ASchwimmer> extends JFrame {
         String[] data = tempData.toArray(new String[tempData.size()]);
         aks = new JList<>(data);
         aks.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        aks.setVisibleRowCount(15);
         aks.addListSelectionListener(e -> {
             setSelected(aks.getSelectedIndex());
         });
