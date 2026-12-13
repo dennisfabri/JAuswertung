@@ -109,10 +109,7 @@ public class JAKsEditor extends JGlassFrame {
     }
 
     private JAKsEditor(Window p, Regelwerk currentAks, boolean hasFullAccess, boolean einzel, boolean[] empty) {
-        if (p != null) {
-            parent = p;
-            parent.setEnabled(false);
-        }
+        parent = p;
         setTitle(I18n.get("RulebookEditor"));
         setIconImages(IconManager.getTitleImages());
         this.aks = currentAks;
