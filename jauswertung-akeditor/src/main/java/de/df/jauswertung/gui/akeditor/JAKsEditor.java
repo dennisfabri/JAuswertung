@@ -19,6 +19,7 @@ import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 import javax.swing.JSeparator;
 import javax.swing.JTabbedPane;
 import javax.swing.KeyStroke;
@@ -47,6 +48,7 @@ import de.df.jutils.gui.layout.FormLayoutUtils;
 import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.gui.util.UIStateUtils;
+import de.df.jutils.gui.util.UIUtils;
 import de.df.jutils.gui.util.WindowUtils;
 import de.df.jutils.gui.window.JAboutDialog;
 import de.df.jutils.print.PrintExecutor;
@@ -293,18 +295,18 @@ public class JAKsEditor extends JGlassFrame {
         p1.add(sexes, CC.xy(2, 6));
 
         tabs = new JTabbedPane();
-        tabs.add(I18n.get("General"), p1);
-        tabs.add(I18n.get("Formula"), formula);
-        tabs.add(I18n.get("AgeGroups"), editor);
-        tabs.add(I18n.get("StartAndResultgroups"), groupspanel);
+        tabs.add(I18n.get("General"), UIUtils.surroundWithScroller(p1, false, true));
+        tabs.add(I18n.get("Formula"), UIUtils.surroundWithScroller(formula, false, true));
+        tabs.add(I18n.get("AgeGroups"), UIUtils.surroundWithScroller(editor, false, true));
+        tabs.add(I18n.get("StartAndResultgroups"), UIUtils.surroundWithScroller(groupspanel, false, true));
         // tabs.add(I18n.get("Resultgroups"), groupspanel);
-        tabs.add(I18n.get("GroupEvaluation"), gesamtwertung);
+        tabs.add(I18n.get("GroupEvaluation"), UIUtils.surroundWithScroller(gesamtwertung, false, true));
 
         tabs.addChangeListener(evt -> {
             JTabbedPane pane = (JTabbedPane) evt.getSource();
             // int sel = pane.getSelectedIndex();
             // boolean active = sel == 1;
-            boolean active = pane.getSelectedComponent() == editor;
+            boolean active = ((JScrollPane) pane.getSelectedComponent()).getViewport().getView() == editor;
             JMenu[] menues = editor.getMenues();
             for (JMenu menue : menues) {
                 menue.setEnabled(active);
@@ -323,8 +325,7 @@ public class JAKsEditor extends JGlassFrame {
     }
 
     private void initWindow() {
-        pack();
-        setSize(Math.max(getWidth(), 600), 700);
+        WindowUtils.setReferenceSize(this, 800, 700);
         WindowUtils.center(this, parent);
         setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
         addWindowListener(new EditorWindowListener());
@@ -369,7 +370,7 @@ public class JAKsEditor extends JGlassFrame {
         editor = new AKsEditorPanel(this, aks, einzel, null);
         int index = tabs.getSelectedIndex();
         tabs.removeTabAt(2);
-        tabs.insertTab(I18n.get("AgeGroups"), null, editor, "", 2);
+        tabs.insertTab(I18n.get("AgeGroups"), null, UIUtils.surroundWithScroller(editor, false, true), "", 2);
         if (index == 2) {
             tabs.setSelectedIndex(2);
         }
