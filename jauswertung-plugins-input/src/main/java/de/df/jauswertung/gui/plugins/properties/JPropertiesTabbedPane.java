@@ -167,6 +167,11 @@ public final class JPropertiesTabbedPane extends JTabbedPane {
         return ta;
     }
 
+    private static JTextArea framed(JTextArea ta) {
+        ta.setBorder(UIManager.getBorder("TextField.border"));
+        return ta;
+    }
+
     private static JTextArea createInfoText(String text) {
         JTextArea info = WrappingText.create(text, TEXT_COLUMNS);
         info.setFocusable(false);
@@ -267,13 +272,13 @@ public final class JPropertiesTabbedPane extends JTabbedPane {
         sfm.add(I18n.get("TypeOfCompetition"), art);
         sfm.add(I18n.get("Name"), name);
         sfm.add(I18n.get("Shortname"), shortname);
-        sfm.add(I18n.get("Location"), new JScrollPane(location), SimpleFormBuilder.GrowModel.Resize);
-        sfm.add(I18n.get("Organizer"), new JScrollPane(organizer), SimpleFormBuilder.GrowModel.Resize);
-        sfm.add(I18n.get("Ausrichter"), new JScrollPane(ausrichter), SimpleFormBuilder.GrowModel.Resize);
+        sfm.add(I18n.get("Location"), framed(location), SimpleFormBuilder.GrowModel.Resize);
+        sfm.add(I18n.get("Organizer"), framed(organizer), SimpleFormBuilder.GrowModel.Resize);
+        sfm.add(I18n.get("Ausrichter"), framed(ausrichter), SimpleFormBuilder.GrowModel.Resize);
         sfm.add(I18n.get("Date"), date);
         sfm.add(I18n.get("Begin"), begin);
         sfm.add(I18n.get("End"), end);
-        sfm.add(I18n.get("Other"), new JScrollPane(competitionOther), SimpleFormBuilder.GrowModel.Resize);
+        sfm.add(I18n.get("Other"), framed(competitionOther), SimpleFormBuilder.GrowModel.Resize);
         sfm.add(I18n.get("Year"), year);
         sfm.add(I18n.get("Startnumberformat"), snFormat);
         sfm.add(I18n.get("HeatsNumberingScheme"), heatNumberFormat);
@@ -290,14 +295,14 @@ public final class JPropertiesTabbedPane extends JTabbedPane {
     private JPanel createOrtPanel() {
         SimpleFormBuilder sfm = new SimpleFormBuilder();
 
-        sfm.add(I18n.get("NameOfPool"), new JScrollPane(nameOfPool), SimpleFormBuilder.GrowModel.Resize);
-        sfm.add(I18n.get("DepthOfPool"), new JScrollPane(depthOfPool), SimpleFormBuilder.GrowModel.Resize);
+        sfm.add(I18n.get("NameOfPool"), framed(nameOfPool), SimpleFormBuilder.GrowModel.Resize);
+        sfm.add(I18n.get("DepthOfPool"), framed(depthOfPool), SimpleFormBuilder.GrowModel.Resize);
         sfm.add(I18n.get("Poollength"), poolLength);
         sfm.add(I18n.get("NumberOfLanes"), numberOfLanes);
         sfm.add(I18n.get("ElektronischeZeitnahme"), elektronischeZeitnahme);
         sfm.add(I18n.get("Watertemperature"), temperatureOfPool);
-        sfm.add(I18n.get("Puppenaufnahme"), new JScrollPane(manikin), SimpleFormBuilder.GrowModel.Resize);
-        sfm.add(I18n.get("Other"), new JScrollPane(locationOther), SimpleFormBuilder.GrowModel.Resize);
+        sfm.add(I18n.get("Puppenaufnahme"), framed(manikin), SimpleFormBuilder.GrowModel.Resize);
+        sfm.add(I18n.get("Other"), framed(locationOther), SimpleFormBuilder.GrowModel.Resize);
 
         return sfm.getPanel();
     }

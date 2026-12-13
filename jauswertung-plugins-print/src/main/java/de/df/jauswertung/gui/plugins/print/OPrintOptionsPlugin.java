@@ -9,7 +9,6 @@ import javax.swing.ImageIcon;
 import javax.swing.JCheckBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-import javax.swing.JScrollPane;
 import javax.swing.JSlider;
 import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
@@ -188,14 +187,6 @@ public class OPrintOptionsPlugin extends AFeature implements MOptionenPlugin.Opt
             printPanel.add(new JLabel(I18n.get("PrintRowMarker")));
             printPanel.add(rowmarkerpanel);
 
-            {
-                JPanel p = new JPanel(new BorderLayout());
-                JScrollPane scroll = new JScrollPane(printPanel);
-                scroll.setBorder(null);
-                p.add(scroll);
-                p.setName(printPanel.getName());
-                printPanel = p;
-            }
         }
         return new JPanel[] { fontPanel, printPanel };
     }
