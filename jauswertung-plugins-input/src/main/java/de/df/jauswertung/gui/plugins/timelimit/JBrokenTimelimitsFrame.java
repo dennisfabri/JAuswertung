@@ -1,7 +1,5 @@
 package de.df.jauswertung.gui.plugins.timelimit;
 
-import java.awt.Dimension;
-
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JScrollPane;
@@ -14,6 +12,7 @@ import com.jgoodies.forms.layout.FormLayout;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
 import de.df.jutils.gui.layout.FormLayoutUtils;
+import de.df.jutils.gui.util.TableUtils;
 import de.df.jutils.gui.util.UIStateUtils;
 
 /**
@@ -33,6 +32,7 @@ class JBrokenTimelimitsFrame extends JFrame {
         JTable table = new JTable(brokenTimelimits);
         table.setAutoCreateRowSorter(true);
         table.setDefaultEditor(Object.class, null);
+        TableUtils.setVisibleRows(table, 15);
 
         JButton close = new JButton(I18n.get("Close"), IconManager.getSmallIcon("close"));
         close.addActionListener(e -> doClose());
@@ -40,7 +40,6 @@ class JBrokenTimelimitsFrame extends JFrame {
         add(new JScrollPane(table), CC.xy(2, 2));
         add(FormLayoutUtils.createButtonsPanel(close), CC.xy(2, 4, "right,fill"));
 
-        setMinimumSize(new Dimension(600, 400));
         pack();
         UIStateUtils.uistatemanage(this);
     }

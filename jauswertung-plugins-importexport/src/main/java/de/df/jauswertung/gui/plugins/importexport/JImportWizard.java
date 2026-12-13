@@ -87,10 +87,7 @@ class JImportWizard extends JWizardFrame implements FinishListener, CancelListen
         setResizable(true);
         setIconImage(parent.getIconImage());
         pack();
-        setSize(getWidth(), getHeight() + 10);
         UIStateUtils.uistatemanage(parent, this, JImportWizard.class.getName());
-        pack();
-        setSize(getWidth(), getHeight() + 10);
 
         addActions();
     }
