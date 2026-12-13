@@ -319,11 +319,8 @@ class JSchwimmerEditieren<T extends ASchwimmer> extends JDialog {
         panel.add(tabs, CC.xy(2, 2));
         panel.add(createButtonPanel(delete), CC.xy(2, 4));
 
-        JScrollPane scroll = new JScrollPane(panel);
-        scroll.setBorder(null);
-
         Container px = getContentPane();
-        px.add(scroll);
+        px.add(panel);
 
         pack();
 
