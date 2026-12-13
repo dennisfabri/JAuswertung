@@ -183,11 +183,7 @@ public class MOptionenPlugin extends ANullPlugin {
         initDialog();
         Dimension size = dialog.getSize();
         dialog.pack();
-        // There are some problems with JFontChooser, which lead to a to small
-        // height.
-        if (dialog.getHeight() + 50 > size.height) {
-            size.height = dialog.getHeight() + 50;
-        }
+        size.height = Math.max(size.height, dialog.getHeight());
         dialog.setSize(size);
         WindowUtils.fitToScreen(dialog);
         dialog.setChanged(false);
