@@ -1,6 +1,5 @@
 package de.df.jauswertung.gui.plugins.bugreport;
 
-import java.awt.Dimension;
 import java.awt.Frame;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -31,6 +30,7 @@ import de.df.jauswertung.io.OutputManager;
 import de.df.jutils.gui.border.BorderUtils;
 import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.gui.util.EDTUtils;
+import de.df.jutils.gui.util.WindowUtils;
 
 @Slf4j
 final class JBugReport extends JDialog {
@@ -49,6 +49,7 @@ final class JBugReport extends JDialog {
         initComponents();
         addActions();
         update();
+        WindowUtils.center(this, parent);
     }
 
     void setData(Throwable e, Thread t, Object daten) {
@@ -124,17 +125,15 @@ final class JBugReport extends JDialog {
         text.setBorder(BorderUtils.createLabeledBorder(I18n.get("Information"), true));
 
         // Daten
-        daten = new JTextArea();
+        daten = new JTextArea(6, 50);
         daten.setLineWrap(false);
         JScrollPane scroller = new JScrollPane(daten);
         scroller.setBorder(BorderUtils.createLabeledBorder(I18n.get("DataOfBugreport")));
-        scroller.setPreferredSize(new Dimension(400, 200));
 
-        info = new JTextArea();
+        info = new JTextArea(4, 50);
         info.setLineWrap(false);
         JScrollPane scroller2 = new JScrollPane(info);
         scroller2.setBorder(BorderUtils.createLabeledBorder(I18n.get("InformationOfBugreport")));
-        scroller2.setPreferredSize(new Dimension(400, 200));
 
         // Buttons
         anonymize.setText(I18n.get("RemoveData"));
@@ -158,8 +157,6 @@ final class JBugReport extends JDialog {
         add(anonymize, CC.xy(3, 8));
         add(speichern, CC.xy(5, 8));
         add(schliessen, CC.xy(7, 8));
-        setLocation(100, 100);
-        setPreferredSize(new Dimension(500, 600));
         pack();
     }
 
