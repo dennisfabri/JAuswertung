@@ -7,7 +7,6 @@ import javax.swing.DefaultComboBoxModel;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JPanel;
-import javax.swing.JScrollPane;
 import javax.swing.SwingConstants;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
@@ -92,9 +91,7 @@ class AKEditorPanel extends JPanel {
         setLayout(new BorderLayout(5, 5));
         add(allgemein, BorderLayout.NORTH);
         add(disziplinenLabelPanel, BorderLayout.CENTER);
-        JScrollPane scroll = new JScrollPane(disziplinen);
-        scroll.setBorder(null);
-        disziplinenLabelPanel.add(scroll);
+        disziplinenLabelPanel.add(disziplinen);
 
         allgemein.setBorder(BorderUtils.createLabeledBorder(I18n.get("GeneralSettings")));
     }

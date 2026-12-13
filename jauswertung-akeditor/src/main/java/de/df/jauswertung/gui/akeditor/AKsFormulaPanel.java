@@ -6,7 +6,6 @@ import javax.swing.ButtonGroup;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
-import javax.swing.JScrollPane;
 
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
@@ -62,11 +61,8 @@ class AKsFormulaPanel extends JPanel {
             p.add(descriptions[x], CC.xy(6, 6 + (6 * x)));
         }
 
-        JScrollPane sp = new JScrollPane(p);
-        sp.setBorder(null);
-
         setLayout(new BorderLayout());
-        add(sp, BorderLayout.CENTER);
+        add(p, BorderLayout.CENTER);
     }
 
     private static String generateLayout(int count) {
