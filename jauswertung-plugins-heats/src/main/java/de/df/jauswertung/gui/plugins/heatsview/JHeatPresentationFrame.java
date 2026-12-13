@@ -66,9 +66,7 @@ public class JHeatPresentationFrame<T extends ASchwimmer> extends JFrame {
 
         toggleBlackWhite();
 
-        pack();
-
-        setSize(400, 250);
+        WindowUtils.setReferenceSize(this, 400, 250);
         WindowUtils.center(this, parent);
 
         panel.addComponentListener(new ComponentListener() {

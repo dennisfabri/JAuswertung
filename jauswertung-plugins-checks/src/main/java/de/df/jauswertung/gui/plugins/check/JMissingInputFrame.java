@@ -57,8 +57,7 @@ class JMissingInputFrame extends JInfiniteProgressFrame {
         this.parent = parent;
         callback = cb;
         init();
-        pack();
-        setSize(Math.max(getWidth(), 800), Math.max(getHeight(), 600));
+        WindowUtils.setReferenceSize(this, 800, 600);
         UIStateUtils.uistatemanage(parent, this, "JMissingInputFrame");
         WindowUtils.addEscapeAction(this, () -> {
             if (isEnabled()) {

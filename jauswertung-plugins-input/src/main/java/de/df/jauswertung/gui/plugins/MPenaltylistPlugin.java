@@ -89,7 +89,7 @@ public class MPenaltylistPlugin extends ANullPlugin {
         }
         penalties.update();
         if (penalties.getPreferredSize().getWidth() > penalties.getWidth()) {
-            penalties.setSize((int) penalties.getPreferredSize().getWidth() + 20, penalties.getHeight());
+            WindowUtils.setSize(penalties, (int) penalties.getPreferredSize().getWidth() + 20, penalties.getHeight());
         }
         ModalFrameUtil.showAsModal(penalties, getController().getWindow());
     }
@@ -115,8 +115,7 @@ public class MPenaltylistPlugin extends ANullPlugin {
 
             add(scroller);
             parent = owner;
-            pack();
-            setSize(Math.max(getWidth(), 400), Math.max(getHeight(), 300));
+            WindowUtils.setReferenceSize(this, 500, 400);
             UIStateUtils.uistatemanage(parent, this, "JPenaltyList");
         }
 
