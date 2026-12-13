@@ -111,7 +111,7 @@ public class JUrkundenEditor<T extends ASchwimmer> extends JFrame {
 
         WindowUtils.setReferenceSize(this, 800, 600);
         UIStateUtils.uistatemanage(parent, this, I18n.get("Documenteditor"));
-        UIStateUtils.managePosition(this, help, "JUrkundenEditor.Help");
+        UIStateUtils.uistatemanage(this, help, "JUrkundenEditor.Help");
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -173,7 +173,6 @@ public class JUrkundenEditor<T extends ASchwimmer> extends JFrame {
                 ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
         scroller.setBorder(null);
         help.add(scroller);
-        help.setResizable(false);
         WindowUtils.safePack(help);
     }
 
