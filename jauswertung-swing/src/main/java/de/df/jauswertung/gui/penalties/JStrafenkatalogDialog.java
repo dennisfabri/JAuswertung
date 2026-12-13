@@ -17,7 +17,6 @@ import de.df.jauswertung.daten.regelwerk.Strafen;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.gui.util.UIStateUtils;
-import de.df.jutils.gui.util.WindowUtils;
 
 class JStrafenkatalogDialog extends JDialog {
 
@@ -41,7 +40,7 @@ class JStrafenkatalogDialog extends JDialog {
         // Listener hinzufügen
         initListeners();
 
-        WindowUtils.setSize(this, 800, 600);
+        pack();
         UIStateUtils.uistatemanage(parent, this, "JStrafenkatalogDialog");
     }
 

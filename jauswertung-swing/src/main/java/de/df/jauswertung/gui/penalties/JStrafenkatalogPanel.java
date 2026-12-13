@@ -1,6 +1,5 @@
 package de.df.jauswertung.gui.penalties;
 
-import java.awt.Dimension;
 import java.awt.Window;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
@@ -66,6 +65,7 @@ class JStrafenkatalogPanel extends JPanel {
         kategorien.setExpandsSelectedPaths(true);
 
         strafen.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        strafen.setVisibleRowCount(15);
 
         kategorien.getSelectionModel().setSelectionMode(TreeSelectionModel.SINGLE_TREE_SELECTION);
 
@@ -81,10 +81,8 @@ class JStrafenkatalogPanel extends JPanel {
         // ScrollPane einrichten
         JScrollPane kategorienScroller = new JScrollPane(kategorien);
         kategorienScroller.setBorder(BorderUtils.createLineLabeledBorder(I18n.get("Chapter")));
-        kategorienScroller.setMinimumSize(new Dimension(200, 300));
         JScrollPane strafenScroller = new JScrollPane(strafen);
         strafenScroller.setBorder(BorderUtils.createLineLabeledBorder(I18n.get("PenaltyCatalog")));
-        strafenScroller.setMinimumSize(new Dimension(200, 300));
 
         horizontalSplitter.setDividerSize(5);
         horizontalSplitter.setResizeWeight(0.2);

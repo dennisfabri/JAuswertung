@@ -45,7 +45,6 @@ public class JAresWriter extends JFrame {
         initUI();
         checkStates();
 
-        setMinimumSize(new Dimension(400, 300));
         this.pack();
         setIconImages(IconManager.getTitleImages());
         UIStateUtils.uistatemanage(this);
@@ -70,6 +69,7 @@ public class JAresWriter extends JFrame {
         filesmodel = new ModifiableListModel<>();
         files = new JList<>(filesmodel);
         files.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        files.setVisibleRowCount(10);
         directory = new JWarningTextField(true, false);
         chooseDirectory = new JButton("...");
         add = new JButton(IconManager.getSmallIcon("more"));
