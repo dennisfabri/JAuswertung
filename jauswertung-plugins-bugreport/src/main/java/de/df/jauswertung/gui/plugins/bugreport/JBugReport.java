@@ -14,7 +14,6 @@ import javax.swing.JComponent;
 import javax.swing.JDialog;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
-import javax.swing.JTextPane;
 import javax.swing.KeyStroke;
 
 import lombok.extern.slf4j.Slf4j;
@@ -26,6 +25,7 @@ import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.daten.misc.BugReport;
 import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.gui.util.WrappingText;
 import de.df.jauswertung.io.OutputManager;
 import de.df.jutils.gui.border.BorderUtils;
 import de.df.jutils.gui.util.DialogUtils;
@@ -115,9 +115,7 @@ final class JBugReport extends JDialog {
         setTitle(I18n.get("BugReport"));
         addWindowListener(new CloseWindowAdapter());
 
-        JTextPane text = new JTextPane();
-        text.setText(I18n.get("BugReportInfo"));
-        text.setEditable(false);
+        JTextArea text = WrappingText.create(I18n.get("BugReportInfo"), 50);
         text.setSelectionColor(text.getBackground());
         text.setSelectedTextColor(text.getForeground());
         text.setBorder(BorderUtils.createLabeledBorder(I18n.get("Information"), true));
