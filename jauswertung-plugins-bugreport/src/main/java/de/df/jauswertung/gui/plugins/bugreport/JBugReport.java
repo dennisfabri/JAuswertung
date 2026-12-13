@@ -115,16 +115,13 @@ final class JBugReport extends JDialog {
         setTitle(I18n.get("BugReport"));
         addWindowListener(new CloseWindowAdapter());
 
-        // Info
         JTextPane text = new JTextPane();
         text.setText(I18n.get("BugReportInfo"));
         text.setEditable(false);
-        // text.setEnabled(false);
         text.setSelectionColor(text.getBackground());
         text.setSelectedTextColor(text.getForeground());
         text.setBorder(BorderUtils.createLabeledBorder(I18n.get("Information"), true));
 
-        // Daten
         daten = new JTextArea(6, 50);
         daten.setLineWrap(false);
         JScrollPane scroller = new JScrollPane(daten);
@@ -135,7 +132,6 @@ final class JBugReport extends JDialog {
         JScrollPane scroller2 = new JScrollPane(info);
         scroller2.setBorder(BorderUtils.createLabeledBorder(I18n.get("InformationOfBugreport")));
 
-        // Buttons
         anonymize.setText(I18n.get("RemoveData"));
         anonymize.addActionListener(new AnonymizeActionListener());
 
@@ -145,7 +141,6 @@ final class JBugReport extends JDialog {
         JButton schliessen = new JButton(I18n.get("Close"));
         schliessen.addActionListener(new CloseActionListener());
 
-        // Putting together
         FormLayout layout = new FormLayout("4dlu,0px:grow,fill:default,4dlu,fill:default,4dlu,fill:default,4dlu",
                                            "4dlu,fill:default,4dlu,fill:default,4dlu," + "fill:default:grow,4dlu,fill:default,4dlu");
         layout.setColumnGroups(new int[][]{{3, 5, 7}});

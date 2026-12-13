@@ -76,9 +76,7 @@ class JStrafenkatalogPanel extends JPanel {
 
         addDataTips();
 
-        // Dynamische Konfiguration der GUI
         JPanel buttonPanel = createButtons(aktiv);
-        // ScrollPane einrichten
         JScrollPane kategorienScroller = new JScrollPane(kategorien);
         kategorienScroller.setBorder(BorderUtils.createLineLabeledBorder(I18n.get("Chapter")));
         JScrollPane strafenScroller = new JScrollPane(strafen);
@@ -91,7 +89,6 @@ class JStrafenkatalogPanel extends JPanel {
         horizontalSplitter.setRightComponent(strafenScroller);
         UIStateUtils.rememberDivider(horizontalSplitter, JStrafenkatalogPanel.class.getName());
 
-        // infoPanel zusammensetzen
         JPanel infoPanel = new JPanel();
         FormLayout layout = new FormLayout("4dlu,fill:default,4dlu,fill:default:grow,4dlu",
                 "4dlu,fill:default,4dlu,fill:default,4dlu,fill:default,4dlu");
@@ -105,7 +102,6 @@ class JStrafenkatalogPanel extends JPanel {
         infoPanel.add(strafpunkte, CC.xy(4, 6));
         infoPanel.setBorder(BorderUtils.createLabeledBorder(I18n.get("Details")));
 
-        // Panel zusammensetzen
         layout = new FormLayout("4dlu,fill:default:grow,4dlu",
                 "4dlu,fill:default:grow,4dlu,fill:default,4dlu,fill:default,4dlu");
         setLayout(layout);
@@ -113,7 +109,6 @@ class JStrafenkatalogPanel extends JPanel {
         add(infoPanel, CC.xy(2, 4));
         add(buttonPanel, CC.xy(2, 6));
 
-        // Listener hinzufügen
         initListeners(aktiv);
         refresh();
         if (str != null) {

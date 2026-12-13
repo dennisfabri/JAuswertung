@@ -271,11 +271,7 @@ class JSchwimmerEditieren<T extends ASchwimmer> extends JDialog {
         } else {
             setTitle(I18n.get("EditTeam"));
         }
-        // setResizable(false);
         addWindowListener(new WindowCloseListener());
-
-        // disciplinePanel.setBorder(BorderUtils.createLabeledBorder(I18n
-        // .get("DisciplineSelectionAndTimes")));
 
         SimpleFormBuilder sfb = new SimpleFormBuilder(true);
 

@@ -604,7 +604,6 @@ class JLauflisteBearbeiten<T extends ASchwimmer> extends JFrame {
         vergabeliste.setCellRenderer(new ComfortListCellRenderer());
         vergabeliste.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         vergabeliste.setVisibleRowCount(15);
-        // DataTipManager.get().register(vergabeliste);
 
         vergabeliste.addMouseListener(new MouseAdapter() {
             @Override

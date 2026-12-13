@@ -37,7 +37,6 @@ class JStrafenkatalogDialog extends JDialog {
         panel = new JStrafenkatalogPanel(str, s);
         setContentPane(panel);
 
-        // Listener hinzufügen
         initListeners();
 
         pack();
