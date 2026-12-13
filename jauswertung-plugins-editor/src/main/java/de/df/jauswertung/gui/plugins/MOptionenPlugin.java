@@ -3,16 +3,20 @@ package de.df.jauswertung.gui.plugins;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.ListIterator;
+import java.util.Map;
 
 import javax.swing.JMenuItem;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 import javax.swing.JTabbedPane;
 
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
 import de.df.jutils.gui.util.UIStateUtils;
+import de.df.jutils.gui.util.UIUtils;
 import de.df.jutils.gui.util.WindowUtils;
 import de.df.jutils.gui.window.JOptionsDialog;
 import de.df.jutils.plugin.ANullPlugin;
@@ -26,6 +30,7 @@ public class MOptionenPlugin extends ANullPlugin {
 
     private JOptionsDialog dialog;
     private JTabbedPane tabs;
+    private final Map<JPanel, JScrollPane> scrollers = new HashMap<>();
 
     private LinkedList<OptionsPlugin> plugins;
 
@@ -79,7 +84,9 @@ public class MOptionenPlugin extends ANullPlugin {
                 return;
             }
             for (JPanel aP : p) {
-                tabs.add(aP);
+                JScrollPane scroller = UIUtils.surroundWithScroller(aP, false, true);
+                scrollers.put(aP, scroller);
+                tabs.addTab(aP.getName(), scroller);
                 tabs.setToolTipTextAt(tabs.getTabCount() - 1, aP.getToolTipText());
             }
         }
@@ -95,7 +102,10 @@ public class MOptionenPlugin extends ANullPlugin {
             if (tabs != null) {
                 JPanel[] p = plugin.getPanels();
                 for (JPanel aP : p) {
-                    tabs.remove(aP);
+                    JScrollPane scroller = scrollers.remove(aP);
+                    if (scroller != null) {
+                        tabs.remove(scroller);
+                    }
                 }
                 dialog.pack();
             }
