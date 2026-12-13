@@ -5,6 +5,7 @@ import com.jgoodies.forms.layout.FormLayout;
 import de.df.jauswertung.daten.*;
 import de.df.jauswertung.daten.laufliste.HeatsNumberingScheme;
 import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.gui.util.WrappingText;
 import de.df.jauswertung.util.format.StartnumberFormatManager;
 import de.df.jauswertung.web.iscupload.ISCUploadCredentialRepository;
 import de.df.jauswertung.web.iscupload.ISCUploadCredentials;
@@ -34,18 +35,22 @@ import static de.df.jauswertung.daten.PropertyConstants.*;
 
 public final class JPropertiesTabbedPane extends JTabbedPane {
 
+    private static final int TEXT_COLUMNS = 40;
+    private static final int SHORT_TEXT_ROWS = 1;
+    private static final int INFOPAGE_ROWS = 10;
+
     private final ISCUploadCredentialRepository authKeys = new ISCUploadCredentialRepository();
 
     private JComboBox<Wettkampfart> art;
     private JWarningTextField name;
     private JWarningTextField shortname;
-    private JTextPane location;
-    private JTextPane organizer;
-    private JTextPane ausrichter;
+    private JTextArea location;
+    private JTextArea organizer;
+    private JTextArea ausrichter;
     private JWarningTextField date;
     private JWarningTextField begin;
     private JWarningTextField end;
-    private JTextPane competitionOther;
+    private JTextArea competitionOther;
     private JComboBox<String> nameRegistration;
     private JComboBox<String> printNamesInResults;
     private JComboBox<String> teammemberNames;
@@ -57,16 +62,16 @@ public final class JPropertiesTabbedPane extends JTabbedPane {
 
     private JComboBox<Integer> year;
 
-    private JTextPane nameOfPool;
-    private JTextPane depthOfPool;
+    private JTextArea nameOfPool;
+    private JTextArea depthOfPool;
     private JWarningTextField temperatureOfPool;
     private JWarningTextField poolLength;
     private JIntSpinner numberOfLanes;
     private JCheckBox elektronischeZeitnahme;
-    private JTextPane manikin;
-    private JTextPane locationOther;
+    private JTextArea manikin;
+    private JTextArea locationOther;
 
-    JTextPane infopage;
+    JTextArea infopage;
 
     JImagePanel image;
 
@@ -149,24 +154,40 @@ public final class JPropertiesTabbedPane extends JTabbedPane {
         uploadIndex.addChangeListener(change);
     }
 
-    private JTextPane createTextPane() {
-        JTextPane tp = new JTextPane();
-        WindowUtils.addTraversalKeys(tp);
-        return tp;
+    private JTextArea createTextArea() {
+        JTextArea ta = createWrappingTextArea(SHORT_TEXT_ROWS);
+        WindowUtils.addTraversalKeys(ta);
+        return ta;
+    }
+
+    private static JTextArea createWrappingTextArea(int rows) {
+        JTextArea ta = new JTextArea(rows, TEXT_COLUMNS);
+        ta.setLineWrap(true);
+        ta.setWrapStyleWord(true);
+        return ta;
+    }
+
+    private static JTextArea createInfoText(String text) {
+        JTextArea info = WrappingText.create(text, TEXT_COLUMNS);
+        info.setFocusable(false);
+        info.setOpaque(false);
+        info.setBorder(null);
+        info.setFont(UIManager.getFont("Label.font"));
+        return info;
     }
 
     private void init() {
         art = new JComboBox<>(Wettkampfart.values());
         name = new JWarningTextField();
         shortname = new JWarningTextField();
-        location = createTextPane();
-        organizer = createTextPane();
-        ausrichter = createTextPane();
+        location = createTextArea();
+        organizer = createTextArea();
+        ausrichter = createTextArea();
         date = new JWarningTextField();
         year = new JComboBox<>(createYears());
         begin = new JWarningTextField();
         end = new JWarningTextField();
-        competitionOther = createTextPane();
+        competitionOther = createTextArea();
         nameRegistration = new JComboBox<>(
                 new String[]{I18n.get("TeammembersNamesOnly"), I18n.get("TeammembersStrict")});
         printNamesInResults = new JComboBox<>(
@@ -189,17 +210,17 @@ public final class JPropertiesTabbedPane extends JTabbedPane {
         printReferees = new JComboBox<>(
                 new String[]{I18n.get("Standard"), I18n.get("Compact"), I18n.get("VeryCompact")});
 
-        nameOfPool = createTextPane();
-        depthOfPool = createTextPane();
+        nameOfPool = createTextArea();
+        depthOfPool = createTextArea();
         poolLength = new JWarningTextField();
         temperatureOfPool = new JWarningTextField();
         numberOfLanes = new JIntSpinner(6, 1, 99, 1);
         elektronischeZeitnahme = new JCheckBox();
-        manikin = createTextPane();
+        manikin = createTextArea();
         manikin.addMouseListener(new ManikinMouseListener());
-        locationOther = new JTextPane();
+        locationOther = createWrappingTextArea(SHORT_TEXT_ROWS);
 
-        infopage = new JTextPane();
+        infopage = createWrappingTextArea(INFOPAGE_ROWS);
 
         image = new JImagePanel();
 
@@ -310,7 +331,7 @@ public final class JPropertiesTabbedPane extends JTabbedPane {
         sfm.add(I18n.get("CompetitionId"), competitionId);
         sfm.add(I18n.get("EDVNumber"), edvNumber);
         sfm.add(I18n.get("ISCUploadAuthKey"), authKey);
-        sfm.addText(I18n.get("ISCUploadAuthKey.Info"));
+        sfm.addSpanning(createInfoText(I18n.get("ISCUploadAuthKey.Info")));
 
         return sfm.getPanel();
     }
@@ -486,7 +507,7 @@ public final class JPropertiesTabbedPane extends JTabbedPane {
         }
     }
 
-    static void append(JTextPane pane, String id) {
+    static void append(JTextArea pane, String id) {
         try {
             int pos = pane.getCaretPosition();
             if ((pos <= 0) || (pos > pane.getText().length())) {

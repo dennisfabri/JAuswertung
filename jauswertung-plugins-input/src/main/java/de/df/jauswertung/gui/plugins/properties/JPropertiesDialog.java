@@ -6,6 +6,7 @@ import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
 import de.df.jutils.gui.util.UIStateUtils;
+import de.df.jutils.gui.util.WindowUtils;
 import de.df.jutils.gui.window.JOptionsDialog;
 
 public final class JPropertiesDialog extends JOptionsDialog {
@@ -18,8 +19,6 @@ public final class JPropertiesDialog extends JOptionsDialog {
         this.parent = parent;
         properties = new JPropertiesTabbedPane(this);
         setContent(properties);
-        pack();
-        UIStateUtils.uistatemanage(parent, this, "JPropertiesDialog");
     }
 
     @Override
@@ -33,6 +32,8 @@ public final class JPropertiesDialog extends JOptionsDialog {
     @SuppressWarnings("rawtypes")
     public void start(AWettkampf wk) {
         update(wk);
+        WindowUtils.safePack(this);
+        UIStateUtils.uistatemanage(parent, this, "JPropertiesDialog");
         setVisible(true);
     }
 
