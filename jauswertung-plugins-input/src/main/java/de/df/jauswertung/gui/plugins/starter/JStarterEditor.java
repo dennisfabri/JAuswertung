@@ -1,6 +1,5 @@
 package de.df.jauswertung.gui.plugins.starter;
 
-import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
@@ -54,8 +53,6 @@ public class JStarterEditor extends JFrame {
         setIconImages(IconManager.getTitleImages());
 
         onFinish = onFinished;
-
-        setMinimumSize(new Dimension(400, 600));
 
         mannschaft = m;
         wk = (MannschaftWettkampf) (AWettkampf) m.getWettkampf();
