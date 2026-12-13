@@ -89,7 +89,7 @@ public class RulebookSettingsPrintable extends HeaderFooterPrintable {
             }
             switch (aks.getGesamtwertungSkalieren()) {
             case ANZAHL_DISZIPLINEN:
-                gesamtwertung4.append(I18n.get("ScalePoint"));
+                gesamtwertung4.append(I18n.get("ScaleGroupEvaluation"));
                 break;
             case INTERNATIONAL:
                 gesamtwertung4.append(I18n.get("InternationalPointsScale"));
