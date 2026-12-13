@@ -115,7 +115,7 @@ public class MPenaltylistPlugin extends ANullPlugin {
 
             add(scroller);
             parent = owner;
-            WindowUtils.setReferenceSize(this, 500, 400);
+            WindowUtils.setReferenceSize(this, parent, 500, 400);
             UIStateUtils.uistatemanage(parent, this, "JPenaltyList");
         }
 

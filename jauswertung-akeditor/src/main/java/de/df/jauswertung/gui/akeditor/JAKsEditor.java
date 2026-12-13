@@ -322,7 +322,7 @@ public class JAKsEditor extends JGlassFrame {
     }
 
     private void initWindow() {
-        WindowUtils.setReferenceSize(this, 800, 700);
+        WindowUtils.setReferenceSize(this, parent, 800, 700);
         WindowUtils.center(this, parent);
         setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
         addWindowListener(new EditorWindowListener());

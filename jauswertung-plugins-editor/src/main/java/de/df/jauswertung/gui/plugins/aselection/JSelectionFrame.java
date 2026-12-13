@@ -66,7 +66,7 @@ class JSelectionFrame extends JGlassFrame {
         initGUI();
         add(getButtons(), BorderLayout.SOUTH);
 
-        WindowUtils.setReferenceSize(this, 800, 600);
+        WindowUtils.setReferenceSize(this, parent, 800, 600);
         UIStateUtils.uistatemanage(parent, this, "JSelectionFrame");
 
         WindowUtils.addEscapeAction(this, this::doOk);
