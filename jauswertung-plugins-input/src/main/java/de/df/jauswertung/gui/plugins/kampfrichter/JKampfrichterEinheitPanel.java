@@ -1,9 +1,14 @@
 package de.df.jauswertung.gui.plugins.kampfrichter;
 
+import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.Rectangle;
 
 import javax.swing.JButton;
 import javax.swing.JPanel;
+import javax.swing.JViewport;
+import javax.swing.Scrollable;
+import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 
 import com.jgoodies.forms.factories.CC;
@@ -15,7 +20,9 @@ import de.df.jauswertung.gui.util.IconManager;
 import de.df.jutils.gui.JTransparentButton;
 import de.df.jutils.gui.layout.FormLayoutUtils;
 
-class JKampfrichterEinheitPanel extends JPanel {
+class JKampfrichterEinheitPanel extends JPanel implements Scrollable {
+
+    private static final int UNIT_INCREMENT = 10;
 
     boolean changed = false;
     private KampfrichterEinheit einheit;
@@ -184,5 +191,30 @@ class JKampfrichterEinheitPanel extends JPanel {
             }
         }
         replace(pos, pos + 1);
+    }
+
+    @Override
+    public Dimension getPreferredScrollableViewportSize() {
+        return getPreferredSize();
+    }
+
+    @Override
+    public int getScrollableUnitIncrement(Rectangle visibleRect, int orientation, int direction) {
+        return UNIT_INCREMENT;
+    }
+
+    @Override
+    public int getScrollableBlockIncrement(Rectangle visibleRect, int orientation, int direction) {
+        return orientation == SwingConstants.VERTICAL ? visibleRect.height : visibleRect.width;
+    }
+
+    @Override
+    public boolean getScrollableTracksViewportWidth() {
+        return true;
+    }
+
+    @Override
+    public boolean getScrollableTracksViewportHeight() {
+        return getParent() instanceof JViewport viewport && viewport.getHeight() > getPreferredSize().height;
     }
 }

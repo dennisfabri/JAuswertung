@@ -3,6 +3,7 @@ package de.df.jauswertung.gui.plugins.kampfrichter;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTabbedPane;
+import javax.swing.ScrollPaneConstants;
 
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
@@ -26,9 +27,9 @@ class JKampfrichterTeamPanel extends JPanel {
         panels = new JKampfrichterEinheitPanel[team.getEinheitenCount()];
         for (int x = 0; x < team.getEinheitenCount(); x++) {
             panels[x] = new JKampfrichterEinheitPanel(team.getEinheit(x));
-            JScrollPane scr = new JScrollPane(panels[x]);
+            JScrollPane scr = new JScrollPane(panels[x], ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED,
+                    ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
             scr.setBorder(null);
-            scr.getVerticalScrollBar().setUnitIncrement(10);
             tabs.addTab(team.getEinheit(x).getName(), scr);
         }
 
