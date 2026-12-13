@@ -178,6 +178,7 @@ public class MOptionenPlugin extends ANullPlugin {
             size.height = dialog.getHeight() + 50;
         }
         dialog.setSize(size);
+        WindowUtils.fitToScreen(dialog);
         dialog.setChanged(false);
         dialog.setVisible(true);
     }
