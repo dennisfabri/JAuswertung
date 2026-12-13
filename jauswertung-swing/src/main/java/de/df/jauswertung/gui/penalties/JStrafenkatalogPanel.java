@@ -36,6 +36,7 @@ import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.gui.util.PenaltyImageListCellRenderer;
 import de.df.jutils.gui.border.BorderUtils;
 import de.df.jutils.gui.jlist.JListUtils;
+import de.df.jutils.gui.util.UIStateUtils;
 
 class JStrafenkatalogPanel extends JPanel {
 
@@ -90,6 +91,7 @@ class JStrafenkatalogPanel extends JPanel {
         horizontalSplitter.setBorder(null);
         horizontalSplitter.setLeftComponent(kategorienScroller);
         horizontalSplitter.setRightComponent(strafenScroller);
+        UIStateUtils.rememberDivider(horizontalSplitter, JStrafenkatalogPanel.class.getName());
 
         // infoPanel zusammensetzen
         JPanel infoPanel = new JPanel();

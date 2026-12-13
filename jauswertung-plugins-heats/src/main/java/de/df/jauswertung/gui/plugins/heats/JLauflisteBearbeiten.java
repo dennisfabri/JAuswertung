@@ -171,6 +171,7 @@ class JLauflisteBearbeiten<T extends ASchwimmer> extends JFrame {
         int width = splitter.getWidth();
         int left = Math.max((int) (0.8 * width), width - 150);
         splitter.setDividerLocation(left);
+        UIStateUtils.rememberDivider(splitter, JLauflisteBearbeiten.class.getName());
     }
 
     @SuppressWarnings("rawtypes")

@@ -15,7 +15,6 @@ Every row has a severity and a size; keep the table ordered by severity (High, M
 | [Two-dimensional selection arrays can mix up their dimensions](check-two-dimensional-selection-arrays.md) | Medium | M | `boolean[][]` age-group/sex selections have no typed layout; check all producers and consumers, then consider a type |
 | [Keeping a combo box selection while its items are replaced has no shared method](keep-combo-box-selection.md) | Medium | M | 18 panels refill combo boxes by hand; about ten restore the selection by position, so it jumps when an item is added or removed before it |
 | [Review which penalties are printed and how](penalty-list-review.md) | Low | M | Penalty list: which penalties it contains, what a card shows, and a more compact table layout |
-| [Replace uistate](replace-uistate.md) | Low | M | Hand-maintained fork of a dead library for window and component state |
 | [Replace commons.xmt](replace-commons-xmt.md) | Low | M | Hand-maintained fork of a dead library, pinned to a SNAPSHOT; needs a design decision |
 | [Check nrjavaserial](check-nrjavaserial.md) | Low | M | Slowly maintained RXTX fork; evaluate jSerialComm with real hardware |
 | [Replace System.out/System.err with logging](replace-system-out-with-logging.md) | Low | M | 118 lines in 34 files print to the console; they reach the log only through the stream redirect, without logger name or level |
