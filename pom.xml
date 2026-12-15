@@ -19,7 +19,7 @@
         <maven.min.version>3.8.0</maven.min.version>
 
         <!-- Dependencies: compile & runtime -->
-        <jutils.version>18.0.2</jutils.version>
+        <jutils.version>19.0.0</jutils.version>
         <alphaserver.version>${jutils.version}</alphaserver.version>
         <alphatiming.version>1.0.0-SNAPSHOT</alphatiming.version>
         <poi.version>5.5.1</poi.version>
