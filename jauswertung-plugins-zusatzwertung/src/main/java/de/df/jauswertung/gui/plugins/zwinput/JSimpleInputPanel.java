@@ -263,11 +263,9 @@ class JSimpleInputPanel extends JPanel {
         in.add(scroller, CC.xy(2, 2));
 
         JCollapsiblePanel over = new JCollapsiblePanel(I18n.get("Overview"));
-        // jt.setBorder(new ShadowLabeledBorder(names[x]));
         over.setBackground(in.getBackground());
         over.setOpaque(false);
 
-        // over.setBorder(new ShadowBorder());
         overview = new JZWStatusPanel();
         over.add(overview);
 

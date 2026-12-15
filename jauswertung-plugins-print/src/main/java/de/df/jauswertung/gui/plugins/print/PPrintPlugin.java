@@ -117,7 +117,6 @@ public class PPrintPlugin extends ANullPlugin {
             names[x] = printers[x].getName();
             JPanel p = printers[x].getPanel();
             JCollapsiblePanel jt = new JCollapsiblePanel(names[x]);
-            // jt.setBorder(new ShadowLabeledBorder(names[x]));
             jt.setBackground(p.getBackground());
             if (x != 0) {
                 jt.setExpanded(false);
