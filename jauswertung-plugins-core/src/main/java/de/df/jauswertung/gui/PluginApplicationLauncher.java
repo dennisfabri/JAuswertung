@@ -2,11 +2,12 @@ package de.df.jauswertung.gui;
 
 import java.awt.Color;
 import java.awt.Font;
-import java.awt.FontMetrics;
+import java.awt.Rectangle;
 import java.awt.Frame;
 import java.awt.Graphics2D;
 import java.awt.Image;
 import java.awt.RenderingHints;
+import java.awt.font.FontRenderContext;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
@@ -43,6 +44,10 @@ import lombok.extern.slf4j.Slf4j;
 public final class PluginApplicationLauncher {
 
     private static final Color BANNER_TEXT = new Color(30, 20, 190);
+    // Free area in banner.png below the baseline of the wordmark (ink ends at row 41) and left of the descender of
+    // its "g" (starts at column 383).
+    private static final int VERSION_TOP = 44;
+    private static final int VERSION_RIGHT = 377;
 
     private PluginApplicationLauncher() {
     }
@@ -115,26 +120,25 @@ public final class PluginApplicationLauncher {
     private static Image getBanner() {
         try {
             BufferedImage bix = ImageIO.read(new File(Utils.getUserDir() + "images/banner.png"));
-            BufferedImage bi = new BufferedImage(bix.getWidth(), bix.getHeight() + 3, BufferedImage.TYPE_INT_ARGB);
-            Graphics2D g = bi.createGraphics();
-            Font f = g.getFont();
+            Font f = (Font) UIManager.get("Label.font");
             if (f == null) {
-                f = (Font) UIManager.get("Label.font");
+                f = new Font(Font.SANS_SERIF, Font.PLAIN, 12);
             }
-            if (f != null) {
-                f = f.deriveFont(12.0f);
-            }
-            g.setFont(f);
+            f = f.deriveFont(12.0f);
+            String version = I18n.get("Version");
+            Rectangle text = f.createGlyphVector(new FontRenderContext(null, true, true), version).getPixelBounds(null, 0, 0);
+            int x = VERSION_RIGHT - text.width - text.x;
+            int y = VERSION_TOP - text.y;
+
+            BufferedImage bi = new BufferedImage(bix.getWidth(), Math.max(bix.getHeight(), VERSION_TOP + text.height + 1),
+                    BufferedImage.TYPE_INT_ARGB);
+            Graphics2D g = bi.createGraphics();
             g.drawImage(bix, 0, 0, null);
             g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
-            g.setBackground(Color.WHITE);
+            g.setRenderingHint(RenderingHints.KEY_FRACTIONALMETRICS, RenderingHints.VALUE_FRACTIONALMETRICS_ON);
+            g.setFont(f);
             g.setColor(BANNER_TEXT);
-
-            FontMetrics fm = g.getFontMetrics(f);
-
-            int width = fm.stringWidth(I18n.get("Version"));
-
-            g.drawString(I18n.get("Version"), 377 - width, bi.getHeight() - fm.getDescent());
+            g.drawString(version, x, y);
             g.dispose();
             return bi;
         } catch (IOException e) {
