@@ -115,7 +115,7 @@ public final class PluginApplicationLauncher {
     private static Image getBanner() {
         try {
             BufferedImage bix = ImageIO.read(new File(Utils.getUserDir() + "images/banner.png"));
-            BufferedImage bi = new BufferedImage(bix.getWidth(), bix.getHeight(), BufferedImage.TYPE_INT_ARGB);
+            BufferedImage bi = new BufferedImage(bix.getWidth(), bix.getHeight() + 3, BufferedImage.TYPE_INT_ARGB);
             Graphics2D g = bi.createGraphics();
             Font f = g.getFont();
             if (f == null) {
@@ -134,7 +134,7 @@ public final class PluginApplicationLauncher {
 
             int width = fm.stringWidth(I18n.get("Version"));
 
-            g.drawString(I18n.get("Version"), bi.getWidth() - width - 35, bi.getHeight() - fm.getDescent());
+            g.drawString(I18n.get("Version"), 377 - width, bi.getHeight() - fm.getDescent());
             g.dispose();
             return bi;
         } catch (IOException e) {
