@@ -34,7 +34,6 @@
         <cloning.version>1.13.0</cloning.version>
         <zxing.version>3.5.4</zxing.version>
         <httpclient5.version>5.6.5</httpclient5.version>
-        <l2fprod.version>7.4.0-SNAPSHOT</l2fprod.version>
         <flying-saucer.version>9.9.5</flying-saucer.version>
         <commons-text.version>1.15.0</commons-text.version>
         <filechooser.version>1.0.0-SNAPSHOT</filechooser.version>
