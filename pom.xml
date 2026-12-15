@@ -22,49 +22,49 @@
         <jutils.version>19.0.0</jutils.version>
         <alphaserver.version>${jutils.version}</alphaserver.version>
         <alphatiming.version>1.0.0-SNAPSHOT</alphatiming.version>
-        <poi.version>5.5.1</poi.version>
+        <poi.version>6.0.1</poi.version>
         <slf4j.version>2.0.20</slf4j.version>
-        <logback.version>1.6.5</logback.version>
-        <javafx.version>25.0.4</javafx.version>
-        <jackson.version>2.22.3</jackson.version>
+        <logback.version>1.6.8</logback.version>
+        <javafx.version>25.0.5.1</javafx.version>
+        <jackson.version>2.23.1</jackson.version>
         <lombok.version>1.18.48</lombok.version>
         <opencsv.version>5.12.0</opencsv.version>
         <log4j.version>2.26.1</log4j.version>
         <commons-xmt.version>1.2.1-SNAPSHOT</commons-xmt.version>
         <cloning.version>1.13.0</cloning.version>
         <zxing.version>3.5.4</zxing.version>
-        <httpclient5.version>5.6.5</httpclient5.version>
+        <httpclient5.version>5.6.6</httpclient5.version>
         <flying-saucer.version>9.9.5</flying-saucer.version>
         <commons-text.version>1.15.0</commons-text.version>
         <filechooser.version>1.0.0-SNAPSHOT</filechooser.version>
         <xstream.version>1.4.21</xstream.version>
-        <juniversalchardet.version>2.5.1</juniversalchardet.version>
+        <juniversalchardet.version>2.5.2</juniversalchardet.version>
         <jakarta-validation.version>3.1.1</jakarta-validation.version>
-        <miglayout.version>11.5.1</miglayout.version>
+        <miglayout.version>11.5.2</miglayout.version>
 
         <!-- Dependencies: test -->
         <junit.version>6.1.3</junit.version>
-        <mockito.version>5.24.0</mockito.version>
+        <mockito.version>5.25.0</mockito.version>
 
         <!-- Plugins -->
-        <install4j-maven.version>13.1.1</install4j-maven.version>
+        <install4j-maven.version>13.2</install4j-maven.version>
         <maven-antrun-plugin.version>3.2.0</maven-antrun-plugin.version>
         <maven-assembly-plugin.version>3.8.0</maven-assembly-plugin.version>
         <maven-clean-plugin.version>3.5.0</maven-clean-plugin.version>
         <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
         <maven-dependency-plugin.version>3.11.0</maven-dependency-plugin.version>
         <maven-deploy-plugin.version>3.2.0</maven-deploy-plugin.version>
-        <maven-enforcer-plugin.version>3.6.3</maven-enforcer-plugin.version>
+        <maven-enforcer-plugin.version>3.7.0</maven-enforcer-plugin.version>
         <maven-install-plugin.version>3.2.0</maven-install-plugin.version>
         <maven-jar-plugin.version>3.5.1</maven-jar-plugin.version>
         <maven-project-info-reports-plugin.version>3.9.0</maven-project-info-reports-plugin.version>
         <maven-resources-plugin.version>3.5.0</maven-resources-plugin.version>
         <maven-site-plugin.version>3.22.0</maven-site-plugin.version>
-        <doxia-module-markdown.version>2.1.0</doxia-module-markdown.version>
-        <maven-surefire-plugin.version>3.6.0</maven-surefire-plugin.version>
-        <pitest-maven.version>1.30.0</pitest-maven.version>
+        <doxia-module-markdown.version>2.2.0</doxia-module-markdown.version>
+        <maven-surefire-plugin.version>3.7.0</maven-surefire-plugin.version>
+        <pitest-maven.version>1.31.0</pitest-maven.version>
         <pitest-junit5-plugin.version>1.2.3</pitest-junit5-plugin.version>
-        <versions-maven-plugin.version>2.22.0</versions-maven-plugin.version>
+        <versions-maven-plugin.version>2.26.0</versions-maven-plugin.version>
     </properties>
     <distributionManagement>
         <repository>
