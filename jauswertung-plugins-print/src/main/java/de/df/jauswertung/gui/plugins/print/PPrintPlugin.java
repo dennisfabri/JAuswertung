@@ -17,7 +17,6 @@ import javax.swing.JPanel;
 
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
-import com.l2fprod.common.tasks.JTaskPaneGroup;
 
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.gui.UpdateEventConstants;
@@ -32,8 +31,8 @@ import de.df.jauswertung.io.IOUtils;
 import de.df.jauswertung.print.PrintUtils;
 import de.df.jauswertung.print.UnterschriftPrintable;
 import de.df.jauswertung.util.SearchUtils;
+import de.df.jutils.gui.JCollapsiblePanel;
 import de.df.jutils.gui.layout.FormLayoutUtils;
-import de.df.jutils.gui.plaf.GradientTaskPaneGroupUI;
 import de.df.jutils.plugin.ANullPlugin;
 import de.df.jutils.plugin.ActionInfo;
 import de.df.jutils.plugin.IPluginManager;
@@ -117,9 +116,7 @@ public class PPrintPlugin extends ANullPlugin {
         for (int x = 0; x < printers.length; x++) {
             names[x] = printers[x].getName();
             JPanel p = printers[x].getPanel();
-            JTaskPaneGroup jt = new JTaskPaneGroup();
-            jt.setUI(new GradientTaskPaneGroupUI());
-            jt.setTitle(names[x]);
+            JCollapsiblePanel jt = new JCollapsiblePanel(names[x]);
             // jt.setBorder(new ShadowLabeledBorder(names[x]));
             jt.setBackground(p.getBackground());
             if (x != 0) {

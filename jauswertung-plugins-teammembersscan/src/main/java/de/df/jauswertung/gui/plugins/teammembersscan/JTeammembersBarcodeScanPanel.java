@@ -13,12 +13,12 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
+import de.df.jutils.gui.JCollapsiblePanel;
 import de.df.jutils.gui.util.EDTUtils;
 import org.apache.commons.lang3.StringUtils;
 
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
-import com.l2fprod.common.tasks.JTaskPaneGroup;
 
 import de.df.jauswertung.daten.Mannschaft;
 import de.df.jauswertung.daten.MannschaftWettkampf;
@@ -40,7 +40,6 @@ import de.df.jutils.gui.JSignal;
 import de.df.jutils.gui.JWarningTextField;
 import de.df.jutils.gui.border.BorderUtils;
 import de.df.jutils.gui.layout.FormLayoutUtils;
-import de.df.jutils.gui.plaf.GradientTaskPaneGroupUI;
 import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
@@ -431,9 +430,7 @@ class JTeammembersBarcodeScanPanel extends JPanel {
     }
 
     private JPanel createOverviewPanel() {
-        JTaskPaneGroup over = new JTaskPaneGroup();
-        over.setUI(new GradientTaskPaneGroupUI());
-        over.setTitle(I18n.get("Overview"));
+        JCollapsiblePanel over = new JCollapsiblePanel(I18n.get("Overview"));
         over.setOpaque(false);
 
         overview = new JTeammembersStatusPanel();

@@ -2,7 +2,6 @@ package de.df.jauswertung.gui.plugins.registration;
 
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
-import com.l2fprod.common.tasks.JTaskPaneGroup;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.gui.UpdateEventConstants;
@@ -11,12 +10,12 @@ import de.df.jauswertung.gui.util.DisciplinesPanel;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.util.SearchUtils;
+import de.df.jutils.gui.JCollapsiblePanel;
 import de.df.jutils.gui.JDoubleField;
 import de.df.jutils.gui.JIntegerField;
 import de.df.jutils.gui.JWarningTextField;
 import de.df.jutils.gui.autocomplete.JCompletingComboBox;
 import de.df.jutils.gui.layout.FormLayoutUtils;
-import de.df.jutils.gui.plaf.GradientTaskPaneGroupUI;
 import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.plugin.AFeature;
@@ -58,7 +57,7 @@ public class PRegistrationInternalMannschaftStaffelPlugin extends AFeature {
     private JComboBox<String> ausserkonkurrenz;
     @SuppressWarnings("rawtypes")
     private DisciplinesPanel disciplines;
-    private JTaskPaneGroup jt;
+    private JCollapsiblePanel jt;
     JButton hinzu;
     private JButton hinzu2;
 
@@ -183,9 +182,7 @@ public class PRegistrationInternalMannschaftStaffelPlugin extends AFeature {
                 panel.remove(jt);
             }
             disciplines = new DisciplinesPanel(core.getWettkampf());
-            jt = new JTaskPaneGroup();
-            jt.setUI(new GradientTaskPaneGroupUI());
-            jt.setTitle(I18n.get("DisciplineSelectionAndTimes"));
+            jt = new JCollapsiblePanel(I18n.get("DisciplineSelectionAndTimes"));
             jt.add(disciplines);
             panel.add(jt, CC.xyw(4, 20, 1, "fill,fill"));
 

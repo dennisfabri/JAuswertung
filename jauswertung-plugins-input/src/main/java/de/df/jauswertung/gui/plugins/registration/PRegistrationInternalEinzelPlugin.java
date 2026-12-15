@@ -12,12 +12,12 @@ import javax.swing.*;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 
+import de.df.jutils.gui.JCollapsiblePanel;
 import de.df.jutils.gui.util.EDTUtils;
 import org.jdesktop.swingx.util.ComboBoxUtil;
 
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
-import com.l2fprod.common.tasks.JTaskPaneGroup;
 
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.EinzelWettkampf;
@@ -36,7 +36,6 @@ import de.df.jutils.gui.JIntegerField;
 import de.df.jutils.gui.JWarningTextField;
 import de.df.jutils.gui.autocomplete.JCompletingComboBox;
 import de.df.jutils.gui.layout.FormLayoutUtils;
-import de.df.jutils.gui.plaf.GradientTaskPaneGroupUI;
 import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.plugin.AFeature;
 import de.df.jutils.plugin.IPluginManager;
@@ -65,7 +64,7 @@ public class PRegistrationInternalEinzelPlugin extends AFeature {
     private JComboBox<String> ausserkonkurrenz;
     @SuppressWarnings("rawtypes")
     private DisciplinesPanel disciplines;
-    private JTaskPaneGroup jt;
+    private JCollapsiblePanel jt;
 
     JButton hinzu;
 
@@ -204,9 +203,7 @@ public class PRegistrationInternalEinzelPlugin extends AFeature {
                 panel.remove(jt);
             }
             disciplines = new DisciplinesPanel(core.getWettkampf());
-            jt = new JTaskPaneGroup();
-            jt.setUI(new GradientTaskPaneGroupUI());
-            jt.setTitle(I18n.get("DisciplineSelectionAndTimes"));
+            jt = new JCollapsiblePanel(I18n.get("DisciplineSelectionAndTimes"));
             jt.add(disciplines);
             panel.add(jt, CC.xyw(4, 24, 1, "fill,fill"));
 

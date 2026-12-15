@@ -2,7 +2,6 @@ package de.df.jauswertung.gui.plugins.editor;
 
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
-import com.l2fprod.common.tasks.JTaskPaneGroup;
 import de.df.jauswertung.daten.*;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Startunterlagen;
@@ -12,13 +11,13 @@ import de.df.jauswertung.gui.util.DisciplinesPanel;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.util.AltersklassenUtils;
+import de.df.jutils.gui.JCollapsiblePanel;
 import de.df.jutils.gui.JDoubleField;
 import de.df.jutils.gui.JIntegerField;
 import de.df.jutils.gui.JWarningTextField;
 import de.df.jutils.gui.border.BorderUtils;
 import de.df.jutils.gui.layout.FormLayoutUtils;
 import de.df.jutils.gui.layout.SimpleFormBuilder;
-import de.df.jutils.gui.plaf.GradientTaskPaneGroupUI;
 import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.gui.util.UIStateUtils;
@@ -70,7 +69,7 @@ class JSchwimmerEditieren<T extends ASchwimmer> extends JDialog {
 
     private final JWarningTextField gliederung = new JWarningTextField(true, true);
     private DisciplinesPanel<T> disciplinePanel = null;
-    private JTaskPaneGroup disciplineContainer = null;
+    private JCollapsiblePanel disciplineContainer = null;
     private final JComboBox<String> ak = new JComboBox<>();
 
     private AWettkampf<T> wk = null;
@@ -110,9 +109,7 @@ class JSchwimmerEditieren<T extends ASchwimmer> extends JDialog {
         importId.setEditable(false);
 
         disciplinePanel = new DisciplinesPanel<>(wk);
-        disciplineContainer = new JTaskPaneGroup();
-        disciplineContainer.setUI(new GradientTaskPaneGroupUI());
-        disciplineContainer.setTitle(I18n.get("DisciplineSelectionAndTimes"));
+        disciplineContainer = new JCollapsiblePanel(I18n.get("DisciplineSelectionAndTimes"));
         disciplineContainer.add(disciplinePanel);
 
         startnummer.setInt(schwimmer.getStartnummer());

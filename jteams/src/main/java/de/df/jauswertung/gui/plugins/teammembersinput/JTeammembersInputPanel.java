@@ -17,7 +17,6 @@ import javax.swing.table.DefaultTableModel;
 
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
-import com.l2fprod.common.tasks.JTaskPaneGroup;
 
 import de.df.jauswertung.daten.Geschlecht;
 import de.df.jauswertung.daten.Mannschaft;
@@ -34,6 +33,7 @@ import de.df.jauswertung.util.vergleicher.SchwimmerGeschlechtVergleicher;
 import de.df.jauswertung.util.vergleicher.SchwimmerNameVergleicher;
 import de.df.jauswertung.util.vergleicher.SchwimmerStartnummernVergleicher;
 import de.df.jutils.data.CompoundComparator;
+import de.df.jutils.gui.JCollapsiblePanel;
 import de.df.jutils.gui.JIntegerField;
 import de.df.jutils.gui.JWarningTextField;
 import de.df.jutils.gui.border.BorderUtils;
@@ -41,7 +41,6 @@ import de.df.jutils.gui.jtable.ColumnFittingMouseAdapter;
 import de.df.jutils.gui.jtable.JTableUtils;
 import de.df.jutils.gui.jtable.SimpleTableModel;
 import de.df.jutils.gui.layout.FormLayoutUtils;
-import de.df.jutils.gui.plaf.GradientTaskPaneGroupUI;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
 
@@ -175,9 +174,7 @@ class JTeammembersInputPanel extends JPanel {
         in.setLayout(new FormLayout("0dlu,fill:default:grow,0dlu", "0dlu,fill:default,0dlu"));
         in.add(scroller, CC.xy(2, 2));
 
-        JTaskPaneGroup over = new JTaskPaneGroup();
-        over.setUI(new GradientTaskPaneGroupUI());
-        over.setTitle(I18n.get("Overview"));
+        JCollapsiblePanel over = new JCollapsiblePanel(I18n.get("Overview"));
         over.setBackground(in.getBackground());
         over.setOpaque(false);
 

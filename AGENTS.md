@@ -184,7 +184,7 @@ There is no server behind the UI, so the desktop application is the only line of
 
 ## Build, Test, Run
 
-- Sibling dependencies (commons.xmt, l2fprod-common, filechooser, jutils-legacy, AlphaServer,
+- Sibling dependencies (commons.xmt, filechooser, jutils-legacy, AlphaServer,
   alphatimer) are built and installed to `~/.m2` by `../build-dependencies.sh` (extra args such as
   `-DskipTests` are passed to Maven). Rebuild `jutils-legacy` first whenever a change here relies on a change there.
 - Electronic timing reads its heats through `alphatimer-legacy-api` (`../alphatimer`: `Heat`, `LegacySerialization`,
