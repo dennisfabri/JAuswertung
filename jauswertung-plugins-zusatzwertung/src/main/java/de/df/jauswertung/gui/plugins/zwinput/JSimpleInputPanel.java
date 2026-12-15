@@ -25,7 +25,6 @@ import javax.swing.event.DocumentListener;
 
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
-import com.l2fprod.common.tasks.JTaskPaneGroup;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.HLWStates;
@@ -39,11 +38,11 @@ import de.df.jauswertung.gui.util.JZWStatusPanel;
 import de.df.jauswertung.gui.util.MessagePanel;
 import de.df.jauswertung.io.util.ZWUtils;
 import de.df.jauswertung.util.SearchUtils;
+import de.df.jutils.gui.JCollapsiblePanel;
 import de.df.jutils.gui.JDoubleField;
 import de.df.jutils.gui.JWarningTextField;
 import de.df.jutils.gui.border.BorderUtils;
 import de.df.jutils.gui.layout.FormLayoutUtils;
-import de.df.jutils.gui.plaf.GradientTaskPaneGroupUI;
 import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.plugin.IPluginManager;
@@ -263,14 +262,10 @@ class JSimpleInputPanel extends JPanel {
         in.setLayout(new FormLayout("0dlu,fill:default:grow,0dlu", "0dlu,fill:default,0dlu"));
         in.add(scroller, CC.xy(2, 2));
 
-        JTaskPaneGroup over = new JTaskPaneGroup();
-        over.setUI(new GradientTaskPaneGroupUI());
-        over.setTitle(I18n.get("Overview"));
-        // jt.setBorder(new ShadowLabeledBorder(names[x]));
+        JCollapsiblePanel over = new JCollapsiblePanel(I18n.get("Overview"));
         over.setBackground(in.getBackground());
         over.setOpaque(false);
 
-        // over.setBorder(new ShadowBorder());
         overview = new JZWStatusPanel();
         over.add(overview);
 

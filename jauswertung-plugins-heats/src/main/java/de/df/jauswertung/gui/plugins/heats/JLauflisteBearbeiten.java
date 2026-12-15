@@ -31,7 +31,6 @@ import javax.swing.WindowConstants;
 
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
-import com.l2fprod.common.tasks.JTaskPaneGroup;
 import com.xduke.xswing.DataTipManager;
 
 import de.df.jauswertung.daten.ASchwimmer;
@@ -46,12 +45,12 @@ import de.df.jauswertung.gui.util.TableHeatUtils;
 import de.df.jauswertung.print.PrintUtils;
 import de.df.jauswertung.util.Utils;
 import de.df.jauswertung.util.format.StartnumberFormatManager;
+import de.df.jutils.gui.JCollapsiblePanel;
 import de.df.jutils.gui.JInvisibleSplitPane;
 import de.df.jutils.gui.border.BorderUtils;
 import de.df.jutils.gui.jtable.ColumnFittingMouseAdapter;
 import de.df.jutils.gui.jtable.JFittingTable;
 import de.df.jutils.gui.jtable.JTableUtils;
-import de.df.jutils.gui.plaf.GradientTaskPaneGroupUI;
 import de.df.jutils.gui.renderer.ComfortListCellRenderer;
 import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.gui.util.EDTUtils;
@@ -541,9 +540,7 @@ class JLauflisteBearbeiten<T extends ASchwimmer> extends JFrame {
         infoPanel.add(bemerkung, CC.xy(4, 8));
         infoPanel.add(disziplin, CC.xy(8, 8));
 
-        JTaskPaneGroup jt = new JTaskPaneGroup();
-        jt.setUI(new GradientTaskPaneGroupUI());
-        jt.setTitle(I18n.get("Information"));
+        JCollapsiblePanel jt = new JCollapsiblePanel(I18n.get("Information"));
         jt.add(infoPanel);
 
         return jt;
