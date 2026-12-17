@@ -3,15 +3,12 @@ package de.df.jauswertung.gui.plugins;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.ListIterator;
-import java.util.Map;
 
 import javax.swing.JMenuItem;
 import javax.swing.JPanel;
-import javax.swing.JScrollPane;
 import javax.swing.JTabbedPane;
 
 import de.df.jauswertung.gui.util.I18n;
@@ -31,7 +28,6 @@ public class MOptionenPlugin extends ANullPlugin {
 
     private JOptionsDialog dialog;
     private JTabbedPane tabs;
-    private final Map<JPanel, JScrollPane> scrollers = new HashMap<>();
 
     private List<OptionsPlugin> plugins;
 
@@ -85,35 +81,12 @@ public class MOptionenPlugin extends ANullPlugin {
                 return;
             }
             for (JPanel aP : p) {
-                JScrollPane scroller = UIUtils.surroundWithScroller(aP, false, true);
-                scrollers.put(aP, scroller);
-                tabs.addTab(aP.getName(), scroller);
+                tabs.addTab(aP.getName(), UIUtils.surroundWithScroller(aP, false, true));
                 tabs.setToolTipTextAt(tabs.getTabCount() - 1, aP.getToolTipText());
             }
         }
         plugins.addLast(plugin);
         menu[0].setEnabled(true);
-    }
-
-    public void removeOptionsPlugin(OptionsPlugin plugin) {
-        if (plugin == null) {
-            throw new NullPointerException();
-        }
-        if (plugins.remove(plugin)) {
-            if (tabs != null) {
-                JPanel[] p = plugin.getPanels();
-                for (JPanel aP : p) {
-                    JScrollPane scroller = scrollers.remove(aP);
-                    if (scroller != null) {
-                        tabs.remove(scroller);
-                    }
-                }
-                dialog.pack();
-            }
-            if (plugins.isEmpty()) {
-                menu[0].setEnabled(false);
-            }
-        }
     }
 
     @Override
@@ -127,11 +100,6 @@ public class MOptionenPlugin extends ANullPlugin {
         public void actionPerformed(ActionEvent event) {
             displayDialog();
         }
-    }
-
-    public void addPanel(JPanel panel) {
-        menu[0].setEnabled(true);
-        tabs.add(panel);
     }
 
     public void notifyChange() {

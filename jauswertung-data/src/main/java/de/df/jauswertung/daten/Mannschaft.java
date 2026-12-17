@@ -246,18 +246,6 @@ public class Mannschaft extends ASchwimmer {
         return getMannschaftsmitgliederAnzahl() > 0;
     }
 
-    public boolean isMannschaftsmitgliederComplete() {
-        initMembers();
-
-        int count = 0;
-        for (Mannschaftsmitglied m : mitglieder2) {
-            if (m.isComplete()) {
-                count++;
-            }
-        }
-        return count >= this.getMinMembers();
-    }
-
     public void clearMannschaftsmitglieder() {
         initMembers();
         for (Mannschaftsmitglied m : mitglieder2) {

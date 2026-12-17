@@ -27,10 +27,6 @@ public enum BetaFeature {
         this.key = key;
     }
 
-    public Area getArea() {
-        return area;
-    }
-
     public String getKey() {
         return key;
     }

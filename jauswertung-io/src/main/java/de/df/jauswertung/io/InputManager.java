@@ -260,12 +260,4 @@ public final class InputManager {
             return null;
         }
     }
-
-    public static synchronized Object unserialize(byte[] data) {
-        try {
-            return IOUtils.fromXML(new ByteArrayInputStream(data));
-        } catch (IOException e) {
-            return null;
-        }
-    }
 }
