@@ -112,10 +112,6 @@ public class UrkundenSeite extends JComponent {
         repaint();
     }
 
-    public boolean isEditing() {
-        return editing;
-    }
-
     public void setPageSize(Dimension size) {
         setPreferredSize(size);
         setMinimumSize(size);
