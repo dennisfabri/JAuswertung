@@ -66,6 +66,7 @@
         <pitest-junit5-plugin.version>1.2.3</pitest-junit5-plugin.version>
         <versions-maven-plugin.version>2.26.0</versions-maven-plugin.version>
         <commons-lang3.version>3.22.0</commons-lang3.version>
+        <jakarta-activation-api.version>2.1.1</jakarta-activation-api.version>
     </properties>
     <distributionManagement>
         <repository>
@@ -149,6 +150,11 @@
                 <groupId>org.apache.commons</groupId>
                 <artifactId>commons-lang3</artifactId>
                 <version>${commons-lang3.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>jakarta.activation</groupId>
+                <artifactId>jakarta.activation-api</artifactId>
+                <version>${jakarta-activation-api.version}</version>
             </dependency>
             <!-- ################################ -->
 
@@ -387,6 +393,21 @@
                 <artifactId>alphatimer-distribution</artifactId>
                 <version>${alphatiming.version}</version>
                 <type>pom</type>
+            </dependency>
+            <dependency>
+                <groupId>org.lisasp.alphatiming</groupId>
+                <artifactId>alphatimer-ui</artifactId>
+                <version>${alphatiming.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.lisasp.alphatiming</groupId>
+                <artifactId>alphatimer-tui</artifactId>
+                <version>${alphatiming.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.lisasp.alphatiming</groupId>
+                <artifactId>alphatimer-cli</artifactId>
+                <version>${alphatiming.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.apache.poi</groupId>
