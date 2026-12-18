@@ -178,7 +178,6 @@ Der Unterpunkt "Neu" erstellt automatisch eine neue Liste, in der alle Teilnehme
 
 ![Laufliste](laufliste-bearbeiten.png)
 ![Laufliste: Rechtsklick](laufliste-bearbeiten-popup.png)
-
 ![Menü](laufliste-bearbeiten-menu.png)
 
 Durch einen einfachen Klick auf einen Teilnehmer werden dessen Informationen am unteren Fensterrand dargestellt. Durch einen Doppelklick auf einen Schwimmer in der Liste wird er auf die Warteliste gesetzt und aus der Liste entfernt. Durch einen Doppelklick auf ein leeres Feld der Liste wird der ausgewählte Teilnehmer der Warteliste in die Liste eingetragen und aus der Warteliste entfernt. Sie können die Listen wahlweise auch mittels Drag'n'Drop verändern. Ziehen Sie hierzu den Teilnehmer bzw. die Mannschaft einfach an die gewünschte Stelle. Durch einen rechten Mausklick auf ein Feld in der Laufliste öffnet sich ein Kontextmenü. Wenn Sie auf einen Schwimmer geklickt haben, können Sie diesen über den Punkt "Entfernen" aus der Laufliste entfernen. Über die restlichen Menüpunkte können Sie einen Lauf oberhalb bzw. unterhalb des aktuellen Laufs einfügen oder den aktuellen Lauf löschen.
@@ -502,15 +501,11 @@ Es stehen zur einfacheren Eingabe folgende Tastaturkürzel in den Feldern zur Ze
 - "#" entfernt eingegebene Strafen
 
 ![Laufzeiten](panel-laufzeiten.png)
-
 ![Strafenvergabe mittels Code](strafencode.png)
-
 ![Strafeneditor](strafeneditor.png)
 ![Strafeneditor mit nicht gewählter Disziplin (z.B. in der AK Offen)](strafeneditor-disziplin-nicht-gewaehlt.png)
-
 ![Strafenassistent: Code](strafenwizard-code.png)
 ![Strafenassistent: Details](strafenwizard-details.png)
-
 ![Strafpunkte vergeben](strafpunkte.png)
 
 ### Laufzeiten

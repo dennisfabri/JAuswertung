@@ -152,9 +152,17 @@ body { padding-top: 0 !important; }
 }
 
 #bodyColumn {
-  max-width: 52rem;
   padding: 2rem 2.5rem 4rem;
 }
+#bodyColumn :is(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, table, pre, blockquote) { max-width: 52rem; }
+#bodyColumn p:has(> img) {
+  max-width: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1rem;
+}
+#bodyColumn p:has(> img) > img { margin: 0; min-width: 0; }
 #bodyColumn h1 { font-size: 2.25rem; margin: 0 0 1rem; }
 #bodyColumn h2 { font-size: 1.75rem; margin: 2.5rem 0 1rem; padding-bottom: .3rem; border-bottom: 1px solid var(--border); }
 #bodyColumn h3 { font-size: 1.4rem; margin: 2rem 0 .75rem; }
