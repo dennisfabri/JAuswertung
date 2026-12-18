@@ -3,7 +3,7 @@ package de.df.jauswertung.gui.plugins.editor;
 import java.awt.BorderLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
-import java.util.LinkedList;
+import java.util.List;
 import java.util.ListIterator;
 
 import javax.swing.AbstractAction;
@@ -109,7 +109,7 @@ class JPenaltyAdditor<T extends ASchwimmer> extends JDialog {
     JButton ok = null;
     final IPluginManager controller;
 
-    final LinkedList<Strafe> penalties;
+    final List<Strafe> penalties;
 
     private JPenaltyAdditor(IPluginManager controller, AWettkampf<T> wk, T s, Strafen strafen) {
         super(controller.getWindow(), I18n.get("PenaltyCodeInput"), true);
