@@ -37,7 +37,7 @@ Listed bottom-up; the order of `<modules>` in the root `pom.xml` follows this la
 | `jauswertung-plugins-*` | GUI plugins. `-core` (`CorePlugin`: holds the current competition, load/save) and `-editor` are the base most others build on; `-input` (time entry, electronic timing, referees, …), `-print` (all printers), `-heats`, `-checks`, `-importexport` (wizards, autosave), `-undoredo`, etc. |
 | `jauswertung-veranstaltungswertung` | Event-wide scoring app (`.vs` files, uses `plugins-veranstaltung/`). |
 | `jteams` | Team-member registration app (uses `plugins-mmm/`). |
-| `jauswertung` | Aggregator: entry points (`gui.JAuswertungLauncher`, `gui.Launcher` file-association dispatcher, `AresLauncher`, …) and the German user manual (`src/site/markdown`). |
+| `jauswertung` | Aggregator: entry points (`gui.JAuswertungLauncher`, `gui.Launcher` file-association dispatcher, `AresLauncher`, …) and the German user manual (`src/site/de/markdown`). |
 | `jauswertung-misc` | Developer tools with their own `main` methods (test-data generation, anonymizer, records updater). Tests skipped. |
 | `jauswertung-meldeunterlagen` | Registration `.xlsx` templates. |
 | `jauswertung-setup` | install4j installer; only built with profile `setup`. |
@@ -167,7 +167,9 @@ There is no server behind the UI, so the desktop application is the only line of
 
 ## Documentation and Issues
 
-- `docs/` holds user-facing documents (pptx/docx); the user manual is in `jauswertung/src/site/markdown`.
+- `docs/` holds user-facing documents (pptx/docx); the user manual is in `jauswertung/src/site/de/markdown`. The site
+  plugin renders the locale `de` only from `src/site/de/` (into `target/site/de/`), which `assembly-site.xml` packs as
+  the installer's `handbuch/`. Its logo and favicon are copied from `jauswertung-files` at build time.
 - `docs/issues/` tracks open findings from code work. Each open issue is a self-contained file listed in
   `docs/issues/README.md`'s table. Once an issue is fixed and the fix is verified, delete its file and remove its row
   from the table — do not mark it "Fixed" and leave the file in place, and do not fold a summary of the fix into

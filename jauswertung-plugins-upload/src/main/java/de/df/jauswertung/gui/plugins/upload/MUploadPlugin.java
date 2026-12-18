@@ -44,7 +44,7 @@ public class MUploadPlugin extends ANullPlugin {
     private final ResultUploader iscResultUploader = new ResultUploader();
 
     //private final TimesUploader timesUploader = new TimesUploader("https://dev.lisasp.org");
-    private final TimesUploader timesUploader = new TimesUploader("https://competition.dlrg.net");
+    private final TimesUploader timesUploader = new TimesUploader("https://competitions.dlrg.net");
     // private final TimesUploader timesUploader = new TimesUploader("http://localhost:9001");
 
     public MUploadPlugin() {
@@ -110,7 +110,7 @@ public class MUploadPlugin extends ANullPlugin {
         }
         StringBuilder html = new StringBuilder("<html>").append(toolTip);
         appendProblem(html, I18n.get("ISCUpload"), isc);
-        appendProblem(html, I18n.get("competition.dlrg.net"), competitionDlrgNet);
+        appendProblem(html, I18n.get("competitions.dlrg.net"), competitionDlrgNet);
         return html.append("</html>").toString();
     }
 

@@ -3,30 +3,34 @@
 	<skin>
 		<groupId>org.apache.maven.skins</groupId>
 		<artifactId>maven-fluido-skin</artifactId>
-		<version>1.9</version>
+		<version>${maven-fluido-skin.version}</version>
 	</skin>
 
 	<bannerLeft>
-		<name>JAuswertung</name>
-		<src>images/logo.png</src>
-		<href>https://www.dennisfabri.de/</href>
+		<name>Handbuch</name>
+		<src>images/banner.png</src>
+		<href>index.html</href>
 	</bannerLeft>
 
 	<publishDate position="right" />
 	<version position="right" />
 
 	<body>
+		<head>
+			<![CDATA[<link rel="icon" type="image/png" href="$relativePath/images/jauswertung-32.png" />
+<script src="$relativePath/js/toc.js"></script>]]>
+		</head>
 		<menu name="Einleitung">		
 			<item name="Einleitung" href="index.html" />
 			<item name="Features" href="features.html" />
 		</menu>
 		<menu name="Programme">		
 			<item name="Installation" href="programme/installation.html" />
+			<item name="Bedienung" href="programme/bedienung.html" />
 			<item name="JAuswertung" href="programme/jauswertung/jauswertung.html" />
 			<item name="Regelwerkseditor" href="programme/regelwerkseditor/regelwerkseditor.html" />
 			<item name="Veranstaltungswertung" href="programme/veranstaltungswertung/veranstaltungswertung.html" />
 			<item name="JTeams" href="programme/jteams/jteams.html" />
-			<item name="AlphaServer" href="programme/alphaserver/alphaserver.html" />
 			<item name="AlphaTiming" href="programme/alphatiming/alphatiming.html" />
 		</menu>
 		<menu name="Ablauf eines Wettkampfs">		
@@ -38,8 +42,6 @@
 		</menu>
 		<menu name="Anhang">		
 			<item name="FAQ" href="anhang/faq.html" />
-			<item name="HTML-Vorlagen" href="anhang/html-vorlagen.html" />
 		</menu>
-		<menu ref="reports" />
 	</body>
 </project>

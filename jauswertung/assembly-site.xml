@@ -8,7 +8,7 @@
 	</formats>
 	<fileSets>
 		<fileSet>
-			<directory>${project.build.directory}/site</directory>
+			<directory>${project.build.directory}/site/de</directory>
 			<outputDirectory>.</outputDirectory>
 		</fileSet>
 	</fileSets>

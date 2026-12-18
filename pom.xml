@@ -61,6 +61,7 @@
         <maven-resources-plugin.version>3.5.0</maven-resources-plugin.version>
         <maven-site-plugin.version>3.22.0</maven-site-plugin.version>
         <doxia-module-markdown.version>2.2.0</doxia-module-markdown.version>
+        <maven-fluido-skin.version>2.1.0</maven-fluido-skin.version>
         <maven-surefire-plugin.version>3.7.0</maven-surefire-plugin.version>
         <pitest-maven.version>1.31.0</pitest-maven.version>
         <pitest-junit5-plugin.version>1.2.3</pitest-junit5-plugin.version>
@@ -80,8 +81,8 @@
         <url>https://github.com/dennisfabri/JAuswertung</url>
     </scm>
     <organization>
-        <name>-</name>
-        <url>-</url>
+        <name>Dennis Fabri</name>
+        <url>https://www.dennisfabri.de</url>
     </organization>
     <mailingLists/>
     <modules>
