@@ -2,7 +2,7 @@
 
 JTeams erfasst die Mannschaftsmitglieder für einen Mannschaftswettkampf. Der Ausrichter exportiert die gemeldeten
 Mannschaften aus JAuswertung als Datei (`.wkmm`) und gibt sie an die Gliederungen weiter. Jede Gliederung trägt in JTeams
-die Namen ihrer Schwimmerinnen und Schwimmer ein und schickt die Datei zurück; der Ausrichter importiert sie wieder in
+die Namen ihrer Mannschaftsmitglieder ein und schickt die Datei zurück; der Ausrichter importiert sie wieder in
 JAuswertung.
 
 ![JTeams](jteams.png)

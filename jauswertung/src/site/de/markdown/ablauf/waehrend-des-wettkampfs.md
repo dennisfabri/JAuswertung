@@ -3,9 +3,9 @@
 Während des Wettkampfs haben Sie eigentlich nur zwei Aufgaben:
 
 1. Eingabe von Zeiten und Strafen
-2. Aushang von (Zwischen-) Ergebnissen
+2. Aushang von (Zwischen-)Ergebnissen
 
-Bei Freundschafts- und Spaßwettkämpfen kommen noch regelmäßige Änderungen von Name und Teilnahmen hinzu, dies soll aber nicht weiter stören.
+Bei Freundschafts- und Spaßwettkämpfen kommen noch regelmäßige Änderungen von Namen und Teilnahmen hinzu, dies soll aber nicht weiter stören.
 
 ## Eingabe von Zeiten
 
@@ -15,15 +15,15 @@ Die Zeiten werden für jede Bahn ohne Zusatzzeichen eingegeben. Aus der Zeit 1:0
 
 Bei Freundschafts- und Spaßwettkämpfen können Sie zusätzlich über d (Disqualifikation), p (Strafpunkte) und w (Zurückziehen) Strafen vergeben. Für Meisterschaften sollten die Strafen genau (mit Begründung und Strafencode) festgelegt werden.
 
-Nachdem Sie einen Lauf eingegeben haben, können Sie sich mit z oder , den Zieleinlauf anzeigen lassen. Dieser sollte mit dem offiziellen Zieleinlauf übereinstimmen. Ist dies nicht der Fall, sollten Sie zuerst Ihre Eingabe überprüfen und in dem Fall, dass die Eingabe korrekt ist, den Lauf zur endgültigen Entscheidung weiterreichen. Normalerweise übernimmt die Kampfrichterposition "Auswerter" (Sie sind streng genommen der "Protokollführer") bereits diese Überprüfung. Es gibt aber Fälle bei denen diese Position nicht besetzt wird (z.B. bei Freundschaftswettkämpfen) oder sich der Auswerter auch mal "verliest".
+Nachdem Sie einen Lauf eingegeben haben, können Sie sich mit z oder , den Zieleinlauf anzeigen lassen. Dieser sollte mit dem offiziellen Zieleinlauf übereinstimmen. Ist dies nicht der Fall, sollten Sie zuerst Ihre Eingabe überprüfen und in dem Fall, dass die Eingabe korrekt ist, den Lauf zur endgültigen Entscheidung weiterreichen. Normalerweise übernimmt die Kampfrichterposition "Auswerter" (Sie sind streng genommen der "Protokollführer") bereits diese Überprüfung. Es gibt aber Fälle, bei denen diese Position nicht besetzt wird (z.B. bei Freundschaftswettkämpfen) oder sich der Auswerter auch mal "verliest".
 
 ### Übersicht der Tastaturkürzel
 
 - Pfeiltaste unten: Nächste Zeile
 - Pfeiltaste oben: Vorherige Zeile
 - Enter: Nächste Bahn, in der letzten Bahn Zieleinlauf anzeigen
-- Bild ab, Strg + Enter oder Strg + Pfeil unten: Nächster Lauf
-- Bild auf oder Strg + Pfeil oben: Vorheriger Lauf
+- Bild ab, Strg + Enter oder Strg + Pfeiltaste unten: Nächster Lauf
+- Bild auf oder Strg + Pfeiltaste oben: Vorheriger Lauf
 - n: Nicht angetreten
 - d: Disqualifikation
 - w: Zurückziehen
@@ -38,11 +38,11 @@ Nachdem Sie einen Lauf eingegeben haben, können Sie sich mit z oder , den Ziele
 
 ## Eingabe von Strafen
 
-Die Eingabe von Strafen kann wie oben angegeben über Tastaturkürzel bei der Zeiteneingabe genutzt werden. Alternativ können Sie den Knopf "Strafe" nutzen, der in der Zeiteneingabe und in der Laufzeiteneingabe zur Verfügung steht.
+Strafen können Sie wie oben angegeben über Tastaturkürzel bei der Eingabe von Zeiten vergeben. Alternativ können Sie den Knopf "Strafe" nutzen, der in den Bereichen "Zeiteneingabe" und "Laufzeiten" zur Verfügung steht.
 
 Eine weitere Alternative besteht darin, in der Ergebnistabelle auf das entsprechende Feld (also Zeile des betroffenen Teilnehmers und Spalte der Disziplin) mit der rechten Maustaste zu klicken und dort "Strafe vergeben" auszuwählen.
 
-## Aushang von (Zwischen-) Ergebnissen
+## Aushang von (Zwischen-)Ergebnissen
 
 Im Bereich "Ergebnisse" können Sie Ergebnisse und Zwischenergebnisse drucken. In der Auswahlbox können Sie auswählen, bis zu welcher Disziplin der Ausdruck erfolgen soll. Damit können Sie auch dann noch Zwischenergebnisse aushängen, wenn Sie bereits Zeiten der nächsten Disziplin eingegeben haben.
 

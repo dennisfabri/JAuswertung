@@ -48,7 +48,7 @@ Sie können verschiedene Daten importieren bzw. exportieren. Ein Assistent begle
 
 **Details zum Import** Beim Import von Tabellen in JAuswertung müssen einige Bedingungen erfüllt sein. Verwenden Sie zum Import von Meldungen am besten die offiziellen Vorlagen, die Sie auf [dennisfabri.de](https://www.dennisfabri.de) finden.
 
-**Was wird importiert?** Enthält eine Tabelle mehr als ein Tabellenblatt, so werden die Daten aller Blätter importiert. Tabellenblätter, die nicht den Ansprüchen genügen werden ignoriert.
+**Was wird importiert?** Enthält eine Tabelle mehr als ein Tabellenblatt, so werden die Daten aller Blätter importiert. Tabellenblätter, die nicht den Ansprüchen genügen, werden ignoriert.
 
 **Wie kann ich Probleme beim Import vermeiden?** Tabellen sollten keine verbundenen Zellen und keine Formeln enthalten. Die erste Zeile einer Tabelle darf nicht leer sein.
 
@@ -59,19 +59,19 @@ Sie können verschiedene Daten importieren bzw. exportieren. Ein Assistent begle
 **Hinweis:** Beachten Sie bitte ebenfalls, dass nach dem Regelwerk in der offenen Altersklasse eine Wahlmöglichkeit bei den Disziplinen besteht. In diesem Fall ist auch die Festlegung der Disziplinen beim Import Pflicht. Wie die Disziplinen festgelegt werden können, ist im nächsten Abschnitt beschrieben.
 
 **Welche zusätzlichen Informationen können importiert werden?**
-Darüber hinaus können für die jeweiligen Disziplinen Zeiten gemeldet werden, die bei der Lauflistenerstellung berücksichtigt werden können. Dazu müssen Sie nur für jede Disziplin eine Spalte anlegen, deren Titel der Name der Disziplin ist. Dort können Sie dann die Zeit im Format "m:ss,00" (also Minuten:Sekunden,hundertstel) eintragen. Nach dem Regelwerk von 2007 darf die Offene Altersklasse ihre Disziplinen wählen. Diese Informationen können ebenfalls importiert werden. Ist in einer Spalte einer Disziplin keine Meldezeit angegeben, so wird der Teilnehmer hier nicht gemeldet. Können Sie keine Zeit angeben genügt ein "+" zur Meldung des Teilnehmers.
+Darüber hinaus können für die jeweiligen Disziplinen Zeiten gemeldet werden, die bei der Lauflistenerstellung berücksichtigt werden können. Dazu müssen Sie nur für jede Disziplin eine Spalte anlegen, deren Titel der Name der Disziplin ist. Dort können Sie dann die Zeit im Format "m:ss,00" (also Minuten:Sekunden,Hundertstel) eintragen. Ist in einer Spalte einer Disziplin keine Meldezeit angegeben, so wird der Teilnehmer hier nicht gemeldet. Können Sie keine Zeit angeben, genügt ein "+" zur Meldung des Teilnehmers.
 
 ![Daten](exportieren-daten.png)
 
 **Automatische Sicherungskopie speichern** Die Option "Automatische Sicherungskopie speichern" speichert die aktuelle Datei alle 5 Minuten. Dabei wird der aktuelle Name der Datei um "-autosave" erweitert. Heißt Ihr Wettkampf "BezMei06.wk" (".wk" ist die Endung, die von JAuswertung für Wettkämpfe benutzt wird), wird alle 5 Minuten eine Datei unter dem Namen "BezMei06-autosave.wk" gespeichert. Wurde eine Datei neu erstellt und noch nicht gespeichert, ist automatisches Speichern nicht möglich! Die Option ist standardmäßig eingeschaltet und wirkt nur bei Wettkampfdateien mit der Endung ".wk".
 
-##### Drucken
+#### Drucken
 
 Das Drucken ist in JAuswertung über eine der linken Knopfleisten verfügbar. Dies ist notwendig, da JAuswertung wesentlich mehr Druckmöglichkeiten bietet als die meisten anderen Programme. Da aber ein Menüpunkt "Drucken" an dieser Stelle erwartet wird, ist dieser hier eingefügt, und wechselt auf die entsprechende Druckansicht.
 
-##### Eigenschaften
+#### Eigenschaften
 
-Über diesen Menüpunkt können verschiedene Angaben zum Wettkampf wie z.B. Name, Ort und Datum eingetragen werden, die für ein Protokoll benötigt werden. Einige Angaben wie z.B. der Name des Wettkampfs werden auch im Titel der Ergebnisse aufgeführt. Diese Angaben werden für das Protokoll benötigt.
+Über diesen Menüpunkt können verschiedene Angaben zum Wettkampf wie z.B. Name, Ort und Datum eingetragen werden, die für ein Protokoll benötigt werden. Einige Angaben wie z.B. der Name des Wettkampfs werden auch im Titel der Ergebnisse aufgeführt.
 
 Die Eingaben der Registerkarten "Wettkampf" und "Veranstaltungsort" enthalten strukturierte Informationen zum Wettkampf. Darüber hinaus werden die Felder "Name", "Ort" und "Datum" auf alle Seiten gedruckt. Die Registerkarte "Informationsseite" enthält ein Feld zur freien Texteingabe. Diese Informationen können über "Informationsseite" gedruckt werden. Für das Deckblatt des Protokolls können Sie über die Registerkarte "Logo" ein Veranstaltungslogo auswählen.
 
@@ -88,11 +88,11 @@ Die Registerkarte "Live-Upload" enthält die Zugangsdaten, mit denen JAuswertung
 
 ![Live-Upload](eigenschaften-live-upload.png)
 
-##### Zuletzt genutzte Dateien
+#### Zuletzt genutzte Dateien
 
-In der Liste der zuletzt genutzten Dateien, werden die acht letzten geöffneten bzw. gespeicherten Dateien angezeigt. Durch einen Mausklick werden diese direkt geladen.
+In der Liste der zuletzt genutzten Dateien werden die acht letzten geöffneten bzw. gespeicherten Dateien angezeigt. Durch einen Mausklick werden diese direkt geladen.
 
-##### Beenden
+#### Beenden
 
 Über diesen Menüpunkt wird JAuswertung beendet. Dies kann je nach Betriebssystem auch über das "X" in der rechten oberen Ecke des Hauptfensters geschehen. Wurden seit dem letzten Speichern Daten geändert, erfolgt eine Sicherheitsabfrage.
 
@@ -104,7 +104,7 @@ Das Menü "Bearbeiten" enthält die Funktionen "Rückgängig" und "Wiederherstel
 
 #### Rückgängig und Wiederherstellen
 
-Über den Punkt "Rückgängig" können Sie jeweils die letzte Änderung zurücknehmen. Durch mehrfaches Auswählen dieses Punkts können Sie auch mehrere Schritte zurückgehen. Sollten Sie einmal einen Schritt zu weit zurück gegangen sein, können Sie diesen Schritt über den Menüpunkt "Wiederherstellen" wieder herstellen. Es ist auch möglich mehrere Schritte wiederherzustellen.
+Über den Punkt "Rückgängig" können Sie jeweils die letzte Änderung zurücknehmen. Durch mehrfaches Auswählen dieses Punkts können Sie auch mehrere Schritte zurückgehen. Sollten Sie einmal einen Schritt zu weit zurückgegangen sein, können Sie diesen Schritt über den Menüpunkt "Wiederherstellen" wiederherstellen. Es ist auch möglich, mehrere Schritte wiederherzustellen.
 
 ### Das Menü: Vorbereiten
 
@@ -130,7 +130,7 @@ Im oberen Bereich des Fensters können Sie die Altersklasse und das Geschlecht f
 
 ![Menü: Zulassung](zulassung-menu.png)
 
-Die Zulassung hat 3 Unterpunkte:
+Die Zulassung hat drei Unterpunkte:
 
 - **Neu:** führt die Zulassung mit einem Assistenten durch.
 - **Zulassung zurücksetzen:** setzt alle Teilnehmer, deren Zulassung nicht von Hand festgelegt wurde, wieder auf "offen". Gesetzte Teilnehmer sind davon nicht betroffen.
@@ -148,7 +148,7 @@ Der Assistent führt durch die folgenden Seiten:
 - "Nachrücker festlegen": je Altersklasse die Anzahl der Nachrücker, die bei Abmeldungen nachrücken können.
 - "Zulassungsergebnis": zeigt je Altersklasse, wie viele Teilnehmer zugelassen, nicht zugelassen und davon Nachrücker sind.
 
-Mit dem Punkt "Neu" kann über einen Assistenten eine neue Zulassung durchgeführt werden. Teilnehmer, die bereits als gesetzt markiert werden, werden dadurch nicht verändert. Die restlichen Teilnehmer werden auf der Basis der Einstellungen als Direktqualifiziert (z.B. für Landesmeister), Punkte (Nachrücker nach Punkten) und nicht qualifiziert gesetzt.
+Teilnehmer, die als "gesetzt" markiert sind, verändert der Assistent nicht. Alle übrigen Teilnehmer werden anhand der Einstellungen als direkt qualifiziert (z.B. Landesmeister), qualifiziert, Nachrücker oder nicht qualifiziert eingestuft.
 
 Wird keine Zulassung durchgeführt, sind alle Teilnehmer auf "offen" gesetzt. Die Zulassung kann auch für jeden Teilnehmer einzeln gesetzt werden. Dafür steht die Funktion "Bearbeiten" z.B. unter Meldungen zur Verfügung.
 
@@ -156,7 +156,7 @@ Wird keine Zulassung durchgeführt, sind alle Teilnehmer auf "offen" gesetzt. Di
 
 Über diesen Menüpunkt können Lauflisten erstellt und verwaltet werden. Dazu stehen Ihnen die folgenden Funktionen zur Verfügung:
 
-Der Unterpunkt "Neu" erstellt automatisch eine neue Liste, in der alle Teilnehmer bzw. Mannschaften berücksichtigt werden. Sie werden durch einen Assistenten durch die Erstellung der Liste begleitet und können die Einstellungen Ihren Wünschen anpassen:
+Der Unterpunkt "Neu" erstellt automatisch eine neue Liste, in der alle Teilnehmer berücksichtigt werden. Sie werden durch einen Assistenten durch die Erstellung der Liste begleitet und können die Einstellungen Ihren Wünschen anpassen:
 
 - Schritt 1: Allgemeine Einstellungen
   - Festlegung der Anzahl der Bahnen des Schwimmbeckens
@@ -166,7 +166,7 @@ Der Unterpunkt "Neu" erstellt automatisch eine neue Liste, in der alle Teilnehme
 - Schritt 3: Bahnenauswahl
   - Hier können Sie für jede Disziplin festlegen, welche Bahnen genutzt werden sollen. In einigen Schwimmbädern kann es aus baulichen Gründen nötig sein, z.B. bei der Disziplin "50m Retten" wegen ungleicher Beckentiefe auf eine Bahn zu verzichten.
 - Schritt 4: Reihenfolge der Altersklassen und Disziplinen
-  - In diesem Schritt können Sie festlegen welche Disziplinen und welche Altersklassen in welcher Reihenfolge geschwommen werden sollen. Die Standardreihenfolge soll allen Teilnehmern einen möglichst großen Abstand zwischen zwei Starts ermöglichen.
+  - In diesem Schritt können Sie festlegen, welche Disziplinen und welche Altersklassen in welcher Reihenfolge geschwommen werden sollen. Die Standardreihenfolge soll allen Teilnehmern einen möglichst großen Abstand zwischen zwei Starts ermöglichen.
   - "Automatisch" verwendet die Standardreihenfolge.
   - "Einteilung in Blöcke" teilt die Altersklassen in Blöcke ein, die ihre Disziplinen getrennt voneinander schwimmen. Die Altersklassen werden mit der Maus verschoben; über einen Rechtsklick werden Blockwechsel eingefügt oder gelöscht.
   - "Detaillierte Einteilung" legt die Reihenfolge der Disziplinen über alle Altersklassen frei fest; die Einträge werden mit der Maus an die gewünschte Stelle gezogen.
@@ -181,9 +181,9 @@ Der Unterpunkt "Neu" erstellt automatisch eine neue Liste, in der alle Teilnehme
   - Über "Gemischte Läufe" wird ggf. der letzte männliche und weibliche Lauf zusammengelegt, sofern dadurch ein Lauf gespart werden kann.
     - "Gemischte Läufe zu Beginn der Altersklasse": Gemischte Läufe werden vor den weiblichen Läufen angelegt; sonst stehen sie zwischen den weiblichen und den männlichen Läufen.
     - "Wenn möglich aufeinanderfolgende Läufe zusammenfassen" überprüft nach der eigentlichen Erstellung der Liste, ob Läufe, die aufeinanderfolgen, zusammengefasst werden können. Dabei wird nicht berücksichtigt, ob die Läufe die gleiche Disziplin oder Altersklasse enthalten.
-  - "Bahnen rotieren" ermöglicht es eine fairere Laufliste zu erstellen, da die Teilnehmer bei jeder Disziplin auf andere Bahnen verteilt werden und so möglichst niemand durch Randbahnen benachteiligt wird. Bei den Sortierungen "Nach Regelwerksvorgabe sortieren", "Nach gemeldeten Zeiten (je Disziplin)", "Zufällig je Disziplin" und den ILS-Sortierungen steht die Option nicht zur Verfügung.
+  - "Bahnen rotieren" ermöglicht es, eine fairere Laufliste zu erstellen, da die Teilnehmer bei jeder Disziplin auf andere Bahnen verteilt werden und so möglichst niemand durch Randbahnen benachteiligt wird. Bei den Sortierungen "Nach Regelwerksvorgabe sortieren", "Nach gemeldeten Zeiten (je Disziplin)", "Zufällig je Disziplin" und den ILS-Sortierungen steht die Option nicht zur Verfügung.
   - "Teilnehmer außer Konkurrenz vor normalen Teilnehmern eintragen" trennt die außer Konkurrenz startenden Teilnehmer vom restlichen Starterfeld. Diese Option hat keinen Einfluss auf "Gemischte Läufe". Darüber hinaus werden die Teilnehmer nicht strikt getrennt, sondern nur entsprechend sortiert. Ist der letzte Lauf der Teilnehmer, die nicht außer Konkurrenz starten, nicht voll besetzt, wird er durch die ersten außer Konkurrenz Startenden aufgefüllt.
-  - "Qualifikationen berücksichtigen": Es werden nur zugelassene Teilnehmer bzw. Mannschaften eingeteilt (siehe [Zulassung](#Zulassung)). Die Option steht erst zur Verfügung, wenn kein Teilnehmer mehr die Zulassung "offen" hat.
+  - "Qualifikationen berücksichtigen": Es werden nur zugelassene Teilnehmer eingeteilt (siehe [Zulassung](#Zulassung)). Die Option steht erst zur Verfügung, wenn kein Teilnehmer mehr die Zulassung "offen" hat.
 
 **Hinweis 1:** Bei der Sortieroption "Nach Regelwerksvorgabe sortieren" werden die Altersklassen nach der jeweiligen Vorgabe des eingegebenen Regelwerks durchgeführt. Diese können Sie im Regelwerkseditor ändern.
 
@@ -192,14 +192,14 @@ Der Unterpunkt "Neu" erstellt automatisch eine neue Liste, in der alle Teilnehme
 ![Schritt 3: Benutzbare Bahnen wählen](laufliste-neu-3.png)
 ![Schritt 4: Reihenfolge der Disziplinen wählen](laufliste-neu-4.png)
 ![Schritt 5: Sortierung festlegen](laufliste-neu-5.png)
-![Schritt 7: Optionen](laufliste-neu-6.png)
+![Schritt 7: Optionen (Schritt 6 erscheint nur bei "Nach gemeldeten Punkten")](laufliste-neu-6.png)
 
-Über den Unterpunkt "Bearbeiten" wird die aktuelle Liste angezeigt. Wurden seit der Erstellung der Liste weitere Teilnehmer oder Mannschaften eingetragen, erscheinen diese im rechten Teil - der sogenannten "Warteliste". Den Hauptteil des Fensters nimmt die eigentliche Liste ein, die in Tabellenform dargestellt ist. Die erste Spalte ist mit "#" beschriftet und enthält die Laufnummer. Die Spalten "AK" und "Disziplin" enthalten den Namen der entsprechenden Altersklasse bzw. der geschwommenen Disziplin. Dabei gilt für die Altersklasse, dass hier der Name der Altersklasse inklusive Geschlecht angezeigt wird. Starten die Teilnehmer einer Altersklasse in einem Lauf gemischt, so steht hier der Name der Altersklasse gefolgt von "gemischt". Starten in einem Lauf unterschiedliche Altersklassen steht hier nur "Gemischt". Entsprechend gilt dies für die Spalte "Disziplin", sobald unterschiedliche Disziplinen geschwommen werden, steht hier "Gemischt". Die restlichen Spalten stehen für die Nummer der Bahn und dort sind die entsprechenden Teilnehmer bzw. Mannschaften eingetragen.
+Über den Unterpunkt "Bearbeiten" wird die aktuelle Liste angezeigt. Wurden seit der Erstellung der Liste weitere Teilnehmer eingetragen, erscheinen diese im rechten Teil - der sogenannten "Warteliste". Den Hauptteil des Fensters nimmt die eigentliche Liste ein, die in Tabellenform dargestellt ist. Die erste Spalte ist mit "#" beschriftet und enthält die Laufnummer. Die Spalten "AK" und "Disziplin" enthalten den Namen der entsprechenden Altersklasse bzw. der geschwommenen Disziplin. Dabei gilt für die Altersklasse, dass hier der Name der Altersklasse inklusive Geschlecht angezeigt wird. Starten die Teilnehmer einer Altersklasse in einem Lauf gemischt, so steht hier der Name der Altersklasse gefolgt von "gemischt". Starten in einem Lauf unterschiedliche Altersklassen steht hier nur "Gemischt". Entsprechend gilt dies für die Spalte "Disziplin", sobald unterschiedliche Disziplinen geschwommen werden, steht hier "Gemischt". Die restlichen Spalten stehen für die Nummer der Bahn und dort sind die entsprechenden Teilnehmer eingetragen.
 
 ![Laufliste mit Kontextmenü](laufliste-bearbeiten.png)
 ![Menü](laufliste-bearbeiten-menu.png)
 
-Durch einen einfachen Klick auf einen Teilnehmer werden dessen Informationen am unteren Fensterrand dargestellt. Durch einen Doppelklick auf einen Teilnehmer in der Liste wird er auf die Warteliste gesetzt und aus der Liste entfernt. Durch einen Doppelklick auf ein leeres Feld der Liste wird der ausgewählte Teilnehmer der Warteliste in die Liste eingetragen und aus der Warteliste entfernt. Sie können die Listen wahlweise auch mittels Drag'n'Drop verändern. Ziehen Sie hierzu den Teilnehmer bzw. die Mannschaft einfach an die gewünschte Stelle. Durch einen rechten Mausklick auf ein Feld in der Laufliste öffnet sich ein Kontextmenü. Wenn Sie auf einen Teilnehmer geklickt haben, können Sie diesen über den Punkt "Entfernen" aus der Laufliste entfernen. Mit "Lauf oben einfügen" bzw. "Lauf unten einfügen" fügen Sie einen Lauf oberhalb bzw. unterhalb des aktuellen Laufs ein, mit "Lauf löschen" löschen Sie den aktuellen Lauf. "Laufnummern setzen" fragt nach einer neuen Nummer für den aktuellen Lauf und nummeriert die folgenden Läufe ab dort fortlaufend.
+Durch einen einfachen Klick auf einen Teilnehmer werden dessen Informationen am unteren Fensterrand dargestellt. Durch einen Doppelklick auf einen Teilnehmer in der Liste wird er auf die Warteliste gesetzt und aus der Liste entfernt. Durch einen Doppelklick auf ein leeres Feld der Liste wird der ausgewählte Teilnehmer der Warteliste in die Liste eingetragen und aus der Warteliste entfernt. Sie können die Listen wahlweise auch mittels Drag'n'Drop verändern. Ziehen Sie hierzu den Teilnehmer einfach an die gewünschte Stelle. Durch einen rechten Mausklick auf ein Feld in der Laufliste öffnet sich ein Kontextmenü. Wenn Sie auf einen Teilnehmer geklickt haben, können Sie diesen über den Punkt "Entfernen" aus der Laufliste entfernen. Mit "Lauf oben einfügen" bzw. "Lauf unten einfügen" fügen Sie einen Lauf oberhalb bzw. unterhalb des aktuellen Laufs ein, mit "Lauf löschen" löschen Sie den aktuellen Lauf. "Laufnummern setzen" fragt nach einer neuen Nummer für den aktuellen Lauf und nummeriert die folgenden Läufe ab dort fortlaufend.
 
 Über den Unterpunkt "Anzeigen" kann die aktuelle Laufliste angezeigt werden. Der Aufbau des Fensters entspricht dem bei der Bearbeitung; es fehlt lediglich die Warteliste und eine Bearbeitung ist nicht möglich. So können Sie sicherstellen, dass Sie nicht versehentlich die Laufliste modifizieren.
 
@@ -271,7 +271,7 @@ Bei Regelwerken, die in Vorläufen, Halbfinals und Finals ausgetragen werden (z.
 
 #### Startunterlagenkontrolle
 
-Über diesen Menüpunkt können Sie festlegen welche Teilnehmer einer Startpasskontrolle unterzogen werden sollen. Dabei steht Ihnen ein Assistent zur Verfügung, der Sie bei der Auslosung der Startunterlagenkontrolle unterstützt, so dass Sie die Auswahl nicht manuell vornehmen müssen. Diese Auswahl können Sie aber bei Bedarf jederzeit Ihren Wünschen anpassen.
+Über diesen Menüpunkt können Sie festlegen, welche Teilnehmer einer Startunterlagenkontrolle unterzogen werden sollen. Dabei steht Ihnen ein Assistent zur Verfügung, der Sie bei der Auslosung der Startunterlagenkontrolle unterstützt, so dass Sie die Auswahl nicht manuell vornehmen müssen. Diese Auswahl können Sie aber bei Bedarf jederzeit Ihren Wünschen anpassen.
 
 ![Startunterlagenkontrolle](startunterlagen.png)
 ![Menü](startunterlagen-menu.png)
@@ -301,7 +301,7 @@ JAuswertung geht davon aus, dass die im Falle eines Zielrichterentscheids betrof
 
 **Anmerkung:** Sollte Ihr Zielrichterentscheid nicht aufgeführt werden, so liegt wahrscheinlich ein Eingabefehler vor.
 
-In der Liste der aufgeführten ausgewählten Zielrichterentscheide werden die Teilnehmer zuerst anhand ihrer Bahnen sortiert aufgelistet. Sie können die Reihenfolge der Teilnehmer per Drag'n'Drop ändern.
+Im ausgewählten Zielrichterentscheid werden die Teilnehmer zunächst nach ihren Bahnen sortiert aufgelistet. Sie können die Reihenfolge der Teilnehmer per Drag'n'Drop ändern.
 
 ![Zielrichterentscheid hinzufügen](zielrichterentscheid-add.png)
 ![Zielrichterentscheide korrigieren](zielrichterentscheid-korrektur.png)
@@ -342,7 +342,7 @@ Beachten Sie bitte die \< und \> um jedes Wort. Der Satz "\<Name\> belegte in de
 
 #### Ausgabefilter
 
-Über diesen Menüpunkt gelangen Sie in die Verwaltung der Ausgabefilter. Ausgabefilter ermöglichen es mehrere Wettkämpfe in einem zu verwalten und trotzdem getrennte Ergebnisse, Protokolle und Meldelisten drucken und exportieren zu können. Auf der linken Seite des Fensters sehen Sie die zurzeit eingerichteten Filter. Hier können Sie einzelne Filter hinzufügen bzw. entfernen. Beachten Sie, dass der Standardfilter weder entfernt noch geändert werden kann. Er enthält immer alle Teilnehmer bzw. Mannschaften. Auf der rechten Seite sehen Sie den zurzeit ausgewählten Ausgabefilter. Hier können Sie den Namen des Filters ändern, wobei leere Namen nicht erlaubt sind. Unter dem Namen finden Sie eine Liste der Gliederungen, die zu diesem Filter gehören. Mit den beiden darunterliegenden Knöpfen können Sie weitere Gliederungen zu diesem Filter hinzufügen bzw. entfernen.
+Über diesen Menüpunkt gelangen Sie in die Verwaltung der Ausgabefilter. Ausgabefilter ermöglichen es, mehrere Wettkämpfe in einem zu verwalten und trotzdem getrennte Ergebnisse, Protokolle und Meldelisten drucken und exportieren zu können. Auf der linken Seite des Fensters sehen Sie die zurzeit eingerichteten Filter. Hier können Sie einzelne Filter hinzufügen bzw. entfernen. Beachten Sie, dass der Standardfilter weder entfernt noch geändert werden kann. Er enthält immer alle Teilnehmer. Auf der rechten Seite sehen Sie den zurzeit ausgewählten Ausgabefilter. Hier können Sie den Namen des Filters ändern, wobei leere Namen nicht erlaubt sind. Unter dem Namen finden Sie eine Liste der Gliederungen, die zu diesem Filter gehören. Mit den beiden darunterliegenden Knöpfen können Sie weitere Gliederungen zu diesem Filter hinzufügen bzw. entfernen.
 
 ![Ausgabefilter](ausgabefilter.png)
 
@@ -383,9 +383,9 @@ Die Laufpräsentation dient zur Darstellung der Informationen über den aktuelle
 
 Ein Klick mit der linken Maustaste wechselt zum nächsten Lauf, ein Klick mit einer anderen Maustaste zum vorherigen.
 
-Folgende Tasten können zum Wechsel zum nächsten Lauf genutzt werden: Pfeil rechts, Pfeil unten, Leertaste, Enter, Bild ab
+Folgende Tasten können zum Wechsel zum nächsten Lauf genutzt werden: Pfeiltaste rechts, Pfeiltaste unten, Leertaste, Enter, Bild ab
 
-Folgende Tasten können zum Wechsel zum vorherigen Lauf genutzt werden: Pfeil links, Pfeil oben, Backspace, Bild auf
+Folgende Tasten können zum Wechsel zum vorherigen Lauf genutzt werden: Pfeiltaste links, Pfeiltaste oben, Backspace, Bild auf
 
 Weitere Tasten:
 
@@ -411,7 +411,7 @@ Das Menü "Extras" enthält den Menüpunkt "Optionen".
 
 Über den Menüpunkt "Optionen" können Sie ein Fenster öffnen, in dem sich weitere Einstellungen vornehmen lassen. Das Fenster enthält die Registerkarten "Allgemein", "Druckschrift", "Drucken", "Sicherung", "Entwickler-Optionen", "Anzeige", "Elektronische Zeitnahme", "Werbung", "Http-Server" und "CSV".
 
-Über "Allgemein" legen Sie mit "Einzelwettkampf beim Start öffnen" fest, ob beim Start ein Einzel- oder ein Mannschaftswettkampf nach aktuellem Regelwerk erstellt wird. Die zweite Einstellungsmöglichkeit betrifft das Drucken von Strafpunkten, wenn Sie diese Option aktivieren, wird automatisch bei jeder vergebenen Strafe ein Strafenlaufzettel mit allen nötigen Daten gedruckt. Dies ist vor allem bei Freundschaftswettkämpfen sinnvoll, wenn der Protokollführer mehrere Funktionen im Kampfgericht erfüllt. Die beiden letzten Optionen schalten die Warnungen bei der Eingabe von sehr hohen bzw. sehr niedrigen Zeiten ein. Da im Normalfall nur Zeiten geschwommen werden, die nicht höher sind als 5 * Rec-Wert der aktuellen Disziplin, handelt es sich bei auffälligen Zeiten meistens um Tippfehler. Diese können so vermieden werden.
+Über "Allgemein" legen Sie mit "Einzelwettkampf beim Start öffnen" fest, ob beim Start ein Einzel- oder ein Mannschaftswettkampf nach aktuellem Regelwerk erstellt wird. Die zweite Einstellungsmöglichkeit betrifft das Drucken von Strafpunkten. Wenn Sie diese Option aktivieren, wird automatisch bei jeder vergebenen Strafe ein Strafenlaufzettel mit allen nötigen Daten gedruckt. Dies ist vor allem bei Freundschaftswettkämpfen sinnvoll, wenn der Protokollführer mehrere Funktionen im Kampfgericht erfüllt. Die beiden letzten Optionen schalten die Warnungen bei der Eingabe von sehr hohen bzw. sehr niedrigen Zeiten ein. Da im Normalfall nur Zeiten geschwommen werden, die nicht höher sind als 5 * Rec-Wert der aktuellen Disziplin, handelt es sich bei auffälligen Zeiten meistens um Tippfehler. Diese können so vermieden werden.
 
 ![Anzeige](optionen-anzeige.png)
 
@@ -419,7 +419,7 @@ Im Bereich "Anzeige" kann die geteilte Ansicht gewählt werden. Dabei wird das F
 
 ![Sicherung](optionen-sicherung.png)
 
-Über den Bereich "Sicherung" können Sie eine automatische Sicherung anlegen lassen. Dazu geben Sie ein Verzeichnis und den Abstand in Minuten an (standardmäßig 30). Die Sicherungen werden dort unter dem Namen "backup-" mit Datum und Uhrzeit und der Endung ".wk" gespeichert. Diese unterscheidet sich von der Funktion "Datei" → "Automatische Sicherungskopie speichern" dadurch, dass den Dateinamen die aktuelle Uhrzeit hinzugefügt wird. Dadurch existieren Backups mit denen die einzelnen Änderungen im Wettkampf nachvollzogen werden können.
+Über den Bereich "Sicherung" können Sie eine automatische Sicherung anlegen lassen. Dazu geben Sie ein Verzeichnis und den Abstand in Minuten an (standardmäßig 30). Die Sicherungen werden dort unter dem Namen "backup-" mit Datum und Uhrzeit und der Endung ".wk" gespeichert. Diese unterscheidet sich von der Funktion "Datei" → "Automatische Sicherungskopie speichern" dadurch, dass dem Dateinamen die aktuelle Uhrzeit hinzugefügt wird. Dadurch existieren Backups, mit denen die einzelnen Änderungen im Wettkampf nachvollzogen werden können.
 
 ![CSV](optionen-csv.png)
 
@@ -459,7 +459,7 @@ Sie können festlegen, ob beim Druck von Lauflisten leere Bahnen mitgedruckt wer
 
 Bei der Disziplinenwertung ist es Geschmackssache, ob die Punkte mitgedruckt werden sollen oder nicht ("Punkte in der Disziplinenwertung drucken"). Zur einfacheren Unterscheidung von Ergebnissen unterstützt JAuswertung Checksummen, mit denen festgestellt werden kann, ob zwei Ergebnisse unterschiedlich sind. Diese Checksummen können auf jedes Ergebnis gedruckt werden ("Checksumme in Ergebnissen drucken"). Sind die Checksummen unterschiedlich, so sind auch die Ergebnisse unterschiedlich. Wenn die Checksummen gleich sind, ist die Wahrscheinlichkeit sehr hoch, dass die Ergebnisse gleich sind. In seltenen Fällen kann es jedoch vorkommen, dass zwei Ergebnisse mit gleichen Checksummen unterschiedlich sind. Mit der Option „"Nicht angetreten" in der Strafenliste drucken“ kann festgelegt werden, ob in Ausdrucken der Strafenliste auch "nicht angetretene" Teilnehmer berücksichtigt werden. "Platzierungen in Ergebnissen drucken" ermöglicht es zu wählen, ob die Platzierungen in den einzelnen Disziplinen bei der Mehrkampfwertung mitgedruckt werden. Mit "Gliederungsnamen bei Mannschaften nicht drucken" erscheint bei Mannschaften nur der Mannschaftsname, z.B. wenn dieser die Gliederung bereits enthält.
 
-Mit der Option "Namen der Mannschaftsmitglieder in der Zusatzwertung-Liste drucken" besteht die Möglichkeit zu wählen, ob die Namen der ersten vier Mannschaftsmitglieder in die Zusatzwertung-Liste gedruckt werden sollen.
+Mit der Option "Namen der Mannschaftsmitglieder in der Zusatzwertungsliste drucken" können Sie wählen, ob die Namen der Mannschaftsmitglieder in die Zusatzwertungsliste gedruckt werden sollen.
 
 Die Stärke von Grautönen ist stark vom eingesetzten Drucker und den Einstellungen im Treiber abhängig. Daher kann die Intensität des Grautons für die Zeilenmarkierung in Tabellen manuell festgelegt werden. Dies geschieht über den Regler unter "Helligkeit der hervorgehobenen Zeilen".
 
@@ -474,7 +474,7 @@ Die Registerkarte "Entwickler-Optionen" ist für Tests und die Fehlersuche gedac
 
 ![Menü: ?](menu-info.png)
 
-Dieses Menü bietet Informationen zu JAuswertung. Der Punkt "Hilfe" führt zu dieser Anleitung, der Punkt "Tipps" zeigt ausgewählte Hilfen an und der Punkt "Info", stellt einige Informationen zu JAuswertung dar.
+Dieses Menü bietet Informationen zu JAuswertung. Der Punkt "Hilfe" führt zu dieser Anleitung, der Punkt "Tipps" zeigt ausgewählte Hilfen an und der Punkt "Info" stellt einige Informationen zu JAuswertung dar.
 
 ![Tipps des Tages](tipps.png)
 ![Über JAuswertung](about.png)
@@ -498,7 +498,7 @@ Diese Knopfleiste stellt Funktionen zur Verfügung, die weitestgehend über Men�
 - Ausgabefilter auswählen
 - Informationen über den aktuellen Stand der Eingabe
 
-Der Knopf zur Bearbeitung der Laufliste nimmt dabei eine Sonderstellung ein. Ist die Sperrung der Laufliste aktiviert, so wird der Knopf nicht deaktiviert sondern auf die Funktion "Anzeigen" umgeschaltet.
+Der Knopf zur Bearbeitung der Laufliste nimmt dabei eine Sonderstellung ein. Ist die Sperrung der Laufliste aktiviert, so wird der Knopf nicht deaktiviert, sondern auf die Funktion "Anzeigen" umgeschaltet.
 
 Mit dem Knopf mit dem Server-Symbol können Sie den HTTP-Server aktivieren bzw. wieder deaktivieren. Mit dem HTTP-Server können Sie, wenn Sie mehrere Rechner vernetzen, direkt auf die Daten von JAuswertung zugreifen, ohne den Auswerter stören zu müssen. Beachten Sie aber, dass jede Anfrage Rechenzeit benötigt und den Rechner des Auswerters damit zusätzlich belastet. Dies gilt vor allem für den Download von PDF-Dateien. Sie sollten den HTTP-Server nur intern nutzen, da er nicht darauf ausgelegt ist, große Mengen an Daten/Anfragen zu bewältigen. Beachten Sie bitte, dass der Aufruf der Seiten von der Einstellung des Ports abhängt (siehe ["Extras" → "Optionen"](#Optionen)).
 
@@ -514,21 +514,21 @@ Links neben dem Stand der Eingabe ist die Auswahl von "Ausgabefiltern" möglich.
 
 Über die linken Knopfleisten können Sie durch die einzelnen Hauptfunktionen von JAuswertung blättern. Je nach ausgewähltem Knopf wird die entsprechende Funktion aktiviert. Beachten Sie, dass einige Funktionen nicht immer aktiviert sind. Wenn die gesamte Funktionalität hinter einem Knopf deaktiviert ist, erscheint eine kurze Information darüber, wann diese Funktionalität genutzt werden kann.
 
-![JAuswertung - Schwimmereingabe](panel-anmeldung.png)
+![JAuswertung - Meldung](panel-anmeldung.png)
 
 ### Meldung
 
-Durch einen Klick auf "Meldung" wird die Eingabe von Teilnehmern oder Mannschaften aktiviert. Je nach aktuellem Wettkampf unterscheidet sich das Aussehen des Fensters, da bei einem Mannschaftswettkampf kein Vor- und Nachname existiert. Gelbe Felder müssen ausgefüllt werden, weiße Felder können freigelassen werden. Wird keine Startnummer eingetragen, so wird automatisch die nächste freie Startnummer für den Teilnehmer gewählt.
+Durch einen Klick auf "Meldung" wird die Eingabe von Teilnehmern aktiviert. Je nach aktuellem Wettkampf unterscheidet sich das Aussehen des Fensters, da bei einem Mannschaftswettkampf kein Vor- und Nachname existiert. Gelbe Felder müssen ausgefüllt werden, weiße Felder können freigelassen werden. Wird keine Startnummer eingetragen, so wird automatisch die nächste freie Startnummer für den Teilnehmer gewählt.
 
 Bei Mannschaftswettkämpfen können Sie auch mehrere Mannschaften einer Gliederung auf einmal hinzufügen. Geben Sie dazu wie gewohnt die Daten in den oberen Feldern ein. Zusätzlich schreiben Sie dann in das Feld Anzahl die gewünschte Menge an Mannschaften und klicken auf den Hinzufügen-Knopf darunter. Die eingefügten Mannschaften werden automatisch durchnummeriert. Wenn Sie also als Name "Musterort" gewählt haben, werden die Mannschaften "Musterort 1", "Musterort 2", ... genannt. Beachten Sie dabei aber, dass die Mannschaften bis auf den Namen identisch sind. Sie sind also alle in der gleichen Altersklasse und nehmen mit den gleichen Meldezeiten an den gleichen Disziplinen teil.
 
 ![Eingabe bei Mannschaftswettkämpfen](panel-anmeldung-mannschaft.png)
 
-**Hinweis**: Wenn Sie neue Teilnehmer oder Mannschaften zu einem Wettkampf hinzufügen, nachdem Sie eine Laufliste erstellt haben, werden diese nicht automatisch in die Laufliste einsortiert. Sie können diese aber über den Lauflisteneditor manuell einsortieren, oder eine neue Laufliste erstellen.
+**Hinweis**: Wenn Sie neue Teilnehmer zu einem Wettkampf hinzufügen, nachdem Sie eine Laufliste erstellt haben, werden diese nicht automatisch in die Laufliste einsortiert. Sie können diese aber über den Lauflisteneditor manuell einsortieren, oder eine neue Laufliste erstellen.
 
 ### Meldungen
 
-Hier wird die aktuelle Meldeliste dargestellt. Über die Felder im linken Teil kann die Auswahl der dargestellten Teilnehmer bzw. Mannschaften eingeschränkt werden. Dabei sind die Textfelder Filter, das heißt gibt man z.B. nur den Buchstaben g ein, werden alle Teilnehmer bzw. Mannschaften angezeigt, die den Buchstaben g im Namen tragen. Sind alle Felder leer, werden alle Teilnehmer bzw. Mannschaften dargestellt. Durch einen Rechtsklick auf einen Teilnehmer bzw. eine Mannschaft wird ein Kontextmenü geöffnet, das das Bearbeiten und Löschen erlaubt, es können hier aber auch Strafen vergeben werden.
+Hier wird die aktuelle Meldeliste dargestellt. Über die Felder im linken Teil kann die Auswahl der dargestellten Teilnehmer eingeschränkt werden. Dabei sind die Textfelder Filter, das heißt gibt man z.B. nur den Buchstaben g ein, werden alle Teilnehmer angezeigt, die den Buchstaben g im Namen tragen. Sind alle Felder leer, werden alle Teilnehmer dargestellt. Durch einen Rechtsklick auf einen Teilnehmer wird ein Kontextmenü geöffnet, das das Bearbeiten und Löschen erlaubt, es können hier aber auch Strafen vergeben werden.
 
 ![Meldungen mit Kontextmenü](panel-meldungen.png)
 ![Meldungen: Laufanzeige](panel-meldungen-laufanzeigen.png)
@@ -542,15 +542,15 @@ Bei Mannschaften enthält der Reiter "Meldung" zusätzlich die Mannschaftsmitgli
 
 Das Kontextmenü enthält die folgenden Punkte:
 
-- "Laufanzeige": zeigt die Läufe, in denen der Teilnehmer bzw. die Mannschaft startet
+- "Laufanzeige": zeigt die Läufe, in denen der Teilnehmer startet
 - "Bearbeiten", "Starter bearbeiten" und "Löschen"
 - "Vor- und Nachname vertauschen"
 - "Strafe vergeben": öffnet den Strafeneditor des Teilnehmers
-- "Umbenennen" → "Gliederung" bzw. "Qualifikationsgliederung": benennt die Gliederung für alle ihre Teilnehmer bzw. Mannschaften um
+- unter der Überschrift "Umbenennen" die Punkte "Gliederung" bzw. "Qualifikationsgliederung": benennen die Gliederung für alle ihre Teilnehmer um
 
 ### Zeiteneingabe
 
-Hier können Sie Zeiten einzelner Teilnehmer eingeben. Dazu können Sie im Bereich "Auswahl" angeben, welche Disziplin eingetragen werden soll und wie viele Teilnehmer gleichzeitig angezeigt werden können. Über den Knopf "weiter" werden alle Felder wieder freigegeben. Dieser Knopf verändert keine Daten, er schafft lediglich Platz für neue Eingaben. Im Bereich "Status" werden ggf. Eingabefehler angezeigt, dies soll nur zu Ihrer Orientierung dienen.
+Hier können Sie Zeiten einzelner Teilnehmer eingeben. Dazu können Sie im Bereich "Auswahl" angeben, welche Disziplin eingetragen werden soll und wie viele Teilnehmer gleichzeitig angezeigt werden können. Über den Knopf "Weiter" werden alle Felder wieder freigegeben. Dieser Knopf verändert keine Daten, er schafft lediglich Platz für neue Eingaben. Im Bereich "Status" werden ggf. Eingabefehler angezeigt, dies soll nur zu Ihrer Orientierung dienen.
 
 ![Zeiteneingabe mit fehlerhaften Angaben](panel-zeiteneingabe.png)
 
@@ -567,7 +567,7 @@ Es stehen zur einfacheren Eingabe folgende Tastaturkürzel in den Feldern zur Ze
 - "w" fügt die Strafe "Zurückziehen" hinzu
 - "f" oder "b" setzt den Teilnehmer/die Mannschaft auf "Aufgegeben" (nur wenn keine Zeit eingegeben wurde)
 
-Mit den Pfeiltasten oben und unten wechseln Sie zwischen den Zeilen, mit "Strg + Pfeil links" in das Feld für die Startnummer und mit "Strg + Pfeil rechts" auf den Knopf für die Strafe.
+Mit den Pfeiltasten oben und unten wechseln Sie zwischen den Zeilen, mit "Strg + Pfeiltaste links" in das Feld für die Startnummer und mit "Strg + Pfeiltaste rechts" auf den Knopf für die Strafe.
 
 Die Fenster zu "c" und "p" tragen beide den Titel "Strafpunkteeingabe": Bei "c" wählen Sie eine Strafe über ihren Code aus dem Strafenkatalog, bei "p" geben Sie nur Strafpunkte ein.
 
@@ -596,15 +596,15 @@ Es stehen zur einfacheren Eingabe folgende Tastaturkürzel in den Feldern zur Ze
 - "f" oder "b" setzt den Teilnehmer/die Mannschaft auf "Aufgegeben" (nur wenn keine Zeit eingegeben wurde)
 - "z" oder "," zeigen den Zieleinlauf des aktuellen Laufs an
 
-Der Knopf "Zielrichterentscheid" ermöglicht den Zugriff auf eine Funktion, die durch das DLRG-Regelwerk von 2008 eingeführt wurde. Die Beschreibung dazu finden Sie unter ["Durchführen" → "Zielrichterentscheid"](#Zielrichterentscheid)
+Der Knopf "Zielrichterentscheid" ermöglicht den Zugriff auf eine Funktion, die durch das DLRG-Regelwerk von 2008 eingeführt wurde. Die Beschreibung dazu finden Sie unter ["Durchführen" → "Zielrichterentscheid"](#Zielrichterentscheid).
 
-**Hinweis 1:** Mit den Pfeiltasten oben und unten wechseln Sie zwischen den Bahnen; in der ersten bzw. letzten Bahn wechseln Sie zum vorherigen bzw. nächsten Lauf. "Bild ab" bzw. "Strg + Enter" oder "Strg + Pfeil unten" wechseln direkt zum nächsten Lauf, "Bild auf" bzw. "Strg + Pfeil oben" zum vorherigen.
+**Hinweis 1:** Mit den Pfeiltasten oben und unten wechseln Sie zwischen den Bahnen; in der ersten bzw. letzten Bahn wechseln Sie zum vorherigen bzw. nächsten Lauf. "Bild ab" bzw. "Strg + Enter" oder "Strg + Pfeiltaste unten" wechseln direkt zum nächsten Lauf, "Bild auf" bzw. "Strg + Pfeiltaste oben" zum vorherigen.
 
-**Hinweis 2:** Mit der Taste \<Enter\> können Sie die Eingabe einer Zeit beenden und zur nächsten Bahn wechseln. Wenn Sie die letzte Zeit eingegeben haben, wird automatisch der Zieleinlauf angezeigt.
+**Hinweis 2:** Mit der Taste Enter können Sie die Eingabe einer Zeit beenden und zur nächsten Bahn wechseln. Wenn Sie die letzte Zeit eingegeben haben, wird automatisch der Zieleinlauf angezeigt.
 
 ### Zusatzwertung
 
-Die Eingabe der Zusatzwertungspunkte funktioniert nach dem gleichen System wie die Eingabe der Zeiten mit der "Zeiteneingabe". Als Besonderheit ist jedoch anzumerken, dass obwohl ein Teilnehmer bzw. eine Mannschaft gefunden wurde, das Feld "Zusatzwertungspunkte" deaktiviert bleiben kann. Ist dies der Fall ist der Teilnehmer in einer Altersklasse, in der keine Zusatzwertung durchgeführt wird. Dieses Problem wird ebenfalls im Bereich "Status" angezeigt.
+Die Eingabe der Zusatzwertungspunkte funktioniert nach dem gleichen System wie die Eingabe der Zeiten mit der "Zeiteneingabe". Als Besonderheit ist jedoch anzumerken, dass das Feld "Zusatzwertungspunkte" deaktiviert bleiben kann, obwohl der Teilnehmer gefunden wurde. Ist dies der Fall, startet der Teilnehmer in einer Altersklasse, in der keine Zusatzwertung durchgeführt wird. Darauf weist auch der Bereich "Status" hin.
 
 Bei der Eingabe von Mannschaften können die Punkte für jeden Schwimmer einzeln eingegeben werden. Dazu wird an die Startnummer ein Buchstabe angehängt: "a" für den ersten Schwimmer, "b" für den zweiten usw. Der entsprechende Buchstabe wird automatisch auf die Zusatzwertung-Startkarten gedruckt. An der Zusatzwertung nehmen so viele Schwimmer teil, wie die Altersklasse mindestens Mannschaftsmitglieder verlangt; die übrigen Schwimmer nehmen nicht an der Zusatzwertung teil.
 
@@ -612,7 +612,7 @@ Zur schnelleren Eingabe setzt "F3" den Teilnehmer auf "n" (nicht angetreten), "F
 
 ![Eingabe von Zusatzwertungspunkten](panel-hlw-eingabe.png)
 
-**Hinweis:** Bei der Eingabe der Zusatzwertungspunkte markieren "n" und "n.a." einen Schwimmer als "Nicht angetreten", "d" als disqualifiziert.
+**Hinweis:** Bei der Eingabe der Zusatzwertungspunkte markieren "n" und "n.a." einen Teilnehmer als "Nicht angetreten", "d" als disqualifiziert.
 
 ### Mitglieder
 
@@ -630,14 +630,12 @@ Die aktuellen Ergebnisse werden im unteren Bereich des Fensters dargestellt. Wen
 
 ![Ergebnisse mit Kontextmenü](panel-ergebnisse.png)
 
-Durch die Knöpfe im oberen Bereich kann die gewünschte Altersklasse sowie das Geschlecht ausgewählt werden. Die Ansicht der Ergebnisse kann auch zur Bearbeitung einzelner Teilnehmer bzw. Mannschaften genutzt werden. Über einen Rechtsklick öffnet sich ein Kontextmenü mit den Punkten "Laufanzeige", "Bearbeiten", "Löschen", "Strafe vergeben" und "Zurückziehen". Zusätzlich können bestimmte Funktionen per Doppelklick durchgeführt werden. Diese hängen von der Spalte ab, in die geklickt wurde:
+Durch die Knöpfe im oberen Bereich kann die gewünschte Altersklasse sowie das Geschlecht ausgewählt werden. Die Ansicht der Ergebnisse kann auch zur Bearbeitung einzelner Teilnehmer genutzt werden. Über einen Rechtsklick öffnet sich ein Kontextmenü mit den Punkten "Laufanzeige", "Bearbeiten", "Löschen", "Strafe vergeben" und "Zurückziehen". Zusätzlich können bestimmte Funktionen per Doppelklick durchgeführt werden. Diese hängen von der Spalte ab, in die geklickt wurde:
 
 - Platz, Name, Gliederung, Jahrgang, Punkte, Diff: Öffnet das Fenster zum Bearbeiten eines Teilnehmers bzw. einer Mannschaft.
 - Zeit, Punkte (Je Disziplin): Öffnet ein Fenster zur Eingabe der Zeit für diese Disziplin (nicht bei Wettkämpfen mit Runden).
 - Strafe (Je Disziplin): Öffnet den Strafeneditor für diese Disziplin.
 - Zusatzwertung: Öffnet ein Fenster zur Eingabe der Zusatzwertungspunkte.
-
-**Hinweis:** Bei der Eingabe der Zusatzwertungspunkte markieren "n" und "n.a." einen Schwimmer als "Nicht angetreten", "d" als disqualifiziert.
 
 ### Drucken
 
@@ -653,8 +651,8 @@ Um die Druckfunktionen übersichtlicher zu gestalten wurden diese gruppiert. Die
   - Meldungen: Ausdruck einer kompakten Liste der Meldungen
   - Meldezeiten: Ausdruck aller Meldungen mit Meldezeiten
   - Namentliche Meldung der Mannschaftsmitglieder: Meldebogen mit den Mannschaftsmitgliedern einer Gliederung (nur bei Mannschaftswettkämpfen)
-  - Startunterlagenkontrolle: Ausdruck der zur Kontrolle ausgelosten Teilnehmer bzw. Mannschaften
-  - Dopingkontrolle: Ausdruck der zur Kontrolle ausgelosten Teilnehmer bzw. Mannschaften
+  - Startunterlagenkontrolle: Ausdruck der zur Kontrolle ausgelosten Teilnehmer
+  - Dopingkontrolle: Ausdruck der zur Kontrolle ausgelosten Teilnehmer
   - Regelwerkseinstellungen: Detaillierter Ausdruck aller Einstellungen des Regelwerkseditors
   - Disziplinen: Kompakte Liste aller Disziplinen nach Altersklassen
   - Statistiken: Statistiken zum Wettkampf wie Teilnehmerzahlen und teilnehmende Gliederungen sowie gliederungsspezifische Statistiken
@@ -677,7 +675,7 @@ Um die Druckfunktionen übersichtlicher zu gestalten wurden diese gruppiert. Die
   - Disziplinenwertung: Ergebnisse der Disziplinenwertung
   - Gesamtwertung: Gesamtwertung des Wettkampfs
   - Siegerliste: Liste der ersten drei Plätze für jede Altersklasse
-  - Siegerliste je Disziplin: Liste der ersten drei Plätze für jede Disziplin.
+  - Siegerliste je Disziplin: Liste der ersten drei Plätze für jede Disziplin
   - Medaillenspiegel: Ausdruck eines Medaillenspiegels
   - Laufzeiten: Tabellarischer Ausdruck der Zeiten nach Läufen
   - Strafenliste: Liste der vergebenen Strafen
@@ -698,7 +696,7 @@ Um die Druckfunktionen übersichtlicher zu gestalten wurden diese gruppiert. Die
   - Kampfrichter-Laufliste: Kompakte und übersichtliche Laufliste für Kampfrichter (Wenn die Schriftart nicht zu breit ist, werden zwei Läufe in einer Zeile ausgedruckt)
   - Recorder-Laufliste: Laufliste für die Protokollführung an der Zeitnahme
   - Laufübersicht: Kurze Übersicht über den Verlauf des Wettkampfs
-  - Laufeinteilung: Liste der Teilnehmer bzw. Mannschaften mit den jeweiligen Starts
+  - Laufeinteilung: Liste der Teilnehmer mit den jeweiligen Starts
   - Kompakte Laufeinteilung: Kompakte Version der Laufeinteilung (ob diese gedruckt werden kann, hängt von der Laufliste ab)
   - Bahnenliste (Liste der Teilnehmer je Bahn): Liste der Starts je Bahn für Zeitnehmer
   - Ausgefüllte Startkarten: Ausgefüllte Startkarten (Weitere Informationen zum Umgang mit dem Ausdruck finden sich im Dokument "Startkartendruck")
@@ -718,5 +716,3 @@ Einige Druckfunktionen werden durch die Ausgabefilter beeinflusst. Genaueres daz
 **Tipp 1:** Zur Unterstützung beim Drucken von Ergebnissen und Protokollen werden unvollständige Eingaben, d.h. fehlende Zeiten bzw. Zusatzwertungspunkte, durch ein gelbes Ausrufezeichen signalisiert.
 
 **Tipp 2:** Die Startkarten für den Schwimmwettkampf und die Zusatzwertung werden so gedruckt, dass die Startkarten einer Bahn hintereinander liegen.
-
-**Tipp 3:** Wenn Ausgabefilter aktiv sind, werden Funktionen, die davon betroffen sind, mit einem Symbol "Auge" markiert.

@@ -8,7 +8,7 @@ Um JAuswertung zu aktualisieren, installieren Sie einfach die neue Version. Das 
 
 ## Installation
 
-Zur Installation laden Sie sich bitte das ihrem Betriebssystem entsprechende Installationsprogramm herunter. Starten Sie das Installationsprogramm und folgen Sie den Anweisungen.
+Zur Installation laden Sie sich bitte das Ihrem Betriebssystem entsprechende Installationsprogramm herunter. Starten Sie das Installationsprogramm und folgen Sie den Anweisungen.
 
 Bei der Installation von JAuswertung werden Verknüpfungen im Programmmenü und ggf. auf dem Desktop angelegt, über die Sie die entsprechenden Programme direkt starten können. Darüber hinaus werden Dateiverknüpfungen für Wettkämpfe (`.wk`), Mannschaftsmitglieder (`.wkmm`), Regelwerke (`.rwe`, `.rwm`), Veranstaltungswertungen (`.vs`) und Ares-Exportlisten (`.aex`) erstellt.
 

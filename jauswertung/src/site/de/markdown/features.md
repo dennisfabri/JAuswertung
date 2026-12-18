@@ -3,8 +3,8 @@
 ## Die wichtigsten Eigenschaften in Kürze
 
 - Die Eingabe von Daten ist einfach, schnell und intuitiv.
-- Komfortable Eingabe von Teilnehmern und Mannschaften sowie zahlreiche Import- und Exportfunktionen.
-- Es werden das Regelwerk der DLRG, sowie Teile des internationalen Regelwerks unterstützt. Darüber hinaus können auf Wunsch auch weitere Regelwerke eingebunden werden.
+- Komfortable Eingabe von Teilnehmern sowie zahlreiche Import- und Exportfunktionen.
+- Es werden das Regelwerk der DLRG sowie Teile des internationalen Regelwerks unterstützt. Darüber hinaus können auf Wunsch auch weitere Regelwerke eingebunden werden.
 - Lauflisten können automatisch erstellt und nach Belieben verändert werden.
 - Altersklassen können inklusive der dazugehörigen Disziplinen frei definiert und zur Wiederverwendung gespeichert werden. Änderungen an den Altersklassen sind auch während eines Wettkampfs noch möglich.
 - Kombinierte Auswertung mehrerer Wettkämpfe mit getrennten Ergebnissen.

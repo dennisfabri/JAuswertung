@@ -33,8 +33,8 @@ zuletzt genutzten Dateien.
   normieren, Punktevergabe nach Platzierung (wie bei der DM) oder Punkte nach Platzierung je Disziplin. Die letzte
   Möglichkeit steht nicht zur Verfügung, wenn nur der beste Teilnehmer ohne geblockte Plätze gewertet wird ("exkl.
   geblockte Plätze - DM bis 2016"); die Auswahl wechselt dann auf "Punktevergabe nach Platzierung (DM)".
-- **Gesamtwertungsmodus:** Welche Mannschaften bzw. Teilnehmer einer Gliederung zählen: alle, die beste (mit oder ohne
-  geblockte Plätze), die beste je Disziplin oder die besten vier.
+- **Gesamtwertungsmodus:** Welche Teilnehmer einer Gliederung zählen: alle, der beste (mit oder ohne
+  geblockte Plätze), der beste je Disziplin oder die besten vier.
 - **Sonstiges:** Auf Wunsch werden nur Gliederungen gewertet, die an allen Altersklassen teilnehmen.
 
 ## Schriftart

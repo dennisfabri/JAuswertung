@@ -20,8 +20,7 @@ Fehler im Programm können Sie an [bugs@dennisfabri.de](mailto:bugs@dennisfabri.
 
 Bei der Zeiten- und Laufzeiteneingabe können direkt Strafen vergeben werden: "n" setzt, solange keine Zeit eingetragen wurde, "Nicht angetreten", "d" setzt immer "Disqualifiziert", "p" öffnet ein Fenster zur Strafpunkteeingabe und "#" löscht immer eine Strafe. Alle Kürzel finden Sie unter [Bedienung](../programme/bedienung.html).
 
-Bei der Zeiten-, Laufzeiten- und Zusatzwertung-Eingabe können Sie zwischen den einzelnen Zeilen durch Drücken der Pfeiltasten oben und unten wechseln.
-Bei der Laufzeiteneingabe können Sie mit den Pfeiltasten oben und unten zwischen den einzelnen Bahnen wechseln, sind Sie in der ersten oder letzten belegten Bahn angekommen, können Sie durch erneutes Drücken der jeweiligen Pfeiltaste zum nächsten Lauf wechseln.
+Bei der Zeiten-, Laufzeiten- und Zusatzwertungseingabe wechseln Sie mit den Pfeiltasten nach oben und unten zwischen den Zeilen. In der Laufzeiteneingabe gelangen Sie aus der ersten bzw. letzten belegten Bahn durch erneutes Drücken der Pfeiltaste zum vorherigen bzw. nächsten Lauf.
 
 ## Beim Seriendruck mit Microsoft Word werden die Punkte teilweise mit sehr vielen Nachkommastellen angegeben. Ist das ein Fehler?
 
@@ -38,7 +37,7 @@ Die Zahlen unterscheiden sich um ca. 0,0000000000001 vom richtigen Wert, was nor
 
 ## JAuswertung kann einige Excel-Dateien nicht öffnen. Mit Excel ist das problemlos möglich.
 
-JAuswertung nutzt ein freies Programm, um Excel-Dateien zu lesen. Daher kann es zu Problemen mit einigen Elementen kommen. Zu diesen gehören
+JAuswertung nutzt eine freie Programmbibliothek, um Excel-Dateien zu lesen. Daher kann es zu Problemen mit einigen Elementen kommen. Zu diesen gehören
 
 - Bilder,
 - Diagramme,
@@ -57,10 +56,10 @@ Diese Anzeige bleibt so lange bestehen, bis alle Daten geschrieben wurden. Es is
 
 Sie sind leider auf einen Fehler in JAuswertung gestoßen. Das Fenster ermöglicht es Ihnen, die internen Fehlermeldungen zu speichern. Wenn Sie mir diese Datei per E-Mail an [bugs@dennisfabri.de](mailto:bugs@dennisfabri.de) schicken, erleichtert mir das, den Fehler zu beseitigen.
 
-## Überträgt der "Bug-Report" automatisch private Daten ins Internet?
+## Überträgt der Bug-Report automatisch private Daten ins Internet?
 
-Der "Bug-Report" überträgt gar keine Dateien ins Internet. Es werden ausschließlich Informationen gesammelt, die Sie in eine Datei speichern können.
+Der Bug-Report überträgt gar keine Daten ins Internet. Es werden ausschließlich Informationen gesammelt, die Sie in eine Datei speichern können.
 
-## Enthält die Datei, die im "Bug-Report" gespeichert wurde, private Daten?
+## Enthält die Datei, die im Bug-Report gespeichert wurde, private Daten?
 
 Der Bug-Report speichert eine Datei, in der der aktuelle Wettkampf und Informationen des Systems enthalten sind: Prozessor und Arbeitsspeicher, alle Java-Systemeigenschaften (darunter Ihr Benutzername und Ihr Benutzerverzeichnis), die installierten Schriftarten und die Namen der Drucker. Im Feld "Informationen des Benutzers zum Problem" können Sie beschreiben, was Sie gerade getan haben. Über den Knopf "Daten entfernen" können Sie die Wettkampfdaten aus dem Bug-Report entfernen. Im Editor "Daten des Bug-Reports" können Sie die automatisch erfassten Daten ändern. Beachten Sie aber bitte, dass mir alle zusätzlichen Informationen helfen können, den Fehler zu beseitigen. Darüber hinaus werden die Daten an Dritte **nicht weitergeleitet** und nach der Beseitigung des Fehlers **gelöscht**.
