@@ -42,7 +42,6 @@
 		</menu>
 		<menu name="Anhang">		
 			<item name="FAQ" href="anhang/faq.html" />
-			<item name="HTML-Vorlagen" href="anhang/html-vorlagen.html" />
 		</menu>
 	</body>
 </project>
