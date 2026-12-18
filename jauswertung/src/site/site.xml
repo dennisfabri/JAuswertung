@@ -7,15 +7,18 @@
 	</skin>
 
 	<bannerLeft>
-		<name>JAuswertung</name>
+		<name>Handbuch</name>
 		<src>images/logo.png</src>
-		<href>https://www.dennisfabri.de/</href>
+		<href>index.html</href>
 	</bannerLeft>
 
 	<publishDate position="right" />
 	<version position="right" />
 
 	<body>
+		<head>
+			<![CDATA[<script src="$relativePath/js/toc.js"></script>]]>
+		</head>
 		<menu name="Einleitung">		
 			<item name="Einleitung" href="index.html" />
 			<item name="Features" href="features.html" />
@@ -40,6 +43,5 @@
 			<item name="FAQ" href="anhang/faq.html" />
 			<item name="HTML-Vorlagen" href="anhang/html-vorlagen.html" />
 		</menu>
-		<menu ref="reports" />
 	</body>
 </project>
