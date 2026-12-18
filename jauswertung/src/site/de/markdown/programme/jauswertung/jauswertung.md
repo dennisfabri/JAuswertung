@@ -569,7 +569,7 @@ Es stehen zur einfacheren Eingabe folgende Tastaturkürzel in den Feldern zur Ze
 
 Mit den Pfeiltasten oben und unten wechseln Sie zwischen den Zeilen, mit "Strg + Pfeiltaste links" in das Feld für die Startnummer und mit "Strg + Pfeiltaste rechts" auf den Knopf für die Strafe.
 
-Die Fenster zu "c" und "p" tragen beide den Titel "Strafpunkteeingabe": Bei "c" wählen Sie eine Strafe über ihren Code aus dem Strafenkatalog, bei "p" geben Sie nur Strafpunkte ein.
+Bei "c" öffnet sich das Fenster "Strafeneingabe nach Code", in dem Sie eine Strafe über ihren Code aus dem Strafenkatalog wählen. Bei "p" öffnet sich das Fenster "Strafpunkteeingabe", in dem Sie nur Strafpunkte eingeben.
 
 ![Strafe nach Code aus dem Strafenkatalog (Taste "c")](strafencode.png)
 ![Strafeneditor](strafeneditor.png)

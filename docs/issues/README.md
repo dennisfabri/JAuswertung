@@ -14,5 +14,3 @@ Every row has a severity and a size; keep the table ordered by severity (High, M
 | Issue | Severity | Size | Summary |
 | --- | --- | --- | --- |
 | [Informationsbereich der Laufliste abgeschnitten](laufliste-information-abgeschnitten.md) | Low | S | Letzte Zeile der Informationen im Fenster "Laufliste" halb verdeckt |
-| [Tippfehler "Qualifiktionen berücksichtigen"](tippfehler-qualifikationen-beruecksichtigen.md) | Low | S | Option im Laufliste-Assistenten falsch geschrieben |
-| [Strafdialoge mit gleichem Titel](strafdialoge-gleicher-titel.md) | Low | S | Strafe per Code und Strafpunkte vergeben heißen beide "Strafpunkteeingabe" |
