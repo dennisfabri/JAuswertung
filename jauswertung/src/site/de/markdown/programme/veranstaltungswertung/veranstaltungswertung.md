@@ -13,6 +13,11 @@ in einer eigenen Datei (`.vs`) gespeichert, die nur auf die Wettkampfdateien ver
 - Die Liste enthält alle Wettkämpfe der Veranstaltung mit Name und Datei. Ein grüner Haken zeigt, dass die Datei gefunden
   wurde.
 - Über die Knöpfe über der Liste werden Wettkämpfe hinzugefügt, bearbeitet und gelöscht.
+- Beim Hinzufügen und Bearbeiten öffnet sich ein Fenster, in dem der Name des Wettkampfs und die Wettkampfdatei
+  (`.wk`) angegeben werden; über "..." wird die Datei ausgewählt. Eine Veranstaltung umfasst bis zu acht Wettkämpfe.
+
+  ![Wettkampf bearbeiten](veranstaltungswertung-bearbeiten.png)
+
 - Der rechte Knopf prüft die Wettkämpfe auf ähnliche Gliederungsnamen, z.B. unterschiedliche Schreibweisen derselben
   Gliederung, die sonst getrennt gewertet würden.
 

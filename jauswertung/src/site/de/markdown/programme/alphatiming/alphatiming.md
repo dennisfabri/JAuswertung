@@ -27,8 +27,10 @@ in einer Projektdatei (`.timing`) und zeigt den laufenden Lauf an. Es wird mit J
 
 ![Live-Ansicht](alphatiming-live.png)
 
-- Zeigt den laufenden Lauf mit Wettkampf, Runde und Laufnummer.
-- Über "Vorheriger Lauf" kann der zuletzt abgeschlossene Lauf angesehen werden.
+- Oben steht der aktuelle Lauf mit Wettkampf- und Laufnummer, Start- und Endzeit und der laufenden Zeit.
+- Je Bahn werden die Zeit und die Platzierung angezeigt; die ersten drei Plätze sind farbig markiert.
+- Darunter steht zum Vergleich der vorherige Lauf.
+- Die Tabelle rechts listet alle aufgezeichneten Läufe mit Start, Ende, Dauer und Laufbezeichnung (Wettkampf-Lauf).
 
 ## Die Menüs
 

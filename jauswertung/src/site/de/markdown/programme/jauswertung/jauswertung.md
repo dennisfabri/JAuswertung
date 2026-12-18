@@ -227,6 +227,8 @@ Mit der Kampfrichterverwaltung können Kampfrichter auf die verschiedenen Positi
 ![Daten prüfen: Zusatzwertung Punkte](daten-pruefen-hlw.png)
 ![Daten prüfen: Mannschaftsmitglieder](daten-pruefen-mannschaftsmitglieder.png)
 
+Bei Mannschaftswettkämpfen gibt es zusätzliche Bereiche, z.B. "Mannschaftsmitglieder" für Mannschaften, für die noch keine Mitglieder gemeldet sind.
+
 ### Das Menü: Durchführen
 
 #### Laufliste (Wettkämpfe mit Runden)
@@ -288,6 +290,8 @@ In der Liste der aufgeführten ausgewählten Zielrichterentscheide werden die Sc
 
 ![Urkundeneditor](urkundeneditor.png)
 
+Unter "Urkunden" gibt es zwei Einträge: "Mehrkampf" bearbeitet die Urkunde für die Mehrkampfwertung, "Disziplinenwertung" die Urkunde für die Wertung einzelner Disziplinen. Beide Urkunden werden getrennt gestaltet.
+
 Mit dem Urkundeneditor können Sie bestehende Urkunden bedrucken lassen, so dass Sie diese nicht von Hand ausfüllen müssen. Dazu können Sie einzelne Textfelder erstellen, ausrichten und deren Schriftart ändern. Über das normale Druckmenü können dann die Urkunden auch altersklassenweise gedruckt werden.
 
 Folgende Texte in den Textfeldern werden automatisch ersetzt:
@@ -335,6 +339,9 @@ Die Strafenliste zeigt alle vergebenen Strafen des aktuellen Wettkampfs nach Lä
 ![Strafenliste](strafenliste.png)
 
 #### Statistiken
+
+![Statistiken: Übersicht](statistiken.png)
+![Statistiken: Gliederungsdetails](statistiken-gliederungsdetails.png)
 
 Unter diesem Menüpunkt können einige Auswertungen rund um den Wettkampf angezeigt werden.
 
@@ -471,6 +478,8 @@ Durch einen Klick auf "Eingabe" wird die Eingabe von Teilnehmern oder Mannschaft
 
 Bei Mannschaftswettkämpfen können Sie auch mehrere Mannschaften einer Gliederung auf einmal hinzufügen. Geben Sie dazu wie gewohnt die Daten in den oberen Feldern ein. Zusätzlich schreiben Sie dann in das Feld Anzahl die gewünschte Menge an Mannschaften und klicken auf den Hinzufügen-Knopf darunter. Die eingefügten Mannschaften werden automatisch durchnummeriert. Wenn Sie also als Name "Musterort" gewählt haben, werden die Mannschaften "Musterort 1", "Musterort 2", ... genannt. Beachten Sie dabei aber, dass die Mannschaften bis auf den Namen identisch sind. Sie sind also alle in der gleichen Altersklasse und nehmen mit den gleichen Meldezeiten an den gleichen Disziplinen teil.
 
+![Eingabe bei Mannschaftswettkämpfen](panel-anmeldung-mannschaft.png)
+
 **Hinweis**: Wenn Sie neue Teilnehmer oder Mannschaften zu einem Wettkampf hinzufügen, nachdem Sie eine Laufliste erstellt haben, werden diese nicht automatisch in die Laufliste einsortiert. Sie können diese aber über den Lauflisteneditor manuell einsortieren, oder eine neue Laufliste erstellen.
 
 ### Meldungen
@@ -482,6 +491,10 @@ Hier wird die aktuelle Meldeliste dargestellt. Über die Felder im linken Teil k
 ![Meldungen: Teilnehmer/Mannschaft bearbeiten](schwimmer-bearbeiten.png)
 
 Die Fenster zur Bearbeitung von Teilnehmern und Mannschaften unterscheiden sich nur geringfügig und sind im Wesentlichen selbsterklärend.
+
+Bei Mannschaften enthält der Reiter "Meldung" zusätzlich die Mannschaftsmitglieder mit Name, Geschlecht und Jahrgang sowie, je nach Regelwerk, mehrere Meldepunkte (z.B. A und B).
+
+![Mannschaft bearbeiten: Meldung](mannschaft-bearbeiten-meldung.png)
 
 Die Menüpunkte "Disqualifizieren", "Ausschluss" und "Nicht Angetreten" fügen dem ausgewählten Schwimmer bzw. der ausgewählten Mannschaft für alle Disziplinen diese Strafe hinzu. Über den Menüpunkt "Strafe vergeben" können Sie über einen Assistenten eine genauere Strafe vergeben.
 
