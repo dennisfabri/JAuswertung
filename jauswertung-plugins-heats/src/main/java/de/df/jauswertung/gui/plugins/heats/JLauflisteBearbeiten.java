@@ -572,7 +572,7 @@ class JLauflisteBearbeiten<T extends ASchwimmer> extends JFrame {
         scroller.setBorder(BorderUtils.createLabeledBorder(I18n.get("Laufliste")));
 
         setLayout(new FormLayout("4dlu,0px:grow,fill:default,4dlu",
-                "4dlu,fill:default:grow,4dlu,fill:default,4dlu,fill:default,4dlu"));
+                "4dlu,fill:default:grow,4dlu,fill:pref,4dlu,fill:pref,4dlu"));
 
         JPanel infopanel = createInfopanel();
         add(infopanel, CC.xyw(2, 4, 2));
