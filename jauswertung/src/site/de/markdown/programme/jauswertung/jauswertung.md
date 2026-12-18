@@ -200,6 +200,7 @@ Durch einen einfachen Klick auf einen Teilnehmer werden dessen Informationen am 
   - **Mindestzeit (Obergrenze):** Die Zeit muss diesen Wert erreichen oder unterbieten, z.B. für die Qualifikation zu einer Meisterschaft.
   - **Rekord (Untergrenze):** Eine schnellere Zeit bricht den Grenzwert, z.B. einen Rekord.
 - Für jede Zeile werden Disziplin, Zeit, Alter (von/bis), Altersklasse und Geschlecht festgelegt. Neue Listen und Zeilen werden über das Kontextmenü (rechte Maustaste) hinzugefügt.
+- Im Beispiel sind die Rec-Werte der AK Offen als Rekord (Untergrenze) eingetragen.
 - Grenzwerte können importiert und exportiert werden, so dass sie in anderen Wettkämpfen wiederverwendet werden können.
 - **Überprüfen:** prüft alle eingegebenen Zeiten gegen die Grenzwerte und zeigt die Zeiten, die einen Grenzwert verletzen. Der Punkt ist erst aktiv, wenn Grenzwerte eingegeben wurden.
 - Gedruckt werden die Grenzwerte und die erreichten Zeiten über "Drucken" → "Ergebnisse" → "Grenzwerte".
