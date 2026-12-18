@@ -69,6 +69,14 @@ Die Eingaben der Registerkarten "Wettkampf" und "Veranstaltungsort" enthalten st
 ![Infoseite](eigenschaften-infoseite.png)
 ![Logo](eigenschaften-logo.png)
 
+Die Registerkarte "Live-Upload" enthält die Zugangsdaten, mit denen JAuswertung Ergebnisse während des Wettkampfs veröffentlicht:
+
+- **ISC Ergebnisse:** Wettkampf Id, EDVNummer und Authentifizierungsschlüssel für das Hochladen ins ISC. Der Authentifizierungsschlüssel wird nicht in der Wettkampfdatei, sondern nur auf dem jeweiligen Rechner gespeichert und muss auf jedem Rechner neu eingegeben werden. So kann die Wettkampfdatei weitergegeben werden, ohne die Zugangsdaten zu enthalten.
+- **competition.dlrg.net:** Upload-Id und Index für die Ergebnisseite auf competition.dlrg.net.
+- Der Upload selbst wird über den Upload-Knopf in der [oberen Knopfleiste](#Die_obere_Knopfleiste) ein- und ausgeschaltet.
+
+![Live-Upload](eigenschaften-live-upload.png)
+
 ##### Zuletzt genutzte Dateien
 
 In der Liste der zuletzt genutzten Dateien, werden die vier letzten geöffneten bzw. gespeicherten Dateien angezeigt. Durch einen Mausklick werden diese direkt geladen.
@@ -109,7 +117,24 @@ Im oberen Bereich des Fensters können Sie die Altersklasse und das Geschlecht f
 
 #### Zulassung
 
-Die Zulassung hat 2 Unterpunkte: Neu, Nicht qualifizierte entfernen. Mit dem ersten Punkt kann über einen Assistenten eine neue Zulassung durchgeführt werden. Schwimmer, die bereits als gesetzt markiert werden, werden dadurch nicht verändert. Die restlichen Schwimmer werden auf der Basis der Einstellungen als Direktqualifiziert (z.B. für Landesmeister), Punkte (Nachrücker nach Punkten) und nicht qualifiziert gesetzt.
+![Menü: Zulassung](zulassung-menu.png)
+
+Die Zulassung hat 3 Unterpunkte:
+
+- **Neu:** führt die Zulassung mit einem Assistenten durch.
+- **Zulassung zurücksetzen:** setzt alle Teilnehmer, deren Zulassung nicht von Hand festgelegt wurde, wieder auf "offen". Gesetzte Teilnehmer sind davon nicht betroffen.
+- **Nicht qualifizierte entfernen:** löscht alle Teilnehmer, die nicht qualifiziert sind.
+
+![Zulassung: Assistent](zulassung-neu.png)
+
+Der Assistent fragt nacheinander ab:
+
+- ob bereits qualifizierte Teilnehmer (Qualifiziert und Direkt) übernommen werden, auch wenn sie nach den aktuellen Einstellungen nicht mehr qualifiziert wären,
+- nach welchen Meldepunkten die Zulassung erfolgt,
+- ob Meldungen mit Protokoll bevorzugt werden,
+- welche Teilnehmer direkt qualifiziert sind und wie viele Nachrücker nachrücken.
+
+Mit dem Punkt "Neu" kann über einen Assistenten eine neue Zulassung durchgeführt werden. Schwimmer, die bereits als gesetzt markiert werden, werden dadurch nicht verändert. Die restlichen Schwimmer werden auf der Basis der Einstellungen als Direktqualifiziert (z.B. für Landesmeister), Punkte (Nachrücker nach Punkten) und nicht qualifiziert gesetzt.
 
 Wird keine Zulassung durchgeführt, sind alle Schwimmer auf "offen" gesetzt. Die Zulassung kann auch für jeden Schwimmer einzeln gesetzt werden. Dafür steht die Funktion "Bearbeiten" z.B. unter Meldungen zur Verfügung.
 
@@ -170,6 +195,18 @@ Durch einen einfachen Klick auf einen Teilnehmer werden dessen Informationen am 
 
 Über diesen Menüpunkt können Grenzwerte wie Rekorde oder Mindestzeiten gepflegt werden.
 
+![Menü: Grenzwerte](grenzwerte-menu.png)
+
+- **Bearbeiten:** öffnet den Editor für die Grenzwerte. Jede Liste von Grenzwerten hat einen Namen, ein Kürzel und eine Grenzart:
+  - **Mindestzeit (Obergrenze):** Die Zeit muss diesen Wert erreichen oder unterbieten, z.B. für die Qualifikation zu einer Meisterschaft.
+  - **Rekord (Untergrenze):** Eine schnellere Zeit bricht den Grenzwert, z.B. einen Rekord.
+- Für jede Zeile werden Disziplin, Zeit, Alter (von/bis), Altersklasse und Geschlecht festgelegt. Neue Listen und Zeilen werden über das Kontextmenü (rechte Maustaste) hinzugefügt.
+- Grenzwerte können importiert und exportiert werden, so dass sie in anderen Wettkämpfen wiederverwendet werden können.
+- **Überprüfen:** prüft alle eingegebenen Zeiten gegen die Grenzwerte und zeigt die Zeiten, die einen Grenzwert verletzen. Der Punkt ist erst aktiv, wenn Grenzwerte eingegeben wurden.
+- Gedruckt werden die Grenzwerte und die erreichten Zeiten über "Drucken" → "Ergebnisse" → "Grenzwerte".
+
+![Grenzwerte bearbeiten](grenzwerte-bearbeiten.png)
+
 #### Kampfrichter
 
 ![Kampfrichtervorgabe wählen](kampfrichter-neu.png)
@@ -192,6 +229,21 @@ Mit der Kampfrichterverwaltung können Kampfrichter auf die verschiedenen Positi
 ![Daten prüfen: Mannschaftsmitglieder](daten-pruefen-mannschaftsmitglieder.png)
 
 ### Das Menü: Durchführen
+
+#### Laufliste (Wettkämpfe mit Runden)
+
+Bei Regelwerken, die in Vorläufen, Halbfinals und Finals ausgetragen werden (z.B. internationale Wettkämpfe nach ILS-Regeln), erscheint im Menü "Durchführen" der Punkt "Laufliste". Die Läufe werden dort für jede Runde einzeln erstellt.
+
+![Menü: Laufliste](laufliste-runden-menu.png)
+
+- **Ablauf festlegen:** legt für jede Altersklasse und Disziplin fest, welche Runden geschwommen werden. Für jede Runde werden Typ (z.B. Vorlauf oder Finale), die Anzahl der Qualifikationsplätze für die nächste Runde und eine Id festgelegt. Mit "+" und "−" werden Runden hinzugefügt oder entfernt.
+- **Neu:** erstellt die Läufe einer Runde. Zur Auswahl stehen alle Disziplinen und Runden, für die bereits feststeht, wer startet, mit der Anzahl der Teilnehmer.
+- **Bearbeiten:** ändert die Läufe einer bereits erstellten Runde.
+- **Löschen:** löscht die Läufe einer Runde.
+- **Anzeigen:** zeigt die Läufe einer Runde an.
+
+![Ablauf festlegen](laufliste-ablauf.png)
+![Neue Laufliste](laufliste-runden-neu.png)
 
 #### Startunterlagenkontrolle
 
@@ -306,7 +358,7 @@ Das Menü "Extras" enthält die Menüpunkte Strafenkatalog und Optionen.
 
 ![ Optionen](optionen-allgemein.png )
 
-Über den Menüpunkt "Optionen" können Sie ein Fenster öffnen, in dem sich weitere Einstellungen vornehmen lassen. Das Fenster enthält die Registerkarten "Allgemein", "Anzeige", "HTTP-Server", "Sicherung", "CSV", "Drucken", "Druckschrift", "Elektronische Zeitnahme" und "Werbung".
+Über den Menüpunkt "Optionen" können Sie ein Fenster öffnen, in dem sich weitere Einstellungen vornehmen lassen. Das Fenster enthält die Registerkarten "Allgemein", "Druckschrift", "Drucken", "Sicherung", "Entwickler-Optionen", "Anzeige", "Elektronische Zeitnahme", "Werbung", "Http-Server" und "CSV".
 
 Über "Allgemein" können Sie einstellen, welche Art von Wettkampf also ein Einzel- bzw. Mannschaftswettkampf nach aktuellem Regelwerk beim Start erstellt werden soll. Die zweite Option legt fest, ob die Oberfläche "geteilt" sein soll. Geteilt ist die Standardeinstellung und bedeutet, dass Sie die Ergebnisse jederzeit im unteren Bereich des Fensters sehen können. Sollten Sie jedoch eine niedrige Auflösung oder größere Schriftarten nutzen, kann es sein, dass der Platz auf dem Bildschirm zu eng wird. Schalten Sie dann die geteilte Oberfläche aus, und die Ergebnisse erreichen Sie ab dem nächsten Start von JAuswertung über ein Icon an der linken Seite. Die dritte Einstellungsmöglichkeit betrifft das Drucken von Strafpunkten, wenn Sie diese Option aktivieren, wird automatisch bei jeder vergebenen Strafe ein Strafenlaufzettel mit allen nötigen Daten gedruckt. Dies ist vor allem bei Freundschaftswettkämpfen sinnvoll, wenn der Protokollführer mehrere Funktionen im Kampfgericht erfüllt. Die letzte Option betrifft die Warnung bei der Eingabe von sehr hohen Zeiten. Da im Normalfall nur Zeiten geschwommen werden, die nicht höher sind als 5 * Rec-Wert der aktuellen Disziplin, handelt es sich hier meistens um Tippfehler. Diese können so vermieden werden.
 
@@ -358,6 +410,13 @@ Mit der Option "Namen der Mannschaftsmitglieder in der Zusatzwertung-Liste druck
 
 Die Stärke von Grautönen ist stark vom eingesetzten Drucker und den Einstellungen im Treiber abhängig. Daher kann die Intensität des Grautons für die Zeilenmarkierung in Tabellen manuell festgelegt werden. Dies geschieht über den Regler unter "Helligkeit der hervorgehobenen Zeilen".
 
+![Entwickler-Optionen](optionen-entwickler-optionen.png)
+
+Die Registerkarte "Entwickler-Optionen" ist für Tests und die Fehlersuche gedacht. Im Wettkampfbetrieb sollten alle Punkte ausgeschaltet bleiben. Änderungen werden erst nach einem Neustart vollständig wirksam.
+
+- **Funktionen in Entwicklung:** schaltet noch nicht freigegebene Funktionen frei, z.B. nicht freigegebene Wertungen, den DSM-Modus für Lauflisten, eine Schaltfläche zum Wechseln der Altersklassen und Testläufe über die Zeitnahme-Adresse "dummy".
+- **Diagnose für Entwickler:** zusätzliche Protokollierung, z.B. Zugriffe auf die Oberfläche außerhalb des dafür vorgesehenen Threads, ausführliche Meldungen des Plugin-Managers, System-Informationen im Info-Dialog und ein häufigeres Hochladen der Ergebnisse.
+
 ### Das Menü: ?
 
 ![Menü: ?](menu-info.png)
@@ -381,13 +440,20 @@ Diese Knopfleiste stellt Funktionen zur Verfügung, die weitestgehend über Men�
 - [Vorbereiten -> Laufliste -> Bearbeiten/Anzeigen](#Laufliste)
 - [Vorbereiten -> Daten prüfen](#Daten_pr.C3.BCfen)
 - HTTP-Server starten
-- ISC-Upload starten
+- Live-Upload starten (Zugangsdaten unter [Datei -> Eigenschaften](#Eigenschaften))
 - Ausgabefilter einstellen
+- Freigegebene Daten auswählen
 - Informationen über den aktuellen Stand der Eingabe
 
 Der Knopf zur Bearbeitung der Laufliste nimmt dabei eine Sonderstellung ein. Ist die Sperrung der Laufliste aktiviert, so wird der Knopf nicht deaktiviert sondern auf die Funktion "Anzeigen" umgeschaltet.
 
 Mit dem Icon "Weltkugel" können Sie den HTTP-Server aktivieren bzw. wieder deaktivieren. Mit dem HTTP-Server können Sie, wenn Sie mehrere Rechner vernetzen, direkt auf die Daten von JAuswertung zugreifen, ohne den Auswerter stören zu müssen. Beachten Sie aber, dass jede Anfrage Rechenzeit benötigt und den Rechner des Auswerters damit zusätzlich belastet. Dies gilt vor allem für den Download von PDF-Dateien. Sie sollten den HTTP-Server nur intern nutzen, da er nicht darauf ausgelegt ist, große Mengen an Daten/Anfragen zu bewältigen. Beachten Sie bitte, dass der Aufruf der Seiten von der Einstellung des Ports abhängt (siehe [Extras -> Optionen](#Optionen)]).
+
+Mit dem Knopf "Freigegebene Daten" legen Sie fest, welche Disziplinen bereits freigegeben sind und veröffentlicht werden dürfen, z.B. über den HTTP-Server oder den Live-Upload. Solange noch nicht alle Eingaben freigegeben sind, weist der Knopf darauf hin. Mit "Drucken" → "Ergebnisse" → "Ergebnisse (Detaillierte Freigabe)" können die Ergebnisse mit einer eigenen Auswahl der freigegebenen Daten gedruckt werden.
+
+Der Knopf ganz rechts zeigt den Stand der Eingabe: Für jede Altersklasse und jedes Geschlecht steht dort, bis zu welcher Disziplin alle Zeiten eingegeben sind.
+
+![Stand der Eingabe](knopfleiste-eingabestand.png)
 
 Rechts neben diesen Knöpfen ist die Auswahl von "Ausgabefiltern" möglich. Diese beeinflussen nicht die Eingabe und Auswertung eines Wettkampfs, können aber die Ausgabe einschränken. So ist es möglich die Meisterschaften z.B. mehrerer Bezirke in einem Wettkampf durchzuführen und getrennte Ergebnisse zu erstellen. Die Ausgabefilter beziehen sich nur auf die Ausgabe von Ergebnissen, Protokollen und Meldelisten beim Drucken und beim Export. Ist das Auswahlfeld deaktiviert, sind keine Ausgabefilter definiert. Sie können über den Menüpunkt [Durchführen -> Ausgabefilter](#Ausgabefilter) Ausgabefilter einrichten und ändern. Funktionen für Ausgaben z.B. Ausdrucke signalisieren, dass Sie von einem Ausgabefilter beeinflusst werden durch ein Icon "Auge".
 
@@ -515,6 +581,7 @@ Um die Druckfunktionen übersichtlicher zu gestalten wurden diese gruppiert. Die
 - Wettkampf:
   - Meldungen: Ausdruck einer kompakten Liste der Meldungen
   - Meldezeiten: Ausdruck aller Meldungen mit Meldezeiten
+  - Namentliche Meldung der Mannschaftsmitglieder: Meldebogen mit den Mannschaftsmitgliedern einer Gliederung (nur bei Mannschaftswettkämpfen)
   - Startunterlagenkontrolle: Ausdruck der zur Kontrolle ausgelosten Teilnehmer bzw. Mannschaften
   - Dopingkontrolle: Ausdruck der zur Kontrolle ausgelosten Teilnehmer bzw. Mannschaften
   - Regelwerkseinstellungen: Detaillierter Ausdruck aller Einstellung des Regelwerkseditors
@@ -535,6 +602,7 @@ Um die Druckfunktionen übersichtlicher zu gestalten wurden diese gruppiert. Die
 
 - Ergebnisse:
   - Ergebnisse: Liste der Ergebnisse
+  - Ergebnisse (Detaillierte Freigabe): Ergebnisse mit einer eigenen Auswahl der freigegebenen Disziplinen
   - Disziplinenwertung: Ergebnisse der Disziplinenwertung
   - Disziplinenwertung (altersklassenübergreifend): Ergebnisse der Disziplinenwertung, wobei nur nach Disziplinen nicht aber nach Altersklassen unterschieden wird.
   - Gesamtwertung: Gesamtwertung des Wettkampfs
@@ -546,20 +614,23 @@ Um die Druckfunktionen übersichtlicher zu gestalten wurden diese gruppiert. Die
   - Urkunden: Ausgefüllte Urkunden
   - Urkunden der Disziplinenwertung: Ausgefüllte Urkunden für die Disziplinenwertung
   - Weitermeldung: Ausdruck eines Meldebogens mit den Ergebnissen des Wettkampfs
-  - Zusatzwertung-Ergebnisse: Ausdruck der Ergebnisse der Zusatzwertung
+  - Zusatzwertungsergebnisse: Ausdruck der Ergebnisse der Zusatzwertung
   - Schnellste Zeiten: Schnellste Zeiten je Disziplin und Altersklasse
   - Gebrochene Rec-Werte: Liste der gebrochenen Rec-Werte
+  - Grenzwerte: Liste der erreichten bzw. verletzten [Grenzwerte](#Grenzwerte)
 
 ![Drucken: Ergebnisse](panel-drucken-ergebnisse.png)
 
 - Laufliste:
   - Laufliste: Tabellarische Laufliste
-  - Sprecherliste: Detaillierte Laufliste für Veranstaltungssprecher
-  - Laufliste für Kampfrichter: Kompakte und übersichtliche Laufliste für Kampfrichter (Wenn die Schriftart nicht zu breit ist, werden zwei Läufe in einer Zeile ausgedruckt)
+  - Meldeergebnis: Liste der Meldungen mit dem Ergebnis der Laufeinteilung
+  - Sprecherlaufliste: Detaillierte Laufliste für Veranstaltungssprecher
+  - Kampfrichter-Laufliste: Kompakte und übersichtliche Laufliste für Kampfrichter (Wenn die Schriftart nicht zu breit ist, werden zwei Läufe in einer Zeile ausgedruckt)
+  - Recorder-Laufliste: Laufliste für die Protokollführung an der Zeitnahme
   - Laufübersicht: Kurze Übersicht über den Verlauf des Wettkampfs
   - Laufeinteilung: Liste der Teilnehmer bzw. Mannschaften mit den jeweiligen Starts
   - Kompakte Laufeinteilung: Kompakte Version der Laufeinteilung (ob diese gedruckt werden kann, hängt von der Laufliste ab)
-  - Bahnenliste: Liste der Starts je Bahn für Zeitnehmer
+  - Bahnenliste (Liste der Teilnehmer je Bahn): Liste der Starts je Bahn für Zeitnehmer
   - Ausgefüllte Startkarten: Ausgefüllte Startkarten (Weitere Informationen zum Umgang mit dem Ausdruck finden sich im Dokument "Startkartendruck")
   - Ausgefüllte Zieleinlaufkarten: Zieleinlaufkarten mit ausgefülltem Lauf und Disziplin (Weitere Informationen zum Umgang mit dem Ausdruck finden sich im Dokument "Startkartendruck")
 
