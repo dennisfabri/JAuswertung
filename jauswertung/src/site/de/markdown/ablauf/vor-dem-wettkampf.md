@@ -28,7 +28,7 @@ Nachdem Sie die Eingabe abgeschlossen haben, können Sie über den Menüpunkt "D
 - Wenn Sie in einem Lauf AK 12 männlich und weiblich mischen, so steht in der zweiten Spalte "AK 12 gemischt".
 - Wenn Sie in einem Lauf AK 12 und AK 13/14 mischen, so steht in der zweiten Spalte "Gemischt".
 
-Über ein Kontextmenü (rechte Maustaste) können Sie neue Läufe hinzufügen bzw. bestehende entfernen. Eingefügte Läufe werden dabei durchbuchstabiert, so dass ein Lauf, der nach Lauf 10 eingefügt wird, z.B. 10a heißt. So müssen die Nummern der nachfolgenden Läufe nicht verändert werden. Dies ist vor allem während des Wettkampfs nötig, damit gedruckte Startkarten ihre Gültigkeit behalten. Da dies bisher nicht geschehen ist, kann die Nummerierung der Läufe über das Menü "Datei" zurückgesetzt werden, so dass die Läufe wieder fortlaufend nummeriert sind.
+Über ein Kontextmenü (rechte Maustaste) können Sie neue Läufe hinzufügen bzw. bestehende entfernen. Eingefügte Läufe werden dabei durchbuchstabiert, so dass ein Lauf, der nach Lauf 10 eingefügt wird, z.B. 10a heißt. So müssen die Nummern der nachfolgenden Läufe nicht verändert werden. Dies ist vor allem während des Wettkampfs nötig, damit gedruckte Startkarten ihre Gültigkeit behalten. Solange noch keine Startkarten gedruckt wurden, können Sie im Fenster "Laufliste" über "Datei" → "Laufnummerierung zurücksetzen" die Läufe wieder fortlaufend nummerieren. Über "Datei" → "Leere Läufe entfernen" werden Läufe ohne Teilnehmer gelöscht.
 
 ## Ausdruck von Unterlagen für Kampfrichter und Betreuer
 

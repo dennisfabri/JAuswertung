@@ -1,6 +1,7 @@
 # AlphaTiming
 
-AlphaTiming liest die Daten einer Quantum- oder Ares-Zeitnahme über TCP oder eine serielle Schnittstelle, speichert sie
+AlphaTiming liest die Daten einer Omega-Zeitnahme (Quantum oder ARES21) über TCP oder eine serielle Schnittstelle bzw. die
+Ergebnisse aus einer LENEX-Datei, speichert sie
 in einer Projektdatei (`.timing`) und zeigt den laufenden Lauf an. Es wird mit JAuswertung installiert:
 
 - **AlphaTiming** im Startmenü: die grafische Oberfläche.
@@ -12,15 +13,19 @@ in einer Projektdatei (`.timing`) und zeigt den laufenden Lauf an. Es wird mit J
 
 ![AlphaTiming](alphatiming.png)
 
-- **Quelle:** Zeitmessung und Art der Verbindung. Über TCP werden Host und Port der Zeitmessanlage angegeben, bei einer
-  seriellen Schnittstelle die Schnittstelle und der Modus (Quantum: 9600 Baud, 8N1; ARES21: 9600 Baud, 7E1).
+- **Zeitmessung:** "Omega" für eine Quantum- oder ARES21-Anlage oder "LENEX" für Ergebnisdateien im LENEX-Format.
+- **Quelle:** Art der Verbindung. Über TCP werden Host und Port der Zeitmessanlage angegeben, bei einer seriellen
+  Schnittstelle die Schnittstelle und der Modus (Quantum: 9600 Baud, 8N1; ARES21: 9600 Baud, 7E1). Mit
+  "Dateiwiedergabe" wird eine früher aufgezeichnete Datei erneut abgespielt, z.B. zum Testen. Bei "LENEX" wird eine Datei
+  gewählt, die in einstellbaren Abständen ("Prüfen alle") erneut gelesen wird.
 - **Aufnahme starten:** beginnt die Aufzeichnung. Sie ist erst möglich, wenn alle Pflichtfelder ausgefüllt sind; fehlende
   Angaben sind mit einem Warnsymbol markiert.
 - **Wettkampfschlüssel:** kennzeichnet den Wettkampf, zu dem die Läufe gehören.
 - **Zeitversatz der Zeitmessung:** gleicht eine abweichende Uhrzeit der Anlage aus (zwischen -23 und 23 Stunden).
 - **Automatisch speichern:** Abstand in Sekunden, in dem die Projektdatei gesichert wird. Wurde AlphaTiming unerwartet
   beendet, bietet es beim nächsten Start an, die ungespeicherten Daten wiederherzustellen.
-- **Server:** stellt die aufgezeichneten Läufe für JAuswertung bereit (Standard-Port 1999).
+- **Server:** Der Knopf "Server: an/aus" stellt die aufgezeichneten Läufe für JAuswertung bereit; der "Server-Port"
+  (Standard 1999) kann nur bei ausgeschaltetem Server geändert werden.
 - **Empfangene Nachrichten:** zeigt die Daten, die von der Zeitmessanlage ankommen.
 
 ## Live-Ansicht

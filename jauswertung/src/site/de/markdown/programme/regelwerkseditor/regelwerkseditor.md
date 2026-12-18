@@ -35,12 +35,19 @@ Wird der Regelwerkseditor während der Auswertung eines Wettkampfes gestartet, k
 ## Gesamtwertung
 
 Darüber hinaus kann festgelegt werden, ob eine Gesamtwertung (eine Bewertung des Erfolgs der einzelnen Gliederungen) durchgeführt werden soll. Dabei stehen folgende Einstellungen zur Verfügung:
+
 - "Gliederung muss an allen Altersklassen teilnehmen": Eine Gliederung, die in der Gesamtwertung aufgeführt werden möchte, muss an allen Altersklassen teilnehmen. Dabei werden nur die Altersklassen berücksichtigt, die mit "Gesamtwertung" markiert sind.
-- "Punkte je Altersklasse normieren": Die Punkte jeder Altersklasse werden durch die Anzahl der Disziplinen geteilt. Dadurch wird sichergestellt, dass alle Altersklassen gleich gewichtet werden.
 - Gesamtwertungsmodus:
-+ "Alle Mannschaften bzw. Teilnehmer werten": Es werden die Punkte aller Teilnehmer zur Gesamtwertung addiert.
-+ "Beste Mannschaft bzw. besten Teilnehmer je Disziplin werten": Je Altersklasse und Disziplin wird jeweils nur der beste Teilnehmer gewertet.
-+ "Beste Mannschaft bzw. besten Teilnehmer werten": In jeder Altersklasse wird nur der beste Teilnehmer gewertet.
+  - "Alle Mannschaften bzw. Teilnehmer werten": Es werden die Punkte aller Teilnehmer zur Gesamtwertung addiert.
+  - "Beste Mannschaft bzw. besten Teilnehmer werten (inkl. geblockte Plätze - DM ab 2017)": In jeder Altersklasse wird nur der beste Teilnehmer einer Gliederung gewertet; die Plätze der weiteren Teilnehmer bleiben dabei belegt.
+  - "Die besten vier Mannschaften bzw. Teilnehmer werten (inkl. geblockte Plätze)": wie zuvor, aber mit den besten vier Teilnehmern einer Gliederung.
+  - "Beste Mannschaft bzw. besten Teilnehmer werten (exkl. geblockte Plätze - DM bis 2016)": wie oben, die Plätze der weiteren Teilnehmer rücken aber nach.
+  - "Beste Mannschaft bzw. besten Teilnehmer je Disziplin werten": Je Altersklasse und Disziplin wird jeweils nur der beste Teilnehmer gewertet.
+- Punkteanpassung:
+  - "Keine Punkteanpassung": Die Punkte werden unverändert übernommen.
+  - "Punkte je Altersklasse normieren": Die Punkte jeder Altersklasse werden durch die Anzahl der Disziplinen geteilt. Dadurch werden alle Altersklassen gleich gewichtet.
+  - "Punktevergabe nach Platzierung (DM)": Statt der erschwommenen Punkte werden Punkte nach der Platzierung vergeben.
+  - "Punkte nach Platzierung je Disziplin": Punkte werden nach der Platzierung in jeder einzelnen Disziplin vergeben.
 
 Auch während eines Wettkampfes können die Altersklassen in einer einzelnen Datei gespeichert werden, so dass diese später wiederverwendet werden können.
 
