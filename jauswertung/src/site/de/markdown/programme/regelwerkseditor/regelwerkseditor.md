@@ -3,7 +3,7 @@
 Der Regelwerkseditor dient zum Festlegen der folgenden Punkte:
 
 - Formel zur Punktevergabe
-- Anzahl und Namen der Alterklassen
+- Anzahl und Namen der Altersklassen
 - Anzahl der Disziplinen je Altersklasse (inkl. Festlegung von Rec-Werten und Namen)
 - Durchführung einer Zusatzwertung
 - Wertung in der Gesamtwertung

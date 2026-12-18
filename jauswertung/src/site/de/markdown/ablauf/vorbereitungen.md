@@ -16,7 +16,7 @@ Die Frage des Regelwerks stellt sich bei den meisten Wettkämpfen. Dabei müssen
 
 Bei Meisterschaften muss das aktuelle Regelwerk genutzt werden. FWKs werden meist in Anlehnung an das aktuelle Regelwerk durchgeführt und die Diszipline direkt oder leicht abgewandelt übernommen. Bei Spaßwettkämpfen werden in der Regel vollständig eigene Disziplinen erstellt. Letztendlich bilden die gewählten Disziplinen auch die Grundlage für die Ausschreibung und die Meldeunterlagen. Wenn Sie eigene Disziplinen einführen, müssen Sie mit dem [Regelwerkseditor](../programme/regelwerkseditor/regelwerkseditor.html) diese eingeben. Nur dann können Sie später einen Wettkampf mit diesen Disziplinen durchführen.
 
-## Meldungeunterlagen
+## Meldeunterlagen
 
 Die Meldundeunterlagen sollten so aussehen, wie die, die auf <https://www.dennisfabri.de> veröffentlicht sind. Sie finden dort unterschiedliche Vorlagen für die jeweiligen Wettkämpfe z.B. Meisterschaften oder Freundschaftswettkämpfe.
 
