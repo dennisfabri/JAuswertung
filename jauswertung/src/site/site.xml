@@ -26,6 +26,7 @@
 		</menu>
 		<menu name="Programme">		
 			<item name="Installation" href="programme/installation.html" />
+			<item name="Bedienung" href="programme/bedienung.html" />
 			<item name="JAuswertung" href="programme/jauswertung/jauswertung.html" />
 			<item name="Regelwerkseditor" href="programme/regelwerkseditor/regelwerkseditor.html" />
 			<item name="Veranstaltungswertung" href="programme/veranstaltungswertung/veranstaltungswertung.html" />
