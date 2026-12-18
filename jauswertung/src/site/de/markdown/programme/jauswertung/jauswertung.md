@@ -237,12 +237,15 @@ Bei Regelwerken, die in Vorläufen, Halbfinals und Finals ausgetragen werden (z.
 ![Menü: Laufliste](laufliste-runden-menu.png)
 
 - **Ablauf festlegen:** legt für jede Altersklasse und Disziplin fest, welche Runden geschwommen werden. Für jede Runde werden Typ (z.B. Vorlauf oder Finale), die Anzahl der Qualifikationsplätze für die nächste Runde und eine Id festgelegt. Mit "+" und "−" werden Runden hinzugefügt oder entfernt.
-- **Neu:** erstellt die Läufe einer Runde. Zur Auswahl stehen alle Disziplinen und Runden, für die bereits feststeht, wer startet, mit der Anzahl der Teilnehmer.
+  - Über das Menü "Bearbeiten" können die Runden der weiblichen Altersklassen auf die männlichen übertragen und die Ids durchnummeriert werden, wahlweise weiblich ungerade und männlich gerade oder fortlaufend.
+  - Im Beispiel haben die ersten beiden Disziplinen einen Vorlauf, aus dem sich 8 Teilnehmer für das Finale qualifizieren. Die Ids sind für weiblich ungerade und für männlich gerade.
+- **Neu:** erstellt die Läufe einer Runde. Zur Auswahl stehen alle Disziplinen und Runden, für die bereits feststeht, wer startet, mit ihrer Id und der Anzahl der Teilnehmer. Die Finals nach einem Vorlauf erscheinen erst, wenn der Vorlauf ausgewertet ist.
 - **Bearbeiten:** ändert die Läufe einer bereits erstellten Runde.
 - **Löschen:** löscht die Läufe einer Runde.
 - **Anzeigen:** zeigt die Läufe einer Runde an.
 
 ![Ablauf festlegen](laufliste-ablauf.png)
+![Ablauf festlegen: Bearbeiten](laufliste-ablauf-menu.png)
 ![Neue Laufliste](laufliste-runden-neu.png)
 
 #### Startunterlagenkontrolle
