@@ -25,10 +25,39 @@
 			<groupId>de.dennisfabri.alphaserver</groupId>
 			<artifactId>alphaserver-server</artifactId>
 		</dependency>
+		<dependency>
+			<groupId>org.lisasp.alphatiming</groupId>
+			<artifactId>alphatimer-ui</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.lisasp.alphatiming</groupId>
+			<artifactId>alphatimer-tui</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.lisasp.alphatiming</groupId>
+			<artifactId>alphatimer-cli</artifactId>
+		</dependency>
 	</dependencies>
 
 	<build>
 		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-enforcer-plugin</artifactId>
+				<executions>
+					<execution>
+						<id>enforce-shared-libs</id>
+						<goals>
+							<goal>enforce</goal>
+						</goals>
+						<configuration>
+							<rules>
+								<requireUpperBoundDeps />
+							</rules>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-install-plugin</artifactId>
@@ -57,6 +86,7 @@
 							<overWriteIfNewer>true</overWriteIfNewer>
 							<includeScope>runtime</includeScope>
 							<excludeClassifiers>linux,win,mac</excludeClassifiers>
+							<excludeArtifactIds>alphatimer-ui,alphatimer-tui,alphatimer-cli</excludeArtifactIds>
 						</configuration>
 					</execution>
 					<execution>
@@ -160,7 +190,7 @@
 						</configuration>
 					</execution>
 					<execution>
-						<id>copy-alphatiming-javafx-linux</id>
+						<id>copy-alphatiming-launchers</id>
 						<phase>prepare-package</phase>
 						<goals>
 							<goal>copy</goal>
@@ -168,92 +198,30 @@
 						<configuration>
 							<artifactItems>
 								<artifactItem>
-									<groupId>org.openjfx</groupId>
-									<artifactId>javafx-base</artifactId>
-									<version>${javafx.version}</version>
-									<classifier>linux</classifier>
+									<groupId>org.lisasp.alphatiming</groupId>
+									<artifactId>alphatimer-ui</artifactId>
+									<version>${alphatiming.version}</version>
+									<destFileName>alphatiming.jar</destFileName>
 								</artifactItem>
 								<artifactItem>
-									<groupId>org.openjfx</groupId>
-									<artifactId>javafx-graphics</artifactId>
-									<version>${javafx.version}</version>
-									<classifier>linux</classifier>
+									<groupId>org.lisasp.alphatiming</groupId>
+									<artifactId>alphatimer-tui</artifactId>
+									<version>${alphatiming.version}</version>
+									<destFileName>alphatiming-tui.jar</destFileName>
 								</artifactItem>
 								<artifactItem>
-									<groupId>org.openjfx</groupId>
-									<artifactId>javafx-controls</artifactId>
-									<version>${javafx.version}</version>
-									<classifier>linux</classifier>
+									<groupId>org.lisasp.alphatiming</groupId>
+									<artifactId>alphatimer-cli</artifactId>
+									<version>${alphatiming.version}</version>
+									<destFileName>alphatiming-cli.jar</destFileName>
 								</artifactItem>
 							</artifactItems>
 							<outputDirectory>
-								${project.build.directory}/distribution/linux/alphatiming/lib</outputDirectory>
+								${project.build.directory}/distribution/main/alphatiming</outputDirectory>
 						</configuration>
 					</execution>
 					<execution>
-						<id>copy-alphatiming-javafx-windows</id>
-						<phase>prepare-package</phase>
-						<goals>
-							<goal>copy</goal>
-						</goals>
-						<configuration>
-							<artifactItems>
-								<artifactItem>
-									<groupId>org.openjfx</groupId>
-									<artifactId>javafx-base</artifactId>
-									<version>${javafx.version}</version>
-									<classifier>win</classifier>
-								</artifactItem>
-								<artifactItem>
-									<groupId>org.openjfx</groupId>
-									<artifactId>javafx-graphics</artifactId>
-									<version>${javafx.version}</version>
-									<classifier>win</classifier>
-								</artifactItem>
-								<artifactItem>
-									<groupId>org.openjfx</groupId>
-									<artifactId>javafx-controls</artifactId>
-									<version>${javafx.version}</version>
-									<classifier>win</classifier>
-								</artifactItem>
-							</artifactItems>
-							<outputDirectory>
-								${project.build.directory}/distribution/windows/alphatiming/lib</outputDirectory>
-						</configuration>
-					</execution>
-					<execution>
-						<id>copy-alphatiming-javafx-macos</id>
-						<phase>prepare-package</phase>
-						<goals>
-							<goal>copy</goal>
-						</goals>
-						<configuration>
-							<artifactItems>
-								<artifactItem>
-									<groupId>org.openjfx</groupId>
-									<artifactId>javafx-base</artifactId>
-									<version>${javafx.version}</version>
-									<classifier>mac</classifier>
-								</artifactItem>
-								<artifactItem>
-									<groupId>org.openjfx</groupId>
-									<artifactId>javafx-graphics</artifactId>
-									<version>${javafx.version}</version>
-									<classifier>mac</classifier>
-								</artifactItem>
-								<artifactItem>
-									<groupId>org.openjfx</groupId>
-									<artifactId>javafx-controls</artifactId>
-									<version>${javafx.version}</version>
-									<classifier>mac</classifier>
-								</artifactItem>
-							</artifactItems>
-							<outputDirectory>
-								${project.build.directory}/distribution/macos/alphatiming/lib</outputDirectory>
-						</configuration>
-					</execution>
-					<execution>
-						<id>unpack-alphatiming</id>
+						<id>unpack-alphatiming-icons</id>
 						<phase>package</phase>
 						<goals>
 							<goal>unpack</goal>
@@ -267,7 +235,8 @@
 									<classifier>files</classifier>
 									<type>zip</type>
 									<outputDirectory>
-										${project.build.directory}/distribution/main/alphatiming</outputDirectory>
+										${project.build.directory}/alphatiming-icons</outputDirectory>
+									<includes>icons/**</includes>
 								</artifactItem>
 							</artifactItems>
 							<overWriteReleases>false</overWriteReleases>

@@ -418,7 +418,7 @@ java.desktop/sun.awt.X11=ALL-UNNAMED</content>
       <java mainClass="org.lisasp.alphatiming.ui.AlphaTimingLauncher">
         <classPath>
           <archive location="alphatiming/alphatiming.jar" failOnError="false" />
-          <scanDirectory location="alphatiming/lib" failOnError="false" />
+          <scanDirectory location="libs" failOnError="false" />
         </classPath>
       </java>
       <vmOptionsFile mode="content">
@@ -440,11 +440,11 @@ java.desktop/sun.awt.X11=ALL-UNNAMED
 --enable-native-access=ALL-UNNAMED</content>
       </vmOptionsFile>
       <iconImageFiles>
-        <file path="../target/distribution/main/alphatiming/icons/alphatiming-16.png" />
-        <file path="../target/distribution/main/alphatiming/icons/alphatiming-32.png" />
-        <file path="../target/distribution/main/alphatiming/icons/alphatiming-48.png" />
-        <file path="../target/distribution/main/alphatiming/icons/alphatiming-128.png" />
-        <file path="../target/distribution/main/alphatiming/icons/alphatiming-256.png" />
+        <file path="../target/alphatiming-icons/icons/alphatiming-16.png" />
+        <file path="../target/alphatiming-icons/icons/alphatiming-32.png" />
+        <file path="../target/alphatiming-icons/icons/alphatiming-48.png" />
+        <file path="../target/alphatiming-icons/icons/alphatiming-128.png" />
+        <file path="../target/alphatiming-icons/icons/alphatiming-256.png" />
       </iconImageFiles>
     </launcher>
     <launcher name="alphatiming-tui" id="1388" excludeFromMenu="true">
@@ -452,7 +452,7 @@ java.desktop/sun.awt.X11=ALL-UNNAMED
       <java mainClass="org.lisasp.alphatiming.tui.TuiLauncher">
         <classPath>
           <archive location="alphatiming/alphatiming-tui.jar" failOnError="false" />
-          <scanDirectory location="alphatiming/lib" failOnError="false" />
+          <scanDirectory location="libs" failOnError="false" />
         </classPath>
       </java>
       <vmOptionsFile mode="content">
@@ -474,11 +474,11 @@ java.desktop/sun.awt.X11=ALL-UNNAMED
 --enable-native-access=ALL-UNNAMED</content>
       </vmOptionsFile>
       <iconImageFiles>
-        <file path="../target/distribution/main/alphatiming/icons/alphatiming-16.png" />
-        <file path="../target/distribution/main/alphatiming/icons/alphatiming-32.png" />
-        <file path="../target/distribution/main/alphatiming/icons/alphatiming-48.png" />
-        <file path="../target/distribution/main/alphatiming/icons/alphatiming-128.png" />
-        <file path="../target/distribution/main/alphatiming/icons/alphatiming-256.png" />
+        <file path="../target/alphatiming-icons/icons/alphatiming-16.png" />
+        <file path="../target/alphatiming-icons/icons/alphatiming-32.png" />
+        <file path="../target/alphatiming-icons/icons/alphatiming-48.png" />
+        <file path="../target/alphatiming-icons/icons/alphatiming-128.png" />
+        <file path="../target/alphatiming-icons/icons/alphatiming-256.png" />
       </iconImageFiles>
     </launcher>
     <launcher name="alphatiming-cli" id="1389" excludeFromMenu="true">
@@ -486,7 +486,7 @@ java.desktop/sun.awt.X11=ALL-UNNAMED
       <java mainClass="org.lisasp.alphatiming.cli.RecordLauncher">
         <classPath>
           <archive location="alphatiming/alphatiming-cli.jar" failOnError="false" />
-          <scanDirectory location="alphatiming/lib" failOnError="false" />
+          <scanDirectory location="libs" failOnError="false" />
         </classPath>
       </java>
       <vmOptionsFile mode="content">
@@ -508,11 +508,11 @@ java.desktop/sun.awt.X11=ALL-UNNAMED
 --enable-native-access=ALL-UNNAMED</content>
       </vmOptionsFile>
       <iconImageFiles>
-        <file path="../target/distribution/main/alphatiming/icons/alphatiming-16.png" />
-        <file path="../target/distribution/main/alphatiming/icons/alphatiming-32.png" />
-        <file path="../target/distribution/main/alphatiming/icons/alphatiming-48.png" />
-        <file path="../target/distribution/main/alphatiming/icons/alphatiming-128.png" />
-        <file path="../target/distribution/main/alphatiming/icons/alphatiming-256.png" />
+        <file path="../target/alphatiming-icons/icons/alphatiming-16.png" />
+        <file path="../target/alphatiming-icons/icons/alphatiming-32.png" />
+        <file path="../target/alphatiming-icons/icons/alphatiming-48.png" />
+        <file path="../target/alphatiming-icons/icons/alphatiming-128.png" />
+        <file path="../target/alphatiming-icons/icons/alphatiming-256.png" />
       </iconImageFiles>
     </launcher>
     <launcher name="dpsplitter-cmd" id="1153" excludeFromMenu="true">

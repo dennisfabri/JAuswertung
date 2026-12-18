@@ -188,8 +188,10 @@ There is no server behind the UI, so the desktop application is the only line of
   alphatimer) are built and installed to `~/.m2` by `../build-dependencies.sh` (extra args such as
   `-DskipTests` are passed to Maven). Rebuild `jutils-legacy` first whenever a change here relies on a change there.
 - Electronic timing reads its heats through `alphatimer-legacy-api` (`../alphatimer`: `Heat`, `LegacySerialization`,
-  `AresResultFile`); the installer bundles AlphaTiming from `alphatimer-distribution` into its own `alphatiming/`
-  folder with its own class path. AlphaServer is still bundled and started through `Launcher -as`.
+  `AresResultFile`). The installer bundles AlphaTiming as dependencies of `jauswertung-setup`: its libraries share
+  `libs` with JAuswertung (one Maven resolution, checked by `requireUpperBoundDeps`), only the three program jars stay in
+  `alphatiming/`, because each of them brings its own `logback.xml` and must come first on its launcher's class path.
+  AlphaServer is still bundled and started through `Launcher -as`.
 - Do not call `mvn install` on this project.
 - Fast compile check: `mvn clean compile -DskipTests`
 - Full build with tests: `mvn clean verify`. When finishing a branch, a call to `mvn verify` is required.

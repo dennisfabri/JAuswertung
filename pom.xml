@@ -24,7 +24,7 @@
         <alphatiming.version>1.0.0-SNAPSHOT</alphatiming.version>
         <poi.version>6.0.1</poi.version>
         <slf4j.version>2.0.20</slf4j.version>
-        <logback.version>1.6.8</logback.version>
+        <logback.version>1.6.10</logback.version>
         <javafx.version>25.0.5.1</javafx.version>
         <jackson.version>2.23.1</jackson.version>
         <lombok.version>1.18.48</lombok.version>
@@ -33,7 +33,7 @@
         <commons-xmt.version>1.2.1-SNAPSHOT</commons-xmt.version>
         <cloning.version>1.13.0</cloning.version>
         <zxing.version>3.5.4</zxing.version>
-        <httpclient5.version>5.6.6</httpclient5.version>
+        <httpclient5.version>5.7</httpclient5.version>
         <flying-saucer.version>9.9.5</flying-saucer.version>
         <commons-text.version>1.15.0</commons-text.version>
         <filechooser.version>1.0.0-SNAPSHOT</filechooser.version>
@@ -65,6 +65,8 @@
         <pitest-maven.version>1.31.0</pitest-maven.version>
         <pitest-junit5-plugin.version>1.2.3</pitest-junit5-plugin.version>
         <versions-maven-plugin.version>2.26.0</versions-maven-plugin.version>
+        <commons-lang3.version>3.22.0</commons-lang3.version>
+        <jakarta-activation-api.version>2.1.1</jakarta-activation-api.version>
     </properties>
     <distributionManagement>
         <repository>
@@ -143,6 +145,19 @@
     </profiles>
     <dependencyManagement>
         <dependencies>
+            <!-- ### Managed version override ### -->
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-lang3</artifactId>
+                <version>${commons-lang3.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>jakarta.activation</groupId>
+                <artifactId>jakarta.activation-api</artifactId>
+                <version>${jakarta-activation-api.version}</version>
+            </dependency>
+            <!-- ################################ -->
+
             <dependency>
                 <groupId>com.miglayout</groupId>
                 <artifactId>miglayout-swing</artifactId>
@@ -339,6 +354,11 @@
                 <version>${jutils.version}</version>
             </dependency>
             <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-text</artifactId>
+                <version>${commons-text.version}</version>
+            </dependency>
+            <dependency>
                 <groupId>com.pmease</groupId>
                 <artifactId>commons.xmt</artifactId>
                 <version>${commons-xmt.version}</version>
@@ -373,6 +393,21 @@
                 <artifactId>alphatimer-distribution</artifactId>
                 <version>${alphatiming.version}</version>
                 <type>pom</type>
+            </dependency>
+            <dependency>
+                <groupId>org.lisasp.alphatiming</groupId>
+                <artifactId>alphatimer-ui</artifactId>
+                <version>${alphatiming.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.lisasp.alphatiming</groupId>
+                <artifactId>alphatimer-tui</artifactId>
+                <version>${alphatiming.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.lisasp.alphatiming</groupId>
+                <artifactId>alphatimer-cli</artifactId>
+                <version>${alphatiming.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.apache.poi</groupId>
@@ -414,11 +449,6 @@
                 <version>${flying-saucer.version}</version>
             </dependency>
             <dependency>
-                <groupId>org.apache.commons</groupId>
-                <artifactId>commons-text</artifactId>
-                <version>${commons-text.version}</version>
-            </dependency>
-            <dependency>
                 <groupId>org.lisasp.swing</groupId>
                 <artifactId>filechooser-platform</artifactId>
                 <version>${filechooser.version}</version>
@@ -456,11 +486,6 @@
                 <version>${slf4j.version}</version>
             </dependency>
             <dependency>
-                <groupId>org.slf4j</groupId>
-                <artifactId>log4j-over-slf4j</artifactId>
-                <version>${slf4j.version}</version>
-            </dependency>
-            <dependency>
                 <groupId>org.apache.logging.log4j</groupId>
                 <artifactId>log4j-to-slf4j</artifactId>
                 <version>${log4j.version}</version>
@@ -486,6 +511,12 @@
                 <groupId>com.opencsv</groupId>
                 <artifactId>opencsv</artifactId>
                 <version>${opencsv.version}</version>
+                <exclusions>
+                    <exclusion>
+                        <groupId>commons-logging</groupId>
+                        <artifactId>commons-logging</artifactId>
+                    </exclusion>
+                </exclusions>
             </dependency>
 
 
@@ -517,8 +548,8 @@
             <scope>runtime</scope>
         </dependency>
         <dependency>
-            <groupId>org.slf4j</groupId>
-            <artifactId>log4j-over-slf4j</artifactId>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-to-slf4j</artifactId>
             <scope>runtime</scope>
         </dependency>
         <dependency>
