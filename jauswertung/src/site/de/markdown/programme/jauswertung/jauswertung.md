@@ -357,10 +357,10 @@ Der Strafenkatalog enthält eine Liste aller Strafen des Regelwerks, die in Kapi
 Zur Unterstützung ist jeder Strafe ein Symbol zugeordnet:
 
 - Grüner Haken: Keine Strafe (0 Strafpunkte)
-- Blitz in gelbem Kreis: Strafpunkte
-- Roter Kreis mit weißem X: Disqualifikation
+- Orangefarbener Kreis mit Ausrufezeichen: Strafpunkte
+- Roter durchgestrichener Kreis: Disqualifikation
 - Fußspuren: Nicht angetreten
-- Haus: Ausschluss
+- Person mit rotem X: Ausschluss
 
 **Anmerkung:** Die Regelwerke für Mannschaftswettkämpfe enthalten erweiterte Fehlercodes. Dabei wird neben der Strafe auch die Nummer des Verursachers bzw. des Wechsels angegeben. Z.B. kann für falsches Schleppen einer Puppe P2-3 gewählt werden, so dass direkt ablesbar ist, dass der dritte Schwimmer die Strafe P2 verursacht hat. Diese Erweiterung ist jedoch im Regelwerk so nicht vorgesehen.
 
@@ -711,8 +711,8 @@ Um die Druckfunktionen übersichtlicher zu gestalten wurden diese gruppiert. Die
 
 ![Drucken: Vordrucke](panel-drucken-vordrucke.png)
 
-Einige Druckfunktionen werden durch die Ausgabefilter beeinflusst. Genaueres dazu erfahren Sie unter [Ausgabefilter](#Ausgabefilter). Wird eine Druckfunktion gerade durch einen Ausgabefilter beeinflusst, wird dies durch ein Symbol mit einem Auge dargestellt.
+Einige Druckfunktionen werden durch die Ausgabefilter beeinflusst. Genaueres dazu erfahren Sie unter [Ausgabefilter](#Ausgabefilter). Wird eine Druckfunktion gerade durch einen Ausgabefilter beeinflusst, wird dies durch ein Trichter-Symbol dargestellt.
 
-**Tipp 1:** Zur Unterstützung beim Drucken von Ergebnissen und Protokollen werden unvollständige Eingaben, d.h. fehlende Zeiten bzw. Zusatzwertungspunkte, durch ein gelbes Ausrufezeichen signalisiert.
+**Tipp 1:** Zur Unterstützung beim Drucken von Ergebnissen und Protokollen werden unvollständige Eingaben, d.h. fehlende Zeiten bzw. Zusatzwertungspunkte, durch ein orangefarbenes Dreieck mit Ausrufezeichen signalisiert.
 
 **Tipp 2:** Die Startkarten für den Schwimmwettkampf und die Zusatzwertung werden so gedruckt, dass die Startkarten einer Bahn hintereinander liegen.
