@@ -18,7 +18,7 @@ Bei Meisterschaften muss das aktuelle Regelwerk genutzt werden. FWKs werden meis
 
 ## Meldeunterlagen
 
-Die Meldeunterlagen sollten so aussehen, wie die, die auf <https://www.dennisfabri.de> veröffentlicht sind. Sie finden dort unterschiedliche Vorlagen für die jeweiligen Wettkämpfe z.B. Meisterschaften oder Freundschaftswettkämpfe.
+Die Meldeunterlagen sollten so aussehen wie die, die auf [www.dennisfabri.de](https://www.dennisfabri.de) veröffentlicht sind. Sie finden dort unterschiedliche Vorlagen für die jeweiligen Wettkämpfe z.B. Meisterschaften oder Freundschaftswettkämpfe.
 
 ## Elektronische Meldung
 

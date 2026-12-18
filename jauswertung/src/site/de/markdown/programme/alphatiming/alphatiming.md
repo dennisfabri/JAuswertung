@@ -47,7 +47,7 @@ in einer Projektdatei (`.timing`) und zeigt den laufenden Lauf an. Es wird mit J
 
 ## Zeiten in JAuswertung übernehmen
 
-- In JAuswertung unter *Extras* → *Optionen* → *Elektronische Zeitnahme* die Quelle *AlphaServer / AlphaTiming* wählen.
+- In JAuswertung unter "Extras" → "Optionen" → "Elektronische Zeitnahme" die Quelle *AlphaServer / AlphaTiming* wählen.
 - Als Server den Rechner eintragen, auf dem AlphaTiming läuft. Verwendet AlphaTiming nicht den Port 1999, wird er
   angehängt, z. B. `192.168.1.20:2000`.
-- Die Läufe werden dann unter *Durchführen* → *Elektronische Zeitnahme* übernommen.
+- Die Läufe werden dann unter "Durchführen" → "Elektronische Zeitnahme" übernommen.

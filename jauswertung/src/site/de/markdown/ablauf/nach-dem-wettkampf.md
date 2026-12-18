@@ -15,7 +15,7 @@ Wenn Sie alle Urkunden während der Siegerehrung verteilen wollen, sollten Sie f
 
 ## Veröffentlichung der Endergebnisse
 
-Die Endergebnisse können in verschiedenen Formaten veröffentlicht werden. Dies geschieht über den Menüpunkt "Datei" -> "Exportieren". Für die Veröffentlichung im Internet bieten sich vor allem folgende Formate an:
+Die Endergebnisse können in verschiedenen Formaten veröffentlicht werden. Dies geschieht über den Menüpunkt "Datei" → "Exportieren". Für die Veröffentlichung im Internet bieten sich vor allem folgende Formate an:
 
 - HTML: Zum direkten Lesen im Browser
 - Zipped HTML: Bietet eine Zip-Datei, in der jede Altersklasse eine eigene HTML-Datei besitzt. Zur Veröffentlichung im Netz sollte das Archiv entpackt werden.

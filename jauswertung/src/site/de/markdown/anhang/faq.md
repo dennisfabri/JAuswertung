@@ -6,7 +6,7 @@ Gelb markierte Felder müssen ausgefüllt werden. Rot markierte Felder enthalten
 
 ## JAuswertung wird während der Ausführung langsamer und belegt mehr Speicher. Woran liegt das?
 
-JAuswertung richtet einige Funktionen erst dann ein, wenn sie zum ersten Mal benötigt werden. Dies reduziert zum Einen die Zeit, die zum Starten benötigt wird, und zum Anderen auch den Speicherbedarf während des Betriebs. Jedes Mal, wenn Sie eine Funktion aufrufen, die Sie bisher nicht benötigt haben, wird diese eingerichtet und belegt ab diesem Zeitpunkt zusätzlichen Arbeitsspeicher. Langsamer wird die Anwendung normalerweise nur, wenn der zur Verfügung stehende Arbeitsspeicher ausgeschöpft ist.
+JAuswertung richtet einige Funktionen erst dann ein, wenn sie zum ersten Mal benötigt werden. Dies reduziert zum einen die Zeit, die zum Starten benötigt wird, und zum anderen auch den Speicherbedarf während des Betriebs. Jedes Mal, wenn Sie eine Funktion aufrufen, die Sie bisher nicht benötigt haben, wird diese eingerichtet und belegt ab diesem Zeitpunkt zusätzlichen Arbeitsspeicher. Langsamer wird die Anwendung normalerweise nur, wenn der zur Verfügung stehende Arbeitsspeicher ausgeschöpft ist.
 
 ## Ich habe einen Fehler gefunden, wo kann ich diesen melden?
 
@@ -14,11 +14,11 @@ Fehler im Programm können Sie an [bugs@dennisfabri.de](mailto:bugs@dennisfabri.
 
 ## Wie kann ich die Warnung bei hohen Zeiten abschalten?
 
-Über den Menüpunkt Extras->Option können Sie im Register Allgemein die Warnung abschalten.
+Über den Menüpunkt "Extras" → "Optionen" können Sie auf der Registerkarte "Allgemein" die Warnung abschalten.
 
 ## Welche Tastaturkürzel stehen bei der Eingabe zur Verfügung?
 
-Antwort: Bei der Zeiten- und Laufzeiteneingabe können direkt Strafen vergeben werden: "n" setzt nur solange keine Zeit eingetragen wurde "Nicht Angetreten", "d" setzt immer "Disqualifiziert", "p" öffnet ein Fenster zur Strafpunkteeingabe und "#" löscht immer eine Strafe.
+Bei der Zeiten- und Laufzeiteneingabe können direkt Strafen vergeben werden: "n" setzt, solange keine Zeit eingetragen wurde, "Nicht angetreten", "d" setzt immer "Disqualifiziert", "p" öffnet ein Fenster zur Strafpunkteeingabe und "#" löscht immer eine Strafe. Alle Kürzel finden Sie unter [Bedienung](../programme/bedienung.html).
 
 Bei der Zeiten-, Laufzeiten- und Zusatzwertung-Eingabe können Sie zwischen den einzelnen Zeilen durch Drücken der Pfeiltasten oben und unten wechseln.
 Bei der Laufzeiteneingabe können Sie mit den Pfeiltasten oben und unten zwischen den einzelnen Bahnen wechseln, sind Sie in der ersten oder letzten belegten Bahn angekommen, können Sie durch erneutes Drücken der jeweiligen Pfeiltaste zum nächsten Lauf wechseln.
@@ -53,13 +53,9 @@ Die Seiten werden nacheinander geschrieben. Dabei wird jeweils geprüft, ob auf 
 
 Diese Anzeige bleibt so lange bestehen, bis alle Daten geschrieben wurden. Es ist also nicht die Überprüfung, die an dieser Stelle die meiste Zeit beansprucht.
 
-## JAuswertung kann Excel-Dateien nicht öffnen, die mit Office 95 oder älter erstellt wurden.
-
-Microsoft hat mit der Version 97 ein neues Dateiformat eingeführt. Speichern Sie Ihre Dateien einfach vor dem Import in JAuswertung im Format, das mit Excel 97-2003 kompatibel ist.
-
 ## Anstatt der normalen Funktion hat sich ein Fenster mit dem Titel "Bug-Report" geöffnet. Was hat das zu bedeuten?
 
-Sie sind leider auf einen Fehler in JAuswertung gestoßen. Das Fenster ermöglicht es Ihnen die internen Fehlermeldungen zu speichern. Wenn Sie mir diese Datei per Email schicken, erleichtert mir das den Fehler zu beseitigen.
+Sie sind leider auf einen Fehler in JAuswertung gestoßen. Das Fenster ermöglicht es Ihnen, die internen Fehlermeldungen zu speichern. Wenn Sie mir diese Datei per E-Mail an [bugs@dennisfabri.de](mailto:bugs@dennisfabri.de) schicken, erleichtert mir das, den Fehler zu beseitigen.
 
 ## Überträgt der "Bug-Report" automatisch private Daten ins Internet?
 

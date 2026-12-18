@@ -23,7 +23,7 @@ in einer eigenen Datei (`.vs`) gespeichert, die nur auf die Wettkampfdateien ver
 
 ## Eigenschaften
 
-![Eigenschaften](veranstaltungswertung-gesamtwertung.png)
+![Eigenschaften](veranstaltungswertung-eigenschaften.png)
 
 - **Veranstaltung:** Name, Ort und Datum sowie die Titel der Gliederungswertung und der Qualifikationsebenenwertung für
   die Ausdrucke.
