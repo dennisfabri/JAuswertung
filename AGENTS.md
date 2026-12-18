@@ -169,7 +169,7 @@ There is no server behind the UI, so the desktop application is the only line of
 
 - `docs/` holds user-facing documents (pptx/docx); the user manual is in `jauswertung/src/site/de/markdown`. The site
   plugin renders the locale `de` only from `src/site/de/` (into `target/site/de/`), which `assembly-site.xml` packs as
-  the installer's `handbuch/`.
+  the installer's `handbuch/`. Its logo and favicon are copied from `jauswertung-files` at build time.
 - `docs/issues/` tracks open findings from code work. Each open issue is a self-contained file listed in
   `docs/issues/README.md`'s table. Once an issue is fixed and the fix is verified, delete its file and remove its row
   from the table — do not mark it "Fixed" and leave the file in place, and do not fold a summary of the fix into

@@ -67,9 +67,9 @@ body { padding-top: 0 !important; }
 }
 #bannerLeft h1 a:hover { color: #fff; opacity: .85; }
 #bannerLeft img {
-  height: 2.25rem;
+  height: 2.5rem;
   width: auto;
-  padding: .25rem .5rem;
+  padding: .3rem .6rem;
   background: #fff;
   border-radius: .25rem;
 }

@@ -153,6 +153,43 @@
 				</executions>
 			</plugin>
 			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-resources-plugin</artifactId>
+				<configuration>
+					<outputDirectory>${project.build.directory}/site/de/images</outputDirectory>
+					<resources>
+						<resource>
+							<directory>../jauswertung-files/src/main/resources/images</directory>
+							<includes>
+								<include>banner.png</include>
+							</includes>
+						</resource>
+						<resource>
+							<directory>../jauswertung-files/src/main/resources/icons</directory>
+							<includes>
+								<include>jauswertung-32.png</include>
+							</includes>
+						</resource>
+					</resources>
+				</configuration>
+				<executions>
+					<execution>
+						<id>copy-site-logo</id>
+						<phase>prepare-package</phase>
+						<goals>
+							<goal>copy-resources</goal>
+						</goals>
+					</execution>
+					<execution>
+						<id>copy-site-logo-for-site</id>
+						<phase>pre-site</phase>
+						<goals>
+							<goal>copy-resources</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+			<plugin>
 				<artifactId>maven-assembly-plugin</artifactId>
 				<executions>
 					<execution>
