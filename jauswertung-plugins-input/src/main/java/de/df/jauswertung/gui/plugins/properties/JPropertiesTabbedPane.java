@@ -319,7 +319,7 @@ public final class JPropertiesTabbedPane extends JTabbedPane {
         JPanel p = new JPanel(layout);
 
         p.add(addBorder(createISCPanel(), "ISCUpload"), CC.xy(2, 2));
-        p.add(addBorder(createCompetitionDlrgNetPanel(), "competition.dlrg.net"), CC.xy(2, 4));
+        p.add(addBorder(createCompetitionDlrgNetPanel(), "competitions.dlrg.net"), CC.xy(2, 4));
 
         return p;
     }
