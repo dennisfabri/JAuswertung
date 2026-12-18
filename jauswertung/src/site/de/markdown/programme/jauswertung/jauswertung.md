@@ -39,7 +39,7 @@ JAuswertung bietet sieben Menüs:
 
 Sie können verschiedene Daten importieren bzw. exportieren. Ein Assistent begleitet den Vorgang und bietet die zur Verfügung stehenden Möglichkeiten an. Importiert werden können dabei Meldedaten, Mannschaftsmitglieder, Kampfrichter und Zusatzwertungspunkte aus Excel- und CSV-Dateien. Exportiert werden können Meldedaten, Lauflisten, Kampfrichter, Startkarten, Mannschaftsmitglieder, Zusatzwertungspunkte und Ergebnisse in mindestens eins der Formate HTML, CSV, XML, Excel oder PDF.
 
-**Hinweis:** Sie können auch alle Informationen, die Sie aus JAuswertung drucken können, als PDF-Datei speichern. Nutzen Sie dazu im Druckbereich die Vorschaufunktion. Während die Vorschau angezeigt wird, steht dort auch ein Knopf "Speichern als PDF" zur Verfügung.
+**Hinweis:** Sie können auch alle Informationen, die Sie aus JAuswertung drucken können, als PDF-Datei speichern. Nutzen Sie dazu im Druckbereich die Vorschaufunktion. Während die Vorschau angezeigt wird, steht dort auch ein Knopf "Speichern" zur Verfügung, der die Vorschau als PDF-Datei speichert.
 
 ![Daten](importieren-daten.png)
 
@@ -49,7 +49,7 @@ Sie können verschiedene Daten importieren bzw. exportieren. Ein Assistent begle
 
 **Wie kann ich Probleme beim Import vermeiden?** Tabellen sollten keine verbundenen Zellen und keine Formeln enthalten. Die erste Zeile einer Tabelle darf nicht leer sein.
 
-**Wie muss eine importierbare Tabelle aufgebaut sein?** Die erste Zeile der Tabelle wird als Überschrift interpretiert. Dabei werden die folgenden Texte erkannt "S#" und "Startnummer" (für Startnummer), "Name" (bei Einzelwettkämpfen "Vorname" und "Nachname"), "Gliederung", "Altersklasse", "Geschlecht", "Meldepunkte" und "Gemeldete Punkte", "Außer Konkurrenz". Es wird erwartet, dass jede Zeile in der Tabelle genau einem Teilnehmer entspricht. Dabei wird davon ausgegangen, dass z.B. in der Spalte mit dem Titel "Name" die Namen der Mannschaften aufgeführt sind. Die Tabelle darf beliebig viele Spalten enthalten; Spalten deren Titel JAuswertung unbekannt ist, werden einfach ignoriert. Beachten Sie aber, dass die Felder "Name" (bzw. "Vorname" und "Nachname"), "Gliederung", "Altersklasse" und "Geschlecht" Pflichtfelder sind. Fehlt eines dieser Felder, kann JAuswertung die Tabelle nicht importieren.
+**Wie muss eine importierbare Tabelle aufgebaut sein?** Die erste Zeile der Tabelle wird als Überschrift interpretiert. Dabei werden die folgenden Texte erkannt: "Startnummer", "S#", "#" und "sn" (für Startnummer), "Name" (bei Einzelwettkämpfen "Vorname" und "Nachname"), "Gliederung", "Altersklasse", "Geschlecht", "Meldepunkte" oder "Punkte" (auch "Meldepunkte A" bzw. "Punkte A"), "Außer Konkurrenz" oder "a.K." sowie "Disziplinen" (für die Wahl der Disziplinen). Es wird erwartet, dass jede Zeile in der Tabelle genau einem Teilnehmer entspricht. Dabei wird davon ausgegangen, dass z.B. in der Spalte mit dem Titel "Name" die Namen der Mannschaften aufgeführt sind. Die Tabelle darf beliebig viele Spalten enthalten; Spalten deren Titel JAuswertung unbekannt ist, werden einfach ignoriert. Beachten Sie aber, dass die Felder "Name" (bzw. "Vorname" und "Nachname"), "Gliederung", "Altersklasse" und "Geschlecht" Pflichtfelder sind. Fehlt eines dieser Felder, kann JAuswertung die Tabelle nicht importieren.
 
 **Hinweis:** Es werden nur Excel-Dateien ab der Version 97 unterstützt. Dateien älterer Versionen müssen zuerst in einem neueren Format gespeichert werden.
 
@@ -111,7 +111,7 @@ Dieses Menü enthält Funktionen zur Vorbereitung eines Wettkampfs. Teilweise we
 
 ![Meldezeiten](meldezeiten.png)
 
-Meldezeiten werden zur gerechteren Einteilung der Läufe benötigt. Wenn Sie also eine Laufliste mit der Option "Nach Meldezeiten sortieren" erstellen wollen, sollten Sie zuerst hier die entsprechenden Meldezeiten eingeben.
+Meldezeiten werden zur gerechteren Einteilung der Läufe benötigt. Wenn Sie also eine Laufliste mit der Sortierung "Nach gemeldeten Zeiten (je Disziplin)" erstellen wollen, sollten Sie zuerst hier die entsprechenden Meldezeiten eingeben.
 
 Im oberen Bereich des Fensters können Sie die Altersklasse und das Geschlecht für die Eingabe wählen. Im Hauptbereich werden dann alle Teilnehmer dieser Auswahl mit den Meldezeiten jeder Disziplin angezeigt. Sind für Teilnehmer einzelne Disziplinen deaktiviert, so nimmt der Teilnehmer an diesen Disziplinen nicht teil.
 
@@ -171,7 +171,7 @@ Der Unterpunkt "Neu" erstellt automatisch eine neue Liste, in der alle Teilnehme
     - "Schnellste Läufe nicht anpassen": Der schnellste Lauf wird dabei nicht verändert, selbst wenn es in der Altersklasse nur zwei Läufe gibt und der zweite sehr leer ist.
   - Über "Gemischte Läufe" wird ggf. der letzte männliche und weibliche Lauf zusammengelegt, sofern dadurch ein Lauf gespart werden kann.
     - "Gemischte Läufe zu Beginn der Altersklasse": Gemischte Läufe werden vor den weiblichen Läufen angelegt; sonst stehen sie zwischen den weiblichen und den männlichen Läufen.
-  - "Wenn möglich aufeinanderfolgende Läufe zusammenfassen" überprüft nach der eigentlichen Erstellung der Liste, ob Läufe, die aufeinanderfolgen, zusammengefasst werden können. Dabei wird nicht berücksichtigt, ob die Läufe die gleiche Disziplin oder Altersklasse enthalten.
+    - "Wenn möglich aufeinanderfolgende Läufe zusammenfassen" überprüft nach der eigentlichen Erstellung der Liste, ob Läufe, die aufeinanderfolgen, zusammengefasst werden können. Dabei wird nicht berücksichtigt, ob die Läufe die gleiche Disziplin oder Altersklasse enthalten.
   - "Bahnen rotieren" ermöglicht es eine fairere Laufliste zu erstellen, da in jedem Lauf eine andere Bahn genutzt wird.
   - "Teilnehmer außer Konkurrenz vor normalen Teilnehmern eintragen" trennt die außer Konkurrenz startenden Teilnehmer vom restlichen Starterfeld. Diese Option hat keinen Einfluss auf "Gemischte Läufe". Darüber hinaus werden die Teilnehmer nicht strikt getrennt, sondern nur entsprechend sortiert. Ist der letzte Lauf der Teilnehmer, die nicht außer Konkurrenz starten, nicht voll besetzt, wird er durch die ersten außer Konkurrenz Startenden aufgefüllt.
   - "Qualifikationen berücksichtigen": Es werden nur zugelassene Teilnehmer bzw. Mannschaften eingeteilt (siehe [Zulassung](#Zulassung)).
@@ -422,7 +422,7 @@ Normalerweise sollten Sie den Standardport nutzen ("Standardport"). Unter Linux 
 
 Unter "Filterung festlegen" wählen Sie, welche Daten der HTTP-Server bereitstellt: "Alle Daten bereitstellen", "Nur vollständige Disziplinen bereitstellen" oder "Nur freigegebene Daten bereitstellen". Bei der letzten Einstellung legen Sie über den Knopf "Freigegebene Daten" in der [oberen Knopfleiste](#Die_obere_Knopfleiste) fest, welche Daten freigegeben sind.
 
-**Hinweis:** Der eigentliche Start des HTTP-Servers erfolgt über die Weltkugel in der oberen Knopfleiste. Mit dem HTTP-Server können Sie, wenn Sie mehrere Rechner vernetzen, direkt auf die Daten von JAuswertung zugreifen, ohne den Auswerter stören zu müssen. Beachten Sie aber, dass jede Anfrage Rechenzeit benötigt und den Rechner des Auswerters damit zusätzlich belastet. Dies gilt vor allem für den Download von PDF-Dateien. Sie sollten den HTTP-Server nur intern nutzen, da er nicht darauf ausgelegt ist, große Mengen an Daten/Anfragen zu bewältigen.
+**Hinweis:** Der eigentliche Start des HTTP-Servers erfolgt über den Knopf mit dem Server-Symbol in der oberen Knopfleiste. Mit dem HTTP-Server können Sie, wenn Sie mehrere Rechner vernetzen, direkt auf die Daten von JAuswertung zugreifen, ohne den Auswerter stören zu müssen. Beachten Sie aber, dass jede Anfrage Rechenzeit benötigt und den Rechner des Auswerters damit zusätzlich belastet. Dies gilt vor allem für den Download von PDF-Dateien. Sie sollten den HTTP-Server nur intern nutzen, da er nicht darauf ausgelegt ist, große Mengen an Daten/Anfragen zu bewältigen.
 
 ![Druckschrift](optionen-druckschrift.png)
 
@@ -470,16 +470,16 @@ Diese Knopfleiste stellt Funktionen zur Verfügung, die weitestgehend über Men�
 - ["Vorbereiten" → "Laufliste" → "Bearbeiten/Anzeigen"](#Laufliste)
 - ["Vorbereiten" → "Daten prüfen"](#Daten_pr.C3.BCfen)
 - HTTP-Server starten
-- Freigegebene Daten auswählen (nur sichtbar, wenn der HTTP-Server nur freigegebene Daten bereitstellt)
+- Freigegebene Daten auswählen (nur aktiv, wenn der HTTP-Server läuft und nur freigegebene Daten bereitstellt)
 - Live-Upload starten (Zugangsdaten unter ["Datei" → "Eigenschaften"](#Eigenschaften))
 - Ausgabefilter auswählen
 - Informationen über den aktuellen Stand der Eingabe
 
 Der Knopf zur Bearbeitung der Laufliste nimmt dabei eine Sonderstellung ein. Ist die Sperrung der Laufliste aktiviert, so wird der Knopf nicht deaktiviert sondern auf die Funktion "Anzeigen" umgeschaltet.
 
-Mit dem Icon "Weltkugel" können Sie den HTTP-Server aktivieren bzw. wieder deaktivieren. Mit dem HTTP-Server können Sie, wenn Sie mehrere Rechner vernetzen, direkt auf die Daten von JAuswertung zugreifen, ohne den Auswerter stören zu müssen. Beachten Sie aber, dass jede Anfrage Rechenzeit benötigt und den Rechner des Auswerters damit zusätzlich belastet. Dies gilt vor allem für den Download von PDF-Dateien. Sie sollten den HTTP-Server nur intern nutzen, da er nicht darauf ausgelegt ist, große Mengen an Daten/Anfragen zu bewältigen. Beachten Sie bitte, dass der Aufruf der Seiten von der Einstellung des Ports abhängt (siehe ["Extras" → "Optionen"](#Optionen)]).
+Mit dem Knopf mit dem Server-Symbol können Sie den HTTP-Server aktivieren bzw. wieder deaktivieren. Mit dem HTTP-Server können Sie, wenn Sie mehrere Rechner vernetzen, direkt auf die Daten von JAuswertung zugreifen, ohne den Auswerter stören zu müssen. Beachten Sie aber, dass jede Anfrage Rechenzeit benötigt und den Rechner des Auswerters damit zusätzlich belastet. Dies gilt vor allem für den Download von PDF-Dateien. Sie sollten den HTTP-Server nur intern nutzen, da er nicht darauf ausgelegt ist, große Mengen an Daten/Anfragen zu bewältigen. Beachten Sie bitte, dass der Aufruf der Seiten von der Einstellung des Ports abhängt (siehe ["Extras" → "Optionen"](#Optionen)).
 
-Mit dem Knopf "Freigegebene Daten" legen Sie fest, welche Disziplinen bereits freigegeben sind und veröffentlicht werden dürfen, z.B. über den HTTP-Server oder den Live-Upload. Solange noch nicht alle Eingaben freigegeben sind, weist der Knopf darauf hin. Mit "Drucken" → "Ergebnisse" → "Ergebnisse (Detaillierte Freigabe)" können die Ergebnisse mit einer eigenen Auswahl der freigegebenen Daten gedruckt werden.
+Mit dem Knopf "Freigegebene Daten" legen Sie fest, welche Disziplinen bereits freigegeben sind und über den HTTP-Server veröffentlicht werden dürfen. Der Knopf ist nur aktiv, solange der HTTP-Server läuft und auf "Nur freigegebene Daten bereitstellen" eingestellt ist. Solange noch nicht alle Eingaben freigegeben sind, weist der Knopf darauf hin. Mit "Drucken" → "Ergebnisse" → "Ergebnisse (Detaillierte Freigabe)" können die Ergebnisse mit einer eigenen Auswahl der freigegebenen Daten gedruckt werden.
 
 Der Knopf ganz rechts zeigt den Stand der Eingabe: Für jede Altersklasse und jedes Geschlecht steht dort, bis zu welcher Disziplin alle Zeiten eingegeben sind.
 
@@ -522,7 +522,7 @@ Das Kontextmenü enthält die folgenden Punkte:
 - "Laufanzeige": zeigt die Läufe, in denen der Teilnehmer bzw. die Mannschaft startet
 - "Bearbeiten", "Starter bearbeiten" und "Löschen"
 - "Vor- und Nachname vertauschen"
-- "Strafe vergeben": vergibt über einen Assistenten eine Strafe
+- "Strafe vergeben": öffnet den Strafeneditor des Teilnehmers
 - "Umbenennen" → "Gliederung" bzw. "Qualifikationsgliederung": benennt die Gliederung für alle ihre Teilnehmer bzw. Mannschaften um
 
 ### Zeiteneingabe
@@ -604,7 +604,7 @@ Durch die Knöpfe im oberen Bereich kann die gewünschte Altersklasse sowie das 
 
 - Platz, Name, Gliederung, Jahrgang, Punkte, Diff: Öffnet das Fenster zum Bearbeiten eines Teilnehmers bzw. einer Mannschaft.
 - Zeit, Punkte (Je Disziplin): Öffnet ein Fenster zur Eingabe der Zeit für diese Disziplin (nicht bei Wettkämpfen mit Runden).
-- Strafe (Je Disziplin): Öffnet den Assistenten zur Vergabe einer Strafe für diese Disziplin.
+- Strafe (Je Disziplin): Öffnet den Strafeneditor für diese Disziplin.
 - Zusatzwertung: Öffnet ein Fenster zur Eingabe der Zusatzwertungspunkte.
 
 **Hinweis:** Bei der Eingabe der Zusatzwertungspunkte markieren "n" und "n.a." einen Schwimmer als "Nicht angetreten", "d" als disqualifiziert.

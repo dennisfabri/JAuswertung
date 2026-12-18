@@ -1,8 +1,8 @@
 # FAQ
 
-## Was bedeuten die unterschiedlichen Farben in Eingabefeldern?
+## Was bedeuten die Symbole in Eingabefeldern?
 
-Gelb markierte Felder müssen ausgefüllt werden. Rot markierte Felder enthalten fehlerhafte Angaben.
+Ein Warnsymbol zeigt an, dass das Feld ausgefüllt werden muss. Ein Fehlersymbol zeigt an, dass das Feld fehlerhafte Angaben enthält.
 
 ## JAuswertung wird während der Ausführung langsamer und belegt mehr Speicher. Woran liegt das?
 

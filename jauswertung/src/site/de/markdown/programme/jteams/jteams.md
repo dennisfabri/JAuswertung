@@ -28,7 +28,7 @@ JAuswertung.
 ![Menü: ?](jteams-menu-hilfe.png)
 
 - **Datei:** Öffnen, Speichern und Speichern unter für `.wkmm`-Dateien, Importieren und Exportieren der
-  Mannschaftsmitglieder, automatische Sicherungskopie, die zuletzt genutzten Dateien und Beenden.
+  Mannschaftsmitglieder, die zuletzt genutzten Dateien und Beenden.
 - **Bearbeiten:** Rückgängig und Wiederherstellen.
 - **Extras:** Optionen.
 - **?:** Tipps und Informationen zum Programm.

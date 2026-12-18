@@ -17,20 +17,13 @@ Der Regelwerkseditor dient zum Festlegen der folgenden Punkte:
 ![Neues Regelwerk anlegen](aks-neu.png)
 ![Menü: Bearbeiten](aks-bearbeiten.png)
 
-Die zu bearbeitende Altersklasse kann in der linken Liste ausgewählt werden. Ihre Einstellungen werden dann im rechten Bereich dargestellt. Mittels Drag'n'Drop können Sie die Reihenfolge der Altersklassen ändern und darüber hinaus steht Ihnen ein Kontextmenü (rechte Maustaste) mit weiteren Funktionen wie z.B. dem Hinzufügen einer neuen Altersklasse zur Verfügung.
+Die zu bearbeitende Altersklasse kann in der linken Liste ausgewählt werden. Ihre Einstellungen werden dann im rechten Bereich dargestellt. Die Reihenfolge der Altersklassen ändern Sie per Drag'n'Drop oder über das Kontextmenü (rechte Maustaste) mit "Nach oben" und "Nach unten". Dort finden Sie außerdem "AK einfügen", das eine Kopie der ausgewählten Altersklasse darunter einfügt, und "AK löschen".
 
 ## Regelwerkseditor während eines Wettkampfs
 
-Wird der Regelwerkseditor während der Auswertung eines Wettkampfes gestartet, können nur die folgenden Werte geändert werden:
+Wird der Regelwerkseditor während eines Wettkampfs gestartet, können Sie alle oben genannten Einstellungen ändern. Altersklassen können Sie hinzufügen und umsortieren; die Teilnehmer bleiben dabei ihrer Altersklasse zugeordnet. Eine Altersklasse, für die bereits Teilnehmer eingetragen sind, kann jedoch nicht gelöscht werden. Im Menü "Datei" fehlen "Neu", "Öffnen" und "Speichern"; mit "Speichern unter" können Sie das Regelwerk aber in eine eigene Datei speichern.
 
-- Formel zur Punktevergabe
-- Name der Altersklassen
-- Anzahl, Name und Rec-Werte der Disziplinen
-- Teilnahme an der Zusatzwertung
-- Wertung in der Gesamtwertung
-- Einzelwertung ggf. mit Zusatzwertung (Plätze werden auch für jede einzelne Disziplin vergeben ggf. werden nur Teilnehmer berücksichtigt, die die Zusatzwertung bestanden haben)
-- Auswahl von Disziplinen (Teilnehmer müssen nicht alle Disziplinen absolvieren. In diesen Fällen kann festgelegt werden, wie viele Disziplinen mindestens und wie viele maximal geschwommen werden dürfen.)
-- Bevorzugte Sortiermethode bei der Lauflistenerstellung
+Mit "Ok" oder "Übernehmen" bestätigte Änderungen werden beim Schließen des Editors auf den Wettkampf angewendet: Punkte, Platzierungen und Gesamtwertung werden neu berechnet und die Laufliste wird geprüft. Ändern Sie Formel, Disziplinen oder Wertungseinstellungen nach Beginn des Wettkampfs daher nur mit Bedacht, denn auch bereits vorliegende Ergebnisse ändern sich dadurch.
 
 ## Gesamtwertung
 
