@@ -112,7 +112,7 @@ class JPenaltyAdditor<T extends ASchwimmer> extends JDialog {
     final LinkedList<Strafe> penalties;
 
     private JPenaltyAdditor(IPluginManager controller, AWettkampf<T> wk, T s, Strafen strafen) {
-        super(controller.getWindow(), I18n.get("PenaltyPointsInput"), true);
+        super(controller.getWindow(), I18n.get("PenaltyCodeInput"), true);
         this.controller = controller;
 
         this.wk = wk;
