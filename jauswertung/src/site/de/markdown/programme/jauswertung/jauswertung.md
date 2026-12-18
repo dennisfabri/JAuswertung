@@ -72,7 +72,7 @@ Die Eingaben der Registerkarten "Wettkampf" und "Veranstaltungsort" enthalten st
 Die Registerkarte "Live-Upload" enthält die Zugangsdaten, mit denen JAuswertung Ergebnisse während des Wettkampfs veröffentlicht:
 
 - **ISC Ergebnisse:** Wettkampf Id, EDVNummer und Authentifizierungsschlüssel für das Hochladen ins ISC. Der Authentifizierungsschlüssel wird nicht in der Wettkampfdatei, sondern nur auf dem jeweiligen Rechner gespeichert und muss auf jedem Rechner neu eingegeben werden. So kann die Wettkampfdatei weitergegeben werden, ohne die Zugangsdaten zu enthalten.
-- **competition.dlrg.net:** Upload-Id und Index für die Ergebnisseite auf competition.dlrg.net.
+- **competitions.dlrg.net:** Upload-Id und Index für die Ergebnisseite auf competition.dlrg.net.
 - Der Upload selbst wird über den Upload-Knopf in der [oberen Knopfleiste](#Die_obere_Knopfleiste) ein- und ausgeschaltet.
 
 ![Live-Upload](eigenschaften-live-upload.png)
