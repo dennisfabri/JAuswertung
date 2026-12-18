@@ -8,9 +8,39 @@ in einer Projektdatei (`.timing`) und zeigt den laufenden Lauf an. Es wird mit J
 - `alphatiming-cli` im Installationsverzeichnis: zeichnet in eine vorhandene Projektdatei auf, bis eine Taste gedrückt
   wird (`alphatiming-cli <Projektdatei>`).
 
+## Einstellungen & Aufnahme
+
+![AlphaTiming](alphatiming.png)
+
+- **Quelle:** Zeitmessung und Art der Verbindung. Über TCP werden Host und Port der Zeitmessanlage angegeben, bei einer
+  seriellen Schnittstelle die Schnittstelle und der Modus (Quantum: 9600 Baud, 8N1; ARES21: 9600 Baud, 7E1).
+- **Aufnahme starten:** beginnt die Aufzeichnung. Sie ist erst möglich, wenn alle Pflichtfelder ausgefüllt sind; fehlende
+  Angaben sind mit einem Warnsymbol markiert.
+- **Wettkampfschlüssel:** kennzeichnet den Wettkampf, zu dem die Läufe gehören.
+- **Zeitversatz der Zeitmessung:** gleicht eine abweichende Uhrzeit der Anlage aus (zwischen -23 und 23 Stunden).
+- **Automatisch speichern:** Abstand in Sekunden, in dem die Projektdatei gesichert wird. Wurde AlphaTiming unerwartet
+  beendet, bietet es beim nächsten Start an, die ungespeicherten Daten wiederherzustellen.
+- **Server:** stellt die aufgezeichneten Läufe für JAuswertung bereit (Standard-Port 1999).
+- **Empfangene Nachrichten:** zeigt die Daten, die von der Zeitmessanlage ankommen.
+
+## Live-Ansicht
+
+![Live-Ansicht](alphatiming-live.png)
+
+- Zeigt den laufenden Lauf mit Wettkampf, Runde und Laufnummer.
+- Über "Vorheriger Lauf" kann der zuletzt abgeschlossene Lauf angesehen werden.
+
+## Die Menüs
+
+![Menü: Datei](alphatiming-menu-datei.png)
+![Menü: Aufnahme](alphatiming-menu-aufnahme.png)
+
+- **Datei:** Neu, Öffnen, Speichern und Speichern unter für Projektdateien sowie Beenden.
+- **Aufnahme:** Aufnahme starten und beenden.
+
 ## Zeiten in JAuswertung übernehmen
 
-AlphaTiming stellt die Läufe während der Aufzeichnung im selben Format bereit wie AlphaServer. In JAuswertung unter
-*Optionen* → *Elektronische Zeitnahme* die Quelle *AlphaServer / AlphaTiming* wählen und als Server den Rechner
-eintragen, auf dem AlphaTiming läuft. Verwendet AlphaTiming nicht den Port 1999, wird er angehängt, z. B.
-`192.168.1.20:2000`.
+- In JAuswertung unter *Extras* → *Optionen* → *Elektronische Zeitnahme* die Quelle *AlphaServer / AlphaTiming* wählen.
+- Als Server den Rechner eintragen, auf dem AlphaTiming läuft. Verwendet AlphaTiming nicht den Port 1999, wird er
+  angehängt, z. B. `192.168.1.20:2000`.
+- Die Läufe werden dann unter *Durchführen* → *Elektronische Zeitnahme* übernommen.
