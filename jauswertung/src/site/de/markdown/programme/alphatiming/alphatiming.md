@@ -14,19 +14,22 @@ in einer Projektdatei (`.timing`) und zeigt den laufenden Lauf an. Es wird mit J
 ![AlphaTiming](alphatiming.png)
 
 - **Zeitmessung:** "Omega" für eine Quantum- oder ARES21-Anlage oder "LENEX" für Ergebnisdateien im LENEX-Format.
-- **Quelle:** Art der Verbindung. Über TCP werden Host und Port der Zeitmessanlage angegeben, bei einer seriellen
-  Schnittstelle die Schnittstelle und der Modus (Quantum: 9600 Baud, 8N1; ARES21: 9600 Baud, 7E1). Mit
-  "Dateiwiedergabe" wird eine früher aufgezeichnete Datei erneut abgespielt, z.B. zum Testen. Bei "LENEX" wird eine Datei
-  gewählt, die in einstellbaren Abständen ("Prüfen alle") erneut gelesen wird.
+- **Quelle:** Art der Verbindung. Über "TCP" werden Host und Port der Zeitmessanlage angegeben, bei "Serielle
+  Schnittstelle" die Schnittstelle und das "Protokoll" (Quantum: 9600 Baud, 8N1; ARES21: 9600 Baud, 7E1). Mit
+  "Dateiwiedergabe" wird eine früher aufgezeichnete Datei erneut abgespielt, z.B. zum Testen. Bei "LENEX" ist die Quelle
+  "Datei": Gewählt wird eine LENEX-Datei, die regelmäßig erneut gelesen wird ("Prüfen alle" 1, 5, 15, 30 oder 60 Sekunden,
+  Standard 5 Sekunden).
 - **Aufnahme starten:** beginnt die Aufzeichnung. Sie ist erst möglich, wenn alle Pflichtfelder ausgefüllt sind; fehlende
   Angaben sind mit einem Warnsymbol markiert.
 - **Wettkampfschlüssel:** kennzeichnet den Wettkampf, zu dem die Läufe gehören.
 - **Zeitversatz der Zeitmessung:** gleicht eine abweichende Uhrzeit der Anlage aus (zwischen -23 und 23 Stunden).
-- **Automatisch speichern:** Abstand in Sekunden, in dem die Projektdatei gesichert wird. Wurde AlphaTiming unerwartet
-  beendet, bietet es beim nächsten Start an, die ungespeicherten Daten wiederherzustellen.
+- **Automatisch speichern:** Abstand in Sekunden (5 bis 3600), in dem die Projektdatei gesichert wird. Wurde AlphaTiming
+  unerwartet beendet, bietet es beim nächsten Start an, die ungespeicherten Daten wiederherzustellen.
 - **Server:** Der Knopf "Server: an/aus" stellt die aufgezeichneten Läufe für JAuswertung bereit; der "Server-Port"
   (Standard 1999) kann nur bei ausgeschaltetem Server geändert werden.
 - **Empfangene Nachrichten:** zeigt die Daten, die von der Zeitmessanlage ankommen.
+- **Statusleiste:** Eine Anzeige zeigt die Verbindung: grau nicht verbunden, dunkelgrün verbunden, aber seit 5 Sekunden
+  kein Lebenszeichen, hellgrün Lebenszeichen oder Nachricht in den letzten 5 Sekunden; bei jeder Nachricht blinkt sie kurz.
 
 ## Live-Ansicht
 

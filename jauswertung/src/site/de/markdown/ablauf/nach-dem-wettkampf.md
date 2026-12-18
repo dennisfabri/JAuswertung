@@ -7,7 +7,9 @@ Abschließend bleiben noch zwei Aufgaben offen:
 
 ## Urkundendruck
 
-Um die Urkunden automatisch zu drucken, können Sie mit JAuswertung die Ergebnisse vorzugsweise in eine Excel- oder CSV-Datei exportieren. Diese beiden Formate können von den meisten Textverarbeitungsprogrammen problemlos als Quelle für einen Seriendruck genutzt werden.
+JAuswertung kann Urkunden selbst bedrucken. Die Textfelder legen Sie unter "Durchführen" → "Urkunden" → "Mehrkampf" bzw. "Disziplinenwertung" fest (siehe [Urkunden](../programme/jauswertung/jauswertung.html#Urkunden)), gedruckt wird im Bereich "Drucken" unter "Ergebnisse".
+
+Alternativ können Sie die Ergebnisse in eine Excel- oder CSV-Datei exportieren. Diese beiden Formate können von den meisten Textverarbeitungsprogrammen problemlos als Quelle für einen Seriendruck genutzt werden.
 
 Wenn Sie alle Urkunden während der Siegerehrung verteilen wollen, sollten Sie früh anfangen, diese zu drucken. Dies bedeutet in der Regel, dass die ersten Urkunden gedruckt werden, sobald die erste Altersklasse alle Disziplinen absolviert hat bzw. die Einspruchsfrist verstrichen ist. Solange nicht mehrere schnelle Drucker zur Verfügung stehen, sollten Sie von einem vollständigen Urkundendruck absehen.
 

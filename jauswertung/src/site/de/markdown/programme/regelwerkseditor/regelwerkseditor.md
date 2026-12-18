@@ -7,7 +7,7 @@ Der Regelwerkseditor dient zum Festlegen der folgenden Punkte:
 - Anzahl der Disziplinen je Altersklasse (inkl. Festlegung von Rec-Werten und Namen)
 - Durchführung einer Zusatzwertung
 - Wertung in der Gesamtwertung
-- Einzelwertung ggf. mit Zusatzwertung (Plätze werden auch für jede einzelne Disziplin vergeben ggf. werden nur Teilnehmer berücksichtigt, die die Zusatzwertung bestanden haben)
+- "Disziplinenwertung" und "Disziplinenwertung erfordert Zusatzwertung" (Plätze werden auch für jede einzelne Disziplin vergeben ggf. werden nur Teilnehmer berücksichtigt, die die Zusatzwertung bestanden haben)
 - Auswahl von Disziplinen (Teilnehmer müssen nicht alle Disziplinen absolvieren. In diesen Fällen kann festgelegt werden, wie viele Disziplinen mindestens und wie viele maximal geschwommen werden dürfen.)
 - Bevorzugte Sortiermethode bei der Lauflistenerstellung
 
@@ -17,7 +17,26 @@ Der Regelwerkseditor dient zum Festlegen der folgenden Punkte:
 ![Neues Regelwerk anlegen](aks-neu.png)
 ![Menü: Bearbeiten](aks-bearbeiten.png)
 
-Die zu bearbeitende Altersklasse kann in der linken Liste ausgewählt werden. Ihre Einstellungen werden dann im rechten Bereich dargestellt. Die Reihenfolge der Altersklassen ändern Sie per Drag'n'Drop oder über das Kontextmenü (rechte Maustaste) mit "Nach oben" und "Nach unten". Dort finden Sie außerdem "AK einfügen", das eine Kopie der ausgewählten Altersklasse darunter einfügt, und "AK löschen".
+## Registerkarten
+
+- **"Allgemein":** "Beschreibung" des Regelwerks; Name, Kurzname und "Standardpunkte" der Zusatzwertung; unter "Geschlechter" die Bezeichnungen der beiden Geschlechter (groß, klein und kurz geschrieben).
+- **"Formel":** die Formel zur Punktevergabe.
+- **"Altersklassen":** die Einstellungen jeder Altersklasse (siehe unten).
+- **"Start- und Wertungsgruppen":** Startgruppen fassen Altersklassen für die Laufeinteilung zusammen und legen dafür "Sortierung" und "Bahnen rotieren" fest. Wertungsgruppen fassen Altersklassen zu einer gemeinsamen Wertung zusammen und legen dafür "Mehrkampf", "Disziplinenwertung", "Disziplinenwertung erfordert Zusatzwertung" und "Strafe ist Disqualifikation" fest.
+- **"Gesamtwertung":** die Einstellungen der Gesamtwertung (siehe unten).
+
+Je Altersklasse stehen folgende Einstellungen zur Verfügung:
+
+- **Wertung:** "Zusatzwertung"; "Strafe ist Disqualifikation" (Strafpunkte führen zur Disqualifikation); "Mehrkampf" (Wertung über die Summe der Disziplinen); "Disziplinenwertung" und "Disziplinenwertung erfordert Zusatzwertung"; "Gesamtwertung" (welche Geschlechter in die Gesamtwertung eingehen); "Wertungsgruppe".
+- **Altersgrenzen:** minimales und maximales Alter, bei Mannschaften zusätzlich minimale und maximale Alterssumme.
+- **Disziplinenauswahl:** Bei "Auswahl von Disziplinen" müssen Teilnehmer nicht alle Disziplinen absolvieren; festgelegt werden die minimale und maximale Anzahl Disziplinen sowie unter "Gewertete Disziplinen", wie viele der besten Disziplinen in die Wertung eingehen.
+- **Laufeinteilung:** "Startgruppe", "Sortierung" und "Bahnen rotieren"; gehört die Altersklasse zu einer Startgruppe, gelten deren Einstellungen.
+- **Mannschaftsmitglieder** (nur bei Mannschaften): minimale und maximale Anzahl.
+- Darunter folgen die Disziplinen mit Namen und Rec-Werten.
+
+Das Menü "Datei" enthält "Neu", "Öffnen", "Speichern", "Speichern unter", "Vorschau" und "Drucken" (während eines Wettkampfs eingeschränkt, siehe unten).
+
+In der Registerkarte "Altersklassen" wählen Sie die zu bearbeitende Altersklasse in der linken Liste aus. Ihre Einstellungen werden dann im rechten Bereich dargestellt. Die Reihenfolge der Altersklassen ändern Sie per Drag'n'Drop oder über das Kontextmenü (rechte Maustaste) mit "Nach oben" und "Nach unten". Dort finden Sie außerdem "AK einfügen", das eine Kopie der ausgewählten Altersklasse darunter einfügt, und "AK löschen".
 
 ## Regelwerkseditor während eines Wettkampfs
 
@@ -40,7 +59,7 @@ Darüber hinaus kann festgelegt werden, ob eine Gesamtwertung (eine Bewertung de
   - "Keine Punkteanpassung": Die Punkte werden unverändert übernommen.
   - "Punkte je Altersklasse normieren": Die Punkte jeder Altersklasse werden durch die Anzahl der Disziplinen geteilt. Dadurch werden alle Altersklassen gleich gewichtet.
   - "Punktevergabe nach Platzierung (DM)": Statt der erschwommenen Punkte werden Punkte nach der Platzierung vergeben.
-  - "Punkte nach Platzierung je Disziplin": Punkte werden nach der Platzierung in jeder einzelnen Disziplin vergeben.
+  - "Punkte nach Platzierung je Disziplin": Punkte werden nach der Platzierung in jeder einzelnen Disziplin vergeben. Diese Option steht beim Modus "Beste Mannschaft bzw. besten Teilnehmer werten (exkl. geblockte Plätze - DM bis 2016)" nicht zur Verfügung; die Auswahl wechselt dann auf "Punktevergabe nach Platzierung (DM)".
 
 Auch während eines Wettkampfes können die Altersklassen in einer einzelnen Datei gespeichert werden, so dass diese später wiederverwendet werden können.
 

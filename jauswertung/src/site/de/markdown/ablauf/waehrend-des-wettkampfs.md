@@ -21,6 +21,9 @@ Nachdem Sie einen Lauf eingegeben haben, können Sie sich mit z oder , den Ziele
 
 - Pfeiltaste unten: Nächste Zeile
 - Pfeiltaste oben: Vorherige Zeile
+- Enter: Nächste Bahn, in der letzten Bahn Zieleinlauf anzeigen
+- Bild ab, Strg + Enter oder Strg + Pfeil unten: Nächster Lauf
+- Bild auf oder Strg + Pfeil oben: Vorheriger Lauf
 - n: Nicht angetreten
 - d: Disqualifikation
 - w: Zurückziehen
@@ -43,7 +46,7 @@ Eine weitere Alternative besteht darin, in der Ergebnistabelle auf das entsprech
 
 Im Bereich "Ergebnisse" können Sie Ergebnisse und Zwischenergebnisse drucken. In der Auswahlbox können Sie auswählen, bis zu welcher Disziplin der Ausdruck erfolgen soll. Damit können Sie auch dann noch Zwischenergebnisse aushängen, wenn Sie bereits Zeiten der nächsten Disziplin eingegeben haben.
 
-**Tipp 1:** Ein gelbes Dreieck mit weißem Blitz signalisiert, dass Sie noch nicht alle Daten eingegeben haben, die für diesen Ausdruck benötigt werden. Wählen Sie dann "Vorbereiten" → "Daten prüfen", um eine Liste aller noch nicht eingegebenen Daten zu erhalten. Dort ist natürlich auch die direkte Eingabe möglich.
+**Tipp 1:** Ein orangefarbenes Dreieck mit Ausrufezeichen signalisiert, dass Sie noch nicht alle Daten eingegeben haben, die für diesen Ausdruck benötigt werden. Wählen Sie dann "Vorbereiten" → "Daten prüfen", um eine Liste aller noch nicht eingegebenen Daten zu erhalten. Dort ist natürlich auch die direkte Eingabe möglich.
 
 **Tipp 2:** Nutzen Sie regelmäßig die Funktion "Vorbereiten" → "Daten prüfen". Damit können Sie mögliche Fehler bereits früh erkennen.
 
