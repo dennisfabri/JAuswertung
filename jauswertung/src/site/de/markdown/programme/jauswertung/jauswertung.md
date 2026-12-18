@@ -29,7 +29,7 @@ JAuswertung bietet vier Menüs. Das Menü "Datei" befasst sich mit allen Informa
 
 #### Importieren, Exportieren, Automatisch speichern
 
-Sie können verschiedene Daten importieren bzw. exportieren. Ein Assistent begleitet den Vorgang und bietet die zur Verfügung stehenden Möglichkeiten an. Importiert werden können dabei Meldedaten, Mannschaftsmitglieder, Kampfrichter und Zusatzwertung-Punkte aus Excel- und CSV-Dateien. Exportiert werden können Meldedaten, Lauflisten, Zusatzwertung-Listen, Kampfrichter, Startkarten, Mannschaftsmitglieder, Zusatzwertung-Punkte und Ergebnisse in mindestens eins der Formate HMTL, CSV, XML, Excel oder PDF.
+Sie können verschiedene Daten importieren bzw. exportieren. Ein Assistent begleitet den Vorgang und bietet die zur Verfügung stehenden Möglichkeiten an. Importiert werden können dabei Meldedaten, Mannschaftsmitglieder, Kampfrichter und Zusatzwertung-Punkte aus Excel- und CSV-Dateien. Exportiert werden können Meldedaten, Lauflisten, Kampfrichter, Startkarten, Mannschaftsmitglieder, Zusatzwertung-Punkte und Ergebnisse in mindestens eins der Formate HMTL, CSV, XML, Excel oder PDF.
 
 **Hinweis:** Sie können auch alle Informationen, die Sie aus JAuswertung drucken können, als PDF-Datei speichern. Nutzten Sie dazu im Druckbereich die Vorschaufunktion. Während die Vorschau angezeigt wird, steht dort auch ein Knopf "Speichern als PDF" zur Verfügung.
 
@@ -79,7 +79,7 @@ In der Liste der zuletzt genutzten Dateien, werden die vier letzten geöffneten 
 
 ### Das Menü: Bearbeiten
 
-Das Menü "Bearbeiten" enthält die Funktionen, die Sie bei der Verwaltung ihres Wettkampfs unterstützen. Dazu gehört das Erzeugen und Verwalten von Lauf- und Zusatzwertung-Listen, der Einsatz von Kampfrichtern, die Änderung des Regelwerks, die Strafenliste, fehlende Eingaben und die Kampfrichterverwaltung.
+Das Menü "Bearbeiten" enthält die Funktionen "Rückgängig" und "Wiederholen".
 
 ![Menü: Bearbeiten](menu-bearbeiten.png)
 
@@ -158,31 +158,9 @@ Der Unterpunkt "Neu" erstellt automatisch eine neue Liste, in der alle Teilnehme
 
 Durch einen einfachen Klick auf einen Teilnehmer werden dessen Informationen am unteren Fensterrand dargestellt. Durch einen Doppelklick auf einen Schwimmer in der Liste wird er auf die Warteliste gesetzt und aus der Liste entfernt. Durch einen Doppelklick auf ein leeres Feld der Liste wird der ausgewählte Teilnehmer der Warteliste in die Liste eingetragen und aus der Warteliste entfernt. Sie können die Listen wahlweise auch mittels Drag'n'Drop verändern. Ziehen Sie hierzu den Teilnehmer bzw. die Mannschaft einfach an die gewünschte Stelle. Durch einen rechten Mausklick auf ein Feld in der Laufliste öffnet sich ein Kontextmenü. Wenn Sie auf einen Schwimmer geklickt haben, können Sie diesen über den Punkt "Entfernen" aus der Laufliste entfernen. Über die restlichen Menüpunkte können Sie einen Lauf oberhalb bzw. unterhalb des aktuellen Laufs einfügen oder den aktuellen Lauf löschen.
 
-Über den Unterpunkt "Anzeigen" kann die aktuelle Lauf- bzw. Zusatzwertung-Liste angezeigt werden. Der Aufbau des Fensters entspricht dem bei der Bearbeitung; es fehlt lediglich die Warteliste und eine Bearbeitung ist nicht möglich. So können Sie sicherstellen, dass Sie nicht versehentlich die Laufliste modifizieren.
+Über den Unterpunkt "Anzeigen" kann die aktuelle Laufliste angezeigt werden. Der Aufbau des Fensters entspricht dem bei der Bearbeitung; es fehlt lediglich die Warteliste und eine Bearbeitung ist nicht möglich. So können Sie sicherstellen, dass Sie nicht versehentlich die Laufliste modifizieren.
 
 Über den Unterpunkt "Sperren" kann die Bearbeitung und die Neuerstellung unterbunden werden. Damit ist eine versehentliche Änderung der Listen nicht möglich.
-
-#### Zusatzwertungsliste
-
-Über diesen Menüpunkt können Lauflisten erstellt und verwaltet werden. Dazu stehen Ihnen die folgenden Funktionen zur Verfügung:
-
-![Schritt 1: Anzahl der Zusatzwertung-Bahnen](hlw-liste-neu-1.png)
-![Schritt 2: Erstellung oder Vorbereitung](hlw-liste-neu-2.png)
-![Schritt 3: Reihenfolge der Altersklassen](hlw-liste-neu-3.png)
-![Schritt 4: Sortierung der Teilnehmer](hlw-liste-neu-4.png)
-![Schritt 5: Meldepunkte](hlw-liste-neu-5.png)
-![Schritt 6: Uhrzeit](hlw-liste-neu-6.png)
-![Schritt 7: Pause](hlw-liste-neu-7.png)
-![Schritt 8: Optionen](hlw-liste-neu-8.png)
-
-Die Erstellung einer Zusatzwertungsliste wird über "Neu" durchgeführt. Dabei geben Sie zuerst die Anzahl der Zusatzwertung-Puppen an. Im zweiten Schritt können Sie auswählen, ob Sie die Zusatzwertung-Liste von Hand erstellen möchten (Dann ist die Erstellung nach diesem Schritt abgeschlossen), oder ob Sie die Liste von JAuswertung erstellen lassen wollen. Im dritten Schritt legen Sie die Reihenfolge der Altersklassen fest. Der vierte Schritt gibt die Reihenfolge der Teilnehmer bzw. Mannschaften innerhalb einer Alterklasse an. Im fünften Schritt legen Sie die Anfangsuhrzeit der Zusatzwertung sowie die Dauer einer Zusatzwertung fest. Im letzten Schritt können Sie noch Pause bei der Zusatzwertung einplanen. Diese können Sie wahlweise zu einem festen Zeitpunkt oder nach jeder Altersklasse angeben.
-
-![Zusatzwertungsliste bearbeiten](hlw-liste-bearbeiten.png)
-![Zusatzwertungsliste bearbeiten: Rechtsklick](hlw-liste-bearbeiten-popup.png)
-
-Sie können bestehende Zusatzwertung-Listen bearbeiten, so dass Sie auch automatisch erstellte Listen Ihren Wünschen anpassen und nachgemeldete Starter einfügen können. Dabei sehen Sie in dem Fenster links die aktuelle Zusatzwertung-Liste und rechts in der "Warteliste" die Starter, die noch zur Zusatzwertung eingeteilt werden müssen. Die Tabelle der Zusatzwertung-Liste enthält dabei die Spalten "Zeit" für den Zeitpunkt an dem die Zusatzwertung durchzuführen ist sowie die Altersklasse der Starter. Gehen gemischte Geschlechter zu einer Zeit an der Start steht hier z.B. "AK 13/14 gemischt". Starten unterschiedliche Altersklassen zum gleichen Zeitpunkte so steht in dieser Spalte "Gemischt". Die restlichen Spalten stehen für die Nummer der Bahn bzw. Zusatzwertung-Puppe und dort sind die entsprechenden Teilnehmer bzw. Mannschaften eingetragen. Eine Besonderheit stellt hier die Mannschafts-Zusatzwertung dar, da hier jede Mannschaft viermal antreten muss. Einzelne Teilnehmer bzw. Mannschaften können Sie per Drag'n'Drop verschieben und so an die gewünschte Position bringen. Pausen und Läufe können Sie über einen Rechtsklick-Menü hinzufügen bzw. entfernen.
-
-Die Funktion "Anzeigen" bietet ausschließlich die Anzeige der Zusatzwertung-Liste ohne die Bearbeitungsfunktionen. Über den Punkte "Sperren" können Sie die Zusatzwertung-Liste vor Bearbeitungen schützen. So kann diese nicht versehentlich geändert werden.
 
 #### Regelwerkseditor
 
@@ -334,7 +312,7 @@ Das Menü "Extras" enthält die Menüpunkte Strafenkatalog und Optionen.
 
 ![Anzeige](optionen-anzeige.png)
 
-Im Bereich "Anzeige" kann die geteilte Ansicht gewählt werden. Dabei wird das Fenster in einen oberen und einen unteren Bereich unterteilt. Der obere enthält die Eingabefunktionen und der untere die Punkte Ergebniss und Drucken. Dies ist jedoch nur bei hohen Auflösungen sinnvoll. Daher wird bei niedrigen Auflösungen die geteilte Oberfläche nicht automatisch gewählt. Für diese Einstellung muss JAuswertung neu gestartet werden. Der zweite Punkt beeinflusst die Ausrichtunge von Texten in Lauf- und Zusatzwertung-Listen. Mit dem dritten Punkt kann JAuswertung mitgeteilt werden, dass nach Möglichkeit redundante Informationen vermieden werden, um Platz auf den Ausdrucken zu sparen.
+Im Bereich "Anzeige" kann die geteilte Ansicht gewählt werden. Dabei wird das Fenster in einen oberen und einen unteren Bereich unterteilt. Der obere enthält die Eingabefunktionen und der untere die Punkte Ergebniss und Drucken. Dies ist jedoch nur bei hohen Auflösungen sinnvoll. Daher wird bei niedrigen Auflösungen die geteilte Oberfläche nicht automatisch gewählt. Für diese Einstellung muss JAuswertung neu gestartet werden. Der zweite Punkt beeinflusst die Ausrichtunge von Texten in Lauflisten. Mit dem dritten Punkt kann JAuswertung mitgeteilt werden, dass nach Möglichkeit redundante Informationen vermieden werden, um Platz auf den Ausdrucken zu sparen.
 
 ![Sicherung](optionen-sicherung.png)
 
@@ -348,9 +326,10 @@ Im Bereich "Anzeige" kann die geteilte Ansicht gewählt werden. Dabei wird das F
 
 ![Elektronische Zeitnahme](optionen-elektronische-zeitnahme.png)
 
-Die Verbindung von JAuswertung mit einer elektronischen Zeitmessanlage erfolgt über ein einfaches Netzwerkprotokoll. Für die Zeitmessanlage "Ares 21" von "OMEGA Watches" steht eine Implementierung Namens "AlphaServer" zur Verfügung. Als Server müssen Sie die Adresse des Rechners angeben, auf dem die Software läuft.
+Auf der Registerkarte "Elektronische Zeitnahme" wählen Sie, woher JAuswertung die Zeiten einer elektronischen Zeitmessanlage liest:
 
-**Hinweis:** Die Software "AlphaServer" ist ebenfalls OpenSource und damit kostenlos. Die grafische Benutzeroberfläche ist jedoch noch nicht offiziell freigegeben. Genauere Informationen zu dieser Software können unter [info@dennisfabri.de](mailto:info@dennisfabri.de) nachgefragt werden.
+- **AlphaServer / AlphaTiming:** Die Läufe kommen über das Netzwerk von [AlphaTiming](../alphatiming/alphatiming.html). Als Server geben Sie den Rechner an, auf dem AlphaTiming läuft.
+- **ARES21-Ergebnisdatei:** Die Läufe werden aus einer Ergebnisdatei der Zeitmessanlage "Ares 21" von "OMEGA" gelesen. Als Datei geben Sie den Pfad zu dieser Datei an.
 
 ![Werbung](optionen-werbung.png)
 
@@ -400,14 +379,13 @@ Diese Knopfleiste stellt Funktionen zur Verfügung, die weitestgehend über Men�
 - [Bearbeiten -> Rückgängig](#R.C3.BCckg.C3.A4ngig_und_Wiederholen)
 - [Bearbeiten -> Wiederholen](#R.C3.BCckg.C3.A4ngig_und_Wiederholen)
 - [Vorbereiten -> Laufliste -> Bearbeiten/Anzeigen](#Laufliste)
-- [Vorbereiten -> Zusatzwertungsliste -> Bearbeiten/Anzeigen](#Zusatzwertungsliste)
 - [Vorbereiten -> Daten prüfen](#Daten_pr.C3.BCfen)
 - HTTP-Server starten
 - ISC-Upload starten
 - Ausgabefilter einstellen
 - Informationen über den aktuellen Stand der Eingabe
 
-Die Knöpfe zur Bearbeitung der Laufliste und der Zusatzwertung-Liste nehmen dabei eine Sonderstellung ein. Ist die Sperrung zur Bearbeitung einer Liste aktiviert, so wird der Knopf nicht deaktiviert sondern auf die Funktion "Anzeigen" umgeschaltet.
+Der Knopf zur Bearbeitung der Laufliste nimmt dabei eine Sonderstellung ein. Ist die Sperrung der Laufliste aktiviert, so wird der Knopf nicht deaktiviert sondern auf die Funktion "Anzeigen" umgeschaltet.
 
 Mit dem Icon "Weltkugel" können Sie den HTTP-Server aktivieren bzw. wieder deaktivieren. Mit dem HTTP-Server können Sie, wenn Sie mehrere Rechner vernetzen, direkt auf die Daten von JAuswertung zugreifen, ohne den Auswerter stören zu müssen. Beachten Sie aber, dass jede Anfrage Rechenzeit benötigt und den Rechner des Auswerters damit zusätzlich belastet. Dies gilt vor allem für den Download von PDF-Dateien. Sie sollten den HTTP-Server nur intern nutzen, da er nicht darauf ausgelegt ist, große Mengen an Daten/Anfragen zu bewältigen. Beachten Sie bitte, dass der Aufruf der Seiten von der Einstellung des Ports abhängt (siehe [Extras -> Optionen](#Optionen)]).
 
@@ -498,18 +476,6 @@ Bei der Eingabe von Mannschaften können die Punkte für jeden Schwimmer einzeln
 
 **Hinweis:** Bei der Zusatzwertung-Eingabe ermöglichen es die Texte "n" und "n.a." einen Schwimmer als "Nicht angetreten" zu markieren. Mit "d" kann ein Schwimmer als disqualifiziert markiert werden.
 
-### Zusatzwertung Barcodes
-
-JAuswertung druckt auf ausgeüllte Zusatzwertung-Checklisten und -Startkarten zwei Barcodes. Ein Barcode steht für "Bestanden" und der andere für "Nicht bestanden". Die Barcodes können mit handelsüblichen Barcode-Scanners erkannt werden. Wird ein Barcode für einen Teilnehmer eingescannt, der bestanden hat, leuchtet "200 Punkte" in grün auf. Hat der Teilnehmer nicht bestanden, leuchtet "0 Punkte" in rot auf. Ist der Barcode nicht korrekt, leuchtet "Barcode nicht korrekt" in orange auf. Zusätzlich werden in den ersten beiden Fällen weitere Informationen zu dem erkannten Teilnehmer angezeigt.
-
-**Hinweis:** Nicht alle Barcode-Scanner simulieren eine Tastatur.
-
-**Hinweis:** Geeignete Barcode-Scanner (1D-Code-Scanner) simulieren eine Tastatur. Achten Sie deshalb darauf, dass der Fokus auf das Eingabefeld gesetzt ist, wenn Sie einen Barcode scannen.
-
-**Hinweis:** Sie können diese Funktion auch ohne Barcode-Scanner nutzen. Tippen Sie dazu einfach die Ziffern unter dem Barcode in das Feld "Eingabe" und bestätigen Sie mit \<Enter\>. Die Barcodes enthalten eine Checksumme und sind daher gegen Vertipper besser als die normale Zusatzwertung-Eingabe abgesichert.
-
-![ Zusatzwertung-Barcodes](panel-hlw-barcodes.png )
-
 ### Mannschaftsmitglieder
 
 In diesem Bereich können mit JTeams ausgedruckte Mannschaftsmeldebögen zur Meldung von Mannschaftsmitgliedern eingescannt werden. Der dort abgebildete QR-Code enthält alle Informationen, um die eingegebenen Mannschaftsmitlieder der richtien Mannschafts zuzuordnen.
@@ -542,7 +508,7 @@ Durch die Knöpfe im oberen Bereich kann die gewünschte Altersklasse sowie das 
 
 Hier können die Daten in verschiedenen Varianten gedruckt werden. Die Knöpfe sind nur dann aktiviert, wenn die entsprechenden Daten gedruckt werden können. Zu jeder Druckfunktion existiert eine Vorschau. Über diese kann auch das Seitenlayout eingestellt werden. Diese Einstellungen werden gespeichert und sind beim nächsten Start von JAuswertung wieder verfügbar.
 
-Um die Druckfunktionen übersichtlicher zu gestalten wurden diese gruppiert. Die Gruppen haben die Überschrift "Wettkampf", "Protokoll", "Ergebnisse", "Laufliste", "Zusatzwertung-Liste" und "Vordrucke". Jede einzelne Gruppe können Sie durch eine Klick auf die Titelzeile ein- bzw. ausblenden, so dass Sie nur die Funktionen sehen, die Sie zur Zeit benötigen. Beim Start von JAuswertung ist nur die Gruppe "Wettkampf" ausgeklappt.
+Um die Druckfunktionen übersichtlicher zu gestalten wurden diese gruppiert. Die Gruppen haben die Überschrift "Wettkampf", "Protokoll", "Ergebnisse", "Laufliste" und "Vordrucke". Jede einzelne Gruppe können Sie durch eine Klick auf die Titelzeile ein- bzw. ausblenden, so dass Sie nur die Funktionen sehen, die Sie zur Zeit benötigen. Beim Start von JAuswertung ist nur die Gruppe "Wettkampf" ausgeklappt.
 
 ![Drucken](panel-drucken.png)
 
@@ -599,20 +565,8 @@ Um die Druckfunktionen übersichtlicher zu gestalten wurden diese gruppiert. Die
 
 ![Drucken: Laufliste](panel-drucken-laufliste.png)
 
-- Zusatzwertung-Liste
-  - Zusatzwertung-Liste: Tabellarische Zusatzwertung-Laufliste
-  - Puppenliste: Liste der Teilnehmer je Bahn für Zusatzwertung-Kampfrichter
-  - Ausgefüllte Zusatzwertung-Startkarten: Ausgefüllte Zusatzwertung-Startkarten für Kampfrichter (Weitere Informationen zum Umgang mit dem Ausdruck finden sich im Dokument "Startkartendruck")
-  - Ausgefüllte Zusatzwertung-Checklisten: Ausgefüllte Zusatzwertung-Checklisten für Kampfrichter
-  - Ausgefüllte Zusatzwertung-Startkarten (ohne Zeiten und Bahnen): Ausgefüllte Zusatzwertung-Startkarten - die Fehler Zeit und Bahn sind jedoch leer (Weitere Informationen zum Umgang mit dem Ausdruck finden sich im Dokument "Startkartendruck")
-  - Ausgefüllte Zusatzwertung-Checklisten (ohne Zeiten und Bahnen): Ausgefüllte Zusatzwertung-Checklisten - die Fehler Zeit und Bahn sind jedoch leer
-
-![Drucken: Zusatzwertung-Liste](panel-drucken-hlw-liste.png)
-
 - Vordrucke:
   - Startkarten: Leere Startkarten
-  - Zusatzwertung-Startkarten: Leere Zusatzwertung-Startkarten
-  - Zusatzwertung-Checkliste: Leere Zusatzwertung-Checkliste
   - Zieleinlaufkarten: Leere Zieleinlaufkarten
   - Fehlermeldekarten: Leere Fehlermeldekarten
 
