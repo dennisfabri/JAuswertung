@@ -13,3 +13,4 @@ Every row has a severity and a size; keep the table ordered by severity (High, M
 
 | Issue | Severity | Size | Summary |
 | --- | --- | --- | --- |
+| [Informationsbereich der Laufliste abgeschnitten](laufliste-information-abgeschnitten.md) | Low | S | Letzte Zeile der Informationen im Fenster "Laufliste" halb verdeckt |
