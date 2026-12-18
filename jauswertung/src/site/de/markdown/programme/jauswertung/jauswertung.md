@@ -27,9 +27,9 @@ JAuswertung bietet vier Menüs. Das Menü "Datei" befasst sich mit allen Informa
 
 Über den Menüpunkt "Neu" können Sie einen neuen Wettkampf erstellen. Es öffnet sich ein Fenster, wie es in Abbildung "Neuen Wettkampf erstellen" dargestellt ist. Wählen Sie einfach die Art von Wettkampf, die Sie durchführen möchten. Sie haben dabei die Wahl zwischen Einzel- und Mannschaftswettkämpfen. Benutzerdefinierte Wettkämpfe können ebenfalls erstellt werden, dazu können über die Knöpfe "Benutzerdefiniert" mit dem Regelwerkseditor erstellte Dateien geladen werden. Über die Menüpunkte "Öffnen", "Speichern" und "Speichern unter ..." stehen die üblichen Funktionen zur Verfügung.
 
-#### Importieren, Exportieren, Automatisch speichern
+#### Importieren, Exportieren, Automatische Sicherungskopie speichern
 
-Sie können verschiedene Daten importieren bzw. exportieren. Ein Assistent begleitet den Vorgang und bietet die zur Verfügung stehenden Möglichkeiten an. Importiert werden können dabei Meldedaten, Mannschaftsmitglieder, Kampfrichter und Zusatzwertung-Punkte aus Excel- und CSV-Dateien. Exportiert werden können Meldedaten, Lauflisten, Kampfrichter, Startkarten, Mannschaftsmitglieder, Zusatzwertung-Punkte und Ergebnisse in mindestens eins der Formate HTML, CSV, XML, Excel oder PDF.
+Sie können verschiedene Daten importieren bzw. exportieren. Ein Assistent begleitet den Vorgang und bietet die zur Verfügung stehenden Möglichkeiten an. Importiert werden können dabei Meldedaten, Mannschaftsmitglieder, Kampfrichter und Zusatzwertungspunkte aus Excel- und CSV-Dateien. Exportiert werden können Meldedaten, Lauflisten, Kampfrichter, Startkarten, Mannschaftsmitglieder, Zusatzwertungspunkte und Ergebnisse in mindestens eins der Formate HTML, CSV, XML, Excel oder PDF.
 
 **Hinweis:** Sie können auch alle Informationen, die Sie aus JAuswertung drucken können, als PDF-Datei speichern. Nutzen Sie dazu im Druckbereich die Vorschaufunktion. Während die Vorschau angezeigt wird, steht dort auch ein Knopf "Speichern als PDF" zur Verfügung.
 
@@ -52,7 +52,7 @@ Darüber hinaus können für die jeweiligen Disziplinen Zeiten gemeldet werden, 
 
 ![Daten](exportieren-daten.png)
 
-**Automatisch speichern** Die Option "Automatisch speichern" speichert die aktuelle Datei alle 5 Minuten. Dabei wird der aktuelle Name der Datei um "-autosave" erweitert. Heißt Ihr Wettkampf "BezMei06.wk" (".wk" ist die Endung, die von JAuswertung für Wettkämpfe benutzt wird), wird alle 5 Minuten eine Datei unter dem Namen "BezMei06-autosave.wk" gespeichert. Wurde eine Datei neu erstellt und noch nicht gespeichert, ist automatisches Speichern nicht möglich!
+**Automatische Sicherungskopie speichern** Die Option "Automatische Sicherungskopie speichern" speichert die aktuelle Datei alle 5 Minuten. Dabei wird der aktuelle Name der Datei um "-autosave" erweitert. Heißt Ihr Wettkampf "BezMei06.wk" (".wk" ist die Endung, die von JAuswertung für Wettkämpfe benutzt wird), wird alle 5 Minuten eine Datei unter dem Namen "BezMei06-autosave.wk" gespeichert. Wurde eine Datei neu erstellt und noch nicht gespeichert, ist automatisches Speichern nicht möglich!
 
 ##### Drucken
 
@@ -87,13 +87,13 @@ In der Liste der zuletzt genutzten Dateien, werden die vier letzten geöffneten 
 
 ### Das Menü: Bearbeiten
 
-Das Menü "Bearbeiten" enthält die Funktionen "Rückgängig" und "Wiederholen".
+Das Menü "Bearbeiten" enthält die Funktionen "Rückgängig" und "Wiederherstellen".
 
 ![Menü: Bearbeiten](menu-bearbeiten.png)
 
-#### Rückgängig und Wiederholen
+#### Rückgängig und Wiederherstellen
 
-Über den Punkt "Rückgängig" können Sie jeweils die letzte Änderung zurücknehmen. Durch mehrfaches Auswählen dieses Punkts können Sie auch mehrere Schritte zurückgehen. Sollten Sie einmal einen Schritt zu weit zurück gegangen sein, können Sie diesen Schritt über den Menüpunkt "Wiederholen" wieder herstellen. Es ist auch möglich mehrere Schritte wiederherzustellen.
+Über den Punkt "Rückgängig" können Sie jeweils die letzte Änderung zurücknehmen. Durch mehrfaches Auswählen dieses Punkts können Sie auch mehrere Schritte zurückgehen. Sollten Sie einmal einen Schritt zu weit zurück gegangen sein, können Sie diesen Schritt über den Menüpunkt "Wiederherstellen" wieder herstellen. Es ist auch möglich mehrere Schritte wiederherzustellen.
 
 ### Das Menü: Vorbereiten
 
@@ -185,7 +185,7 @@ Durch einen einfachen Klick auf einen Teilnehmer werden dessen Informationen am 
 
 Über den Unterpunkt "Sperren" kann die Bearbeitung und die Neuerstellung unterbunden werden. Damit ist eine versehentliche Änderung der Listen nicht möglich.
 
-#### Regelwerkseditor
+#### Regelwerk
 
 Über diesen Menüpunkt können Sie die Altersklassen Ihres Wettkampfs bearbeiten. Beachten Sie aber, dass Sie während eines Wettkampfs keine Altersklassen erstellen bzw. löschen können, und dass die Anzahl der Disziplinen nicht geändert werden kann. Darüber hinaus können Sie weitere Einstellungen zum Regelwerk durchführen. Weitere Informationen zum Regelwerkseditor finden Sie im Kapitel [Regelwerkseditor](../regelwerkseditor/regelwerkseditor.html).
 
@@ -377,7 +377,7 @@ Im Bereich "Anzeige" kann die geteilte Ansicht gewählt werden. Dabei wird das F
 
 ![Sicherung](optionen-sicherung.png)
 
-Über den Bereich "Sicherung" können Sie eine automatische Sicherung anlegen lassen. Diese unterscheidet sich von der Funktion "Datei" -> "Automatisch speichern" dadurch, dass den Dateinamen die aktuelle Uhrzeit hinzugefügt wird. Dadurch existieren Backups mit denen die einzelnen Änderungen im Wettkampf nachvollzogen werden können.
+Über den Bereich "Sicherung" können Sie eine automatische Sicherung anlegen lassen. Diese unterscheidet sich von der Funktion "Datei" -> "Automatische Sicherungskopie speichern" dadurch, dass den Dateinamen die aktuelle Uhrzeit hinzugefügt wird. Dadurch existieren Backups mit denen die einzelnen Änderungen im Wettkampf nachvollzogen werden können.
 
 ![CSV](optionen-csv.png)
 
@@ -444,8 +444,8 @@ Diese Knopfleiste stellt Funktionen zur Verfügung, die weitestgehend über Men�
 - [Datei -> Neu](#Neu.2C_.C3.96ffnen.2C_Speichern.2C_Speichern_unter.E2.80.A6)
 - [Datei -> Öffnen](#Neu.2C_.C3.96ffnen.2C_Speichern.2C_Speichern_unter.E2.80.A6)
 - [Datei -> Speichern](#Neu.2C_.C3.96ffnen.2C_Speichern.2C_Speichern_unter.E2.80.A6)
-- [Bearbeiten -> Rückgängig](#R.C3.BCckg.C3.A4ngig_und_Wiederholen)
-- [Bearbeiten -> Wiederholen](#R.C3.BCckg.C3.A4ngig_und_Wiederholen)
+- [Bearbeiten -> Rückgängig](#R.C3.BCckg.C3.A4ngig_und_Wiederherstellen)
+- [Bearbeiten -> Wiederherstellen](#R.C3.BCckg.C3.A4ngig_und_Wiederherstellen)
 - [Vorbereiten -> Laufliste -> Bearbeiten/Anzeigen](#Laufliste)
 - [Vorbereiten -> Daten prüfen](#Daten_pr.C3.BCfen)
 - HTTP-Server starten
@@ -543,11 +543,11 @@ Der Knopf "Zielrichterentscheid" ermöglicht den Zugriff auf eine Funktion, die 
 
 ### Zusatzwertung Eingabe
 
-Die Eingabe der Zusatzwertung-Punkte funktioniert nach dem gleichen System wie die Eingabe der Zeiten mit der "Zeiteneingabe". Als Besonderheit ist jedoch anzumerken, dass obwohl ein Teilnehmer bzw. eine Mannschaft gefunden wurde, das Feld "Zusatzwertung-Punkte" deaktiviert bleiben kann. Ist dies der Fall ist der Schwimmer in einer Altersklasse, in der keine Zusatzwertung durchgeführt wird. Dieses Problem wird ebenfalls im Bereich "Status" angezeigt.
+Die Eingabe der Zusatzwertungspunkte funktioniert nach dem gleichen System wie die Eingabe der Zeiten mit der "Zeiteneingabe". Als Besonderheit ist jedoch anzumerken, dass obwohl ein Teilnehmer bzw. eine Mannschaft gefunden wurde, das Feld "Zusatzwertungspunkte" deaktiviert bleiben kann. Ist dies der Fall ist der Schwimmer in einer Altersklasse, in der keine Zusatzwertung durchgeführt wird. Dieses Problem wird ebenfalls im Bereich "Status" angezeigt.
 
 Bei der Eingabe von Mannschaften können die Punkte für jeden Schwimmer einzeln eingegeben werden. Dazu muss an die Startnummer ein Buchstabe "a", "b", "c" oder "d" angehängt werden. Der entsprechende Buchstabe wird automatisch auf die Zusatzwertung-Startkarten gedruckt. Die ersten vier Schwimmer einer Mannschaft sind für die Zusatzwertung vorgesehen. Der fünfte Schwimmer nimmt nicht an der Zusatzwertung teil.
 
-![Eingabe von Zusatzwertung-Punkten](panel-hlw-eingabe.png)
+![Eingabe von Zusatzwertungspunkten](panel-hlw-eingabe.png)
 
 **Hinweis:** Bei der Zusatzwertung-Eingabe ermöglichen es die Texte "n" und "n.a." einen Schwimmer als "Nicht angetreten" zu markieren. Mit "d" kann ein Schwimmer als disqualifiziert markiert werden.
 
@@ -574,7 +574,7 @@ Durch die Knöpfe im oberen Bereich kann die gewünschte Altersklasse sowie das 
 - Platz, Name, Gliederung, Jahrgang, Punkte, Diff: Öffnet das Fenster zum Bearbeiten eines Schwimmers bzw. einer Mannschaft.
 - Zeit, Punkte (Je Disziplin): Öffnet ein Fenster zur Eingabe der Zeit für diese Disziplin.
 - Strafe (Je Disziplin): Öffnet den Assistenten zur Vergabe einer Strafe für diese Disziplin.
-- Zusatzwertung: Öffnet ein Fenster zur Eingabe der Zusatzwertung-Punkte.
+- Zusatzwertung: Öffnet ein Fenster zur Eingabe der Zusatzwertungspunkte.
 
 **Hinweis:** Bei der Zusatzwertung-Eingabe ermöglichen es die Texte "n" und "n.a." einen Schwimmer als "Nicht angetreten" zu markieren.
 

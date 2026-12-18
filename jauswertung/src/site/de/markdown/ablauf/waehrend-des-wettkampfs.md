@@ -41,10 +41,10 @@ Eine weitere Alternative besteht darin, in der Ergebnistabelle auf das entsprech
 
 Im Bereich "Ergebnisse" können Sie Ergebnisse und Zwischenergebnisse gedruckt werden. In der Auswahlbox können Sie auswählen bis zu welcher Disziplin der Ausdruck erfolgen soll. Damit können Sie auch dann noch Zwischenergebnisse aushängen, wenn Sie bereits Zeiten der nächsten Disziplin eingegeben haben.
 
-**Tipp 1:** Ein gelbes Dreieck mit weißem Blitz signalisiert, dass Sie noch nicht alle Daten eingegeben haben, die für diesen Ausdruck benötigt werden. Wählen Sie dann "Bearbeiten" -> "Daten prüfen", um eine Liste aller noch nicht eingegebenen Daten zu erhalten. Dort ist natürlich auch die direkte Eingabe möglich.
+**Tipp 1:** Ein gelbes Dreieck mit weißem Blitz signalisiert, dass Sie noch nicht alle Daten eingegeben haben, die für diesen Ausdruck benötigt werden. Wählen Sie dann "Vorbereiten" -> "Daten prüfen", um eine Liste aller noch nicht eingegebenen Daten zu erhalten. Dort ist natürlich auch die direkte Eingabe möglich.
 
-**Tipp 2:** Nutzen Sie regelmäßig die Funktion "Bearbeiten" -> "Daten prüfen". Damit können Sie mögliche Fehler bereits früh erkennen.
+**Tipp 2:** Nutzen Sie regelmäßig die Funktion "Vorbereiten" -> "Daten prüfen". Damit können Sie mögliche Fehler bereits früh erkennen.
 
-**Tipp 3:** Die Zusatzwertung-Punkte werden nur mit den Endergebnissen gedruckt.
+**Tipp 3:** Die Zusatzwertungspunkte werden nur mit den Endergebnissen gedruckt.
 
 **Tipp 4:** Da mit dem Regelwerk 2007 eine Durchsage von Strafpunkten nicht mehr notwendig ist, kann es sinnvoll sein zusätzlich zu den Ergebnissen eine Strafenliste auszuhängen.
