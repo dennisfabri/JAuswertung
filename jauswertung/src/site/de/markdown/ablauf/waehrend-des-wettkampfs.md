@@ -13,7 +13,7 @@ Solange Sie die Laufeinteilung des Wettkampfs ebenfalls mit JAuswertung durchfü
 
 Die Zeiten werden für jede Bahn ohne Zusatzzeichen eingegeben. Aus der Zeit 1:02,34 wird also 10234. Im Feld neben dem Eingabefeld wird dann die Zeit korrekt (mit Zeichen) dargestellt. Zwischen den einzelnen Bahnen können Sie mit der Pfeiltaste unten (nächste Bahn) und der Pfeiltaste oben (vorherige Bahn) wechseln. Zwischen den Läufen können Sie wechseln, indem Sie in der letzten belegten Bahn die Pfeiltaste unten (nächster Lauf) und in der ersten belegten Bahn die Pfeiltaste oben (vorheriger Lauf) drücken. Darüber hinaus können Sie einen Schwimmer mit n als "Nicht angetreten" markieren. Mit # können Sie vergebene Strafen annullieren.
 
-Bei Freundschafts- und Spaßwettkämpfen können Sie zusätzlich über d (Disqualifikation), p (Strafpunkte) und a (Ausschluss) Strafen vergeben. Für Meisterschaften sollten die Strafen genau (mit Begründung und Strafencode) festgelegt werden.
+Bei Freundschafts- und Spaßwettkämpfen können Sie zusätzlich über d (Disqualifikation), p (Strafpunkte) und w (Zurückziehen) Strafen vergeben. Für Meisterschaften sollten die Strafen genau (mit Begründung und Strafencode) festgelegt werden.
 
 Nachdem Sie einen Lauf eingegeben haben, können Sie sich mit z oder , den Zieleinlauf anzeigen lassen. Dieser sollte mit dem offiziellen Zieleinlauf übereinstimmen. Ist dies nicht der Fall, sollten Sie zuerst Ihre Eingabe überprüfen und in dem Fall, dass die Eingabe korrekt ist, den Lauf zur endgültigen Entscheidung weiterreichen. Normalerweise übernimmt die Kampfrichterposition "Auswerter" (Sie sind streng genommen der "Protokollführer") bereits diese Überprüfung. Es gibt aber Fälle bei denen diese Position nicht besetzt wird (z.B. bei Freundschaftswettkämpfen) oder sich der Auswerter auch mal "verliest".
 
@@ -23,7 +23,9 @@ Nachdem Sie einen Lauf eingegeben haben, können Sie sich mit z oder , den Ziele
 - Cursor oben: Vorherige Zeile
 - n: Nicht Angetreten
 - d: Disqualifikation
-- a: Ausschluss
+- w: Zurückziehen
+- f oder b: Aufgegeben
+- m oder +: Mittelzeit aus mehreren gestoppten Zeiten
 - p: Strafpunkte
 - c: Strafenvergabe nach Code
 - \#: Strafe annullieren

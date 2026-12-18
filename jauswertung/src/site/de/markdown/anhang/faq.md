@@ -10,7 +10,7 @@ JAuswertung richtet einige Funktionen erst dann ein, wenn sie zum ersten Mal ben
 
 ## Ich habe einen Fehler gefunden, wo kann ich diesen melden?
 
-Fehler im Programm können Sie an [info@dennisfabri.de](mailto:info@dennisfabri.de) schicken oder im Forum auf der Webseite melden.
+Fehler im Programm können Sie an [bugs@dennisfabri.de](mailto:bugs@dennisfabri.de) schicken.
 
 ## Wie kann ich die Warnung bei hohen Zeiten abschalten?
 
@@ -20,7 +20,7 @@ Fehler im Programm können Sie an [info@dennisfabri.de](mailto:info@dennisfabri.
 
 Antwort: Bei der Zeiten- und Laufzeiteneingabe können direkt Strafen vergeben werden: "n" setzt nur solange keine Zeit eingetragen wurde "Nicht Angetreten", "d" setzt immer "Disqualifiziert", "p" öffnet ein Fenster zur Strafpunkteeingabe und "#" löscht immer eine Strafe.
 
-Bei der Zeiten-, Laufzeiten- und Zusatzwertung-Eingabe können Sie zwischen den einzelnen Zeilen durch Drücken der Pfeiltasten oben und unten wechseln. Mit "Strg + Enter" drücken Sie den Button "weiter".
+Bei der Zeiten-, Laufzeiten- und Zusatzwertung-Eingabe können Sie zwischen den einzelnen Zeilen durch Drücken der Pfeiltasten oben und unten wechseln.
 Bei der Laufzeiteneingabe können Sie mit den Pfeiltasten oben und unten zwischen den einzelnen Bahnen wechseln, sind Sie in der ersten oder letzten belegten Bahn angekommen, können Sie durch erneutes Drücken der jeweiligen Pfeiltaste zum nächsten Lauf wechseln.
 
 ## Beim Seriendruck mit Microsoft Word werden die Punkte teilweise mit sehr vielen Nachkommastellen angegeben. Ist das ein Fehler?
@@ -57,10 +57,6 @@ Diese Anzeige bleibt so lange bestehen, bis alle Daten geschrieben wurden. Es is
 
 Microsoft hat mit der Version 97 ein neues Dateiformat eingeführt. Speichern Sie Ihre Dateien einfach vor dem Import in JAuswertung im Format, das mit Excel 97-2003 kompatibel ist.
 
-## JAuswertung kann Excel-Dateien nicht öffnen, die mit Office 2007 erstellt wurden.
-
-Microsoft hat mit dieser Version ein neues Dateiformat eingeführt. Speichern Sie Ihre Dateien einfach vor dem Import in JAuswertung im alten Format. Dieses können Sie an der Endung ".xls" erkennen.
-
 ## Anstatt der normalen Funktion hat sich ein Fenster mit dem Titel "Bug-Report" geöffnet. Was hat das zu bedeuten?
 
 Sie sind leider auf einen Fehler in JAuswertung gestoßen. Das Fenster ermöglicht es Ihnen die internen Fehlermeldungen zu speichern. Wenn Sie mir diese Datei per Email schicken, erleichtert mir das den Fehler zu beseitigen.
@@ -71,4 +67,4 @@ Der "Bug-Report" überträgt gar keine Dateien ins Internet. Es werden ausschlie
 
 ## Enthält die Datei, die im "Bug-Report" gespeichert wurde, private Daten?
 
-Der Bug-Report speichert eine Datei, in der unter anderem Informationen des Systems (Prozessor, Arbeitsspeicher etc.) und der aktuelle Wettkampf enthalten sind. Dies sind die einzigen privaten Daten, die gespeichert werden. Über den Knopf "Anonymisieren" können Sie verhindern, dass diese Informationen gespeichert werden. Die Datei enthält dann ausschließlich Daten, die sich direkt auf den Fehler beziehen. Beachten Sie aber bitte, dass mir alle zusätzlichen Informationen helfen können, den Fehler zu beseitigen. Darüber hinaus werden die Daten an Dritte **nicht weitergeleitet** und nach der Beseitigung des Fehlers **gelöscht**.
+Der Bug-Report speichert eine Datei, in der unter anderem Informationen des Systems (Prozessor, Arbeitsspeicher etc.) und der aktuelle Wettkampf enthalten sind. Dies sind die einzigen privaten Daten, die gespeichert werden. Über den Knopf "Daten entfernen" können Sie die Wettkampfdaten aus dem Bug-Report entfernen. Im Editor "Daten des Bug-Reports" können Sie die automatisch erfassten Daten ändern. Beachten Sie aber bitte, dass mir alle zusätzlichen Informationen helfen können, den Fehler zu beseitigen. Darüber hinaus werden die Daten an Dritte **nicht weitergeleitet** und nach der Beseitigung des Fehlers **gelöscht**.

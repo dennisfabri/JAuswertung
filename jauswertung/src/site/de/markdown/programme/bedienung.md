@@ -15,6 +15,9 @@ Bei der Eingabe von Zeiten sind darüber hinaus noch folgende Tastaturkürzel ve
 - "n" setzt den Teilnehmer/die Mannschaft auf "Nicht angetreten" (allerdings nur wenn keine Zeit eingegeben wurde)
 - "p" öffnet ein Fenster zur Eingabe von Strafpunkten. Diese werden zu bestehenden Strafpunkten addiert.
 - "#" entfernt eingegebene Strafen
+- "m" oder "+" öffnet ein Fenster, in dem aus mehreren gestoppten Zeiten die Mittelzeit bestimmt wird
+- "w" fügt die Strafe "Zurückziehen" hinzu
+- "f" oder "b" setzt den Teilnehmer/die Mannschaft auf "Aufgegeben" (nur wenn keine Zeit eingegeben wurde)
 
 Bei der Laufzeiteneingabe können Sie mit "Enter" nach der Eingabe jeder Zeit zur nächsten Bahn wechseln. Wenn Sie die letzte Bahn eingegeben haben und "Enter" drücken, wird Ihnen der Zieleinlauf angezeigt, so wie er sich aus den eingegebenen Zeiten ergibt. Mit den Tasten "z" und "," kann der Zieleinlauf des aktuellen Laufs angezeigt werden. Wie gewohnt können Sie auch hier mit den Cursortasten zwischen den einzelnen Bahnen wechseln. Wenn Sie in der ersten Bahn, die Pfeiltaste oben drücken, wechseln Sie zum vorherigen Lauf. Das Gleiche gilt umgekehrt auch für die letzte Bahn und die Pfeiltaste unten. Damit gelangen Sie zum jeweils nächsten Lauf.
 

@@ -4,7 +4,7 @@ Das Programmpaket JAuswertung bietet die gesamte Funktionalität, die zur Auswer
 
 ## JAuswertung aktualisieren
 
-Um JAuswertung zu aktualisieren, deinstallieren Sie die alte Version. Ihre Einstellungen bleiben dabei erhalten.
+Um JAuswertung zu aktualisieren, installieren Sie einfach die neue Version. Das Installationsprogramm entfernt die alte Version dabei automatisch; Ihre Einstellungen bleiben erhalten.
 
 ## Installation
 

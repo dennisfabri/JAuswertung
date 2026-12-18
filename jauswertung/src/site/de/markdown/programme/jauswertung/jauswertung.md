@@ -15,7 +15,15 @@ Die Benutzeroberfläche von JAuswertung teilt sich in vier Bereiche:
 
 ![Menüs](menu.png)
 
-JAuswertung bietet vier Menüs. Das Menü "Datei" befasst sich mit allen Informationen und Vorgängen zum Laden und Speichern von Dateien. Das Menü "Werkzeuge" enthält die Funktionen, die Sie bei der Verwaltung eines Wettkampfes benötigen. Das Menü Extras enthält weitere Funktionen, die nicht direkt mit der Auswertung von Wettkämpfen zu tun haben. Das Menü "?" enthält weitere Informationen über JAuswertung.
+JAuswertung bietet sieben Menüs:
+
+- "Datei": Laden, Speichern, Import, Export, Drucken und Eigenschaften des Wettkampfs
+- "Bearbeiten": Rückgängig und Wiederherstellen
+- "Vorbereiten": Funktionen vor dem Wettkampf, z.B. Meldezeiten, Zulassung, Laufliste, Regelwerk und Kampfrichter
+- "Durchführen": Funktionen während des Wettkampfs, z.B. Ablauf, Kontrollen, elektronische Zeitnahme und Urkunden
+- "Information": Strafenkatalog, Strafenliste, Statistiken und Laufpräsentation
+- "Extras": die Optionen von JAuswertung
+- "?": Hilfe, Tipps und Informationen über JAuswertung
 
 ### Das Menü: Datei
 
@@ -359,7 +367,7 @@ Diese Funktion lädt den Wettkampf von einer anderen laufenden Instanz von JAusw
 
 ### Das Menü: Extras
 
-Das Menü "Extras" enthält die Menüpunkte Strafenkatalog und Optionen.
+Das Menü "Extras" enthält den Menüpunkt "Optionen".
 
 ![Menü: Extras](menu-extras.png)
 
@@ -369,7 +377,7 @@ Das Menü "Extras" enthält die Menüpunkte Strafenkatalog und Optionen.
 
 Über den Menüpunkt "Optionen" können Sie ein Fenster öffnen, in dem sich weitere Einstellungen vornehmen lassen. Das Fenster enthält die Registerkarten "Allgemein", "Druckschrift", "Drucken", "Sicherung", "Entwickler-Optionen", "Anzeige", "Elektronische Zeitnahme", "Werbung", "Http-Server" und "CSV".
 
-Über "Allgemein" können Sie einstellen, welche Art von Wettkampf also ein Einzel- bzw. Mannschaftswettkampf nach aktuellem Regelwerk beim Start erstellt werden soll. Die zweite Option legt fest, ob die Oberfläche "geteilt" sein soll. Geteilt ist die Standardeinstellung und bedeutet, dass Sie die Ergebnisse jederzeit im unteren Bereich des Fensters sehen können. Sollten Sie jedoch eine niedrige Auflösung oder größere Schriftarten nutzen, kann es sein, dass der Platz auf dem Bildschirm zu eng wird. Schalten Sie dann die geteilte Oberfläche aus, und die Ergebnisse erreichen Sie ab dem nächsten Start von JAuswertung über ein Icon an der linken Seite. Die dritte Einstellungsmöglichkeit betrifft das Drucken von Strafpunkten, wenn Sie diese Option aktivieren, wird automatisch bei jeder vergebenen Strafe ein Strafenlaufzettel mit allen nötigen Daten gedruckt. Dies ist vor allem bei Freundschaftswettkämpfen sinnvoll, wenn der Protokollführer mehrere Funktionen im Kampfgericht erfüllt. Die letzte Option betrifft die Warnung bei der Eingabe von sehr hohen Zeiten. Da im Normalfall nur Zeiten geschwommen werden, die nicht höher sind als 5 * Rec-Wert der aktuellen Disziplin, handelt es sich hier meistens um Tippfehler. Diese können so vermieden werden.
+Über "Allgemein" können Sie einstellen, welche Art von Wettkampf also ein Einzel- bzw. Mannschaftswettkampf nach aktuellem Regelwerk beim Start erstellt werden soll. Die zweite Einstellungsmöglichkeit betrifft das Drucken von Strafpunkten, wenn Sie diese Option aktivieren, wird automatisch bei jeder vergebenen Strafe ein Strafenlaufzettel mit allen nötigen Daten gedruckt. Dies ist vor allem bei Freundschaftswettkämpfen sinnvoll, wenn der Protokollführer mehrere Funktionen im Kampfgericht erfüllt. Die beiden letzten Optionen schalten die Warnungen bei der Eingabe von sehr hohen bzw. sehr niedrigen Zeiten ein. Da im Normalfall nur Zeiten geschwommen werden, die nicht höher sind als 5 * Rec-Wert der aktuellen Disziplin, handelt es sich bei auffälligen Zeiten meistens um Tippfehler. Diese können so vermieden werden.
 
 ![Anzeige](optionen-anzeige.png)
 
@@ -383,7 +391,7 @@ Im Bereich "Anzeige" kann die geteilte Ansicht gewählt werden. Dabei wird das F
 
 Über die Registerkarte "CSV" können Einstellungen zum CSV-Export und -Import vorgenommen werden. Diese beziehen sich auf die Trennzeichen, die beim CSV-Export/-Import berücksichtigt werden. In normalen CSV-Dateien werden "," als Trennzeichen benutzt. Microsoft Excel nutzt aber die aktuellen Spracheinstellungen zum Export und Import. Dadurch werden Zahlen mit "," getrennt z.B. "123,4" und das Trennzeichen ";" genutzt. Je nachdem mit welchen Programmen Sie arbeiten, müssen Sie diese Option entsprechend wählen.
 
-**Anmerkung:** Auf Windows-Systemen wird automatisch die zu Excel kompatible Version gewählt. Auf allen anderen Systemen die korrekte CSV-Darstellung.
+**Anmerkung:** Standardmäßig ist die zu Excel kompatible Variante gewählt.
 
 ![Elektronische Zeitnahme](optionen-elektronische-zeitnahme.png)
 
@@ -496,7 +504,13 @@ Bei Mannschaften enthält der Reiter "Meldung" zusätzlich die Mannschaftsmitgli
 
 ![Mannschaft bearbeiten: Meldung](mannschaft-bearbeiten-meldung.png)
 
-Die Menüpunkte "Disqualifizieren", "Ausschluss" und "Nicht Angetreten" fügen dem ausgewählten Schwimmer bzw. der ausgewählten Mannschaft für alle Disziplinen diese Strafe hinzu. Über den Menüpunkt "Strafe vergeben" können Sie über einen Assistenten eine genauere Strafe vergeben.
+Das Kontextmenü enthält die folgenden Punkte:
+
+- "Laufanzeige": zeigt die Läufe, in denen der Teilnehmer bzw. die Mannschaft startet
+- "Bearbeiten", "Starter bearbeiten" und "Löschen"
+- "Vor- und Nachname vertauschen"
+- "Strafe vergeben": vergibt über einen Assistenten eine Strafe
+- "Umbenennen" → "Gliederung" bzw. "Qualifikationsgliederung": benennt die Gliederung für alle ihre Teilnehmer bzw. Mannschaften um
 
 ### Zeiteneingabe
 
@@ -513,6 +527,9 @@ Es stehen zur einfacheren Eingabe folgende Tastaturkürzel in den Feldern zur Ze
 - "n" setzt den Teilnehmer/die Mannschaft auf "Nicht angetreten" (allerdings nur wenn keine Zeit eingegeben wurde)
 - "p" öffnet ein Fenster zur Eingabe von Strafpunkten. Diese werden zu bestehenden Strafpunkten addiert.
 - "#" entfernt eingegebene Strafen
+- "m" oder "+" öffnet ein Fenster, in dem aus mehreren gestoppten Zeiten die Mittelzeit bestimmt wird
+- "w" fügt die Strafe "Zurückziehen" hinzu
+- "f" oder "b" setzt den Teilnehmer/die Mannschaft auf "Aufgegeben" (nur wenn keine Zeit eingegeben wurde)
 
 ![Laufzeiten](panel-laufzeiten.png)
 ![Strafenvergabe mittels Code](strafencode.png)
@@ -533,6 +550,9 @@ Es stehen zur einfacheren Eingabe folgende Tastaturkürzel in den Feldern zur Ze
 - "n" setzt den Teilnehmer/die Mannschaft auf "Nicht angetreten" (allerdings nur wenn keine Zeit eingegeben wurde)
 - "p" öffnet ein Fenster zur Eingabe von Strafpunkten. Diese werden zu bestehenden Strafpunkten addiert.
 - "#" entfernt eingegebene Strafen
+- "m" oder "+" öffnet ein Fenster, in dem aus mehreren gestoppten Zeiten die Mittelzeit bestimmt wird
+- "w" fügt die Strafe "Zurückziehen" hinzu
+- "f" oder "b" setzt den Teilnehmer/die Mannschaft auf "Aufgegeben" (nur wenn keine Zeit eingegeben wurde)
 - "z" oder "," zeigen den Zieleinlauf des aktuellen Laufs an
 
 Der Knopf "Zielrichterentscheid" ermöglicht den Zugriff auf eine Funktion, die durch das DLRG-Regelwerk von 2008 eingeführt wurde. Die Beschreibung dazu finden Sie unter [Durchführen -> Zielrichterentscheid](#Zielrichterentscheid)
@@ -612,7 +632,6 @@ Um die Druckfunktionen übersichtlicher zu gestalten wurden diese gruppiert. Die
   - Ergebnisse: Liste der Ergebnisse
   - Ergebnisse (Detaillierte Freigabe): Ergebnisse mit einer eigenen Auswahl der freigegebenen Disziplinen
   - Disziplinenwertung: Ergebnisse der Disziplinenwertung
-  - Disziplinenwertung (altersklassenübergreifend): Ergebnisse der Disziplinenwertung, wobei nur nach Disziplinen nicht aber nach Altersklassen unterschieden wird.
   - Gesamtwertung: Gesamtwertung des Wettkampfs
   - Siegerliste: Liste der ersten drei Plätze für jede Altersklasse
   - Siegerliste je Disziplin: Liste der ersten drei Plätze für jede Disziplin.
