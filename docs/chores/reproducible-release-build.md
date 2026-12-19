@@ -7,9 +7,8 @@
 - jutils-legacy carries the release version 19.0.0 but is installed over itself from any branch.
 - Tags of jutils-legacy stop at v16.2.3 (JAuswertung is tagged up to v18.1.1); filechooser has no tags;
   commons.xmt has a tag named `1.2.1-SNAPSHOT`.
-- CI: JAuswertung and alphatimer have no workflow; commons.xmt builds with JDK 11, jutils-legacy and
-  filechooser with JDK 21 against POMs that need Java 25; jutils-legacy's workflow is manual only; filechooser's sets
-  `USENAME` instead of `USERNAME`. `maven-repo` was last committed in 2020.
+- CI: JAuswertung and alphatimer have no workflow; commons.xmt builds with JDK 11, jutils-legacy with JDK 21 against
+  POMs that need Java 25, and its workflow is manual only. `maven-repo` was last committed in 2020.
 
 An installer cannot be rebuilt from a tag, because the library state it was built with is recorded nowhere.
 Already tracked part: [replace-commons-xmt.md](replace-commons-xmt.md) (SNAPSHOT pin).

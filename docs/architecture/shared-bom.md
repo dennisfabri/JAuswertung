@@ -4,8 +4,8 @@
 
 30 version properties occur in two or more root POMs of the workspace, and the installer resolves all products into one
 class path (`jauswertung-setup`, `enforce-shared-libs` with `requireUpperBoundDeps`). A Jackson, logback or JavaFX
-update is an edit in several repositories, and drift is found late — at installer build or at runtime. Today JavaFX is
-25.0.4 in alphatimer and 25.0.5.1 in filechooser and JAuswertung (`alphatimer/docs/chores/javafx-version-mismatch.md`).
+update is an edit in several repositories, and drift is found late — at installer build or at runtime. JavaFX, for
+example, differed between alphatimer and filechooser/JAuswertung until it was aligned by hand on 2026-12-19.
 Release versions and tags are tracked in [reproducible-release-build.md](../chores/reproducible-release-build.md).
 
 Found by the overall architecture review of 2026-12-19; listed in [README.md](README.md) (S3).

@@ -85,8 +85,8 @@ Keep the table ordered by severity, then by size.
   [merge-jutils-into-jauswertung.md](merge-jutils-into-jauswertung.md).
 - **filechooser** (S9): `docs/chores/coordinates.md`.
 - **AlphaTiming** (`alphatimer`): the versioned timing contract in `docs/features/timing-rest-endpoint.md` and the
-  chores `ui-depends-on-jutils-swing.md`, `javafx-version-mismatch.md`, `names-do-not-match-the-product.md`,
-  `agents-md-holds-behaviour-specs.md`, `share-document-file-infrastructure.md`.
+  chores `ui-depends-on-jutils-swing.md`, `names-do-not-match-the-product.md`, `agents-md-holds-behaviour-specs.md`,
+  `share-document-file-infrastructure.md`.
 
 ## Target (2–3 years)
 
@@ -114,7 +114,7 @@ application variant one composition.
 | Step | What | Size | Needs | Entries |
 | --- | --- | --- | --- | --- |
 | 1 | Safety net: full-model round trip and golden-XML snapshot | S | — | [full-model-round-trip](../chores/full-model-round-trip.md), [contain-persisted-model](contain-persisted-model.md) |
-| 2 | Enforce what already holds: layer order, descriptors | M | — | [enforce-module-rules](../chores/enforce-module-rules.md), [check-plugin-descriptors](../chores/check-plugin-descriptors.md) |
+| 2 | Enforce what already holds: layer order (plugin descriptors are checked by the build already) | M | — | [enforce-module-rules](../chores/enforce-module-rules.md) |
 | 3 | Contract catalogue; shared AGENTS rules; workspace BOM | S–M | — | [contract-catalogue](contract-catalogue.md), [shared-agents-rules](shared-agents-rules.md), [shared-bom](shared-bom.md) |
 | 4 | `Wettkampfformat`: route all format flags through it | M | 1 | [competition-format-concept](competition-format-concept.md) |
 | 5 | Timing adapter with a neutral heat-times model | M | — | [timing-adapter](timing-adapter.md) |
