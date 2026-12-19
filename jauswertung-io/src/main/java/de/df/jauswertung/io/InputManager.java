@@ -117,7 +117,7 @@ public final class InputManager {
     }
 
     public static synchronized Object ladeObject(String name) {
-        log.debug("Öffne Datei {}", name);
+        log.debug("Opening file {}", name);
         try {
             // Try to read XML-Data from Zip-File
             FileInputStream zf = new FileInputStream(name);
@@ -197,7 +197,7 @@ public final class InputManager {
             }
             return IOUtils.fromXML(zis);
         } catch (UnreadableFileContentException ef) {
-            log.error("Inhalt der Datei kann nicht gelesen werden", ef);
+            log.error("Cannot read the content of the zipped file", ef);
             return null;
         } catch (Exception ef) {
             return null;
@@ -208,7 +208,7 @@ public final class InputManager {
         try {
             return IOUtils.fromXML(is);
         } catch (UnreadableFileContentException ef) {
-            log.error("Inhalt der Datei kann nicht gelesen werden", ef);
+            log.error("Cannot read the content of the file", ef);
             return null;
         } catch (Exception ef) {
             return null;
@@ -247,10 +247,10 @@ public final class InputManager {
             }
             return result;
         } catch (UnreadableFileContentException ef) {
-            log.error("Inhalt der Datei kann nicht gelesen werden", ef);
+            log.error("Cannot read an entry of the zip archive", ef);
             return null;
         } catch (Exception ef) {
-            log.error("Could not load file", ef);
+            log.error("Could not read the objects from the zip archive", ef);
             return null;
         }
     }

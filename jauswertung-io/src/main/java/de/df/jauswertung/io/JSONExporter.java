@@ -45,10 +45,10 @@ public class JSONExporter extends EmptyExporter {
             objectMapper.writeValue(name, competition);
             return true;
         } catch (IOException ex) {
-            log.debug("Konnte Daten nicht schreiben", ex);
+            log.debug("Could not write the times as JSON", ex);
             return false;
         } catch (RuntimeException ex) {
-            log.debug("Unerwarteter Fehler", ex);
+            log.debug("Unexpected error while writing the times as JSON", ex);
             return false;
         }
     }

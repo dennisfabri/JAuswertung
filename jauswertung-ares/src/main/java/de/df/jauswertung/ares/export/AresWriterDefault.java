@@ -214,7 +214,7 @@ class AresWriterDefault {
                 }
 
                 if (key.isEmpty()) {
-                    log.warn("Kürzel nicht gefunden: {}", d);
+                    log.warn("Discipline abbreviation not found: {}", d);
                 }
 
                 if (d.startsWith("4*25m ")) {

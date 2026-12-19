@@ -904,7 +904,7 @@ public class Laufliste<T extends ASchwimmer> {
                 try {
                     vorsortierenVerteilt(wk, schwimmer);
                 } catch (RuntimeException re) {
-                    log.error("Fehler bei der Vorsortierung", re);
+                    log.error("Presorting the heats failed", re);
                 }
                 break;
             case GleicheGliederungGegeneinander:

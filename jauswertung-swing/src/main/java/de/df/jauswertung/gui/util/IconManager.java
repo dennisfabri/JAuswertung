@@ -58,7 +58,7 @@ public final class IconManager {
                 return icons.getIcon(name, size);
             }
         } catch (RuntimeException re) {
-            log.error("Could not load icon", re);
+            log.error("Could not load icon {}", name, re);
             return null;
         }
     }
@@ -103,7 +103,7 @@ public final class IconManager {
                 return new ImageIcon(Toolkit.getDefaultToolkit().getImage(Utils.getUserDir() + names.getString(name)));
             }
         } catch (RuntimeException re) {
-            log.error("Could not load image", re);
+            log.error("Could not load image {}", name, re);
             return null;
         }
     }

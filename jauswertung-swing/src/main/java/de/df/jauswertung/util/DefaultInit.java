@@ -48,7 +48,7 @@ public final class DefaultInit {
                 ScrollGestureRecognizer.getInstance();
                 initPrintManager();
             } catch (RuntimeException re) {
-                logger.error("Exception", re);
+                logger.error("Initialising scroll gestures or the print manager failed", re);
             }
         });
     }

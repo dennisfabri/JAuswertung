@@ -58,13 +58,13 @@ public class FetchPlugin extends ANullPlugin {
         try {
             data = HttpUtils.download("http://" + lastURL + "/wettkampf.wk");
         } catch (IOException e) {
-            log.error("Wettkampf konnte nicht geladen werden.", e);
+            log.error("Could not download the competition from {}", lastURL, e);
             DialogUtils.wichtigeMeldung(getController().getWindow(), I18n.get("Error.DownloadOfCompetitionFailed"));
             return;
         }
         AWettkampf<?> wk = InputManager.ladeWettkampf(data);
         if (wk == null) {
-            log.error("Wettkampf konnte nicht geladen werden.");
+            log.error("Could not read the competition downloaded from {}", lastURL);
             DialogUtils.wichtigeMeldung(getController().getWindow(), I18n.get("Error.DownloadOfCompetitionFailed"));
             return;
         }
