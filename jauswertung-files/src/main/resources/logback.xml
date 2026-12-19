@@ -1,5 +1,10 @@
 <configuration debug="true">
 
+  <!-- Passes the Logback levels on to java.util.logging, so the jul-to-slf4j bridge does not build records that are dropped -->
+  <contextListener class="ch.qos.logback.classic.jul.LevelChangePropagator">
+    <resetJUL>true</resetJUL>
+  </contextListener>
+
   <!-- Insert the current time formatted as "yyyyMMdd'T'HHmmss" under
        the key "bySecond" into the logger context. This value will be
        available to all subsequent configuration elements. -->
@@ -23,6 +28,12 @@
   </appender>
  
   <logger name="org.apache.hc.client5.http" level="INFO"/>
+  <!-- JDK-internal java.util.logging output (AWT, X11, focus, processes) reaches SLF4J through the bridge -->
+  <logger name="java" level="INFO"/>
+  <logger name="javax" level="INFO"/>
+  <logger name="sun" level="INFO"/>
+  <logger name="jdk" level="INFO"/>
+  <logger name="com.sun" level="INFO"/>
 
   <root level="DEBUG">
     <appender-ref ref="FILE" />

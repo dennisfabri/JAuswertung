@@ -460,8 +460,6 @@ public final class TestImportUtils {
                                 for (int i = 0; i < index2string.length() / 2; i++) {
                                     Strafe s = wk.getStrafen().getStrafe(index2string.substring(2 * i, 2 * i + 2));
                                     if (s == null) {
-                                        // System.err.println("Illegal value "+index2string +" (from "+(2*i)+" to " +
-                                        // (2*i+2)+")");
                                         throw new RuntimeException("Illegal value "
                                                 + index2string.substring(2 * i, 2 * i + 2) + " in " + index2string);
                                     }

@@ -78,7 +78,6 @@ public final class HttpUtils {
             httpclient.close();
             return result;
         } catch (IOException | KeyManagementException | NoSuchAlgorithmException | KeyStoreException e) {
-            // e.printStackTrace();
             return -1;
         }
     }

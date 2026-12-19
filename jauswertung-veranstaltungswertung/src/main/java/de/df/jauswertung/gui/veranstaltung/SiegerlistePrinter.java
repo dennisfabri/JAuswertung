@@ -220,7 +220,7 @@ class SiegerlistePrinter implements Printer {
             start = System.currentTimeMillis();
             boolean gliederungen = resultmodus.getSelectedIndex() == 0;
             wks = VeranstaltungsUtils.veranstaltung2Wettkampf(vs, gliederungen, true);
-            log.debug("Siegerliste: Wettkämpfe after {} ms", (System.currentTimeMillis() - start));
+            log.debug("Winner list: competitions collected after {} ms", (System.currentTimeMillis() - start));
             start = System.currentTimeMillis();
             f = getSelectedFont();
             log.debug("Siegerliste: Font after {} ms", (System.currentTimeMillis() - start));

@@ -25,16 +25,12 @@ public class PunkteRechnerExport {
 
         int jahr = 2026;
 
-        // System.out.println("Einzel");
         System.out.println("  new Year(" + jahr + ", [");
 
         write(einzel, jahr, "Types.individual");
-        // System.out.println("Mannschaft");
         write(mannschaft, jahr, "Types.team");
 
         System.out.println("  ]),");
-        // System.out.println(String.format("$recs[%s] = array(\"e\" => $rec%se, \"m\"
-        // => $rec%sm);", jahr, jahr, jahr));
     }
 
     private static void write(Regelwerk aks, int year, String suffix) {

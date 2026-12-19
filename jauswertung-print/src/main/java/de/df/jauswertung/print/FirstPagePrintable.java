@@ -125,7 +125,6 @@ final class FirstPagePrintable extends ComponentPagePrintable {
             try {
                 bi = ImageIO.read(new ByteArrayInputStream(wk.getLogo()));
             } catch (IOException io) {
-                // Nothing to do
                 log.error("Could not read competition logo", io);
             }
         }

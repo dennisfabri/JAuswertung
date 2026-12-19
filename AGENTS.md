@@ -306,10 +306,10 @@ There is no server behind the UI, so the desktop application is the only line of
 
 ## Logging
 
-- SLF4J with Logback (`jauswertung-files/src/main/resources/logback.xml`); `System.out`/`System.err` are redirected to
-  SLF4J by `DefaultInit`. Use Lombok's `@Slf4j`; do not add `System.out.println` or `printStackTrace()`. Console
-  output is left only in command-line tools, where it is their result. Catch blocks that only log are tracked in
-  `docs/chores/catch-blocks-only-log.md`.
+- SLF4J with Logback (`jauswertung-files/src/main/resources/logback.xml`); `java.util.logging` and `System.Logger`
+  are routed to SLF4J by the bridge `DefaultInit` installs. Use Lombok's `@Slf4j`; do not add `System.out.println` or
+  `printStackTrace()`. Console output is left only in command-line tools, where it is their result. Catch blocks that
+  only log are tracked in `docs/chores/catch-blocks-only-log.md`.
 - `DEBUG` for diagnostic detail, `INFO` sparingly for lifecycle events (start, file opened/saved), `WARN` for handled
   unexpected situations, `ERROR` for real failures.
 - Competition files contain personal data (names, birth years, clubs). Do not log participant data or whole model

@@ -41,7 +41,6 @@ public class DEM2026Fixer {
     }
 
     private static void updateMannschaft(Mannschaft mannschaft, TeamDetail t) {
-        //System.out.println("Aktualiere " + mannschaft.getName() + " (" + mannschaft.getAK().getName() + ", " + (mannschaft.isMaennlich() ? "männlich" : "weiblich") + ") mit UUID " + t.uuid);
         mannschaft.setImportId(t.uuid());
     }
 

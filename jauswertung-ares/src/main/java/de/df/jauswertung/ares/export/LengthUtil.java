@@ -161,7 +161,7 @@ class LengthUtil {
                 }
 
                 if (shortname.isEmpty()) {
-                    log.warn("Kürzel nicht gefunden: {}", d);
+                    log.warn("Discipline abbreviation not found: {}", d);
                 }
 
                 d = d.replace("\"", "");
