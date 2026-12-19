@@ -71,7 +71,9 @@ import de.df.jutils.print.PrintExecutor;
 import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.api.PrintableCreator;
 import de.df.jutils.print.printables.MultiplePrintable;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public class PResulttablePlugin extends ANullPlugin {
 
     JGlassPanel<JScrollPane> glas;
@@ -274,7 +276,7 @@ public class PResulttablePlugin extends ANullPlugin {
                     new JEditPopup();
                 }
             } catch (RuntimeException re) {
-                re.printStackTrace();
+                log.error("Could not update result table", re);
                 elements.clear();
             }
             elements = SearchUtils.getSchwimmer(wkx, ak, maennlich);
@@ -458,7 +460,7 @@ public class PResulttablePlugin extends ANullPlugin {
                             altersklasse.setSelectedIndex(0);
                         }
                     } catch (RuntimeException e) {
-                        e.printStackTrace();
+                        log.debug("Previous age group selection no longer exists", e);
                         altersklasse.setSelectedIndex(0);
                     }
                 }
@@ -506,7 +508,7 @@ public class PResulttablePlugin extends ANullPlugin {
                     try {
                         disziplin.setSelectedIndex(index);
                     } catch (RuntimeException e) {
-                        e.printStackTrace();
+                        log.debug("Previous discipline selection no longer exists", e);
                         disziplin.setSelectedIndex(0);
                     }
                 }
@@ -559,7 +561,7 @@ public class PResulttablePlugin extends ANullPlugin {
                     try {
                         runde.setSelectedIndex(index);
                     } catch (RuntimeException e) {
-                        e.printStackTrace();
+                        log.debug("Previous round selection no longer exists", e);
                         runde.setSelectedIndex(0);
                     }
                 }

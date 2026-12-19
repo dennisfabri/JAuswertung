@@ -10,7 +10,9 @@ import de.df.jauswertung.gui.util.I18n;
 import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.plugin.ANullPlugin;
 import de.df.jutils.plugin.MenuInfo;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public class MHelpPlugin extends ANullPlugin {
 
     private static final String QUESTION_STRING = I18n.get("?");
@@ -32,12 +34,12 @@ public class MHelpPlugin extends ANullPlugin {
                     DialogUtils.showException(getController().getWindow(), "Hilfe nicht verfügbar",
                             "Beim Anzeigen der Hilfe ist ein Fehler aufgetreten.",
                             "Sie können die Hilfe auch über das Startmenü aufrufen.", ex);
-                    ex.printStackTrace();
+                    log.error("Could not open help", ex);
                 }
             });
             info.setEnabled(true);
         } catch (RuntimeException re) {
-            re.printStackTrace();
+            log.error("Help is not available", re);
 
             // Hide MenuItem
             info.setVisible(false);

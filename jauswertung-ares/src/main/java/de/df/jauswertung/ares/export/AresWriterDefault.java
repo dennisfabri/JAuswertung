@@ -11,7 +11,9 @@ import de.df.jauswertung.daten.laufliste.Lauf;
 import de.df.jauswertung.daten.regelwerk.Altersklasse;
 import de.df.jauswertung.daten.regelwerk.Disziplin;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 class AresWriterDefault {
 
     private static final String CHARSET = "ISO-8859-1";
@@ -212,7 +214,7 @@ class AresWriterDefault {
                 }
 
                 if (key.isEmpty()) {
-                    System.out.println("Kürzel nicht gefunden: "+ d);
+                    log.warn("Kürzel nicht gefunden: {}", d);
                 }
 
                 if (d.startsWith("4*25m ")) {
@@ -270,7 +272,7 @@ class AresWriterDefault {
 
                 Integer value = competition.getDisciplineId(lauf.getDisziplin());
                 if (value == null) {
-                    System.out.println("Disziplin \"" + lauf.getDisziplin() + "\" wurde nicht gefunden.");
+                    log.warn("Disziplin \"{}\" wurde nicht gefunden.", lauf.getDisziplin());
                     value = 0;
                 }
                 int idLen = competition.getLengthIdByDiscipline(lauf.getDisziplin());

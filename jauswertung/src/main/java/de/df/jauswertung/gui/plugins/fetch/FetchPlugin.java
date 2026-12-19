@@ -13,7 +13,9 @@ import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.plugin.ANullPlugin;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.MenuInfo;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public class FetchPlugin extends ANullPlugin {
 
     private CorePlugin core = null;
@@ -56,14 +58,13 @@ public class FetchPlugin extends ANullPlugin {
         try {
             data = HttpUtils.download("http://" + lastURL + "/wettkampf.wk");
         } catch (IOException e) {
-            System.err.println("FetchPlugin: Wettkampf konnte nicht geladen werden.");
-            e.printStackTrace();
+            log.error("Wettkampf konnte nicht geladen werden.", e);
             DialogUtils.wichtigeMeldung(getController().getWindow(), I18n.get("Error.DownloadOfCompetitionFailed"));
             return;
         }
         AWettkampf<?> wk = InputManager.ladeWettkampf(data);
         if (wk == null) {
-            System.err.println("FetchPlugin: Wettkampf konnte nicht geladen werden.");
+            log.error("Wettkampf konnte nicht geladen werden.");
             DialogUtils.wichtigeMeldung(getController().getWindow(), I18n.get("Error.DownloadOfCompetitionFailed"));
             return;
         }

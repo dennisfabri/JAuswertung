@@ -34,7 +34,9 @@ import de.df.jutils.gui.layout.CenterLayout;
 import de.df.jutils.gui.layout.FormLayoutUtils;
 import de.df.jutils.gui.layout.SimpleTableBuilder;
 import de.df.jutils.util.TimeMeasurement;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public class JNamesPanel extends JGlassPanel<JPanel> {
 
     private static final String[] SURNAMES;
@@ -151,24 +153,24 @@ public class JNamesPanel extends JGlassPanel<JPanel> {
         // Class 2 Results:
         // Nachname gefunden und Vorname ist kein Nachname
         if (result.SurnameIsSurname && !result.FirstnameIsSurname) {
-            System.out.println("Could not identify nametype: " + nachname + ", " + vorname);
+            log.debug("Could not identify name type");
             return true;
         }
         // Nachname ist kein Vorname und Vorname gefunden
         if (!result.SurnameIsFirstname && result.FirstnameIsFirstname) {
-            System.out.println("Could not identify nametype: " + nachname + ", " + vorname);
+            log.debug("Could not identify name type");
             return true;
         }
 
         // Class 3 Results:
         // Nachname gefunden und Nachname ist kein Vorname
         if (result.SurnameIsSurname && !result.SurnameIsFirstname) {
-            System.out.println("Could not identify nametype: " + nachname + ", " + vorname);
+            log.debug("Could not identify name type");
             return true;
         }
         // Vorname gefunden und Vorname ist kein Nachname
         if (result.FirstnameIsFirstname && !result.FirstnameIsSurname) {
-            System.out.println("Could not identify nametype: " + nachname + ", " + vorname);
+            log.debug("Could not identify name type");
             return true;
         }
 
@@ -176,12 +178,12 @@ public class JNamesPanel extends JGlassPanel<JPanel> {
         // Wir wissen nichts
         if (!result.FirstnameIsFirstname && !result.FirstnameIsSurname && !result.SurnameIsFirstname
                 && !result.SurnameIsSurname) {
-            System.out.println("Could not identify nametype: " + nachname + ", " + vorname);
+            log.debug("Could not identify name type");
             return true;
         }
 
         // Sonst
-        System.out.println("Could not identify nametype: " + nachname + ", " + vorname);
+        log.debug("Could not identify name type");
         return false;
     }
 

@@ -6,7 +6,9 @@ import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.io.IOUtils;
 import de.df.jutils.print.PageSetting;
 import de.df.jutils.print.PageSetup;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public final class PrinterInit {
 
     private PrinterInit() {
@@ -25,7 +27,7 @@ public final class PrinterInit {
                 PageSetup.setPageSettings(pageSettings);
             }
         } catch (Exception ex) {
-            ex.printStackTrace();
+            log.error("Could not restore page settings from the preferences", ex);
         }
     }
 

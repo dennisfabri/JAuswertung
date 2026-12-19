@@ -7,6 +7,7 @@ import java.awt.Font;
 import java.awt.print.Printable;
 import java.util.ArrayList;
 import java.util.List;
+import lombok.extern.slf4j.Slf4j;
 import org.xhtmlrenderer.simple.XHTMLPanel;
 import org.xhtmlrenderer.simple.extend.XhtmlNamespaceHandler;
 
@@ -21,6 +22,7 @@ import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.printables.ComponentListPrintable2;
 
+@Slf4j
 public final class RefereesTableVeryCompactCreator {
 
     private RefereesTableVeryCompactCreator() {
@@ -77,7 +79,7 @@ public final class RefereesTableVeryCompactCreator {
 
             return entries.toArray(new String[entries.size()]);
         } catch (RuntimeException re) {
-            re.printStackTrace();
+            log.error("Could not create referees table", re);
             return new String[] { "" };
         }
     }

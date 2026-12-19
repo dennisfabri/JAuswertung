@@ -25,7 +25,9 @@ import de.df.jutils.gui.util.UIUtils;
 import de.df.jutils.gui.util.WindowUtils;
 import de.df.jutils.plugin.IFeature;
 import de.df.jutils.plugin.UpdateEvent;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 class JMissingInputFrame extends JInfiniteProgressFrame {
 
     private final CorePlugin core;
@@ -167,38 +169,38 @@ class JMissingInputFrame extends JInfiniteProgressFrame {
         try {
             registrationpanel.updateData();
         } catch (RuntimeException ex) {
-            ex.printStackTrace();
+            log.error("Check of registrations failed", ex);
         }
         InfiniteProgressUtils.setTextAsync(this, I18n.get("Information.CheckingCompetition", I18n.get("Meldezeiten")));
         try {
             registrationtimespanel.updateData();
         } catch (RuntimeException ex) {
-            ex.printStackTrace();
+            log.error("Check of registered times failed", ex);
         }
         InfiniteProgressUtils.setTextAsync(this, I18n.get("Information.CheckingCompetition", I18n.get("General")));
         try {
             general.updateData();
         } catch (RuntimeException ex) {
-            ex.printStackTrace();
+            log.error("Check of general data failed", ex);
         }
         InfiniteProgressUtils.setTextAsync(this,
                 I18n.get("Information.CheckingCompetition", I18n.get("AdditionalPoints")));
         try {
             hlwpanel.updateData();
         } catch (RuntimeException ex) {
-            ex.printStackTrace();
+            log.error("Check of additional points failed", ex);
         }
         InfiniteProgressUtils.setTextAsync(this, I18n.get("Information.CheckingCompetition", I18n.get("Times")));
         try {
             timespanel.updateData();
         } catch (RuntimeException ex) {
-            ex.printStackTrace();
+            log.error("Check of times failed", ex);
         }
         InfiniteProgressUtils.setTextAsync(this, I18n.get("Information.CheckingCompetition", I18n.get("Similarities")));
         try {
             similaritypanel.updateData();
         } catch (RuntimeException ex) {
-            ex.printStackTrace();
+            log.error("Check of similarities failed", ex);
         }
         if (yearpanel != null) {
             InfiniteProgressUtils.setTextAsync(this,
@@ -206,13 +208,13 @@ class JMissingInputFrame extends JInfiniteProgressFrame {
             try {
                 yearpanel.updateData();
             } catch (RuntimeException ex) {
-                ex.printStackTrace();
+                log.error("Check of years of birth failed", ex);
             }
             InfiniteProgressUtils.setTextAsync(this, I18n.get("Information.CheckingCompetition", I18n.get("Names")));
             try {
                 namespanel.updateData();
             } catch (RuntimeException ex) {
-                ex.printStackTrace();
+                log.error("Check of names failed", ex);
             }
         } else {
             InfiniteProgressUtils.setTextAsync(this,
@@ -220,14 +222,14 @@ class JMissingInputFrame extends JInfiniteProgressFrame {
             try {
                 memberspanel.updateData();
             } catch (RuntimeException ex) {
-                ex.printStackTrace();
+                log.error("Check of team members failed", ex);
             }
             InfiniteProgressUtils.setTextAsync(this,
                     I18n.get("Information.CheckingCompetition", I18n.get("Teamnames")));
             try {
                 teamnamespanel.updateData();
             } catch (RuntimeException ex) {
-                ex.printStackTrace();
+                log.error("Check of team names failed", ex);
             }
         }
         InfiniteProgressUtils.setTextAsync(this, "");

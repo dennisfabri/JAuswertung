@@ -255,7 +255,7 @@ public final class InputManager {
             log.error("Inhalt der Datei kann nicht gelesen werden", ef);
             return null;
         } catch (Exception ef) {
-            ef.printStackTrace();
+            log.error("Could not load file", ef);
             return null;
         }
     }

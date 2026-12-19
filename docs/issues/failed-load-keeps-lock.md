@@ -17,7 +17,7 @@ Found by the architecture review of 2026-12-18.
 
 Release the lock in a `finally` when loading fails (S). Then let `InputManager` throw specific exceptions or return a
 result type (not found, unreadable, newer version) that `AFilePlugin` maps to messages; this overlaps
-`docs/chores/replace-printstacktrace.md`.
+`docs/chores/catch-blocks-only-log.md`.
 
 ## Acceptance criteria
 

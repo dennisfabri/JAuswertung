@@ -17,7 +17,9 @@ import de.df.jauswertung.util.SearchUtils;
 import de.df.jauswertung.util.Utils;
 import de.df.jauswertung.util.ergebnis.FormelILSFinals;
 import de.df.jauswertung.util.ergebnis.FormelManager;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public class AresWriter {
 
     @SuppressWarnings("unchecked")
@@ -28,7 +30,7 @@ public class AresWriter {
         AWettkampf<T>[] wks = new AWettkampf[filenames.length];
         for (int x = 0; x < filenames.length; x++) {
             String filename = filenames[x];
-            System.out.println("Reading file: " + filename);
+            log.debug("Reading file: {}", filename);
             wks[x] = InputManager.ladeWettkampf(filename);
             if (wks[x] == null) {
                 throw new IOException(I18n.get("CouldNotOpenFile", filename));

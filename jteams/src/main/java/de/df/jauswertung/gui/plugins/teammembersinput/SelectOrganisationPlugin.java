@@ -15,7 +15,9 @@ import de.df.jutils.plugin.ANullPlugin;
 import de.df.jutils.plugin.ButtonInfo;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public class SelectOrganisationPlugin extends ANullPlugin {
 
     private CorePlugin core;
@@ -39,7 +41,7 @@ public class SelectOrganisationPlugin extends ANullPlugin {
             try {
                 listener.selected(selected);
             } catch (Exception ex) {
-                ex.printStackTrace();
+                log.error("Selection listener failed", ex);
             }
         }
     }

@@ -1,10 +1,13 @@
 package de.df.jauswertung.ares.export;
 
+import lombok.extern.slf4j.Slf4j;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+@Slf4j
 class AresCompetition {
     private final Map<String, Discipline> disciplineMap = new HashMap<>();
     private final List<Discipline> disciplines = new ArrayList<>();
@@ -45,7 +48,7 @@ class AresCompetition {
             x++;
         }
         for (Discipline discipline1 : disciplines) {
-            System.out.println(discipline1.name());
+            log.debug("Known discipline: {}", discipline1.name());
         }
         throw new IllegalArgumentException("Disziplin \"" + discipline + "\" nicht gefunden.");
     }

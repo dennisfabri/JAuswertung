@@ -12,7 +12,9 @@ import com.google.zxing.common.BitMatrix;
 import com.google.zxing.qrcode.QRCodeWriter;
 
 import de.df.jutils.gui.JIcon;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public class BarcodeUtils {
 
     public static JComponent getQRCode(String key) {
@@ -34,7 +36,7 @@ public class BarcodeUtils {
             BufferedImage i = toBufferedImage(bitMatrix);
             return cropImage2(i);
         } catch (WriterException e) {
-            e.printStackTrace();
+            log.error("Could not create QR code", e);
         }
         return null;
     }

@@ -1,6 +1,7 @@
 package de.df.jauswertung.ares.export;
 
 import de.df.jauswertung.daten.regelwerk.Disziplin;
+import lombok.extern.slf4j.Slf4j;
 
 import java.io.IOException;
 import java.util.Collections;
@@ -8,6 +9,7 @@ import java.util.Enumeration;
 import java.util.Hashtable;
 import java.util.LinkedList;
 
+@Slf4j
 class LengthUtil {
 
     private static final String[][] shortnames = new String[][]{
@@ -104,7 +106,7 @@ class LengthUtil {
             amount = 4;
             length = 50;
         } else {
-            System.err.println(disziplin);
+            log.warn("Unknown relay discipline: {}", disziplin);
         }
         if (disziplin.equalsIgnoreCase("Manikin Tow with Fins")) {
             disziplin = "Lifesaver";
@@ -115,7 +117,7 @@ class LengthUtil {
             disziplin = disziplin.substring(0, 15);
         }
 
-        System.out.println("Discipline: " + disziplin + " - " + amount + "x" + length);
+        log.debug("Discipline: {} - {}x{}", disziplin, amount, length);
 
 
         return new Discipline(original, disziplin, amount, length);
@@ -144,7 +146,7 @@ class LengthUtil {
             while (dis.hasMoreElements()) {
                 String d = dis.nextElement();
                 int id = disziplinen.get(d);
-                System.out.println(id + " => " + d);
+                log.debug("{} => {}", id, d);
                 ids.add(id);
                 reverse.put(id, d);
             }
@@ -159,7 +161,7 @@ class LengthUtil {
                 }
 
                 if (shortname.isEmpty()) {
-                    System.out.println("Kürzel nicht gefunden: " + d);
+                    log.warn("Kürzel nicht gefunden: {}", d);
                 }
 
                 d = d.replace("\"", "");

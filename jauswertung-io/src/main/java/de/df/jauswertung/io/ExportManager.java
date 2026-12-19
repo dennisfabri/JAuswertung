@@ -22,7 +22,9 @@ import de.df.jauswertung.util.CompetitionUtils;
 import de.df.jauswertung.util.ResultUtils;
 import de.df.jutils.util.Feedback;
 import de.df.jutils.util.SystemOutFeedback;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public class ExportManager {
 
     public static final String[] NAMES = new String[]{I18n.get("Registrations"), I18n.get("Laufliste"),
@@ -158,7 +160,7 @@ public class ExportManager {
             out = new FileOutputStream(name);
             result = export(format, out, datatype, wk, fb);
         } catch (IOException ioe) {
-            ioe.printStackTrace();
+            log.error("Export to file failed", ioe);
             new File(name).delete();
             throw ioe;
         } finally {

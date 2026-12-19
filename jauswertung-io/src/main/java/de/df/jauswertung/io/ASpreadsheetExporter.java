@@ -36,7 +36,9 @@ import de.df.jutils.io.csv.CsvSimpleIntegerConverter;
 import de.df.jutils.io.csv.CsvSimpleSecondsConverter;
 import de.df.jutils.util.Feedback;
 import de.df.jutils.util.NullFeedback;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public abstract class ASpreadsheetExporter extends EmptyExporter {
 
     @Override
@@ -183,7 +185,7 @@ public abstract class ASpreadsheetExporter extends EmptyExporter {
 
             return true;
         } catch (RuntimeException | IOException e) {
-            e.printStackTrace();
+            log.error("Spreadsheet export of results failed", e);
             return false;
         }
     }
@@ -347,7 +349,7 @@ public abstract class ASpreadsheetExporter extends EmptyExporter {
             write(name, tm, 1, 1, 1, wk.getStringProperty(PropertyConstants.NAME));
             return true;
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("Spreadsheet export of registrations failed", e);
             return false;
         }
     }
@@ -382,7 +384,7 @@ public abstract class ASpreadsheetExporter extends EmptyExporter {
             write(name, tm, 1, 1, 1, wk.getStringProperty(PropertyConstants.NAME));
             return true;
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("Spreadsheet export of start cards failed", e);
             return false;
         }
     }
@@ -414,7 +416,7 @@ public abstract class ASpreadsheetExporter extends EmptyExporter {
                     wk.getStringProperty(PropertyConstants.NAME));
             return true;
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("Spreadsheet export of heats failed", e);
             return false;
         }
     }
@@ -439,7 +441,7 @@ public abstract class ASpreadsheetExporter extends EmptyExporter {
             write(name, etm, 1, 1, 1, wk.getStringProperty(PropertyConstants.NAME));
             return true;
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("Spreadsheet export of heats overview failed", e);
             return false;
         }
     }
@@ -463,7 +465,7 @@ public abstract class ASpreadsheetExporter extends EmptyExporter {
             write(name, tm, 1, 1, 1, wk.getStringProperty(PropertyConstants.NAME));
             return true;
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("Spreadsheet export of referees failed", e);
             return false;
         }
     }
@@ -485,7 +487,7 @@ public abstract class ASpreadsheetExporter extends EmptyExporter {
             write(name, tm, 1, 1, 1, wk.getStringProperty(PropertyConstants.NAME));
             return true;
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("Spreadsheet export of team members failed", e);
             return false;
         }
     }
@@ -506,7 +508,7 @@ public abstract class ASpreadsheetExporter extends EmptyExporter {
             write(name, tm, 1, 1, 1, wk.getStringProperty(PropertyConstants.NAME));
             return true;
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("Spreadsheet export of additional scoring results failed", e);
             return false;
         }
     }
@@ -527,7 +529,7 @@ public abstract class ASpreadsheetExporter extends EmptyExporter {
             write(name, etm, 1, 1, 1, wk.getStringProperty(PropertyConstants.NAME));
             return true;
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("Spreadsheet export of best times failed", e);
             return false;
         }
     }
@@ -548,7 +550,7 @@ public abstract class ASpreadsheetExporter extends EmptyExporter {
             write(name, etm, 1, 1, 1, wk.getStringProperty(PropertyConstants.NAME));
             return true;
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("Spreadsheet export of heat times failed", e);
             return false;
         }
     }

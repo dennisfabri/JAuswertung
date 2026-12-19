@@ -6,6 +6,7 @@ import java.io.PrintWriter;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.ListIterator;
+import lombok.extern.slf4j.Slf4j;
 import org.lisasp.swing.filechooser.FileChooserUtils;
 import org.lisasp.swing.filechooser.filefilter.SimpleFileFilter;
 import de.df.jauswertung.daten.AWettkampf;
@@ -22,6 +23,7 @@ import de.df.jauswertung.util.DefaultInit;
 import de.df.jutils.gui.util.DesignInit;
 import de.df.jutils.gui.util.DialogUtils;
 
+@Slf4j
 public final class BugReportViewer {
 
     private BugReportViewer() {
@@ -59,7 +61,7 @@ public final class BugReportViewer {
                     ExportManager.export(ImportExportTypes.RESULTS, ausgabe.resolve("results.html").toString(), "HTML", wk, null);
                 }
             } catch (IOException ioe) {
-                ioe.printStackTrace();
+                log.error("Could not export results of bug report", ioe);
             }
             w.println(o);
             return;
@@ -83,7 +85,7 @@ public final class BugReportViewer {
             DefaultInit.init();
             DesignInit.init();
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("Initialisation failed", e);
         }
 
         try {
@@ -112,14 +114,14 @@ public final class BugReportViewer {
                 } catch (Exception e) {
                     DialogUtils.showException(null, null, I18n.get("AnExceptionOcurred"),
                             I18n.get("AnExceptionOcurred.Note"), e);
-                    e.printStackTrace();
+                    log.error("Could not analyse bug report", e);
                 }
             } else {
-                System.err.println("Couldn't load BugReport!");
+                log.error("Couldn't load BugReport!");
                 System.exit(0);
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("Bug report viewer failed", e);
         }
     }
 }

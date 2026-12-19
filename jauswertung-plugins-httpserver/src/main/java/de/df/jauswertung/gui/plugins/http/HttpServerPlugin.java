@@ -133,17 +133,17 @@ public class HttpServerPlugin extends ANullPlugin {
 
                         @Override
                         public void onError(final Exception ex) {
-                            ex.printStackTrace();
+                            log.error("HTTP server failed", ex);
                         }
 
                         @Override
                         public void onError(final HttpConnection conn, final Exception ex) {
                             if (ex instanceof SocketTimeoutException) {
-                                System.err.println("Connection timed out");
+                                log.debug("HTTP connection timed out");
                             } else if (ex instanceof ConnectionClosedException) {
-                                System.err.println(ex.getMessage());
+                                log.debug("HTTP connection closed: {}", ex.getMessage());
                             } else {
-                                ex.printStackTrace();
+                                log.error("HTTP connection failed", ex);
                             }
                         }
 

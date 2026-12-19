@@ -12,6 +12,7 @@ import javax.imageio.ImageIO;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import lombok.extern.slf4j.Slf4j;
 import org.xhtmlrenderer.simple.XHTMLPanel;
 import org.xhtmlrenderer.simple.extend.XhtmlNamespaceHandler;
 
@@ -31,6 +32,7 @@ import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.printables.ComponentPagePrintable;
 
+@Slf4j
 final class FirstPagePrintable extends ComponentPagePrintable {
 
     @SuppressWarnings("rawtypes")
@@ -124,7 +126,7 @@ final class FirstPagePrintable extends ComponentPagePrintable {
                 bi = ImageIO.read(new ByteArrayInputStream(wk.getLogo()));
             } catch (IOException io) {
                 // Nothing to do
-                io.printStackTrace();
+                log.error("Could not read competition logo", io);
             }
         }
         JIcon image = new JIcon(bi, false);

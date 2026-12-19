@@ -17,7 +17,9 @@ import de.df.jauswertung.io.AgeGroupIOUtils;
 import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.plugin.IPlugin;
 import de.df.jutils.plugin.IPluginManager;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public class Check {
 
     private final IPlugin parent;
@@ -51,8 +53,7 @@ public class Check {
                         Altersklasse ak = aks.getAk(aki);
                         Disziplin d = ak.getDisziplin(rec.Disziplin, rec.Maennlich);
                         if (d == null) {
-                            System.out.println(
-                                    rec.Altersklasse + " " + (rec.Maennlich ? "m" : "w") + " " + rec.Disziplin);
+                            log.debug("No discipline for record {} {} {}", rec.Altersklasse, (rec.Maennlich ? "m" : "w"), rec.Disziplin);
                         }
                         if (d == null || d.getRec() == rec.Zeit) {
                             li.remove();
@@ -61,7 +62,7 @@ public class Check {
                         }
                     }
                 } catch (Exception ex) {
-                    ex.printStackTrace();
+                    log.error("Could not read record time", ex);
                 }
             }
             if (!recs.isEmpty()) {

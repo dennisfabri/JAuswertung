@@ -20,7 +20,9 @@ import de.df.jauswertung.io.value.ZWStartnummer;
 import de.df.jauswertung.util.SearchUtils;
 import de.df.jauswertung.util.Utils;
 import de.df.jutils.util.Feedback;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public final class EasyWKImporter implements IImporter {
 
     private static final String[] SUFFIXES = { ".csv" };
@@ -164,7 +166,7 @@ public final class EasyWKImporter implements IImporter {
                                             fb.showFeedback(t.getName() + " in Wettkampf " + compnrText + ": "
                                                     + timeText + " (" + statusText + ")");
                                         } catch (Exception ex) {
-                                            ex.printStackTrace();
+                                            log.error("Could not show import feedback", ex);
                                         }
                                         t.setZeit(id, time);
                                         break;
@@ -174,7 +176,7 @@ public final class EasyWKImporter implements IImporter {
                                         try {
                                             fb.showFeedback(t.getName() + " in Wettkampf " + compnrText + ": n.a.");
                                         } catch (Exception ex) {
-                                            ex.printStackTrace();
+                                            log.error("Could not show import feedback", ex);
                                         }
                                         t.setZeit(id, 0);
                                         if (t.getStrafen(id).stream().allMatch(s -> !s.isDidNotStart())) {

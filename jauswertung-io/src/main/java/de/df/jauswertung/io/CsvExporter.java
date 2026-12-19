@@ -20,7 +20,9 @@ import de.df.jauswertung.util.Utils;
 import de.df.jauswertung.util.format.StartnumberFormatManager;
 import de.df.jutils.gui.jtable.ExtendedTableModel;
 import de.df.jutils.util.Feedback;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public class CsvExporter extends EmptyExporter {
 
     public static boolean excelmode = true;
@@ -52,7 +54,7 @@ public class CsvExporter extends EmptyExporter {
             CsvUtils.write(os, tm);
             return true;
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("CSV export of results failed", e);
             return false;
         }
     }
@@ -81,7 +83,7 @@ public class CsvExporter extends EmptyExporter {
             CsvUtils.write(name, tm);
             return true;
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("CSV export of registrations failed", e);
             return false;
         }
     }
@@ -103,7 +105,7 @@ public class CsvExporter extends EmptyExporter {
             CsvUtils.write(name, tm);
             return true;
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("CSV export of heats failed", e);
             return false;
         }
     }
@@ -126,7 +128,7 @@ public class CsvExporter extends EmptyExporter {
             CsvUtils.write(name, tm);
             return true;
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("CSV export of heats overview failed", e);
             return false;
         }
     }
@@ -148,7 +150,7 @@ public class CsvExporter extends EmptyExporter {
             CsvUtils.write(name, tm);
             return true;
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("CSV export of referees failed", e);
             return false;
         }
     }
@@ -170,7 +172,7 @@ public class CsvExporter extends EmptyExporter {
             CsvUtils.write(name, tm);
             return true;
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("CSV export of start cards failed", e);
             return false;
         }
     }
@@ -196,7 +198,7 @@ public class CsvExporter extends EmptyExporter {
             CsvUtils.write(name, tm);
             return true;
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("CSV export of team members failed", e);
             return false;
         }
     }
@@ -214,7 +216,7 @@ public class CsvExporter extends EmptyExporter {
             CsvUtils.write(name, tm);
             return true;
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("CSV export of additional scoring results failed", e);
             return false;
         }
     }
@@ -232,7 +234,7 @@ public class CsvExporter extends EmptyExporter {
             CsvUtils.write(name, tm);
             return true;
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("CSV export of best times failed", e);
             return false;
         }
     }
@@ -250,7 +252,7 @@ public class CsvExporter extends EmptyExporter {
             CsvUtils.write(name, tm);
             return true;
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("CSV export of heat times failed", e);
             return false;
         }
     }

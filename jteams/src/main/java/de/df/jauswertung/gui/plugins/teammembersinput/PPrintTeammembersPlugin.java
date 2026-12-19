@@ -21,7 +21,9 @@ import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.print.PageSetup;
 import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.PrintQueue;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public class PPrintTeammembersPlugin extends ANullPlugin {
 
     private CorePlugin core = null;
@@ -84,7 +86,7 @@ public class PPrintTeammembersPlugin extends ANullPlugin {
         try {
             teammembersprinter.dataUpdated(due, wk, wk);
         } catch (RuntimeException re) {
-            re.printStackTrace();
+            log.error("Team members printer failed to process data update", re);
             // Protect execution of normal code from uncatched exceptions
         }
     }

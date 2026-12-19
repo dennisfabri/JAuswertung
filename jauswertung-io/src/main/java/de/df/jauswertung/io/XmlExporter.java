@@ -18,6 +18,7 @@ import java.util.ListIterator;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
+import lombok.extern.slf4j.Slf4j;
 import org.w3c.dom.DOMImplementation;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
@@ -48,6 +49,7 @@ import de.df.jutils.io.Transform;
 import de.df.jutils.util.Feedback;
 import de.df.jutils.util.StringTools;
 
+@Slf4j
 public class XmlExporter extends EmptyExporter {
 
     private static DecimalFormat doubleFormat;
@@ -262,7 +264,7 @@ public class XmlExporter extends EmptyExporter {
             Transform.transformDocument2XML(out, null, d);
             return true;
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("XML export of registrations failed", e);
             return false;
         }
     }
@@ -276,7 +278,7 @@ public class XmlExporter extends EmptyExporter {
             Transform.transformDocument2XML(out, null, d);
             return true;
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("XML export of results failed", e);
             return false;
         }
     }
@@ -290,7 +292,7 @@ public class XmlExporter extends EmptyExporter {
             Transform.transformDocument2XML(out, null, d);
             return true;
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("XML export of penalties failed", e);
             return false;
         }
     }

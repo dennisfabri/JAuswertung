@@ -18,6 +18,7 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.SwingWorker;
+import lombok.extern.slf4j.Slf4j;
 import org.lisasp.swing.filechooser.FileChooserUtils;
 import org.lisasp.swing.filechooser.filefilter.SimpleFileFilter;
 import com.jgoodies.forms.factories.CC;
@@ -51,6 +52,7 @@ import de.df.jutils.gui.wizard.WizardInfoPage;
 import de.df.jutils.gui.wizard.WizardOptionPage;
 import de.df.jutils.util.Feedback;
 
+@Slf4j
 class JExportWizard extends JWizardFrame implements FinishListener, CancelListener {
 
     static final String[] COMPETITIONPARTS = new String[]{I18n.get("PersonalCompetition"),
@@ -147,11 +149,11 @@ class JExportWizard extends JWizardFrame implements FinishListener, CancelListen
                 try {
                     ri = get();
                 } catch (InterruptedException e) {
-                    e.printStackTrace();
                     // Nothing to do
+                    log.error("Export was interrupted", e);
                 } catch (ExecutionException e) {
-                    e.printStackTrace();
                     // Nothing to do
+                    log.error("Export failed", e);
                 }
                 if (ri == null) {
                     ri = new ResultInfo(ResultType.Fail);
@@ -171,11 +173,11 @@ class JExportWizard extends JWizardFrame implements FinishListener, CancelListen
                             DialogUtils.error(JExportWizard.this, I18n.get("Error"), I18n.get("ExportFailed"),
                                               ex.getMessage());
                         } else if (ex instanceof IOException) {
-                            ex.printStackTrace();
+                            log.error("Could not write export file", ex);
                             DialogUtils.error(JExportWizard.this, I18n.get("Error"), I18n.get("ErrorOnFileWrite"),
                                               I18n.get("ErrorOnFileWrite.Note"));
                         } else {
-                            ex.printStackTrace();
+                            log.error("Export failed", ex);
                             DialogUtils.error(JExportWizard.this, I18n.get("Error"), I18n.get("ExportFailed"),
                                               I18n.get("ExportFailedWith.Note", I18n.toString(ex)));
                         }

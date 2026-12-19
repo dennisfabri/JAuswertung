@@ -46,7 +46,7 @@ public final class DefaultInit {
                 ScrollGestureRecognizer.getInstance();
                 initPrintManager();
             } catch (RuntimeException re) {
-                re.printStackTrace();
+                logger.error("Exception", re);
             }
         });
     }
