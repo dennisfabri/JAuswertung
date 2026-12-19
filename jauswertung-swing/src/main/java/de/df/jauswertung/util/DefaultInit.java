@@ -6,6 +6,7 @@ import org.jdesktop.swinghelper.debug.CheckThreadViolationRepaintManager;
 import org.lisasp.swing.filechooser.platform.PlatformFileChooser;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.slf4j.bridge.SLF4JBridgeHandler;
 import skt.swing.scroll.ScrollGestureRecognizer;
 
 import javax.swing.*;
@@ -37,7 +38,8 @@ public final class DefaultInit {
             CheckThreadViolationRepaintManager.init();
             // EventDispatchThreadHangMonitor.initMonitoring();
         }
-        SystemStreamsToLog.install();
+        SLF4JBridgeHandler.removeHandlersForRootLogger();
+        SLF4JBridgeHandler.install();
 
         PlatformFileChooser.initialize();
 

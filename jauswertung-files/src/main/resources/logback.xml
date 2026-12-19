@@ -1,5 +1,10 @@
 <configuration debug="true">
 
+  <!-- Passes the Logback levels on to java.util.logging, so the jul-to-slf4j bridge does not build records that are dropped -->
+  <contextListener class="ch.qos.logback.classic.jul.LevelChangePropagator">
+    <resetJUL>true</resetJUL>
+  </contextListener>
+
   <!-- Insert the current time formatted as "yyyyMMdd'T'HHmmss" under
        the key "bySecond" into the logger context. This value will be
        available to all subsequent configuration elements. -->
