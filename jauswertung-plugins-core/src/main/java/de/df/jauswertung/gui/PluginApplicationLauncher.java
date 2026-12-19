@@ -27,12 +27,14 @@ import de.df.jauswertung.util.BetaFeature;
 import de.df.jauswertung.util.DefaultInit;
 import de.df.jauswertung.util.Utils;
 import de.df.jutils.gui.awt.ProgressSplashWindow;
+import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.gui.util.DesignInit;
 import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.gui.util.UIStateUtils;
 import de.df.jutils.plugin.PluginManager;
 import de.df.jutils.plugin.RemoteAction;
 import de.df.jutils.plugin.UpdateEvent;
+import de.df.jutils.plugin.exception.MissingPluginDependencyException;
 import de.df.jutils.util.TimeMeasurement;
 import lombok.extern.slf4j.Slf4j;
 
@@ -81,8 +83,20 @@ public final class PluginApplicationLauncher {
         UpdateEvent.installReasonChecker(new JAuswertungReasonChecker());
         Preferences prefs = Utils.getPreferences();
         SwingUtilities.invokeLater(() -> {
-            PluginManager japm = new PluginManager(name, IconManager.getTitleImages(), tm, splash, singleDisplayMode,
-                    prefs.getBoolean("ForceSingleInstance", false), pluginDirectory);
+            PluginManager japm;
+            try {
+                japm = new PluginManager(name, IconManager.getTitleImages(), tm, splash, singleDisplayMode,
+                        prefs.getBoolean("ForceSingleInstance", false), pluginDirectory);
+            } catch (MissingPluginDependencyException e) {
+                log.error("Cannot start {}: plugin {} needs the missing plugin {}", name, e.getPluginId(),
+                        e.getDependencyId(), e);
+                EDTUtils.setVisible(splash, false);
+                DialogUtils.error(null, I18n.get("StartFailed"),
+                        I18n.get("MissingPluginDependency", e.getPluginId(), e.getDependencyId()),
+                        I18n.get("MissingPluginDependency.Note"));
+                System.exit(1);
+                return;
+            }
             japm.setVerbose(BetaFeature.VERBOSE_PLUGIN_MANAGER.isEnabled());
             japm.sendDataUpdateEvent("Init",
                     UpdateEventConstants.REASON_EVERYTHING_CHANGED | UpdateEventConstants.REASON_STARTUP, null);
