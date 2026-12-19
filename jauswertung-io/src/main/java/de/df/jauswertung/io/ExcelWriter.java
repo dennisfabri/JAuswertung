@@ -7,7 +7,7 @@ import java.text.NumberFormat;
 import java.util.Date;
 import java.util.HashSet;
 import java.util.Set;
-
+import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.ss.SpreadsheetVersion;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.CellStyle;
@@ -25,7 +25,6 @@ import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFTable;
 import org.apache.poi.xssf.usermodel.XSSFTableStyleInfo;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
-
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.gui.util.DurchgestrichenerText;
 import de.df.jauswertung.gui.util.I18n;
@@ -36,6 +35,7 @@ import de.df.jutils.gui.jtable.ExtendedTableModel.TitleRow;
 import de.df.jutils.io.csv.FixedDecimal;
 import de.df.jutils.io.csv.Seconds;
 
+@Slf4j
 public class ExcelWriter {
 
     // Header/footer field codes
@@ -84,7 +84,7 @@ public class ExcelWriter {
             trycount++;
             xtitle = abtitle + trycount;
         }
-        System.out.println("Creating Sheet \"" + xtitle + "\"");
+        log.debug("Creating Sheet \"{}\"", xtitle);
         Sheet sheet = wb.createSheet(xtitle);
         // int index = wb.getNumberOfSheets() - 1;
         //

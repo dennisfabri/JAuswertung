@@ -11,7 +11,9 @@ import de.df.jauswertung.daten.Mannschaftsmitgliedermeldung;
 import de.df.jauswertung.daten.regelwerk.Startunterlagen;
 import de.df.jauswertung.util.Utils;
 import de.df.jutils.util.Feedback;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public class TeammembersExporter extends EmptyExporter {
 
     @Override
@@ -54,7 +56,7 @@ public class TeammembersExporter extends EmptyExporter {
             try {
                 return OutputManager.speichereObject(name, mm);
             } catch (Exception ex) {
-                ex.printStackTrace();
+                log.error("Export of team members failed", ex);
             }
         }
         return false;

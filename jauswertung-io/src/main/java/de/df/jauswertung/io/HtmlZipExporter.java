@@ -3,7 +3,7 @@ package de.df.jauswertung.io;
 import java.io.OutputStream;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
-
+import lombok.extern.slf4j.Slf4j;
 import org.w3c.dom.Document;
 
 import de.df.jauswertung.daten.ASchwimmer;
@@ -14,6 +14,7 @@ import de.df.jauswertung.util.SearchUtils;
 import de.df.jutils.io.Transform;
 import de.df.jutils.util.Feedback;
 
+@Slf4j
 public class HtmlZipExporter extends EmptyExporter {
 
     @Override
@@ -57,7 +58,7 @@ public class HtmlZipExporter extends EmptyExporter {
             zos.close();
             return true;
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("Zipped HTML export of registrations failed", e);
             return false;
         }
     }
@@ -97,7 +98,7 @@ public class HtmlZipExporter extends EmptyExporter {
             zos.close();
             return true;
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("Zipped HTML export of results failed", e);
             return false;
         }
     }

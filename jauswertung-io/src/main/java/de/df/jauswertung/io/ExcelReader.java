@@ -6,6 +6,7 @@ import java.io.InputStream;
 import java.util.Iterator;
 import java.util.LinkedList;
 
+import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 import org.apache.poi.poifs.filesystem.POIFSFileSystem;
 import org.apache.poi.ss.usermodel.Cell;
@@ -16,6 +17,7 @@ import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 
+@Slf4j
 public final class ExcelReader {
 
     private ExcelReader() {
@@ -78,8 +80,7 @@ public final class ExcelReader {
                     }
                 }
             } catch (RuntimeException re) {
-                re.printStackTrace();
-                // Nothing to do
+                log.debug("Could not read cell while determining the row length", re);
                 // This exception is probably thrown because of numbers in the
                 // title
             }
@@ -157,7 +158,7 @@ public final class ExcelReader {
                     return "";
                 }
             } catch (RuntimeException re) {
-                re.printStackTrace();
+                log.debug("Could not evaluate cell", re);
             }
             // if everything failed:
             return "#Wert";

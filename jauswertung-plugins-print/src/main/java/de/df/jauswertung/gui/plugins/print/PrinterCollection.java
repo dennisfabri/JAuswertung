@@ -12,7 +12,9 @@ import de.df.jutils.gui.JLabelSeparator;
 import de.df.jutils.gui.layout.FormLayoutUtils;
 import de.df.jutils.gui.layout.SimpleTableLayout;
 import de.df.jutils.plugin.UpdateEvent;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public class PrinterCollection implements Printer {
 
     private String name;
@@ -69,10 +71,10 @@ public class PrinterCollection implements Printer {
                 printer.dataUpdated(due, wk, filteredwk);
                 time = System.currentTimeMillis() - time;
                 if (time > 0) {
-                    System.out.println("    " + getName() + "/" + printer.getName() + ": " + time);
+                    log.debug("Printer {}/{} updated in {} ms", getName(), printer.getName(), time);
                 }
             } catch (Exception t) {
-                t.printStackTrace();
+                log.error("Printer failed to process data update", t);
             }
         }
     }

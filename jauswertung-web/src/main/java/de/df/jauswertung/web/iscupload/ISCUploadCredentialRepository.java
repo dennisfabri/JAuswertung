@@ -8,8 +8,10 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 
+import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.SystemUtils;
 
+@Slf4j
 public class ISCUploadCredentialRepository {
 
     public void putCredentials(ISCUploadCredentials credentials) {
@@ -29,7 +31,7 @@ public class ISCUploadCredentialRepository {
                 }
             }
         } catch (IOException ex) {
-            ex.printStackTrace();
+            log.error("Could not store upload credentials", ex);
         }
     }
 

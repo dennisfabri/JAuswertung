@@ -16,7 +16,9 @@ import de.df.jauswertung.gui.util.TableHeatUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.print.PrintManager;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 class LaufeinteilungKompaktPrinter extends APrinter<Void> {
 
     public LaufeinteilungKompaktPrinter(IPluginManager window, CorePlugin plugin) {
@@ -58,7 +60,7 @@ class LaufeinteilungKompaktPrinter extends APrinter<Void> {
             return PrintManager.getFinalPrintable(internal, core.getLastChangedDate(), I18n.get("Heatarrangement"),
                     I18n.get("Heatarrangement"));
         } catch (Exception t) {
-            t.printStackTrace();
+            log.error("Could not create compact heat arrangement", t);
         }
         return null;
     }

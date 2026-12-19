@@ -62,7 +62,9 @@ import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.api.PrintableCreator;
 import de.df.jutils.print.printables.JTablePrintable;
 import de.df.jutils.util.StringTools;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 class JLauflisteBearbeiten<T extends ASchwimmer> extends JFrame {
 
     final class TableMouseListener extends MouseAdapter {
@@ -186,7 +188,7 @@ class JLauflisteBearbeiten<T extends ASchwimmer> extends JFrame {
         } catch (TooManyListenersException e) {
             vergabeliste.setDragEnabled(false);
             tabelle.setDragEnabled(false);
-            e.printStackTrace();
+            log.error("Could not enable drag and drop of heats", e);
         }
 
     }
@@ -327,7 +329,7 @@ class JLauflisteBearbeiten<T extends ASchwimmer> extends JFrame {
             displaySchwimmer(s, temp.getDisznummer(x));
         } catch (Exception e) {
             displaySchwimmer(null, 0);
-            e.printStackTrace();
+            log.error("Could not show participant details", e);
         }
     }
 
@@ -347,7 +349,7 @@ class JLauflisteBearbeiten<T extends ASchwimmer> extends JFrame {
             displaySchwimmer(s, sd.getDiscipline());
         } catch (Exception e) {
             displaySchwimmer(null, 0);
-            e.printStackTrace();
+            log.error("Could not show participant details", e);
         }
     }
 

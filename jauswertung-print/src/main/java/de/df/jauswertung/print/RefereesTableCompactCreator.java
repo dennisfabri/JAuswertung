@@ -9,7 +9,9 @@ import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.kampfrichter.KampfrichterEinheit;
 import de.df.jauswertung.daten.kampfrichter.KampfrichterVerwaltung;
 import de.df.jutils.print.printables.TextTablePrintable;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public final class RefereesTableCompactCreator {
 
     private RefereesTableCompactCreator() {
@@ -74,7 +76,7 @@ public final class RefereesTableCompactCreator {
             return TextTablePrintable.createTable(names.toArray(new String[names.size()]),
                     data.toArray(new String[data.size()]), comment.toArray(new String[comment.size()]));
         } catch (RuntimeException re) {
-            re.printStackTrace();
+            log.error("Could not create referees table", re);
             return null;
         }
     }

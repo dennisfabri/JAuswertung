@@ -20,7 +20,9 @@ import de.df.jutils.gui.window.JOptionsDialog;
 import de.df.jutils.plugin.ANullPlugin;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.MenuInfo;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public class MOptionenPlugin extends ANullPlugin {
 
     private static final String ITEM_STRING = I18n.get("Options");
@@ -115,8 +117,7 @@ public class MOptionenPlugin extends ANullPlugin {
             try {
                 aCopy.apply();
             } catch (Exception t) {
-                t.printStackTrace();
-                // Nothing to do
+                log.error("Could not apply options", t);
             }
         }
     }
@@ -127,7 +128,7 @@ public class MOptionenPlugin extends ANullPlugin {
             try {
                 li.next().cancel();
             } catch (Exception t) {
-                t.printStackTrace();
+                log.error("Could not cancel option changes", t);
             }
         }
         dialog.setChanged(true);

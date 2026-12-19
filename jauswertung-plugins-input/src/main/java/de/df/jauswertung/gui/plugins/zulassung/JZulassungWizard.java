@@ -44,7 +44,9 @@ import de.df.jutils.gui.wizard.UpdateListener;
 import de.df.jutils.gui.wizard.WizardOptionPage;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.util.StringTools;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 class JZulassungWizard extends JWizardFrame implements FinishListener, CancelListener {
 
     static final String[] COMPETITIONPARTS = new String[] { I18n.get("PersonalCompetition"),
@@ -134,7 +136,7 @@ class JZulassungWizard extends JWizardFrame implements FinishListener, CancelLis
                 try {
                     return finishZulassung();
                 } catch (Exception e) {
-                    e.printStackTrace();
+                    log.error("Admission failed", e);
                     return 0;
                 }
             }
@@ -146,11 +148,9 @@ class JZulassungWizard extends JWizardFrame implements FinishListener, CancelLis
                 try {
                     success = get();
                 } catch (InterruptedException e) {
-                    e.printStackTrace();
-                    // Nothing to do
+                    log.error("Admission was interrupted", e);
                 } catch (ExecutionException e) {
-                    e.printStackTrace();
-                    // Nothing to do
+                    log.error("Admission failed", e);
                 }
                 if (success == 1) {
                     JZulassungWizard.this.setEnabled(true);

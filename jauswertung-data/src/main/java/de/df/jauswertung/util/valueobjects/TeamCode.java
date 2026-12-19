@@ -12,11 +12,13 @@ import java.util.zip.Inflater;
 
 import de.df.jauswertung.daten.Geschlecht;
 import de.df.jutils.util.StringTools;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Writes and parses the codes used for team-member registration. {@code JA00} codes carry no export id, {@code JA01}
  * codes do. Both are Huffman-compressed and hex-encoded.
  */
+@Slf4j
 public final class TeamCode {
 
     private static final String[] FORBIDDEN = new String[] { "<", ">", ";", "#" };
@@ -129,7 +131,7 @@ public final class TeamCode {
         if (code.startsWith("JA01")) {
             return from01(code);
         }
-        System.err.println("Expected 'JA??' but was " + code.substring(0, Math.min(4, code.length())));
+        log.debug("Expected 'JA??' but was {}", code.substring(0, Math.min(4, code.length())));
         throw new IOException("Expected 'JA??' but was " + code.substring(0, Math.min(4, code.length())));
     }
 
@@ -138,7 +140,7 @@ public final class TeamCode {
 
         String[] header = parts[0].split(";");
         if (header.length != 4) {
-            System.err.println("Expected an header with 4 entries but found " + header.length);
+            log.debug("Expected a header with 4 entries but found {}", header.length);
             throw new IOException("Expected an header with 4 entries but found " + header.length);
         }
         int id = Integer.parseInt(header[0]);
@@ -154,7 +156,7 @@ public final class TeamCode {
 
         String[] header = parts[0].split(";");
         if (header.length != 5) {
-            System.err.println("Expected an header with 5 entries but found " + header.length);
+            log.debug("Expected a header with 5 entries but found {}", header.length);
             throw new IOException("Expected an header with 5 entries but found " + header.length);
         }
         int id = Integer.parseInt(header[0]);
@@ -173,7 +175,7 @@ public final class TeamCode {
         String value = decompress(StringTools.hexToBytes(code.trim().substring(4))).trim();
         String[] parts = value.split("#");
         if (parts.length < 2) {
-            System.err.println("Expected at least 2 rows of data but found " + parts.length);
+            log.debug("Expected at least 2 rows of data but found {}", parts.length);
             throw new IOException("Expected at least 2 rows of data but found " + parts.length);
         }
 
@@ -186,7 +188,7 @@ public final class TeamCode {
         String crc = StringTools.crc(fulltext);
         String crcdata = parts[parts.length - 1].trim();
         if (!crc.equals(crcdata)) {
-            System.err.println("Checksums do not match: Excepted " + crc + " but was " + crcdata);
+            log.debug("Checksums do not match: Expected {} but was {}", crc, crcdata);
             throw new IOException("Checksums do not match: Excepted " + crc + " but was " + crcdata);
         }
         return parts;
@@ -194,7 +196,7 @@ public final class TeamCode {
 
     private static Teammember[] members(String[] parts, int amount) throws IOException {
         if (parts.length != 2 + amount) {
-            System.err.println("Expected " + (2 + amount) + " rows of data but found " + parts.length);
+            log.debug("Expected {} rows of data but found {}", (2 + amount), parts.length);
             throw new IOException("Expected " + (2 + amount) + " rows of data but found " + parts.length);
         }
         Teammember[] members = new Teammember[amount];
@@ -226,7 +228,7 @@ public final class TeamCode {
     private static Team checkRoundTrip(String code, Team team) {
         String created = to(team);
         if (!code.equals(created)) {
-            System.err.println("Codes do not match. Expected " + code + " but was " + created);
+            log.debug("Codes do not match. Expected {} but was {}", code, created);
             throw new IllegalStateException("Codes do not match.");
         }
         return team;

@@ -31,8 +31,10 @@ import de.df.jauswertung.gui.plugins.elektronischezeit.layer.LaneInfo;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jutils.plugin.IPlugin;
 import de.df.jutils.plugin.IPluginManager;
+import lombok.extern.slf4j.Slf4j;
 import org.lisasp.alphatiming.legacy.api.Heat;
 
+@Slf4j
 class ETHeatStrategy<T extends ASchwimmer> implements IETStrategy {
 
     private final AWettkampf<T> wk;
@@ -103,11 +105,7 @@ class ETHeatStrategy<T extends ASchwimmer> implements IETStrategy {
 
         int index = 0;
         for (IdSelection t : heats) {
-            StringBuilder sb = new StringBuilder();
-            sb.append(t.getFirst());
-            sb.append(": ");
-            sb.append(t.getSecond().getId());
-            System.out.println(sb.toString());
+            log.debug("Heat {}: {}", t.getFirst(), t.getSecond().getId());
 
             OWSelection ows = t.getSecond();
 

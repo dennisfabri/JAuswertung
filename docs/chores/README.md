@@ -13,7 +13,6 @@ Every row has a severity and a size; keep the table ordered by severity (High, M
 | Chore | Severity | Size | Summary |
 | --- | --- | --- | --- |
 | [The complete model is never saved and loaded in a test](full-model-round-trip.md) | Medium | S | A field of a type outside the XStream allowlist saves fine and gives a file that does not open |
-| [Plugin descriptors are only checked at runtime](check-plugin-descriptors.md) | Medium | S | 79 descriptors, dependency ids and string lookups are synced by hand; no test reads them |
 | [Two-dimensional selection arrays can mix up their dimensions](check-two-dimensional-selection-arrays.md) | Medium | M | `boolean[][]` age-group/sex selections have no typed layout; check all producers and consumers, then consider a type |
 | [Keeping a combo box selection while its items are replaced has no shared method](keep-combo-box-selection.md) | Medium | M | 18 panels refill combo boxes by hand; about ten restore the selection by position, so it jumps when an item is added or removed before it |
 | [Missing internationalization keys only show up as raw keys](check-i18n-keys.md) | Medium | M | `I18n` silently falls back to the key; check all ~1,190 literal and 43 computed keys, remove unused ones, consider a test |
@@ -21,16 +20,14 @@ Every row has a severity and a size; keep the table ordered by severity (High, M
 | [Print and export options are static mutable fields](static-output-options.md) | Medium | M | `PrintUtils` and others mirror machine preferences in public statics; output differs per machine, tests depend on order |
 | [Live-competition workflows have almost no tests](test-distribution.md) | Medium | L | 95 % of the tests are in `jauswertung-io`; time input, heats and electronic timing have almost none |
 | [Model typing is erased](typed-model-access.md) | Medium | L | 457 raw/unchecked suppressions, caller-chosen `getWettkampf()` type, `Hashtable<String,Object>` properties |
-| [Stray files in the repository](stray-files.md) | Low | S | `fix` script, `install4j.install4j~`, `BugReportViewer` writing to `../../../../bug.wk` |
 | [Review which penalties are printed and how](penalty-list-review.md) | Low | M | Penalty list: which penalties it contains, what a card shows, and a more compact table layout |
 | [Replace commons.xmt](replace-commons-xmt.md) | Low | M | Hand-maintained fork of a dead library, pinned to a SNAPSHOT; needs a design decision |
 | [Check nrjavaserial](check-nrjavaserial.md) | Low | M | Slowly maintained RXTX fork; evaluate jSerialComm with real hardware |
-| [Replace System.out/System.err with logging](replace-system-out-with-logging.md) | Low | M | 118 lines in 34 files print to the console; they reach the log only through the stream redirect, without logger name or level |
 | [Module rules are enforced only by convention](enforce-module-rules.md) | Low | M | ArchUnit and Maven Enforcer rules for *Dependency Rules*, after the data module is clean |
 | [daten contains classes that are not part of the model](daten-only-model.md) | Low | M | `BugReport`, `ReportBuilder` and three more to check; moving them must keep old files loadable |
 | [gui and print in jauswertung-data hold more than data classes](data-gui-print-packages.md) | Low | M | `PenaltyUtils`, `SchwimmerUtils` and `I18n` are utilities; `SchwimmerInfo` to check |
 | [Discipline values are stored per gender](discipline-values-per-gender.md) | Low | L | Kept on purpose: `Disziplin` stores name, length and laps per gender although they are always equal |
-| [Replace printStackTrace()](replace-printstacktrace.md) | Low | L | 166 `printStackTrace()` calls bypass logging and error handling; often the failure is swallowed |
+| [Catch blocks that only log](catch-blocks-only-log.md) | Low | L | About 120 former `printStackTrace()` calls now log, but the failure is often still swallowed without feedback |
 | [Replace jgoodies-forms](replace-jgoodies-forms.md) | Low | L | Only sporadic releases; 193 files, optional |
 | [References from daten to other packages are unreviewed](daten-outgoing-references.md) | Low | L | 31 references from the model to `util`, `gui`, jutils and `java.io`, each to be examined |
 | [util in jauswertung-data is not classified](examine-data-util.md) | Low | L | 53 classes in `util` and its subpackages to classify |

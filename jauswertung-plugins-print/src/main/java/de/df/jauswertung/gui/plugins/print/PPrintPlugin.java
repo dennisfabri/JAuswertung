@@ -44,7 +44,9 @@ import de.df.jutils.print.PrintExecutor;
 import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.PrintQueue;
 import de.df.jutils.print.printables.MultiplePrintable;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public class PPrintPlugin extends ANullPlugin {
 
     JPanel panel = null;
@@ -180,10 +182,10 @@ public class PPrintPlugin extends ANullPlugin {
                 printer.dataUpdated(due, wk, filteredwk);
                 time = System.currentTimeMillis() - time;
                 if (time > 0) {
-                    System.out.println("    " + printer.getName() + ": " + time);
+                    log.debug("Printer {} updated in {} ms", printer.getName(), time);
                 }
             } catch (RuntimeException re) {
-                re.printStackTrace();
+                log.error("Printer failed to process data update", re);
                 // Protect execution of normal code from uncatched exceptions
             }
         }
@@ -200,7 +202,7 @@ public class PPrintPlugin extends ANullPlugin {
         try {
             IOUtils.writeToPreferences("PrintSettings", PageSetup.getPageSettings());
         } catch (Exception ex) {
-            ex.printStackTrace();
+            log.error("Could not store print settings", ex);
         }
 
         PrintQueue.getInstance().removePrintCallback(printcallback);

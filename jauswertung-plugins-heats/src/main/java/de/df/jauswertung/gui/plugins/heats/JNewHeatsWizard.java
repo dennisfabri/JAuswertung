@@ -50,13 +50,11 @@ import de.df.jutils.gui.wizard.*;
 import de.df.jutils.plugin.IFeature;
 import de.df.jutils.util.ArrayUtils;
 import de.df.jutils.util.StringTools;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public final class JNewHeatsWizard<T extends ASchwimmer> extends JWizardDialog
         implements FinishListener, CancelListener {
-
-    private static final Logger logger = LoggerFactory.getLogger(JNewHeatsWizard.class);
 
     private static final boolean DSM = BetaFeature.DSM.isEnabled();
 
@@ -1051,7 +1049,7 @@ public final class JNewHeatsWizard<T extends ASchwimmer> extends JWizardDialog
                     }
                     origin.sendDataUpdateEvent("NewHeatlist", eventtype);
                 } catch (Exception e) {
-                    logger.warn("Error while finishing heats", e);
+                    log.warn("Error while finishing heats", e);
                 }
                 return null;
             }

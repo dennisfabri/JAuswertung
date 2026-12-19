@@ -9,6 +9,7 @@ import de.df.jauswertung.daten.laufliste.OWLaufliste;
 import de.df.jauswertung.daten.regelwerk.Altersklasse;
 import de.df.jauswertung.daten.regelwerk.Disziplin;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
+import lombok.extern.slf4j.Slf4j;
 
 import java.io.File;
 import java.io.IOException;
@@ -20,6 +21,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
+@Slf4j
 final class AresWriterFinals {
 
     private AresWriterFinals() {
@@ -106,7 +108,7 @@ final class AresWriterFinals {
                     int anschlaege = discipline.amount();
                     ps.println(id + ";\"" + laenge1 + "\";" + laenge2 + ";" + anschlaege);
                     disziplinen.put(d.getName(), id);
-                    System.out.println(id + " -> " + d.getName().toUpperCase() + " / " + disziplinen.get(d.getName()));
+                    log.debug("{} -> {} / {}", id, d.getName().toUpperCase(), disziplinen.get(d.getName()));
                 }
             }
         }
@@ -142,14 +144,14 @@ final class AresWriterFinals {
                 int akmw = akGenderToPosition(ak.getName(), owd.maennlich, wk.getRegelwerk());
 
                 if (akmw < 0) {
-                    System.out.print("akmw -> " + akmw);
-                    System.out.println(" " + akGenderToString(ak.getName(), owd.maennlich, wk.getRegelwerk()));
+                    log.debug("akmw -> {}", akmw);
+                    log.debug("Age group: {}", akGenderToString(ak.getName(), owd.maennlich, wk.getRegelwerk()));
                 }
 
                 Integer value = disziplinen.get(d.getName());
 
                 if (value == null) {
-                    System.out.println("Disziplin \"" + d.getName() + "\" wurde nicht gefunden.");
+                    log.warn("Disziplin \"{}\" wurde nicht gefunden.", d.getName());
                     value = 0;
                 }
                 int round = getRound(wk, owd);

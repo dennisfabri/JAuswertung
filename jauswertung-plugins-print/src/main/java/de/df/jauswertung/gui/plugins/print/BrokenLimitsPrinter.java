@@ -36,8 +36,10 @@ import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.print.printables.JTablePrintable;
+import lombok.extern.slf4j.Slf4j;
 import de.df.jutils.print.PrintManager;
 
+@Slf4j
 class BrokenLimitsPrinter extends APrinter<Integer> {
 
     private JComboBox<String> agegroup;
@@ -107,7 +109,7 @@ class BrokenLimitsPrinter extends APrinter<Integer> {
             zeigeFilter(result && (wk != null) && wk.isFilterActive());
             checkWarning(wk);
         } catch (RuntimeException e) {
-            e.printStackTrace();
+            log.error("Could not update printer state", e);
         } finally {
             isUpdating = false;
         }

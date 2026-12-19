@@ -26,9 +26,8 @@ import de.df.jutils.io.csv.Seconds;
 import de.df.jutils.util.Feedback;
 import de.df.jutils.util.NullFeedback;
 import de.df.jutils.util.StringTools;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.NotImplementedException;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
@@ -38,9 +37,8 @@ import java.util.*;
 import static de.df.jauswertung.daten.PropertyConstants.*;
 import static javax.swing.SwingConstants.*;
 
+@Slf4j
 public final class DataTableUtils {
-
-    private static final Logger log = LoggerFactory.getLogger(DataTableUtils.class);
 
     public enum RegistrationDetails {
         SHORT(true, false, false, false, true),

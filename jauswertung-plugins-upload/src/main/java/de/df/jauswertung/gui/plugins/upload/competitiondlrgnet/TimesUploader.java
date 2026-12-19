@@ -9,7 +9,7 @@ import de.df.jauswertung.timesextractor.model.JAuswertungCompetition;
 import de.df.jauswertung.web.uploadstatus.UploadFailure;
 import de.df.jauswertung.web.uploadstatus.UploadHistory;
 import de.df.jauswertung.web.uploadstatus.UploadStatus;
-import org.slf4j.Logger;
+import lombok.extern.slf4j.Slf4j;
 
 import java.io.IOException;
 import java.net.URI;
@@ -18,9 +18,8 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
 
+@Slf4j
 public class TimesUploader {
-
-    private static final Logger log = org.slf4j.LoggerFactory.getLogger(TimesUploader.class);
 
     private final String serverUrl;
     private final UploadHistory history = new UploadHistory();

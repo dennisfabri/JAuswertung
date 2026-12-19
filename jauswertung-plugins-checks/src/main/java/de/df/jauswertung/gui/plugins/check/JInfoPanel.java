@@ -32,7 +32,9 @@ import de.df.jauswertung.util.AltersklassenUtils;
 import de.df.jauswertung.util.ZielrichterentscheidUtils;
 import de.df.jutils.gui.JGlassPanel;
 import de.df.jutils.gui.layout.SimpleFormBuilder;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public class JInfoPanel extends JGlassPanel<JPanel> {
 
     private CorePlugin core;
@@ -424,7 +426,7 @@ public class JInfoPanel extends JGlassPanel<JPanel> {
                 text[ZRENTSCHEID] = zes[1].size();
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("Could not count finish judge decisions", e);
         }
     }
 

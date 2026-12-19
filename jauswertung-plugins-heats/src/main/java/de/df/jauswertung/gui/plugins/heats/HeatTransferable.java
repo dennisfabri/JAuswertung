@@ -9,7 +9,9 @@ import javax.swing.JComponent;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.gui.util.SchwimmerDisziplin;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 class HeatTransferable<T extends ASchwimmer> implements Transferable {
 
     private static final DataFlavor FLAVOR;
@@ -21,7 +23,7 @@ class HeatTransferable<T extends ASchwimmer> implements Transferable {
         try {
             flavor = new DataFlavor(DataFlavor.javaJVMLocalObjectMimeType);
         } catch (ClassNotFoundException e) {
-            e.printStackTrace();
+            log.error("Could not create data flavor for heats", e);
         }
         FLAVOR = flavor;
     }

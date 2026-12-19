@@ -15,7 +15,7 @@ import java.util.zip.ZipOutputStream;
 import javax.imageio.ImageIO;
 import javax.xml.parsers.ParserConfigurationException;
 import javax.xml.transform.TransformerException;
-
+import lombok.extern.slf4j.Slf4j;
 import org.w3c.dom.Document;
 
 import de.df.jauswertung.daten.AWettkampf;
@@ -31,6 +31,7 @@ import de.df.jauswertung.util.CompetitionUtils;
 import de.df.jauswertung.util.Utils;
 import de.df.jutils.io.Transform;
 
+@Slf4j
 class DataProvider {
 
     private CorePlugin core = null;
@@ -126,7 +127,7 @@ class DataProvider {
             return true;
         }
 
-        System.out.println("Unkown URL: " + name);
+        log.debug("Unknown URL: {}", name);
         return false;
     }
 
@@ -305,10 +306,10 @@ class DataProvider {
                 throw new IOException("Export failed!");
             }
         } catch (IOException ioe) {
-            ioe.printStackTrace();
+            log.error("Export for the HTTP server failed", ioe);
             throw ioe;
         } catch (Exception t) {
-            t.printStackTrace();
+            log.error("Export for the HTTP server failed", t);
             throw new IOException("Export failed with exception! (" + t.getMessage() + ")");
         }
     }
@@ -358,7 +359,7 @@ class DataProvider {
                     x++;
                 }
             } catch (PrinterException pe) {
-                pe.printStackTrace();
+                log.error("Could not print page into zip", pe);
                 result = Printable.NO_SUCH_PAGE;
             }
         } while (result == Printable.PAGE_EXISTS);

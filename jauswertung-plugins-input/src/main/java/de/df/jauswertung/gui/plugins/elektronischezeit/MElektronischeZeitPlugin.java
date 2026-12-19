@@ -14,12 +14,10 @@ import de.df.jutils.plugin.ANullPlugin;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.MenuInfo;
 import de.df.jutils.plugin.UpdateEvent;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public class MElektronischeZeitPlugin extends ANullPlugin {
-
-    private static final Logger log = LoggerFactory.getLogger(MElektronischeZeitPlugin.class);
 
     private CorePlugin core = null;
     MOptionenPlugin optionen = null;

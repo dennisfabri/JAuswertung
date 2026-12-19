@@ -540,7 +540,7 @@ public class ImportUtils {
 
             return (T) s;
         } catch (RuntimeException re) {
-            re.printStackTrace();
+            log.warn("Could not create team member from table row", re);
             return null;
         }
     }
@@ -642,7 +642,7 @@ public class ImportUtils {
             log.info("Not Individual or Team");
             return null;
         } catch (RuntimeException re) {
-            re.printStackTrace();
+            log.debug("Could not create participant update", re);
             return null;
         }
     }
@@ -792,7 +792,7 @@ public class ImportUtils {
             }
             return checkJahrgang(value);
         } catch (RuntimeException re) {
-            re.printStackTrace();
+            log.debug("Could not parse year of birth", re);
             throw new TableEntryException(I18n.get("EntryErrorDescription", StringTools.getCellName(sheet, row, index),
                                                    data[index].toString()), file, sheet, row, index);
         }
@@ -1678,7 +1678,7 @@ public class ImportUtils {
             }
             return zeiten;
         } catch (RuntimeException re) {
-            re.printStackTrace();
+            log.debug("Could not read registered times", re);
             return null;
         }
     }
@@ -1748,7 +1748,7 @@ public class ImportUtils {
                     } catch (RuntimeException e) {
                         error = ak.getDisziplin(x, true).getName();
                         errortype = 2;
-                        e.printStackTrace();
+                        log.debug("Could not read registered time", e);
                         throw new RuntimeException("Dummy");
                     }
                 }
@@ -1808,7 +1808,7 @@ public class ImportUtils {
                                     atLeastOne = true;
                                 }
                             } catch (RuntimeException e) {
-                                e.printStackTrace();
+                                log.debug("Could not read starters", e);
                                 throw new TableEntryException(I18n.get("Error.StarterWrongFormat", file,
                                                                        StringTools.getCellName(sheet, row, index)), file, sheet, row, index);
                             }

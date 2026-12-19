@@ -35,7 +35,9 @@ import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.print.printables.ComponentListPrintable2;
 import de.df.jutils.print.PrintManager;
 import de.df.jutils.util.StringTools;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 class ListOfMedalsPerDisciplinePrinter extends APrinter<ListOfMedalsPerDisciplinePrinter.Optionen> {
 
     private JComboBox<String> agegroup = null;
@@ -131,7 +133,7 @@ class ListOfMedalsPerDisciplinePrinter extends APrinter<ListOfMedalsPerDisciplin
             checkWarning(wk);
             return result;
         } catch (RuntimeException e) {
-            e.printStackTrace();
+            log.error("Could not update printer state", e);
         } finally {
             isUpdating = false;
         }

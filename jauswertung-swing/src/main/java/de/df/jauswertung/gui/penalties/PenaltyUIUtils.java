@@ -33,7 +33,9 @@ import de.df.jutils.gui.layout.SimpleFormBuilder;
 import de.df.jutils.gui.layout.SimpleListBuilder;
 import de.df.jutils.gui.util.ModalFrameUtil;
 import de.df.jutils.print.PrintManager;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public class PenaltyUIUtils {
     public static void showPenalties(JFrame parent, Strafen s) {
         if (parent == null) {
@@ -343,6 +345,7 @@ public class PenaltyUIUtils {
         return result.toString();
     }
 
+    @Slf4j
     private static final class ShowPenaltiesThread extends Thread {
 
         private JStrafenkatalogDialog sk;
@@ -359,15 +362,13 @@ public class PenaltyUIUtils {
             try {
                 Thread.sleep(1000);
             } catch (InterruptedException e) {
-                e.printStackTrace();
-                // Nothing to do
+                log.debug("Interrupted while waiting", e);
             }
             while (sk.isVisible()) {
                 try {
                     Thread.sleep(100);
                 } catch (InterruptedException e) {
-                    e.printStackTrace();
-                    // Nothing to do
+                    log.debug("Interrupted while waiting", e);
                 }
             }
             Strafe strafe = sk.getStrafe();

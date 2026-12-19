@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<plugin name="BrokenPlugin" description="" id="de.df.jauswertung.broken" classname="de.df.jauswertung.gui.plugins.DoesNotExist">
+    <dependency id="de.df.jauswertung.missing"/>
+</plugin>

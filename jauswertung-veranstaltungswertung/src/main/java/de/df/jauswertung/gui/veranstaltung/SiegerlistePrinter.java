@@ -34,6 +34,8 @@ import de.df.jutils.print.printables.EmptyPrintable;
 import de.df.jutils.print.printables.HeaderFooterPrintable;
 import de.df.jutils.print.printables.MultiplePrintable;
 import de.df.jutils.util.StringTools;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 class SiegerlistePrinter implements Printer {
 
@@ -203,6 +205,7 @@ class SiegerlistePrinter implements Printer {
     }
 
     private final class SiegerlistePrintableCreator implements PrintableCreator {
+        private final Logger log = LoggerFactory.getLogger(SiegerlistePrintableCreator.class);
 
         @SuppressWarnings("rawtypes")
         private final AWettkampf[] wks;
@@ -213,16 +216,16 @@ class SiegerlistePrinter implements Printer {
         public SiegerlistePrintableCreator() {
             long start = System.currentTimeMillis();
             vs = parent.getVeranstaltung();
-            System.out.println("Veranstaltung: " + (System.currentTimeMillis() - start));
+            log.debug("Siegerliste: Veranstaltung after {} ms", (System.currentTimeMillis() - start));
             start = System.currentTimeMillis();
             boolean gliederungen = resultmodus.getSelectedIndex() == 0;
             wks = VeranstaltungsUtils.veranstaltung2Wettkampf(vs, gliederungen, true);
-            System.out.println("Wettkämpfe: " + (System.currentTimeMillis() - start));
+            log.debug("Siegerliste: Wettkämpfe after {} ms", (System.currentTimeMillis() - start));
             start = System.currentTimeMillis();
             f = getSelectedFont();
-            System.out.println("Font: " + (System.currentTimeMillis() - start));
+            log.debug("Siegerliste: Font after {} ms", (System.currentTimeMillis() - start));
             t = gliederungen ? vs.getTitleOrganization() : vs.getTitleQualifikationsebene();
-            System.out.println("Title: " + (System.currentTimeMillis() - start));
+            log.debug("Siegerliste: Title after {} ms", (System.currentTimeMillis() - start));
         }
 
         @Override

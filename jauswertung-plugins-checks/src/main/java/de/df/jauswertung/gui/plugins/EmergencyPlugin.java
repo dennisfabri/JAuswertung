@@ -6,7 +6,9 @@ import de.df.jauswertung.gui.plugins.emergency.Check;
 import de.df.jutils.plugin.ANullPlugin;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public class EmergencyPlugin extends ANullPlugin {
 
     CorePlugin core = null;
@@ -25,7 +27,7 @@ public class EmergencyPlugin extends ANullPlugin {
                 AWettkampf wk = core.getWettkampf();
                 new Check(this, this.getController(), core, "2025").check(wk);
             } catch (Exception ex) {
-                ex.printStackTrace();
+                log.error("Emergency check failed", ex);
             }
         }
     }

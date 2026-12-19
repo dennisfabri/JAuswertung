@@ -21,7 +21,9 @@ import javax.swing.UIManager;
 import de.df.jauswertung.util.Utils;
 import de.df.jutils.gui.util.AIconBundle;
 import de.df.jutils.swing.icons.Icons;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public final class IconManager {
 
     static ResourceBundle names;
@@ -56,7 +58,7 @@ public final class IconManager {
                 return icons.getIcon(name, size);
             }
         } catch (RuntimeException re) {
-            re.printStackTrace();
+            log.error("Could not load icon", re);
             return null;
         }
     }
@@ -71,7 +73,7 @@ public final class IconManager {
                 return banner;
             }
         } catch (RuntimeException re) {
-            re.printStackTrace();
+            log.error("Could not load banner", re);
             return null;
         }
     }
@@ -80,8 +82,7 @@ public final class IconManager {
         try {
             return ImageIO.read(new File(Utils.getUserDir() + names.getString("banner")));
         } catch (IOException e) {
-            System.err.println(Utils.getUserDir() + names.getString("banner"));
-            e.printStackTrace();
+            log.error("Could not read banner {}{}", Utils.getUserDir(), names.getString("banner"), e);
             return null;
         }
     }
@@ -102,7 +103,7 @@ public final class IconManager {
                 return new ImageIcon(Toolkit.getDefaultToolkit().getImage(Utils.getUserDir() + names.getString(name)));
             }
         } catch (RuntimeException re) {
-            re.printStackTrace();
+            log.error("Could not load image", re);
             return null;
         }
     }
@@ -133,6 +134,7 @@ public final class IconManager {
         return icons;
     }
 
+    @Slf4j
     static final class ManagerIconBundle extends AIconBundle {
 
         @Override
@@ -191,7 +193,7 @@ public final class IconManager {
             try {
                 return ImageIO.read(path.toFile());
             } catch (IOException e) {
-                e.printStackTrace();
+                log.error("Could not read icon image", e);
                 return null;
             }
         }

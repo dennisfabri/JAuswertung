@@ -20,7 +20,9 @@ import de.df.jutils.i18n.SafeTextProcessor;
 import de.df.jutils.resourcebundle.IdentityResourceBundle;
 import de.df.jutils.resourcebundle.MultipleResourceBundle;
 import de.df.jutils.resourcebundle.SafeResourceBundle;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public final class I18n {
 
     private I18n() {
@@ -58,8 +60,7 @@ public final class I18n {
                         I18n.class.getClassLoader());
                 rb.add(fileRB);
             } catch (RuntimeException re) {
-                re.printStackTrace();
-                // Nothing to do
+                log.error("Could not load resource bundle disziplinen", re);
             }
             // rb.add(getFallbackResourceBundle());
             // rb.add(new IdentityResourceBundle());

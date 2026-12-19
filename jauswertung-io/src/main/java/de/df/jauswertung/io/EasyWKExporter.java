@@ -9,7 +9,9 @@ import de.df.jauswertung.daten.PropertyConstants;
 import de.df.jauswertung.util.DataTableUtils;
 import de.df.jutils.gui.jtable.ExtendedTableModel;
 import de.df.jutils.util.Feedback;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public class EasyWKExporter extends EmptyExporter {
 
     @Override
@@ -44,7 +46,7 @@ public class EasyWKExporter extends EmptyExporter {
             write(name, etm, 1, 1, 1, wk.getStringProperty(PropertyConstants.NAME));
             return true;
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("EasyWK export of heat times failed", e);
             return false;
         }
     }

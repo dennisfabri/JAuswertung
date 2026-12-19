@@ -189,12 +189,12 @@ public class JAresWriter extends JFrame {
 
             new AresWriter().write(filenames, dir);
         } catch (IOException ex) {
-            ex.printStackTrace();
+            log.error("Ares export failed", ex);
             DialogUtils.showException(this, I18n.get("Error"), ex.getMessage(),
                     I18n.get("ExceptionDuringExport.Note"), ex);
             return;
         } catch (Exception ex) {
-            ex.printStackTrace();
+            log.error("Ares export failed", ex);
             DialogUtils.showException(this, I18n.get("Error"), I18n.get("ExceptionDuringExport"),
                     I18n.get("ExceptionDuringExport.Note"), ex);
             return;

@@ -1,7 +1,9 @@
 package de.df.jauswertung.gui.plugins.teammembersinput;
 
 import de.df.jutils.gui.JWarningTextField;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public class Length50Validator implements JWarningTextField.Validator {
 
     @Override
@@ -16,7 +18,7 @@ public class Length50Validator implements JWarningTextField.Validator {
             return false;
         } catch (Exception ex) {
             // if error return true
-            ex.printStackTrace();
+            log.debug("Value is not a valid length", ex);
             return true;
         }
     }

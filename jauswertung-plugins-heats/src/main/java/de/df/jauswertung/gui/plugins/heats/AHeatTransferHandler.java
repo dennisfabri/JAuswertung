@@ -16,7 +16,9 @@ import javax.swing.TransferHandler;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.gui.util.SchwimmerDisziplin;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 abstract class AHeatTransferHandler<T extends ASchwimmer> extends TransferHandler {
 
     abstract SchwimmerDisziplin<T> exportHeat(JComponent c);
@@ -61,11 +63,11 @@ abstract class AHeatTransferHandler<T extends ASchwimmer> extends TransferHandle
             dc.destination = c;
             return true;
         } catch (UnsupportedFlavorException ufe) {
-            ufe.printStackTrace();
+            log.error("Dropping a heat failed", ufe);
         } catch (IOException ioe) {
-            ioe.printStackTrace();
+            log.error("Dropping a heat failed", ioe);
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("Dropping a heat failed", e);
         }
         return false;
     }
@@ -80,9 +82,9 @@ abstract class AHeatTransferHandler<T extends ASchwimmer> extends TransferHandle
                 cleanup(c, action == DnDConstants.ACTION_MOVE, dc.destination);
             }
         } catch (UnsupportedFlavorException e) {
-            e.printStackTrace();
+            log.error("Cleanup after dragging a heat failed", e);
         } catch (IOException e) {
-            e.printStackTrace();
+            log.error("Cleanup after dragging a heat failed", e);
         }
     }
 

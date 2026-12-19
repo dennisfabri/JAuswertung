@@ -47,7 +47,9 @@ import de.df.jutils.gui.wizard.WizardIntegerPage;
 import de.df.jutils.gui.wizard.WizardOptionPage;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.util.StringTools;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 class JSelectionWizard extends JWizardDialog implements FinishListener, CancelListener {
 
     private static final int BUILD_IN = 5;
@@ -138,7 +140,7 @@ class JSelectionWizard extends JWizardDialog implements FinishListener, CancelLi
                 try {
                     return finishSelection();
                 } catch (Exception e) {
-                    e.printStackTrace();
+                    log.error("Selection failed", e);
                     return null;
                 }
             }

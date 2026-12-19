@@ -27,7 +27,9 @@ import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.util.Utils;
 import de.df.jauswertung.util.ergebnis.FormelManager;
 import de.df.jutils.print.printables.TextTablePrintable;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public final class PropertiesTableCreator {
 
     private PropertiesTableCreator() {
@@ -120,7 +122,7 @@ public final class PropertiesTableCreator {
             return TextTablePrintable.createTable(names.toArray(new String[names.size()]),
                     data.toArray(new String[data.size()]));
         } catch (RuntimeException re) {
-            re.printStackTrace();
+            log.error("Could not create properties table", re);
             return null;
         }
     }
