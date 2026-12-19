@@ -23,7 +23,9 @@ import de.df.jutils.plugin.AFeature;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.util.StringTools;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public class OBackupPlugin extends AFeature implements MOptionenPlugin.OptionsPlugin {
 
     private boolean enabled;
@@ -211,7 +213,10 @@ public class OBackupPlugin extends AFeature implements MOptionenPlugin.OptionsPl
 
     void doBackup() {
         if (enabled) {
-            core.saveCopyAs(directory + File.separator + "backup-" + StringTools.getCompactDateTimeString() + ".wk");
+            String filename = directory + File.separator + "backup-" + StringTools.getCompactDateTimeString() + ".wk";
+            if (!core.saveCopyAs(filename)) {
+                log.warn("Backup to {} failed", filename);
+            }
         }
     }
 

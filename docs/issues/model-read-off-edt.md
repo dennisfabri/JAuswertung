@@ -14,9 +14,8 @@ The model is changed on the EDT, but several threads read, copy or serialize the
 - `JImportWizard.ImportRunner` reads the live model and Swing widgets (`file.getText()`, the format selection,
   `setNextButtonEnabled`) off the EDT.
 
-The result is intermittent: a `ConcurrentModificationException` (swallowed, and with
-[save-not-atomic.md](save-not-atomic.md) a destroyed backup file), or a snapshot taken in the middle of a change that is
-written as a valid file.
+The result is intermittent: a `ConcurrentModificationException` (logged, the autosave or backup is then missing), or
+a snapshot taken in the middle of a change that is written as a valid file.
 
 Found by the architecture review of 2026-12-18.
 

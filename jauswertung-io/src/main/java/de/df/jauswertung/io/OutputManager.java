@@ -1,9 +1,10 @@
 package de.df.jauswertung.io;
 
-import java.io.FileOutputStream;
+import java.io.IOException;
 import java.io.OutputStream;
 import java.io.OutputStreamWriter;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Path;
 import java.util.Hashtable;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
@@ -14,12 +15,13 @@ import de.df.jauswertung.daten.kampfrichter.KampfrichterVerwaltung;
 import de.df.jauswertung.daten.misc.BugReport;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.util.Utils;
+import de.df.jutils.io.AtomicFileWriter;
+import lombok.extern.slf4j.Slf4j;
 
-
+@Slf4j
 public final class OutputManager {
 
     private OutputManager() {
-        // Hide constructor
     }
 
     public static synchronized boolean speichereAKs(String name, Regelwerk aks) {
@@ -61,15 +63,12 @@ public final class OutputManager {
 
     public static synchronized boolean speichereObject(String name, Object o, Hashtable<String, byte[]> extdata) {
         try {
-            FileOutputStream ostream = new FileOutputStream(name);
-            boolean value = speichereObject(ostream, o, extdata);
-            ostream.close();
-            return value;
-        } catch (Exception e) {
-            e.printStackTrace();
-            // Nothing to do
+            AtomicFileWriter.write(Path.of(name), out -> schreibe(out, o, extdata));
+            return true;
+        } catch (IOException | RuntimeException e) {
+            log.warn("Saving {} failed", name, e);
+            return false;
         }
-        return false;
     }
 
     public static synchronized boolean speichereObject(OutputStream os, Object o) {
@@ -83,27 +82,27 @@ public final class OutputManager {
     public static synchronized boolean speichereObject(OutputStream ostream, Object o,
             Hashtable<String, byte[]> extdata) {
         try {
-            ZipOutputStream zos = new ZipOutputStream(ostream);
-
-            // New XML-Save
-            zos.putNextEntry(new ZipEntry("data.xml"));
-            OutputStreamWriter osw = new OutputStreamWriter(zos, StandardCharsets.UTF_8);
-            IOUtils.toXML(o, osw);
-
-            if (extdata != null) {
-                for (String key : extdata.keySet()) {
-                    byte[] data = extdata.get(key);
-                    zos.putNextEntry(new ZipEntry(key.toString()));
-                    zos.write(data);
-                }
-            }
-
-            zos.close();
+            schreibe(ostream, o, extdata);
+            ostream.close();
             return true;
-        } catch (Exception e) {
-            e.printStackTrace();
-            // Nothing to do
+        } catch (IOException | RuntimeException e) {
+            log.warn("Saving to a stream failed", e);
+            return false;
         }
-        return false;
+    }
+
+    private static void schreibe(OutputStream ostream, Object o, Hashtable<String, byte[]> extdata) throws IOException {
+        ZipOutputStream zos = new ZipOutputStream(ostream);
+        zos.putNextEntry(new ZipEntry("data.xml"));
+        OutputStreamWriter osw = new OutputStreamWriter(zos, StandardCharsets.UTF_8);
+        IOUtils.toXML(o, osw);
+        osw.flush();
+        if (extdata != null) {
+            for (String key : extdata.keySet()) {
+                zos.putNextEntry(new ZipEntry(key));
+                zos.write(extdata.get(key));
+            }
+        }
+        zos.finish();
     }
 }

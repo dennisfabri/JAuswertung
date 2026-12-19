@@ -12,7 +12,9 @@ import de.df.jutils.plugin.ANullPlugin;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.MenuInfo;
 import de.df.jutils.plugin.UpdateEvent;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public class MImportExportPlugin extends ANullPlugin {
 
     private static final String ITEM_IMPORT = I18n.get("ImportDots");
@@ -119,7 +121,9 @@ public class MImportExportPlugin extends ANullPlugin {
             String pre = name.substring(0, name.length() - 3);
             String suffix = name.substring(name.length() - 3);
             String filename = pre + "-autosave" + suffix;
-            core.saveCopyAs(filename);
+            if (!core.saveCopyAs(filename)) {
+                log.warn("Automatic save to {} failed", filename);
+            }
         }
     }
 
