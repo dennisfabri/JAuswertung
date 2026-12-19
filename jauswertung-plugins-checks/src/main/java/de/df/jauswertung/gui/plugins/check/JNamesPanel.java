@@ -235,7 +235,7 @@ public class JNamesPanel extends JGlassPanel<JPanel> {
     }
 
     void Update() {
-        TimeMeasurement tm = new TimeMeasurement(System.out, 1);
+        TimeMeasurement tm = new TimeMeasurement(log::debug, 1);
         tm.start("Updating");
         updateData();
         tm.finish("updateData");

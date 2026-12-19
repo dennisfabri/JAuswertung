@@ -59,7 +59,7 @@ public final class PluginApplicationLauncher {
             String[] args) {
         DefaultInit.init();
 
-        TimeMeasurement tm = new TimeMeasurement(System.out, 5);
+        TimeMeasurement tm = new TimeMeasurement(log::debug, 5);
 
         tm.start("Loading " + name);
 
