@@ -3,6 +3,7 @@ package de.df.jauswertung.gui;
 import java.io.File;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.nio.file.Path;
 import java.util.List;
 import java.util.ListIterator;
 
@@ -30,7 +31,7 @@ public final class BugReportViewer {
     }
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    public static void analysiere(Object o, PrintWriter w) {
+    public static void analysiere(Object o, PrintWriter w, Path ausgabe) {
         if (o == null) {
             w.println("No Data!");
             return;
@@ -41,7 +42,7 @@ public final class BugReportViewer {
             ListIterator li = list.listIterator();
             while (li.hasNext()) {
                 w.println("Element " + li.nextIndex() + ":");
-                analysiere(li.next(), w);
+                analysiere(li.next(), w, ausgabe);
             }
             return;
         }
@@ -49,16 +50,15 @@ public final class BugReportViewer {
         if (o instanceof AWettkampf wk) {
             if (wk instanceof EinzelWettkampf ewk) {
                 w.print("Einzel: ");
-                OutputManager.speichereWettkampf("../../../../bug.wk", ewk);
-
+                OutputManager.speichereWettkampf(ausgabe.resolve("bug.wk").toString(), ewk);
             }
             if (wk instanceof MannschaftWettkampf mwk) {
                 w.print("Mannschaft: ");
-                OutputManager.speichereWettkampf("../../../../bug.wk", mwk);
+                OutputManager.speichereWettkampf(ausgabe.resolve("bug.wk").toString(), mwk);
             }
             try {
                 if (wk.hasSchwimmer()) {
-                    ExportManager.export(ImportExportTypes.RESULTS, "../../../../results.html", "HTML", wk, null);
+                    ExportManager.export(ImportExportTypes.RESULTS, ausgabe.resolve("results.html").toString(), "HTML", wk, null);
                 }
             } catch (IOException ioe) {
                 ioe.printStackTrace();
@@ -109,7 +109,7 @@ public final class BugReportViewer {
                 try {
                     PrintWriter pw = new PrintWriter(System.out);
                     pw.print(br.toString());
-                    analysiere(br.getDaten(), pw);
+                    analysiere(br.getDaten(), pw, Path.of(name).toAbsolutePath().getParent());
                     pw.close();
                 } catch (Exception e) {
                     DialogUtils.showException(null, null, I18n.get("AnExceptionOcurred"),

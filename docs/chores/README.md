@@ -20,7 +20,6 @@ Every row has a severity and a size; keep the table ordered by severity (High, M
 | [Print and export options are static mutable fields](static-output-options.md) | Medium | M | `PrintUtils` and others mirror machine preferences in public statics; output differs per machine, tests depend on order |
 | [Live-competition workflows have almost no tests](test-distribution.md) | Medium | L | 95 % of the tests are in `jauswertung-io`; time input, heats and electronic timing have almost none |
 | [Model typing is erased](typed-model-access.md) | Medium | L | 457 raw/unchecked suppressions, caller-chosen `getWettkampf()` type, `Hashtable<String,Object>` properties |
-| [Stray files in the repository](stray-files.md) | Low | S | `fix` script, `install4j.install4j~`, `BugReportViewer` writing to `../../../../bug.wk` |
 | [Review which penalties are printed and how](penalty-list-review.md) | Low | M | Penalty list: which penalties it contains, what a card shows, and a more compact table layout |
 | [Replace commons.xmt](replace-commons-xmt.md) | Low | M | Hand-maintained fork of a dead library, pinned to a SNAPSHOT; needs a design decision |
 | [Check nrjavaserial](check-nrjavaserial.md) | Low | M | Slowly maintained RXTX fork; evaluate jSerialComm with real hardware |
