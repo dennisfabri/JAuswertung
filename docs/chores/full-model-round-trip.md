@@ -15,6 +15,9 @@ Found by the architecture review of 2026-12-18.
 Publish a test-jar from `jauswertung-data` (or move the builder into a small test-support module) and add an io test:
 build the complete model, save it, load it, compare.
 
+A golden-XML snapshot of the same model makes every change of the file shape a visible diff
+([contain-persisted-model.md](contain-persisted-model.md)).
+
 ## Done when
 
 A test saves and loads the complete model through `OutputManager`/`InputManager`.
