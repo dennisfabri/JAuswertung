@@ -21,7 +21,7 @@ public final class AgeGroupIOUtils {
     }
 
     public static String getDefaultAKsName() {
-        return "DLRG 2026";
+        return "DLRG 2027";
     }
 
     public static Regelwerk getDefaultAKs(boolean einzel) {

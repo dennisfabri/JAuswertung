@@ -14,7 +14,7 @@ import de.df.jauswertung.io.OutputManager;
 
 public class UpdateRecWerte {
 
-    private static final int YEAR = 2026;
+    private static final int YEAR = 2027;
 
     private static final String PathToCsv = "src/test/resources/rec-werte/";
     private static final String PathToRulebook = "../jauswertung-files/src/main/resources/aks/";
@@ -24,12 +24,11 @@ public class UpdateRecWerte {
         recwerte(PathToCsv + "Rec-Werte %s Mannschaft.csv", PathToRulebook + "DLRG %s.rwm", "Regelwerk %s", YEAR);
     }
 
-    private static void recwerte(String werte, String regelwerk, String beschreibung, int jahr)
-            throws IOException {
+    private static void recwerte(String werte, String regelwerk, String beschreibung, int jahr) {
         recwerte(String.format(werte, jahr), String.format(regelwerk, jahr), String.format(beschreibung, jahr));
     }
 
-    private static void recwerte( String werte, String regelwerk, String beschreibung) {
+    private static void recwerte(String werte, String regelwerk, String beschreibung) {
         System.out.println("Importiere \"" + werte + "\"");
         Path p = Path.of(regelwerk);
         if (!p.isAbsolute()) {
@@ -82,7 +81,7 @@ public class UpdateRecWerte {
                     Disziplin d = ak.getDisziplin(y, z == 1);
                     if (d.getRec() == 0) {
                         System.out.println("Ein Rekord wurde nicht gesetzt: " + I18n.getAgeGroupAsString(rw, ak, z == 1)
-                                + " - " + d.getName());
+                                                   + " - " + d.getName());
                         return;
                     }
                 }
