@@ -1,11 +1,12 @@
 # Architecture
 
 Overall architecture of JAuswertung and the libraries it is built from, as of the review of 2026-12-19 (`main` at
-722b092d). The findings are filed as chores; this page holds the picture they belong to and the order to work in. When a
-chore is done, delete it as usual and update the roadmap here; when the target picture changes, change this page.
+722b092d). Each finding is a self-contained file in this folder, listed in the table under *Findings*; this page also holds the
+picture they belong to and the order to work in. Once a finding is resolved, delete its file and its row (same rule as
+`docs/issues/`) and update the roadmap; when the target picture changes, change this page.
 
-AlphaServer is deprecated and replaced by AlphaTiming, so it is out of scope. AlphaTiming's own findings are in
-`alphatimer/docs/` (chores and the feature `timing-rest-endpoint.md`).
+AlphaServer is deprecated and replaced by AlphaTiming, so it is out of scope. Findings whose code belongs to another
+project are tracked there (see *Findings in other projects*).
 
 ## Current state
 
@@ -53,30 +54,39 @@ library; the process boundary to AlphaTiming.
 
 ## Findings
 
-| # | Finding | Review severity | Size | Chore |
-| --- | --- | --- | --- | --- |
-| A1 | The competition variant is not a concept | High | XL | [competition-format-concept](../chores/competition-format-concept.md) |
-| A2 | No application or presentation layer | High | XL | [application-layer](../chores/application-layer.md) |
-| A3 | The read model is Swing table models | High | L | [export-without-swing-tables](../chores/export-without-swing-tables.md) |
-| S1 | jutils-legacy: separate repository, not a separate library | High | L | [merge-jutils-into-jauswertung](../chores/merge-jutils-into-jauswertung.md) |
-| A4 | Hand-fired global change bus | Medium | L | [change-events](../chores/change-events.md) |
-| A5 | Model = file format = undo snapshot (contain it) | Medium | M | [contain-persisted-model](../chores/contain-persisted-model.md) |
-| A6 | Plugin system is a service locator | Medium | L | [plugin-api](../chores/plugin-api.md) |
-| A7 | Domain behaviour in statics and persisted classes | Medium | L | [domain-services](../chores/domain-services.md) |
-| A8 | Import/export content-by-format matrix | Medium | L | [import-export-matrix](../chores/import-export-matrix.md) |
-| A9 | Technical, uneven module boundaries | Medium | L | [module-boundaries](../chores/module-boundaries.md) |
-| A10 | Static process state instead of an application context | Medium | L | [application-context](../chores/application-context.md) |
-| S3 | Third-party versions kept in step by hand | Medium | M | [shared-bom](../chores/shared-bom.md) |
-| S4 | No rule for versioned contracts | Medium | M | [contract-catalogue](../chores/contract-catalogue.md) |
-| S6 | jutils-legacy not organised by concept | Medium | L | `jutils-legacy/docs/chores/organise-by-concept.md` |
-| A11 | Timing integration not isolated | Low | M | [timing-adapter](../chores/timing-adapter.md) |
-| A12 | Application variants share their core by mode switch or copy | Low | M | [variant-cores](../chores/variant-cores.md) |
-| S8 | Architecture rules in prose, copied between repositories | Low | M | [shared-agents-rules](../chores/shared-agents-rules.md) |
-| S9 | Coordinates carry history | Low | S | `filechooser/docs/chores/coordinates.md` |
+| # | Finding | Severity | Size |
+| --- | --- | --- | --- |
+| A3 | [The read model is Swing table models](export-without-swing-tables.md) | High | L |
+| S1 | [jutils-legacy: separate repository, not a separate library](merge-jutils-into-jauswertung.md) | High | L |
+| A1 | [The competition variant is not a concept](competition-format-concept.md) | High | XL |
+| A2 | [No application or presentation layer](application-layer.md) | High | XL |
+| A5 | [Model = file format = undo snapshot (contain it)](contain-persisted-model.md) | Medium | M |
+| S3 | [Third-party versions kept in step by hand](shared-bom.md) | Medium | M |
+| S4 | [No rule for versioned contracts](contract-catalogue.md) | Medium | M |
+| A4 | [Hand-fired global change bus](change-events.md) | Medium | L |
+| A6 | [Plugin system is a service locator](plugin-api.md) | Medium | L |
+| A7 | [Domain behaviour in statics and persisted classes](domain-services.md) | Medium | L |
+| A8 | [Import/export content-by-format matrix](import-export-matrix.md) | Medium | L |
+| A9 | [Technical, uneven module boundaries](module-boundaries.md) | Medium | L |
+| A10 | [Static process state instead of an application context](application-context.md) | Medium | L |
+| A11 | [Timing integration not isolated](timing-adapter.md) | Low | M |
+| A12 | [Application variants share their core by mode switch or copy](variant-cores.md) | Low | M |
+| S8 | [Architecture rules in prose, copied between repositories](shared-agents-rules.md) | Low | M |
 
-Review severity: High = the structure blocks important change or causes recurring problems; Medium = ongoing cost to
-change or understand; Low = limited impact. Size: S < 1 day, M 1–3 days, L 1–2 weeks, XL > 2 weeks. The chore tables
-rate the same entries on their own scale.
+Keep the table ordered by severity, then by size.
+
+- **Severity:** High = the structure blocks important change or causes recurring problems; Medium = ongoing cost to
+  change or understand; Low = limited impact.
+- **Size:** S = less than a day; M = 1–3 days; L = 1–2 weeks; XL = more than two weeks, a multi-step migration.
+
+### Findings in other projects
+
+- **jutils-legacy** (S6): `docs/chores/organise-by-concept.md`, to be done after
+  [merge-jutils-into-jauswertung.md](merge-jutils-into-jauswertung.md).
+- **filechooser** (S9): `docs/chores/coordinates.md`.
+- **AlphaTiming** (`alphatimer`): the versioned timing contract in `docs/features/timing-rest-endpoint.md` and the
+  chores `ui-depends-on-jutils-swing.md`, `javafx-version-mismatch.md`, `names-do-not-match-the-product.md`,
+  `agents-md-holds-behaviour-specs.md`, `share-document-file-infrastructure.md`.
 
 ## Target (2–3 years)
 
@@ -101,22 +111,22 @@ application variant one composition.
 
 ## Roadmap
 
-| Step | What | Size | Needs | Chores |
+| Step | What | Size | Needs | Entries |
 | --- | --- | --- | --- | --- |
-| 1 | Safety net: full-model round trip and golden-XML snapshot | S | — | [full-model-round-trip](../chores/full-model-round-trip.md), [contain-persisted-model](../chores/contain-persisted-model.md) |
+| 1 | Safety net: full-model round trip and golden-XML snapshot | S | — | [full-model-round-trip](../chores/full-model-round-trip.md), [contain-persisted-model](contain-persisted-model.md) |
 | 2 | Enforce what already holds: layer order, descriptors | M | — | [enforce-module-rules](../chores/enforce-module-rules.md), [check-plugin-descriptors](../chores/check-plugin-descriptors.md) |
-| 3 | Contract catalogue; shared AGENTS rules; workspace BOM | S–M | — | [contract-catalogue](../chores/contract-catalogue.md), [shared-agents-rules](../chores/shared-agents-rules.md), [shared-bom](../chores/shared-bom.md) |
-| 4 | `Wettkampfformat`: route all format flags through it | M | 1 | [competition-format-concept](../chores/competition-format-concept.md) |
-| 5 | Timing adapter with a neutral heat-times model | M | — | [timing-adapter](../chores/timing-adapter.md) |
-| 6 | Application context; data and io without static process state | M–L | — | [application-context](../chores/application-context.md) |
-| 7 | Domain services beside the persisted model | L | 1, 4 | [domain-services](../chores/domain-services.md), [examine-data-util](../chores/examine-data-util.md), [daten-outgoing-references](../chores/daten-outgoing-references.md) |
-| 8 | **Pivot:** `jauswertung-reports`, results first | L | 7 | [export-without-swing-tables](../chores/export-without-swing-tables.md), [static-output-options](../chores/static-output-options.md) |
-| 9 | **Pivot:** `jauswertung-app` with `WettkampfSession` | L | 6 | [application-layer](../chores/application-layer.md); resolves `model-read-off-edt` |
-| 10 | Workflows into services one by one (time and heat input, timing, penalties, heats, registration) | XL | 9 | [application-layer](../chores/application-layer.md), [test-distribution](../chores/test-distribution.md) |
-| 11 | Typed change events | L | 9 | [change-events](../chores/change-events.md) |
-| 12 | Plugin API, one composition per application, shared document session | L | 9 | [plugin-api](../chores/plugin-api.md), [variant-cores](../chores/variant-cores.md) |
-| 13 | Move jutils into the reactor, then organise it by concept | L | 3 | [merge-jutils-into-jauswertung](../chores/merge-jutils-into-jauswertung.md), `jutils-legacy/docs/chores/organise-by-concept.md` |
-| 14 | Import/export: providers and writers; read → validate → apply | L | 8, 10 | [import-export-matrix](../chores/import-export-matrix.md) |
-| 15 | Re-cut modules | L | 10, 12 | [module-boundaries](../chores/module-boundaries.md) |
+| 3 | Contract catalogue; shared AGENTS rules; workspace BOM | S–M | — | [contract-catalogue](contract-catalogue.md), [shared-agents-rules](shared-agents-rules.md), [shared-bom](shared-bom.md) |
+| 4 | `Wettkampfformat`: route all format flags through it | M | 1 | [competition-format-concept](competition-format-concept.md) |
+| 5 | Timing adapter with a neutral heat-times model | M | — | [timing-adapter](timing-adapter.md) |
+| 6 | Application context; data and io without static process state | M–L | — | [application-context](application-context.md) |
+| 7 | Domain services beside the persisted model | L | 1, 4 | [domain-services](domain-services.md), [examine-data-util](../chores/examine-data-util.md), [daten-outgoing-references](../chores/daten-outgoing-references.md) |
+| 8 | **Pivot:** `jauswertung-reports`, results first | L | 7 | [export-without-swing-tables](export-without-swing-tables.md), [static-output-options](../chores/static-output-options.md) |
+| 9 | **Pivot:** `jauswertung-app` with `WettkampfSession` | L | 6 | [application-layer](application-layer.md); resolves `model-read-off-edt` |
+| 10 | Workflows into services one by one (time and heat input, timing, penalties, heats, registration) | XL | 9 | [application-layer](application-layer.md), [test-distribution](../chores/test-distribution.md) |
+| 11 | Typed change events | L | 9 | [change-events](change-events.md) |
+| 12 | Plugin API, one composition per application, shared document session | L | 9 | [plugin-api](plugin-api.md), [variant-cores](variant-cores.md) |
+| 13 | Move jutils into the reactor, then organise it by concept (jutils-legacy chore) | L | 3 | [merge-jutils-into-jauswertung](merge-jutils-into-jauswertung.md) |
+| 14 | Import/export: providers and writers; read → validate → apply | L | 8, 10 | [import-export-matrix](import-export-matrix.md) |
+| 15 | Re-cut modules | L | 10, 12 | [module-boundaries](module-boundaries.md) |
 
 Steps 1–6 are independent and cheap; steps 8 and 9 are the structural pivots.

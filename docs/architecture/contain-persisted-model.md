@@ -11,13 +11,13 @@ be a long migration with compatibility risk and no user-visible gain. The cost s
 - DOM-level `migratorN` statics sit in domain classes;
 - every modelling improvement has to avoid persisted fields.
 
-Found by the overall architecture review of 2026-12-19; see [docs/architecture/README.md](../architecture/README.md) (A5).
+Found by the overall architecture review of 2026-12-19; listed in [README.md](README.md) (A5).
 
 ## Suggested approach
 
 - Treat `daten.*` as the persisted model with a frozen shape; put new behaviour beside it (services, see
   [domain-services.md](domain-services.md)), not into it.
-- Make the shape visible: the full-model round trip ([full-model-round-trip.md](full-model-round-trip.md)) plus a
+- Make the shape visible: the full-model round trip ([full-model-round-trip.md](../chores/full-model-round-trip.md)) plus a
   golden-XML snapshot of `VollstaendigesModell`, so any format change shows up as a diff.
 - Use explicitly versioned DTOs only for new aggregates whose shape is expected to change (for example a future
   rule-set configuration). No full DTO split.

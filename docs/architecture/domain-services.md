@@ -8,10 +8,10 @@ competition splitting are static utilities the model calls back into, so `daten`
 38 `*Utils` classes hold 12,239 lines (12.5 % of main code). A new heat-seeding rule means editing a persisted class
 whose fields are file format; statics hide dependencies on preferences and beta flags.
 
-[examine-data-util.md](examine-data-util.md) and [daten-outgoing-references.md](daten-outgoing-references.md) classify
+[examine-data-util.md](../chores/examine-data-util.md) and [daten-outgoing-references.md](../chores/daten-outgoing-references.md) classify
 the code; this chore gives them the target shape.
 
-Found by the overall architecture review of 2026-12-19; see [docs/architecture/README.md](../architecture/README.md) (A7).
+Found by the overall architecture review of 2026-12-19; listed in [README.md](README.md) (A7).
 
 ## Suggested approach
 

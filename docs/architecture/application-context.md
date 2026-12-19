@@ -6,10 +6,10 @@ The working directory, preferences, I18n bundles, beta flags and singletons are 
 including the model: resources and plugins resolve from `user.dir`; `Utils.getPreferences()` is used in 28 files in
 13 modules including data and io; 39 files have `getInstance()`; `AWettkampf.changedNow()` calls
 `I18n.getVersion()`, `FormelManager` consults `BetaFeature`. Behaviour depends on the machine and on class
-initialisation order ([static-output-options.md](static-output-options.md) is one symptom); headless use (developer
+initialisation order ([static-output-options.md](../chores/static-output-options.md) is one symptom); headless use (developer
 tools, HTTP server, a future CLI) must replicate the desktop environment; tests cannot run two configurations in one JVM.
 
-Found by the overall architecture review of 2026-12-19; see [docs/architecture/README.md](../architecture/README.md) (A10).
+Found by the overall architecture review of 2026-12-19; listed in [README.md](README.md) (A10).
 
 ## Suggested approach
 

@@ -4,11 +4,11 @@
 
 Each repository states its rules in its own `AGENTS.md`; sections such as *Coding Standards* and *Git Workflow* are
 copied and have drifted between JAuswertung and jutils-legacy, and no build enforces the dependency rules
-([enforce-module-rules.md](enforce-module-rules.md)). Old and new practices coexist: `printStackTrace` in main code
+([enforce-module-rules.md](../chores/enforce-module-rules.md)). Old and new practices coexist: `printStackTrace` in main code
 138 (JAuswertung) and 47 (jutils) vs. 0 in AlphaTiming, which follows the stricter rules (no static mutable state,
 logic outside Swing classes, explicit migrations).
 
-Found by the overall architecture review of 2026-12-19; see [docs/architecture/README.md](../architecture/README.md) (S8).
+Found by the overall architecture review of 2026-12-19; listed in [README.md](README.md) (S8).
 
 ## Suggested approach
 

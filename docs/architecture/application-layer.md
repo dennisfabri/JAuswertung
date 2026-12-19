@@ -9,12 +9,12 @@ and about 200 direct model mutator calls sit there (`PHeatInputPlugin` 1,433 lin
 `JNewHeatsWizard` 1,101). `CorePlugin` is a partial facade (`addTeilnehmer`, `remove`, `load`, `save`); everything
 else bypasses it.
 
-- Live-event workflows cannot be tested without a GUI ([test-distribution.md](test-distribution.md)).
+- Live-event workflows cannot be tested without a GUI ([test-distribution.md](../chores/test-distribution.md)).
 - Validation at the field is re-implemented per panel.
 - Threading discipline is per call site ([model-read-off-edt.md](../issues/model-read-off-edt.md)).
 - A UI change (another toolkit, an input station for judges) would be a rewrite, not a port.
 
-Found by the overall architecture review of 2026-12-19; see [docs/architecture/README.md](../architecture/README.md) (A2).
+Found by the overall architecture review of 2026-12-19; listed in [README.md](README.md) (A2).
 
 ## Suggested approach
 

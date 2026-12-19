@@ -7,7 +7,7 @@ Plugins assemble menus, panels and the three application variants well, but they
 - 114 imports of the concrete `CorePlugin`, 20 of `FEditorPlugin`; 46 `getFeature("de.df.jauswertung.core")` casts.
 - Plugins compile against each other's classes (print → input, input → akeditor and web).
 - Composition is declared three times: descriptor, `<dependency>`, Maven
-  ([check-plugin-descriptors.md](check-plugin-descriptors.md) treats the symptom).
+  ([check-plugin-descriptors.md](../chores/check-plugin-descriptors.md) treats the symptom).
 - There are no extension points where the domain varies: formulas, exporters, importers, checks and printers are
   hard-coded singletons.
 - Plugins are discovered from `user.dir` although installer and classpath are fixed.
@@ -15,7 +15,7 @@ Plugins assemble menus, panels and the three application variants well, but they
 A plugin cannot be replaced or tested alone, and a new application variant (an input station, a results viewer) means
 copying a descriptor directory and finding transitive class dependencies at runtime.
 
-Found by the overall architecture review of 2026-12-19; see [docs/architecture/README.md](../architecture/README.md) (A6).
+Found by the overall architecture review of 2026-12-19; listed in [README.md](README.md) (A6).
 
 ## Suggested approach
 
