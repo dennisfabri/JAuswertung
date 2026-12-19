@@ -14,9 +14,9 @@ At least three independent axes decide how a competition behaves, and none of th
 `AWettkampf` carries both `Laufliste` and `OWLaufliste`. A new format or rulebook revision (a finals qualification
 rule, a mixed relay with its own lane rules) means finding and deciding all those places; a new `Formel` subclass
 inherits or misses "heat-based" behaviour depending on where it sits in the hierarchy. Settings typing is tracked
-separately in [typed-model-access.md](typed-model-access.md).
+separately in [typed-model-access.md](../chores/typed-model-access.md).
 
-Found by the overall architecture review of 2026-12-19; see [docs/architecture/README.md](../architecture/README.md) (A1).
+Found by the overall architecture review of 2026-12-19; listed in [README.md](README.md) (A1).
 
 ## Suggested approach
 

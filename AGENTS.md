@@ -179,8 +179,9 @@ There is no server behind the UI, so the desktop application is the only line of
   change.
 - `docs/chores/` tracks planned clean-ups of code or data model that are not bugs, with the same rules: one file per
   chore, listed in `docs/chores/README.md`, deleted once done.
-- `docs/architecture/README.md` holds the overall architecture: current state, target picture and the roadmap that
-  orders the architecture chores. Update its roadmap when such a chore is done.
+- `docs/architecture/` tracks structural findings with the same rules as `docs/issues/`: one file per finding, listed in
+  `docs/architecture/README.md`, deleted once resolved. The README also holds the current state, the target picture and
+  the roadmap; update the roadmap when a finding is resolved.
 - `docs/reviews/README.md` logs the latest structured review per module/folder and review type (skill
   `.agents/skills/structured-review/`); its findings go to `docs/issues/`, `docs/chores/` or `docs/duplication/`.
 - Every row in both tables has a severity (High/Medium/Low) and a size (S/M/L) as defined in the respective

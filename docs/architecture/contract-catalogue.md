@@ -12,7 +12,7 @@ Each file format and interface is versioned where it was born, and nothing lists
 There is no place to answer "may I change this field?" except for `.wk`, and two program versions at an event cannot
 tell each other they are incompatible.
 
-Found by the overall architecture review of 2026-12-19; see [docs/architecture/README.md](../architecture/README.md) (S4).
+Found by the overall architecture review of 2026-12-19; listed in [README.md](README.md) (S4).
 
 ## Suggested approach
 

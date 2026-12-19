@@ -10,7 +10,7 @@ hang on the same events, so a mutation path that forgets an event leaves no undo
 changes (imports) have no safe way to publish. The dispatch in jutils is tracked in
 `jutils-legacy/docs/issues/plugin-manager-deadlock.md`.
 
-Found by the overall architecture review of 2026-12-19; see [docs/architecture/README.md](../architecture/README.md) (A4).
+Found by the overall architecture review of 2026-12-19; listed in [README.md](README.md) (A4).
 
 ## Suggested approach
 

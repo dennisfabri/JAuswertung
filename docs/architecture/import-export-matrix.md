@@ -8,7 +8,7 @@ applying to the model are fused in `ImportUtils` (2,442 lines) and `ImportManage
 per-round finals qualification list) touches every exporter; a new format implements or stubs 14 methods; import
 validation has no single place.
 
-Found by the overall architecture review of 2026-12-19; see [docs/architecture/README.md](../architecture/README.md) (A8).
+Found by the overall architecture review of 2026-12-19; listed in [README.md](README.md) (A8).
 
 ## Suggested approach
 

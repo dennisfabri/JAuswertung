@@ -16,7 +16,7 @@ Publish a test-jar from `jauswertung-data` (or move the builder into a small tes
 build the complete model, save it, load it, compare.
 
 A golden-XML snapshot of the same model makes every change of the file shape a visible diff
-([contain-persisted-model.md](contain-persisted-model.md)).
+([contain-persisted-model.md](../architecture/contain-persisted-model.md)).
 
 ## Done when
 

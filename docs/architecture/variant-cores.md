@@ -7,7 +7,7 @@ JTeams reuses `CorePlugin` through `Filemode {Competition, Teammembers}`; the Ve
 application and the dispatcher for all file types, so it depends on `jteams` and `jauswertung-veranstaltungswertung`.
 The core accumulates per-variant branches, and no application can ship alone.
 
-Found by the overall architecture review of 2026-12-19; see [docs/architecture/README.md](../architecture/README.md) (A12).
+Found by the overall architecture review of 2026-12-19; listed in [README.md](README.md) (A12).
 
 ## Suggested approach
 

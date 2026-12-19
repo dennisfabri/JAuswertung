@@ -9,7 +9,7 @@ which 9 main classes there use directly, including panels and matching strategie
 source, or AlphaTiming's planned versioned contract (`alphatimer/docs/features/timing-rest-endpoint.md`), would have to
 be written inside the input plugin and adapt to a legacy vendor DTO.
 
-Found by the overall architecture review of 2026-12-19; see [docs/architecture/README.md](../architecture/README.md) (A11).
+Found by the overall architecture review of 2026-12-19; listed in [README.md](README.md) (A11).
 
 ## Suggested approach
 

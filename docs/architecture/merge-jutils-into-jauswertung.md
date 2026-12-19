@@ -8,9 +8,9 @@ the plugin framework, wizard and print modules have JAuswertung as their only co
 `jutils-swing` classes, AlphaServer is deprecated). Every cross-cutting change pays for two feature branches, two
 commits and an install in between, with the risk of building against the old version; the rule "public classes are
 API, prefer adding over changing" freezes code with one caller. Symptoms:
-[reproducible-release-build.md](reproducible-release-build.md), stale library tags.
+[reproducible-release-build.md](../chores/reproducible-release-build.md), stale library tags.
 
-Found by the overall architecture review of 2026-12-19; see [docs/architecture/README.md](../architecture/README.md) (S1).
+Found by the overall architecture review of 2026-12-19; listed in [README.md](README.md) (S1).
 
 ## Suggested approach
 

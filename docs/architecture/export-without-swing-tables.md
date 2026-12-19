@@ -7,10 +7,10 @@ that produces `JTable` models: `DataTableUtils` (1,911 lines) and `TableHeatUtil
 `StatisticsUtils` (742) in print. Print, CSV, Excel, HTML, PDF, EasyWK and the HTTP server all consume them; 12 of 53
 source files of `jauswertung-io` import Swing, AWT, print or jutils GUI types, and the HTTP `DataProvider` imports
 `PrintUtils`. Headless use (`MassExport`, HTTP server, ISC upload) pulls in AWT, report content cannot be tested
-without Swing types, and output depends on print-option statics ([static-output-options.md](static-output-options.md)).
+without Swing types, and output depends on print-option statics ([static-output-options.md](../chores/static-output-options.md)).
 A new export format or a JSON feed for a live-results site has to go through table models.
 
-Found by the overall architecture review of 2026-12-19; see [docs/architecture/README.md](../architecture/README.md) (A3; extends the finding of 2026-12-18 that exports use Swing table models).
+Found by the overall architecture review of 2026-12-19; listed in [README.md](README.md) (A3; extends the finding of 2026-12-18 that exports use Swing table models).
 
 ## Suggested approach
 

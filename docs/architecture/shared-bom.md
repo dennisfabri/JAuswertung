@@ -6,9 +6,9 @@
 class path (`jauswertung-setup`, `enforce-shared-libs` with `requireUpperBoundDeps`). A Jackson, logback or JavaFX
 update is an edit in several repositories, and drift is found late — at installer build or at runtime. Today JavaFX is
 25.0.4 in alphatimer and 25.0.5.1 in filechooser and JAuswertung (`alphatimer/docs/chores/javafx-version-mismatch.md`).
-Release versions and tags are tracked in [reproducible-release-build.md](reproducible-release-build.md).
+Release versions and tags are tracked in [reproducible-release-build.md](../chores/reproducible-release-build.md).
 
-Found by the overall architecture review of 2026-12-19; see [docs/architecture/README.md](../architecture/README.md) (S3).
+Found by the overall architecture review of 2026-12-19; listed in [README.md](README.md) (S3).
 
 ## Suggested approach
 
