@@ -80,7 +80,6 @@ public final class ExcelReader {
                     }
                 }
             } catch (RuntimeException re) {
-                // Nothing to do
                 log.debug("Could not read cell while determining the row length", re);
                 // This exception is probably thrown because of numbers in the
                 // title

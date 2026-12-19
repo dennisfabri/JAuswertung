@@ -60,7 +60,6 @@ public final class I18n {
                         I18n.class.getClassLoader());
                 rb.add(fileRB);
             } catch (RuntimeException re) {
-                // Nothing to do
                 log.error("Could not load resource bundle disziplinen", re);
             }
             // rb.add(getFallbackResourceBundle());

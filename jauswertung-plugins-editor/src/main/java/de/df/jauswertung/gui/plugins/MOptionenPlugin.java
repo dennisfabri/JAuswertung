@@ -117,7 +117,6 @@ public class MOptionenPlugin extends ANullPlugin {
             try {
                 aCopy.apply();
             } catch (Exception t) {
-                // Nothing to do
                 log.error("Could not apply options", t);
             }
         }

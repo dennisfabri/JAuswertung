@@ -149,10 +149,8 @@ class JExportWizard extends JWizardFrame implements FinishListener, CancelListen
                 try {
                     ri = get();
                 } catch (InterruptedException e) {
-                    // Nothing to do
                     log.error("Export was interrupted", e);
                 } catch (ExecutionException e) {
-                    // Nothing to do
                     log.error("Export failed", e);
                 }
                 if (ri == null) {

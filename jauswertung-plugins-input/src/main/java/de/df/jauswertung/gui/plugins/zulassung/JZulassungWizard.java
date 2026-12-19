@@ -148,10 +148,8 @@ class JZulassungWizard extends JWizardFrame implements FinishListener, CancelLis
                 try {
                     success = get();
                 } catch (InterruptedException e) {
-                    // Nothing to do
                     log.error("Admission was interrupted", e);
                 } catch (ExecutionException e) {
-                    // Nothing to do
                     log.error("Admission failed", e);
                 }
                 if (success == 1) {

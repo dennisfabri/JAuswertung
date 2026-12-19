@@ -362,14 +362,12 @@ public class PenaltyUIUtils {
             try {
                 Thread.sleep(1000);
             } catch (InterruptedException e) {
-                // Nothing to do
                 log.debug("Interrupted while waiting", e);
             }
             while (sk.isVisible()) {
                 try {
                     Thread.sleep(100);
                 } catch (InterruptedException e) {
-                    // Nothing to do
                     log.debug("Interrupted while waiting", e);
                 }
             }
