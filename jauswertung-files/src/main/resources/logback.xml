@@ -28,6 +28,12 @@
   </appender>
  
   <logger name="org.apache.hc.client5.http" level="INFO"/>
+  <!-- JDK-internal java.util.logging output (AWT, X11, focus, processes) reaches SLF4J through the bridge -->
+  <logger name="java" level="INFO"/>
+  <logger name="javax" level="INFO"/>
+  <logger name="sun" level="INFO"/>
+  <logger name="jdk" level="INFO"/>
+  <logger name="com.sun" level="INFO"/>
 
   <root level="DEBUG">
     <appender-ref ref="FILE" />
