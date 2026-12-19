@@ -13,11 +13,9 @@ import java.io.Reader;
 import java.io.Writer;
 import java.nio.charset.StandardCharsets;
 import java.util.Collection;
-
+import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.text.StringEscapeUtils;
 import org.mozilla.universalchardet.UniversalDetector;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import com.pmease.commons.xmt.VersionedDocument;
 import com.thoughtworks.xstream.XStream;
@@ -70,9 +68,8 @@ import de.df.jauswertung.print.graphics.Point;
 import de.df.jauswertung.util.Utils;
 import de.df.jauswertung.io.exception.UnreadableFileContentException;
 
+@Slf4j
 public final class IOUtils {
-
-    private static final Logger log = LoggerFactory.getLogger(IOUtils.class);
 
     private static XStream instance = null;
 

@@ -7,19 +7,18 @@ import de.df.jauswertung.daten.misc.BugReport;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Strafen;
 import de.df.jauswertung.util.Utils;
+import lombok.extern.slf4j.Slf4j;
 import de.df.jauswertung.io.exception.UnreadableFileContentException;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import java.io.*;
 import java.util.Hashtable;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
+@Slf4j
 public final class InputManager {
 
     private static final String LOGO_FILENAME = "logo.png";
-    private static final Logger log = LoggerFactory.getLogger(InputManager.class);
 
     private InputManager() {
         // Hide constructor

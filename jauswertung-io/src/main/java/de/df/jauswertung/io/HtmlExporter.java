@@ -1,7 +1,6 @@
 package de.df.jauswertung.io;
 
 import java.io.OutputStream;
-
 import org.w3c.dom.Document;
 
 import de.df.jauswertung.daten.ASchwimmer;

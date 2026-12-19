@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 import javax.swing.JToggleButton;
-
+import lombok.extern.slf4j.Slf4j;
 import org.apache.hc.core5.http.ConnectionClosedException;
 import org.apache.hc.core5.http.ExceptionListener;
 import org.apache.hc.core5.http.HttpConnection;
@@ -37,12 +37,9 @@ import de.df.jutils.plugin.ANullPlugin;
 import de.df.jutils.plugin.ButtonInfo;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
+@Slf4j
 public class HttpServerPlugin extends ANullPlugin {
-
-    private static final Logger log = LoggerFactory.getLogger(HttpServerPlugin.class);
 
     private CorePlugin core;
     MOptionenPlugin optionen;

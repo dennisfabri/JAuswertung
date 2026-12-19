@@ -2,9 +2,7 @@ package de.df.jauswertung.io;
 
 import java.io.IOException;
 import java.io.OutputStream;
-
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
@@ -15,9 +13,8 @@ import de.df.jauswertung.timesextractor.model.JAuswertungCompetition;
 import de.df.jauswertung.timesextractor.TimesExtractor;
 import de.df.jutils.util.Feedback;
 
+@Slf4j
 public class JSONExporter extends EmptyExporter {
-
-    private static final Logger log = LoggerFactory.getLogger(JSONExporter.class);
 
     private final ObjectMapper objectMapper = new ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT);
 

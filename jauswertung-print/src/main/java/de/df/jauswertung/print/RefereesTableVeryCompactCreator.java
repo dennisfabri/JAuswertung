@@ -7,7 +7,6 @@ import java.awt.Font;
 import java.awt.print.Printable;
 import java.util.ArrayList;
 import java.util.List;
-
 import org.xhtmlrenderer.simple.XHTMLPanel;
 import org.xhtmlrenderer.simple.extend.XhtmlNamespaceHandler;
 

@@ -19,13 +19,11 @@ import de.df.jutils.gui.border.BorderUtils;
 import de.df.jutils.gui.layout.FormLayoutUtils;
 import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.util.StringTools;
+import lombok.extern.slf4j.Slf4j;
 import org.lisasp.alphatiming.legacy.api.Heat;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
+@Slf4j
 class JTimePanel<T extends ASchwimmer> extends JPanel {
-
-    private static final Logger log = LoggerFactory.getLogger(JTimePanel.class);
 
     private HeatMatchingMode directMatching = HeatMatchingMode.Heat2Competition;
 

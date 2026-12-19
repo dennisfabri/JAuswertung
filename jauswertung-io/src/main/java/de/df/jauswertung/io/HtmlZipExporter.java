@@ -3,7 +3,6 @@ package de.df.jauswertung.io;
 import java.io.OutputStream;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
-
 import org.w3c.dom.Document;
 
 import de.df.jauswertung.daten.ASchwimmer;
