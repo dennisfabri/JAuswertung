@@ -122,14 +122,6 @@ public abstract class AWettkampf<T extends ASchwimmer> {
             setProperty(PropertyConstants.LOGO, null);
             return;
         }
-        // ByteArrayOutputStream bos = new ByteArrayOutputStream();
-        // try {
-        // ImageIO.write(i, "png", bos);
-        // } catch (IOException e) {
-        // e.printStackTrace();
-        // return;
-        // }
-        // setProperty(PropertyConstants.LOGO, bos.toByteArray());
         setProperty(PropertyConstants.LOGO, i);
         changedNow(false);
     }

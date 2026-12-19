@@ -127,7 +127,6 @@ public final class InputManager {
                 return o;
             }
         } catch (IOException | RuntimeException ef) {
-            // ef.printStackTrace();
         }
         try {
             // Try to read XML-Data from Zip-File
@@ -138,7 +137,6 @@ public final class InputManager {
                 return o;
             }
         } catch (IOException | RuntimeException ef) {
-            // ef.printStackTrace();
         }
         try {
             // Try to read XML-Data from Zip-File
@@ -149,7 +147,6 @@ public final class InputManager {
                 return o;
             }
         } catch (RuntimeException | IOException ef1) {
-            // ef1.printStackTrace();
             return null;
         }
         return null;
@@ -174,7 +171,6 @@ public final class InputManager {
         } catch (FileNotFoundException fnf) {
             return null;
         } catch (Exception ef1) {
-            // ef1.printStackTrace();
             return null;
         }
     }
@@ -187,7 +183,6 @@ public final class InputManager {
             zf.close();
             return o;
         } catch (Exception ef) {
-            // ef.printStackTrace();
         }
         return null;
     }

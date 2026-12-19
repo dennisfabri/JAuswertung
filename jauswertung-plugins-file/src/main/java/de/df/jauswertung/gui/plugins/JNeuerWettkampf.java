@@ -115,7 +115,6 @@ public class JNeuerWettkampf extends JDialog {
                     return false;
                 }
             } catch (IOException e) {
-                // e.printStackTrace();
             }
             return true;
         });
@@ -129,7 +128,6 @@ public class JNeuerWettkampf extends JDialog {
                     return false;
                 }
             } catch (IOException e) {
-                // e.printStackTrace();
             }
             return true;
         });

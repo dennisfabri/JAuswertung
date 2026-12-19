@@ -17,7 +17,6 @@ public class Length50Validator implements JWarningTextField.Validator {
             }
             return false;
         } catch (Exception ex) {
-            // if error return true
             log.debug("Value is not a valid length", ex);
             return true;
         }

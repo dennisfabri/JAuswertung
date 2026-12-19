@@ -104,7 +104,6 @@ class JNeueKV extends JDialog {
                     return false;
                 }
             } catch (IOException e) {
-                // e.printStackTrace();
             }
             return true;
         });
