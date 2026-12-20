@@ -21,7 +21,6 @@ public final class DefaultInit {
     static final Logger logger = LoggerFactory.getLogger(DefaultInit.class);
 
     private DefaultInit() {
-        // Hide
     }
 
     private static boolean initialized = false;
@@ -40,7 +39,6 @@ public final class DefaultInit {
 
         if (BetaFeature.EDT_CHECKS.isEnabled()) {
             CheckThreadViolationRepaintManager.init();
-            // EventDispatchThreadHangMonitor.initMonitoring();
         }
         SLF4JBridgeHandler.removeHandlersForRootLogger();
         SLF4JBridgeHandler.install();
@@ -63,7 +61,6 @@ public final class DefaultInit {
     }
 
     static void initPrintManager() {
-        // Init headers and footers
         MessageFormat leftFooter = new MessageFormat(I18n.get("StateAtTime"));
         MessageFormat centerFooter = new MessageFormat(I18n.get("PrintFooter"));
         MessageFormat rightFooter = new MessageFormat(I18n.get("ProgrammerShortInfo"));
@@ -74,7 +71,6 @@ public final class DefaultInit {
         PrintManager.setHeaderMessages(leftHeader, rightHeader);
         PrintManager.setFooterMessages(leftFooter, centerFooter, rightFooter);
 
-        // Init font
         Font font = null;
         Font[] fonts = GraphicsEnvironment.getLocalGraphicsEnvironment().getAllFonts();
         for (Font font1 : fonts) {
