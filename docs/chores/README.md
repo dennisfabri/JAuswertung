@@ -22,6 +22,7 @@ Every row has a severity and a size; keep the table ordered by severity (High, M
 | [Model typing is erased](typed-model-access.md) | Medium | L | 457 raw/unchecked suppressions, caller-chosen `getWettkampf()` type, `Hashtable<String,Object>` properties |
 | [Review which penalties are printed and how](penalty-list-review.md) | Low | M | Penalty list: which penalties it contains, what a card shows, and a more compact table layout |
 | [Migrate to Jackson 3](migrate-to-jackson-3.md) | Low | M | New packages, stricter defaults and unchecked exceptions; together with AlphaTiming, no urgent need |
+| [Migrate to flying-saucer 10](migrate-to-flying-saucer-10.md) | Low | M | Held on 9.9.5 by `version-rules.xml`; `RootPanel.relayout()` is no longer public |
 | [Replace commons.xmt](replace-commons-xmt.md) | Low | M | Hand-maintained fork of a dead library, pinned to a SNAPSHOT; needs a design decision |
 | [Check nrjavaserial](check-nrjavaserial.md) | Low | M | Slowly maintained RXTX fork; evaluate jSerialComm with real hardware |
 | [Module rules are enforced only by convention](enforce-module-rules.md) | Low | M | ArchUnit and Maven Enforcer rules for *Dependency Rules*, after the data module is clean |
