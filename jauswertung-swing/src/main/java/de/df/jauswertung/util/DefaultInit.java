@@ -21,7 +21,6 @@ public final class DefaultInit {
     static final Logger logger = LoggerFactory.getLogger(DefaultInit.class);
 
     private DefaultInit() {
-        // Hide
     }
 
     private static boolean initialized = false;
@@ -34,19 +33,27 @@ public final class DefaultInit {
         }
         initialized = true;
 
+        logger.info("JAuswertung {}, Java {} ({}), {} {} ({})", I18n.get("Version"),
+                System.getProperty("java.runtime.version"), System.getProperty("java.vendor"),
+                System.getProperty("os.name"), System.getProperty("os.version"), System.getProperty("os.arch"));
+
         if (BetaFeature.EDT_CHECKS.isEnabled()) {
             CheckThreadViolationRepaintManager.init();
-            // EventDispatchThreadHangMonitor.initMonitoring();
         }
         SLF4JBridgeHandler.removeHandlersForRootLogger();
         SLF4JBridgeHandler.install();
 
+        logger.debug("Initializing file chooser");
         PlatformFileChooser.initialize();
+        logger.debug("File chooser initialized");
 
         SwingUtilities.invokeLater(() -> {
             try {
+                logger.debug("Initializing scroll gestures");
                 ScrollGestureRecognizer.getInstance();
+                logger.debug("Initializing print manager");
                 initPrintManager();
+                logger.debug("Print manager initialized");
             } catch (RuntimeException re) {
                 logger.error("Initialising scroll gestures or the print manager failed", re);
             }
@@ -54,7 +61,6 @@ public final class DefaultInit {
     }
 
     static void initPrintManager() {
-        // Init headers and footers
         MessageFormat leftFooter = new MessageFormat(I18n.get("StateAtTime"));
         MessageFormat centerFooter = new MessageFormat(I18n.get("PrintFooter"));
         MessageFormat rightFooter = new MessageFormat(I18n.get("ProgrammerShortInfo"));
@@ -65,7 +71,6 @@ public final class DefaultInit {
         PrintManager.setHeaderMessages(leftHeader, rightHeader);
         PrintManager.setFooterMessages(leftFooter, centerFooter, rightFooter);
 
-        // Init font
         Font font = null;
         Font[] fonts = GraphicsEnvironment.getLocalGraphicsEnvironment().getAllFonts();
         for (Font font1 : fonts) {

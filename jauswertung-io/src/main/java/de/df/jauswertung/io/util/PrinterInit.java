@@ -15,8 +15,10 @@ public final class PrinterInit {
     }
 
     public static void init() {
+        log.debug("Restoring page settings");
         initializeDefaults();
         loadFromSettings();
+        log.debug("Page settings restored");
     }
 
     private static void loadFromSettings() {
