@@ -25,6 +25,7 @@ import de.df.jauswertung.gui.util.UIPreferences;
 import de.df.jauswertung.io.util.PrinterInit;
 import de.df.jauswertung.util.BetaFeature;
 import de.df.jauswertung.util.DefaultInit;
+import de.df.jauswertung.util.StartupWatchdog;
 import de.df.jauswertung.util.Utils;
 import de.df.jutils.gui.awt.ProgressSplashWindow;
 import de.df.jutils.gui.util.DialogUtils;
@@ -59,6 +60,9 @@ public final class PluginApplicationLauncher {
      */
     public static void launch(String name, String pluginDirectory, String windowKey, boolean singleDisplayMode,
             String[] args) {
+        StartupWatchdog watchdog = new StartupWatchdog();
+        watchdog.start();
+
         DefaultInit.init();
 
         TimeMeasurement tm = new TimeMeasurement(log::debug, 5);
@@ -66,7 +70,9 @@ public final class PluginApplicationLauncher {
         tm.start("Loading " + name);
 
         PrinterInit.init();
+        tm.start("Initializing look and feel");
         DesignInit.init(Utils.getPreferences().getBoolean("MayUseSystemLaF", true), UIPreferences.getUIPerformanceMode());
+        tm.quit("Look and feel initialized");
 
         tm.start("Loading Splashscreen");
         ProgressSplashWindow splash = new ProgressSplashWindow(getBanner(), 4, false);
@@ -98,17 +104,22 @@ public final class PluginApplicationLauncher {
                 return;
             }
             japm.setVerbose(BetaFeature.VERBOSE_PLUGIN_MANAGER.isEnabled());
+            tm.start("Updating plugins");
             japm.sendDataUpdateEvent("Init",
                     UpdateEventConstants.REASON_EVERYTHING_CHANGED | UpdateEventConstants.REASON_STARTUP, null);
+            tm.quit("Plugins updated");
 
+            tm.start("Showing main window");
             japm.getWindow().setExtendedState(Frame.MAXIMIZED_BOTH);
 
             UIStateUtils.uistatemanage(japm.getWindow(), windowKey);
 
             japm.start(actions);
             EDTUtils.setVisible(splash, false);
+            tm.quit("Main window shown");
 
             tm.quit(name + " loaded");
+            watchdog.finished();
         });
     }
 

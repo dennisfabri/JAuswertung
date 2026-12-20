@@ -34,6 +34,10 @@ public final class DefaultInit {
         }
         initialized = true;
 
+        logger.info("JAuswertung {}, Java {} ({}), {} {} ({})", I18n.get("Version"),
+                System.getProperty("java.runtime.version"), System.getProperty("java.vendor"),
+                System.getProperty("os.name"), System.getProperty("os.version"), System.getProperty("os.arch"));
+
         if (BetaFeature.EDT_CHECKS.isEnabled()) {
             CheckThreadViolationRepaintManager.init();
             // EventDispatchThreadHangMonitor.initMonitoring();
@@ -41,12 +45,17 @@ public final class DefaultInit {
         SLF4JBridgeHandler.removeHandlersForRootLogger();
         SLF4JBridgeHandler.install();
 
+        logger.debug("Initializing file chooser");
         PlatformFileChooser.initialize();
+        logger.debug("File chooser initialized");
 
         SwingUtilities.invokeLater(() -> {
             try {
+                logger.debug("Initializing scroll gestures");
                 ScrollGestureRecognizer.getInstance();
+                logger.debug("Initializing print manager");
                 initPrintManager();
+                logger.debug("Print manager initialized");
             } catch (RuntimeException re) {
                 logger.error("Initialising scroll gestures or the print manager failed", re);
             }

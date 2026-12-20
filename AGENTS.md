@@ -310,6 +310,9 @@ There is no server behind the UI, so the desktop application is the only line of
   are routed to SLF4J by the bridge `DefaultInit` installs. Use Lombok's `@Slf4j`; do not add `System.out.println` or
   `printStackTrace()`. Console output is left only in command-line tools, where it is their result. Catch blocks that
   only log are tracked in `docs/chores/catch-blocks-only-log.md`.
+- The program start logs a line before every step that may hang (native code, drivers, printers, network drives).
+  `StartupWatchdog` writes the stacks of all threads to the log every 15 seconds (three times at most) until the main
+  window is shown.
 - `DEBUG` for diagnostic detail, `INFO` sparingly for lifecycle events (start, file opened/saved), `WARN` for handled
   unexpected situations, `ERROR` for real failures.
 - Competition files contain personal data (names, birth years, clubs). Do not log participant data or whole model
