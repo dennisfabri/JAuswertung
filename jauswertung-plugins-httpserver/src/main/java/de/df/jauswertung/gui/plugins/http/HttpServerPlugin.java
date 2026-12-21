@@ -187,7 +187,7 @@ public class HttpServerPlugin extends ANullPlugin {
 
     private static List<String> listInterfaces() throws SocketException {
         Enumeration<NetworkInterface> nets = NetworkInterface.getNetworkInterfaces();
-        ArrayList<NetworkInterface> list = Collections.list(nets);
+        List<NetworkInterface> list = Collections.list(nets);
         return list.stream().map(HttpServerPlugin::displayInterfaceInformation)
                 .flatMap(i -> i.stream())
                 .distinct().toList();
