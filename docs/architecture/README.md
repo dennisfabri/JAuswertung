@@ -83,7 +83,6 @@ Keep the table ordered by severity, then by size.
 
 - **jutils-legacy** (S6): `docs/chores/organise-by-concept.md`, to be done after
   [merge-jutils-into-jauswertung.md](merge-jutils-into-jauswertung.md).
-- **filechooser** (S9): `docs/chores/coordinates.md`.
 - **AlphaTiming** (`alphatimer`): the versioned timing contract in `docs/features/timing-rest-endpoint.md` and the
   chores `ui-depends-on-jutils-swing.md`, `names-do-not-match-the-product.md`, `agents-md-holds-behaviour-specs.md`,
   `share-document-file-infrastructure.md`.
