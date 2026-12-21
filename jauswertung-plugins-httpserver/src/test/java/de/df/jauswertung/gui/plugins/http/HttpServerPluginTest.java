@@ -40,6 +40,7 @@ import ch.qos.logback.core.read.ListAppender;
 import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.plugins.MOptionenPlugin;
 import de.df.jauswertung.util.Utils;
+import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.plugin.IPluginManager;
 
@@ -114,6 +115,24 @@ class HttpServerPluginTest {
         assertEquals(List.of(), protokoll.list.stream().filter(e -> e.getLevel() == Level.ERROR).toList());
     }
 
+    @Test
+    void einNeustartGelingtDirektNachBeantwortetenAnfragen() throws Exception {
+        int port = freierPort();
+        HttpServerPlugin plugin = plugin(port);
+        try (MockedStatic<DialogUtils> _ = mockStatic(DialogUtils.class)) {
+            assertTrue(plugin.startUp());
+            // Only the side that closes first keeps the port busy, and "Connection: close" makes that the server.
+            try (Socket socket = anfrage(port, "/robots.txt", "Connection: close\r\n")) {
+                socket.getInputStream().readAllBytes();
+            }
+            plugin.shutDown();
+
+            assertTrue(plugin.startUp());
+        } finally {
+            plugin.shutDown();
+        }
+    }
+
     private static void warteAufVerbindungsende(Socket socket) throws IOException {
         try {
             assertEquals(-1, socket.getInputStream().read());
@@ -129,8 +148,12 @@ class HttpServerPluginTest {
     }
 
     private static Socket anfrage(int port) throws IOException {
+        return anfrage(port, "/index.xml", "");
+    }
+
+    private static Socket anfrage(int port, String adresse, String kopfzeilen) throws IOException {
         Socket socket = new Socket("127.0.0.1", port);
-        socket.getOutputStream().write(("GET /index.xml HTTP/1.1\r\nHost: 127.0.0.1:" + port + "\r\n\r\n")
+        socket.getOutputStream().write(("GET " + adresse + " HTTP/1.1\r\nHost: 127.0.0.1:" + port + "\r\n" + kopfzeilen + "\r\n")
                 .getBytes(StandardCharsets.US_ASCII));
         return socket;
     }

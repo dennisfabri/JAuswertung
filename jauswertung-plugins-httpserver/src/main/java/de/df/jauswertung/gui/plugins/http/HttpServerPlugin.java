@@ -119,6 +119,7 @@ public class HttpServerPlugin extends ANullPlugin {
             final SocketConfig socketConfig = SocketConfig.custom()
                     .setSoTimeout(15, TimeUnit.SECONDS)
                     .setTcpNoDelay(true)
+                    .setSoReuseAddress(true)
                     .build();
 
             Serverprotokoll protokoll = new Serverprotokoll();
