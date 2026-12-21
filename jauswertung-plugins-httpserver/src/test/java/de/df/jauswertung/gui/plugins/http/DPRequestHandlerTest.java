@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.CALLS_REAL_METHODS;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
@@ -16,6 +17,7 @@ import java.io.IOException;
 import java.io.InterruptedIOException;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
+import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Optional;
@@ -32,6 +34,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.MockedStatic;
 import org.slf4j.LoggerFactory;
@@ -48,6 +51,7 @@ import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Strafen;
 import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.io.ExportManager;
+import de.df.jauswertung.io.ImportExportTypes;
 import de.df.jauswertung.io.XmlExporter;
 import de.df.jauswertung.util.CompetitionUtils;
 import de.df.jauswertung.util.Utils;
@@ -179,12 +183,27 @@ class DPRequestHandlerTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = { "/export/CSV/ohneEndung", "/export/CSV/unbekannt.csv", "/export/CSV", "/male99.html",
+    @ValueSource(strings = { "/export/CSV/ohneEndung", "/export/CSV/unbekannt.csv", "/export/CSV/%zz.csv", "/export/%/Meldungen.csv",
+            "/export/CSV", "/male99.html",
             "/male-1.html", "/female.html", "/maleX.html" })
     void eineAdresseOhneInhaltWirdNichtGefundenUndIstKeinFehlerImProtokoll(String adresse) throws Exception {
         assertEquals(HttpStatus.SC_NOT_FOUND, rufeAb(adresse).getCode());
 
         assertEquals(List.of(), warnungen());
+    }
+
+    @ParameterizedTest
+    @EnumSource(ImportExportTypes.class)
+    void derVerweisAufEinenExportFuehrtZumExport(ImportExportTypes typ) throws Exception {
+        String name = URLEncoder.encode(ExportManager.NAMES[typ.getValue()], StandardCharsets.UTF_8);
+        try (MockedStatic<ExportManager> exporte = mockStatic(ExportManager.class, CALLS_REAL_METHODS)) {
+            exporte.when(() -> ExportManager.isSupported("Microsoft Excel", typ)).thenReturn(true);
+            exporte.when(() -> ExportManager.isEnabled(any(), eq(typ))).thenReturn(true);
+            exporte.when(() -> ExportManager.export(eq("Microsoft Excel"), any(), eq(typ), any(), any()))
+                    .thenReturn(true);
+
+            assertEquals(HttpStatus.SC_OK, rufeAb("/export/Microsoft+Excel/" + name + ".xlsx").getCode());
+        }
     }
 
     @Test

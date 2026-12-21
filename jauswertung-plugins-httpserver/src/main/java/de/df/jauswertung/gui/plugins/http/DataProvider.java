@@ -5,6 +5,8 @@ import static de.df.jauswertung.io.ExportManager.NAMES;
 import java.io.IOException;
 import java.io.InterruptedIOException;
 import java.io.OutputStream;
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
 import java.util.Optional;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -128,8 +130,8 @@ class DataProvider {
             if (index < 0) {
                 throw new SeiteNichtGefundenException(name);
             }
-            String format = path[0].replace("+", " ");
-            ImportExportTypes type = getTypeByPrefix(path[1].substring(0, index).replace("+", " "));
+            String format = dekodiere(path[0]);
+            ImportExportTypes type = getTypeByPrefix(dekodiere(path[1].substring(0, index)));
             if (type == null || !ExportManager.isSupported(format, type) || !ExportManager.isEnabled(wk, type)) {
                 throw new SeiteNichtGefundenException(name);
             }
@@ -165,6 +167,14 @@ class DataProvider {
         }
 
         throw new SeiteNichtGefundenException(name);
+    }
+
+    private static String dekodiere(String teil) throws SeiteNichtGefundenException {
+        try {
+            return URLDecoder.decode(teil, StandardCharsets.UTF_8);
+        } catch (IllegalArgumentException e) {
+            throw new SeiteNichtGefundenException(teil);
+        }
     }
 
     @SuppressWarnings({})
