@@ -24,9 +24,9 @@ import de.df.jauswertung.util.CompetitionUtils;
 import de.df.jauswertung.util.Utils;
 import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.gui.util.EDTUtils;
+import de.df.jutils.io.FileLock;
 import de.df.jutils.plugin.AFeature;
 import de.df.jutils.plugin.UpdateEvent;
-import de.df.jutils.plugin.io.FileLock;
 import de.df.jutils.util.StringTools;
 import lombok.extern.slf4j.Slf4j;
 
