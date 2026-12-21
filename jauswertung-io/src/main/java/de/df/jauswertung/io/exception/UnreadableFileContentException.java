@@ -7,6 +7,7 @@ import java.util.stream.Stream;
 
 import com.thoughtworks.xstream.converters.ConversionException;
 import com.thoughtworks.xstream.mapper.CannotResolveClassException;
+import com.thoughtworks.xstream.security.ForbiddenClassException;
 
 /**
  * The content of a file cannot be read, for example because migrating an older format fails. The causes keep the types
@@ -32,7 +33,7 @@ public class UnreadableFileContentException extends IOException {
 
     private static String describe(Throwable t) {
         String type = t.getClass().getName();
-        if (t instanceof CannotResolveClassException) {
+        if (t instanceof CannotResolveClassException || t instanceof ForbiddenClassException) {
             return type + ": " + t.getMessage();
         }
         if (t instanceof ConversionException e) {
