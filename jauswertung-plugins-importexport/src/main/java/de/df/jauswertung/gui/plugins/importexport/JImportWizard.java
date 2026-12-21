@@ -28,7 +28,7 @@ import de.df.jutils.util.SystemOutFeedback;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.hssf.OldExcelFormatException;
 import org.apache.poi.hssf.record.RecordInputStream.LeftoverDataException;
-import org.lisasp.swing.filechooser.FileChooserUtils;
+import org.lisasp.swing.filechooser.platform.FileChooserUtils;
 import org.lisasp.swing.filechooser.filefilter.SimpleFileFilter;
 
 import javax.swing.*;

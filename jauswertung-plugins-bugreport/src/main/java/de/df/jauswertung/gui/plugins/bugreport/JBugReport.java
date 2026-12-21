@@ -17,7 +17,7 @@ import javax.swing.JTextArea;
 import javax.swing.KeyStroke;
 
 import lombok.extern.slf4j.Slf4j;
-import org.lisasp.swing.filechooser.FileChooserUtils;
+import org.lisasp.swing.filechooser.platform.FileChooserUtils;
 import org.lisasp.swing.filechooser.filefilter.SimpleFileFilter;
 
 import com.jgoodies.forms.factories.CC;

@@ -15,7 +15,7 @@ import java.util.Set;
 
 import javax.swing.*;
 
-import org.lisasp.swing.filechooser.FileChooserUtils;
+import org.lisasp.swing.filechooser.platform.FileChooserUtils;
 import org.lisasp.swing.filechooser.filefilter.SimpleFileFilter;
 
 import de.df.jauswertung.daten.ASchwimmer;
