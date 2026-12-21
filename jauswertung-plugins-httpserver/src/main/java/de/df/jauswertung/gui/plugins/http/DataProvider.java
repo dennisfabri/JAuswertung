@@ -107,10 +107,8 @@ class DataProvider {
             name = path[1];
 
             int index = name.lastIndexOf(".");
-            // String suffix = name.substring(index + 1);
             String prefix = name.substring(0, index).replace("+", " ");
 
-            // String[] formats = ExportManager.getSupportedFormats();
             ImportExportTypes type = getTypeByPrefix(prefix);
             if (type != null) {
                 if (ExportManager.isSupported(format, type)) {
