@@ -1,6 +1,7 @@
 package de.df.jauswertung.gui.plugins;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.Date;
 
 import de.df.jauswertung.daten.ASchwimmer;
@@ -26,7 +27,9 @@ import de.df.jutils.plugin.AFeature;
 import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.plugin.io.FileLock;
 import de.df.jutils.util.StringTools;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public class CorePlugin extends AFeature implements FileCore {
 
     public enum Filemode {
@@ -298,7 +301,7 @@ public class CorePlugin extends AFeature implements FileCore {
         if (filename == null) {
             return false;
         }
-        if (filename.equals(getFilename())) {
+        if (isOpenFile(filename)) {
             return true;
         }
 
@@ -306,24 +309,28 @@ public class CorePlugin extends AFeature implements FileCore {
         if (f == null) {
             return false;
         }
-        AWettkampf w = null;
-        switch (mode) {
-        case Competition:
-            w = InputManager.ladeWettkampf(filename);
-            break;
-        case Teammembers:
-            Mannschaftsmitgliedermeldung mm = (Mannschaftsmitgliedermeldung) InputManager.ladeObject(filename);
-            if (mm != null) {
-                w = mm.getWettkampf();
+        try {
+            AWettkampf w = null;
+            switch (mode) {
+            case Competition:
+                w = InputManager.ladeWettkampf(filename);
+                break;
+            case Teammembers:
+                Mannschaftsmitgliedermeldung mm = (Mannschaftsmitgliedermeldung) InputManager.ladeObject(filename);
+                if (mm != null) {
+                    w = mm.getWettkampf();
+                }
+                break;
             }
-            break;
+            if (w == null) {
+                return false;
+            }
+            setFilename(filename);
+            setLock(f);
+            wk = w;
+        } finally {
+            unlockUnlessKept(f);
         }
-        if (w == null) {
-            return false;
-        }
-        setLock(f);
-        wk = w;
-        setFilename(filename);
         getController().sendDataUpdateEvent("Load",
                 UpdateEventConstants.REASON_LOAD_WK | UpdateEventConstants.REASON_FILENAME_CHANGED
                         | UpdateEventConstants.REASON_FILTER_SELECTION | UpdateEventConstants.REASON_FILTERS_CHANGED,
@@ -349,49 +356,48 @@ public class CorePlugin extends AFeature implements FileCore {
     }
 
     public boolean saveCopyAs(String filename) {
+        if (isOpenFile(filename)) {
+            return write(filename);
+        }
         FileLock f = getLock(filename);
         if (f == null) {
             return false;
         }
-        boolean result = false;
-        switch (mode) {
-        case Competition:
-            result = OutputManager.speichereWettkampf(filename, wk);
-            break;
-        case Teammembers:
-            Mannschaftsmitgliedermeldung mmm = new Mannschaftsmitgliedermeldung((MannschaftWettkampf) wk);
-            result = OutputManager.speichereObject(filename, mmm);
-            break;
+        try {
+            return write(filename);
+        } finally {
+            f.unlock();
         }
-        f.unlock();
-        return result;
+    }
+
+    private boolean write(String filename) {
+        return switch (mode) {
+        case Competition -> OutputManager.speichereWettkampf(filename, wk);
+        case Teammembers -> OutputManager.speichereObject(filename,
+                new Mannschaftsmitgliedermeldung((MannschaftWettkampf) wk));
+        };
     }
 
     public boolean saveAs(String filename) {
-        if ((filename != null) && (filename.equals(name))) {
+        if (isOpenFile(filename)) {
             return save();
         }
         FileLock f = getLock(filename);
         if (f == null) {
             return false;
         }
-        boolean result = false;
-        switch (mode) {
-        case Competition:
-            result = OutputManager.speichereWettkampf(filename, wk);
-            break;
-        case Teammembers:
-            Mannschaftsmitgliedermeldung mmm = new Mannschaftsmitgliedermeldung((MannschaftWettkampf) wk);
-            result = OutputManager.speichereObject(filename, mmm);
-            break;
-        }
-        if (result) {
-            setLock(f);
+        try {
+            if (!write(filename)) {
+                return false;
+            }
             setFilename(filename);
-            getController().sendDataUpdateEvent("SaveAs", UpdateEventConstants.REASON_FILENAME_CHANGED, this);
-            getController().setChanged(false);
+            setLock(f);
+        } finally {
+            unlockUnlessKept(f);
         }
-        return result;
+        getController().sendDataUpdateEvent("SaveAs", UpdateEventConstants.REASON_FILENAME_CHANGED, this);
+        getController().setChanged(false);
+        return true;
     }
 
     public String getFilename() {
@@ -412,15 +418,43 @@ public class CorePlugin extends AFeature implements FileCore {
         this.lock = lock;
     }
 
-    private static synchronized FileLock getLock(String filename) {
-        if ((filename != null) && (filename.length() > 0)) {
-            filename = StringTools.md5(filename);
-            FileLock lock = new FileLock(filename);
-            if (lock.lock()) {
-                return lock;
-            }
+    private synchronized void unlockUnlessKept(FileLock f) {
+        if (lock != f) {
+            f.unlock();
         }
-        return null;
+    }
+
+    private static synchronized FileLock getLock(String filename) {
+        String path = canonicalPath(filename);
+        if (path == null) {
+            return null;
+        }
+        FileLock lock = new FileLock(StringTools.md5(path));
+        return lock.lock() ? lock : null;
+    }
+
+    private boolean isOpenFile(String filename) {
+        String open = name;
+        if ((filename == null) || (open == null)) {
+            return false;
+        }
+        if (filename.equals(open)) {
+            return true;
+        }
+        String path = canonicalPath(filename);
+        return (path != null) && path.equals(canonicalPath(open));
+    }
+
+    private static String canonicalPath(String filename) {
+        if ((filename == null) || filename.isEmpty()) {
+            return null;
+        }
+        try {
+            return new File(filename).getCanonicalPath();
+        } catch (IOException e) {
+            log.warn("Could not resolve the path {}", filename, e);
+            return null;
+        }
     }
 
     private void setFilename(String filename) {
