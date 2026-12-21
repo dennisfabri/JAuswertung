@@ -23,6 +23,7 @@ import de.df.jauswertung.daten.laufliste.Lauf;
 import de.df.jauswertung.gui.util.DurchgestrichenerText;
 import de.df.jauswertung.gui.util.Durchstreichen;
 import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.util.PrintManager;
 import de.df.jauswertung.util.ergebnis.FormelManager;
 import de.df.jauswertung.util.format.StartnumberFormatManager;
 import de.df.jutils.gui.border.ExtendedLineBorder;
@@ -30,7 +31,6 @@ import de.df.jutils.gui.jtable.JPrintTable;
 import de.df.jutils.gui.jtable.JTableUtils;
 import de.df.jutils.gui.renderer.AlignmentCellRenderer;
 import de.df.jutils.gui.util.EDTUtils;
-import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.printables.ComponentPackingPrintable;
 import de.df.jutils.util.StringTools;
 

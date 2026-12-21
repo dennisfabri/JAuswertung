@@ -36,6 +36,7 @@ import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.PenaltyShortTextListRenderer;
 import de.df.jauswertung.gui.util.WizardUIElementsProvider;
 import de.df.jauswertung.print.StrafpunktePrintable;
+import de.df.jauswertung.util.PrintManager;
 import de.df.jauswertung.util.format.StartnumberFormatManager;
 import de.df.jutils.gui.JIntegerField;
 import de.df.jutils.gui.util.EDTUtils;
@@ -51,7 +52,6 @@ import de.df.jutils.gui.wizard.UpdateListener;
 import de.df.jutils.gui.wizard.WizardInfoPage;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.print.PrintExecutor;
-import de.df.jutils.print.PrintManager;
 
 class JPenaltyWizard implements FinishListener, CancelListener {
 

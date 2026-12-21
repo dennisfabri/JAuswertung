@@ -24,6 +24,7 @@ import javax.swing.JTable;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.util.PrintManager;
 import de.df.jauswertung.util.Utils;
 import de.df.jauswertung.util.ergebnis.FormelManager;
 import de.df.jutils.print.printables.TextTablePrintable;
@@ -119,7 +120,7 @@ public final class PropertiesTableCreator {
             }
             data.addLast(I18n.getVersion() + " - " + date + I18n.get("ProgramURLInfo") + "");
 
-            return TextTablePrintable.createTable(names.toArray(new String[names.size()]),
+            return TextTablePrintable.createTable(PrintManager.getFont(), names.toArray(new String[names.size()]),
                     data.toArray(new String[data.size()]));
         } catch (RuntimeException re) {
             log.error("Could not create properties table", re);
@@ -128,6 +129,6 @@ public final class PropertiesTableCreator {
     }
 
     public static <T extends ASchwimmer> Printable getPrintable(AWettkampf<T> wk) {
-        return new TextTablePrintable(PropertiesTableCreator.createTable(wk));
+        return new TextTablePrintable(PropertiesTableCreator.createTable(wk), PrintManager.getFont());
     }
 }

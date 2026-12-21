@@ -14,7 +14,7 @@ import javax.print.PrintService;
 
 import de.df.jauswertung.daten.misc.BugReport;
 import de.df.jauswertung.gui.util.I18n;
-import de.df.jutils.print.PrintManager;
+import de.df.jauswertung.util.PrintManager;
 
 /**
  * Collects the system, font and printer information of a bug report.

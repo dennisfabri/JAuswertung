@@ -13,13 +13,13 @@ import de.df.jauswertung.gui.plugins.PrintQueueStatus;
 import de.df.jauswertung.gui.plugins.WarningPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.io.IOUtils;
+import de.df.jauswertung.util.PrintManager;
 import de.df.jutils.plugin.ANullPlugin;
 import de.df.jutils.plugin.ButtonInfo;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.MenuInfo;
 import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.print.PageSetup;
-import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.PrintQueue;
 import lombok.extern.slf4j.Slf4j;
 

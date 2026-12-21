@@ -27,6 +27,7 @@ import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.print.util.BarcodeUtils;
 import de.df.jauswertung.print.util.ComponentUtils;
+import de.df.jauswertung.util.PrintManager;
 import de.df.jauswertung.util.SearchUtils;
 import de.df.jauswertung.util.valueobjects.Team;
 import de.df.jauswertung.util.valueobjects.TeamCode;
@@ -37,7 +38,6 @@ import de.df.jutils.gui.jtable.JPrintTable;
 import de.df.jutils.gui.jtable.JTableUtils;
 import de.df.jutils.gui.layout.FormLayoutUtils;
 import de.df.jutils.gui.util.EDTUtils;
-import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.printables.ComponentListPrintable;
 
 public class TeamnamesRegistrationPrintable extends ComponentListPrintable {

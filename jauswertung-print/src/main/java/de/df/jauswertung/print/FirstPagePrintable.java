@@ -25,11 +25,11 @@ import de.df.jauswertung.daten.regelwerk.Altersklasse;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.JResultTable;
+import de.df.jauswertung.util.PrintManager;
 import de.df.jauswertung.util.SearchUtils;
 import de.df.jutils.gui.JIcon;
 import de.df.jutils.gui.layout.FormLayoutUtils;
 import de.df.jutils.gui.util.EDTUtils;
-import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.printables.ComponentPagePrintable;
 
 @Slf4j

@@ -22,12 +22,12 @@ import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.util.PrintManager;
 import de.df.jauswertung.util.Utils;
 import de.df.jutils.gui.JWarningTextField;
 import de.df.jutils.gui.layout.SimpleFormBuilder;
 import de.df.jutils.plugin.ANullPlugin;
 import de.df.jutils.plugin.IPluginManager;
-import de.df.jutils.print.PrintManager;
 
 public final class OAdvertisementOptionsPlugin extends ANullPlugin implements MOptionenPlugin.OptionsPlugin {
 

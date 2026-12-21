@@ -25,11 +25,11 @@ import de.df.jauswertung.gui.plugins.WarningPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.WertungsgruppenPruefung;
 import de.df.jauswertung.print.PrintUtils;
+import de.df.jauswertung.util.PrintManager;
 import de.df.jauswertung.util.SearchUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.print.printables.MultiplePrintable;
-import de.df.jutils.print.PrintManager;
 
 class ResultsWithDetailedFilterPrinter extends APrinter<ResultsWithDetailedFilterPrinter.Optionen> {
 

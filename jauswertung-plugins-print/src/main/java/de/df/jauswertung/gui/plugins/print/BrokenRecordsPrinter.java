@@ -34,6 +34,7 @@ import de.df.jauswertung.gui.penalties.PenaltyUtils;
 import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.print.PrintUtils;
+import de.df.jauswertung.util.PrintManager;
 import de.df.jauswertung.util.SearchUtils;
 import de.df.jauswertung.util.vergleicher.ZeitenVergleicher;
 import de.df.jutils.gui.jtable.JTableUtils;
@@ -41,7 +42,6 @@ import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.print.printables.JTablePrintable;
-import de.df.jutils.print.PrintManager;
 import de.df.jutils.util.StringTools;
 import lombok.extern.slf4j.Slf4j;
 

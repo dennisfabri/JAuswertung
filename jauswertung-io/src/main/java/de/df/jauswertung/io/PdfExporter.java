@@ -19,10 +19,10 @@ import de.df.jauswertung.print.ProtocolPrintable;
 import de.df.jauswertung.print.RefereesPrintableCreator;
 import de.df.jauswertung.print.StartkartenPrintable;
 import de.df.jauswertung.util.DataTableUtils;
+import de.df.jauswertung.util.PrintManager;
 import de.df.jutils.gui.jtable.ExtendedTableModel;
 import de.df.jutils.io.PdfOutput;
 import de.df.jutils.print.PageMode;
-import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.printables.JTablePrintable;
 import de.df.jutils.util.Feedback;
 

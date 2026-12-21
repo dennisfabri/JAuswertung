@@ -40,6 +40,7 @@ import de.df.jauswertung.gui.util.OWUtils;
 import de.df.jauswertung.print.PrintUtils;
 import de.df.jauswertung.print.RecorderPrintable;
 import de.df.jauswertung.print.SprecherlistePrintable;
+import de.df.jauswertung.util.PrintManager;
 import de.df.jauswertung.util.ResultUtils;
 import de.df.jauswertung.util.data.HeatsUtils;
 import de.df.jauswertung.util.data.HeatsUtils.TeilnehmerAenderung;
@@ -51,7 +52,6 @@ import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.MenuInfo;
 import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.print.PrintExecutor;
-import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.printables.MultiplePrintable;
 import jakarta.validation.constraints.NotNull;
 

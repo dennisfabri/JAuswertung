@@ -41,6 +41,7 @@ import de.df.jauswertung.io.FileFilters;
 import de.df.jauswertung.io.InputManager;
 import de.df.jauswertung.io.OutputManager;
 import de.df.jauswertung.print.RulebookSettingsPrintable;
+import de.df.jauswertung.util.PrintManager;
 import de.df.jauswertung.util.ergebnis.FormelDLRG2007;
 import de.df.jutils.gui.JGlassFrame;
 import de.df.jutils.gui.border.BorderUtils;
@@ -52,7 +53,6 @@ import de.df.jutils.gui.util.UIUtils;
 import de.df.jutils.gui.util.WindowUtils;
 import de.df.jutils.gui.window.JAboutDialog;
 import de.df.jutils.print.PrintExecutor;
-import de.df.jutils.print.PrintManager;
 
 public class JAKsEditor extends JGlassFrame {
 

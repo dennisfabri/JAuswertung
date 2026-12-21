@@ -24,6 +24,7 @@ import de.df.jauswertung.print.PrintUtils;
 import de.df.jauswertung.print.PseudoTable;
 import de.df.jauswertung.util.ergebnis.ResultCalculator;
 import de.df.jauswertung.util.ergebnis.SchwimmerResult;
+import de.df.jauswertung.util.PrintManager;
 import de.df.jauswertung.util.Utils;
 import de.df.jutils.gui.jtable.ExtendedTableModel;
 import de.df.jutils.gui.layout.FormLayoutUtils;
@@ -31,7 +32,6 @@ import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.print.printables.ComponentListPrintable2;
-import de.df.jutils.print.PrintManager;
 import de.df.jutils.util.StringTools;
 
 class ListOfMedalsPrinter extends APrinter<Boolean> {

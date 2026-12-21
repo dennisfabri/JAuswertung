@@ -26,13 +26,13 @@ import de.df.jauswertung.daten.regelwerk.Strafarten;
 import de.df.jauswertung.daten.regelwerk.Strafe;
 import de.df.jauswertung.daten.regelwerk.Strafen;
 import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.util.PrintManager;
 import de.df.jauswertung.util.SearchUtils;
 import de.df.jauswertung.util.vergleicher.SchwimmerNameVergleicher;
 import de.df.jutils.gui.border.BorderUtils;
 import de.df.jutils.gui.layout.SimpleFormBuilder;
 import de.df.jutils.gui.layout.SimpleListBuilder;
 import de.df.jutils.gui.util.ModalFrameUtil;
-import de.df.jutils.print.PrintManager;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j

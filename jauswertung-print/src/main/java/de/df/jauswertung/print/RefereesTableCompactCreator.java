@@ -8,6 +8,7 @@ import javax.swing.JTable;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.kampfrichter.KampfrichterEinheit;
 import de.df.jauswertung.daten.kampfrichter.KampfrichterVerwaltung;
+import de.df.jauswertung.util.PrintManager;
 import de.df.jutils.print.printables.TextTablePrintable;
 import lombok.extern.slf4j.Slf4j;
 
@@ -73,7 +74,7 @@ public final class RefereesTableCompactCreator {
                 }
             }
 
-            return TextTablePrintable.createTable(names.toArray(new String[names.size()]),
+            return TextTablePrintable.createTable(PrintManager.getFont(), names.toArray(new String[names.size()]),
                     data.toArray(new String[data.size()]), comment.toArray(new String[comment.size()]));
         } catch (RuntimeException re) {
             log.error("Could not create referees table", re);
@@ -82,6 +83,6 @@ public final class RefereesTableCompactCreator {
     }
 
     public static <T extends ASchwimmer> Printable getPrintable(KampfrichterVerwaltung kt) {
-        return new TextTablePrintable(RefereesTableCompactCreator.createTable(kt));
+        return new TextTablePrintable(RefereesTableCompactCreator.createTable(kt), PrintManager.getFont());
     }
 }

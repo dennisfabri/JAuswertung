@@ -19,6 +19,7 @@ import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.util.CompetitionUtils;
 import de.df.jauswertung.util.DataTableUtils;
 import de.df.jauswertung.util.DataTableUtils.Meldespalte;
+import de.df.jauswertung.util.PrintManager;
 import de.df.jauswertung.util.SelectionConstructor;
 import de.df.jutils.gui.jtable.ExtendedTableModel;
 import de.df.jutils.gui.jtable.JTableUtils;
@@ -26,7 +27,6 @@ import de.df.jutils.gui.window.JSelectionDialog;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.print.printables.JTablePrintable;
-import de.df.jutils.print.PrintManager;
 
 class RegistrationPrinter extends APrinter<RegistrationPrinter.Optionen> {
 

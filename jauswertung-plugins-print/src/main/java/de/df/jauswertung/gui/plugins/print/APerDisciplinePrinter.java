@@ -34,12 +34,12 @@ import de.df.jauswertung.io.ImportExportTypes;
 import de.df.jauswertung.util.ergebnis.DataType;
 import de.df.jauswertung.util.ergebnis.FormelILS;
 import de.df.jauswertung.util.ergebnis.FormelILSOutdoor;
+import de.df.jauswertung.util.PrintManager;
 import de.df.jauswertung.util.ResultUtils;
 import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.print.printables.MultiplePrintable;
-import de.df.jutils.print.PrintManager;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
