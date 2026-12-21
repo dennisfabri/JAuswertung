@@ -5,6 +5,7 @@ import java.nio.file.Path;
 import de.df.jauswertung.daten.veranstaltung.Veranstaltung;
 import de.df.jauswertung.gui.UpdateEventConstants;
 import de.df.jauswertung.gui.plugins.FileCore;
+import de.df.jauswertung.io.exception.FileLoadException;
 import de.df.jutils.plugin.AFeature;
 import de.df.jutils.plugin.IFeature;
 import de.df.jutils.plugin.UpdateEvent;
@@ -37,16 +38,11 @@ public class VeranstaltungCorePlugin extends AFeature implements FileCore {
     }
 
     @Override
-    public boolean load(String name) {
-        Veranstaltung v = Veranstaltungsdatei.lade(name);
-        if (v == null) {
-            return false;
-        }
-        vs = v;
+    public void load(String name) throws FileLoadException {
+        vs = Veranstaltungsdatei.lade(name);
         setFilename(name);
         getController().sendDataUpdateEvent("Load",
                 UpdateEventConstants.REASON_LOAD_WK | UpdateEventConstants.REASON_FILENAME_CHANGED, this);
-        return true;
     }
 
     @Override

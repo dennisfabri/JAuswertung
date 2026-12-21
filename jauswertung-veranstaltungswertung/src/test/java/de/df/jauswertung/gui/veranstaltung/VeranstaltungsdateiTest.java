@@ -70,7 +70,7 @@ class VeranstaltungsdateiTest {
     }
 
     @Test
-    void alteVeranstaltungVerweistAbsolut() {
+    void alteVeranstaltungVerweistAbsolut() throws Exception {
         Veranstaltung vs = Veranstaltungsdatei.lade("src/test/resources/veranstaltung/Gesamtwertung.vs");
 
         assertEquals(List.of("C:\\Users\\DLRG\\Desktop\\dmm2021\\dmm2021_Einzel.wk",

@@ -5,6 +5,7 @@ import java.nio.file.Path;
 import de.df.jauswertung.daten.veranstaltung.Veranstaltung;
 import de.df.jauswertung.io.InputManager;
 import de.df.jauswertung.io.OutputManager;
+import de.df.jauswertung.io.exception.FileLoadException;
 import de.df.jauswertung.util.Utils;
 
 final class Veranstaltungsdatei {
@@ -12,10 +13,8 @@ final class Veranstaltungsdatei {
     private Veranstaltungsdatei() {
     }
 
-    static Veranstaltung lade(String dateiname) {
-        if (!(InputManager.ladeObject(dateiname) instanceof Veranstaltung vs)) {
-            return null;
-        }
+    static Veranstaltung lade(String dateiname) throws FileLoadException {
+        Veranstaltung vs = InputManager.oeffne(dateiname, Veranstaltung.class);
         vs.verweiseAufloesen(absolut(dateiname));
         return vs;
     }

@@ -15,9 +15,16 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.NullSource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import de.df.jauswertung.daten.AWettkampf;
+import de.df.jauswertung.daten.Mannschaftsmitgliedermeldung;
+import de.df.jauswertung.gui.plugins.CorePlugin.Filemode;
 import de.df.jauswertung.io.OutputManager;
+import de.df.jauswertung.io.exception.FileLoadException;
+import de.df.jauswertung.io.exception.FileLoadException.Reason;
 import de.df.jutils.plugin.IPluginManager;
 
 class CorePluginSperreTest {
@@ -45,11 +52,16 @@ class CorePluginSperreTest {
     }
 
     private static CorePlugin createCore() {
+        return createCore(Filemode.Competition);
+    }
+
+    private static CorePlugin createCore(Filemode mode) {
         String userDir = System.setProperty("user.dir",
                 Path.of("..", "jauswertung-files", "src", "main", "resources").toAbsolutePath().toString());
         CorePlugin plugin;
         try {
             plugin = new CorePlugin();
+            plugin.setMode(mode);
         } finally {
             System.setProperty("user.dir", userDir);
         }
@@ -72,24 +84,82 @@ class CorePluginSperreTest {
         return datei;
     }
 
-    @Test
-    void nachFehlgeschlagenemLadenLaesstSichDieDateiOeffnen() throws IOException {
-        String datei = datei("a.wk");
-        Files.writeString(Path.of(datei), "kein Wettkampf");
-        assertFalse(core.load(datei));
-        gespeicherterWettkampf("a.wk");
+    private static FileLoadException assertLadefehler(Reason grund, CorePlugin plugin, String datei) {
+        AWettkampf<?> offen = plugin.getWettkampf();
+        String name = plugin.getFilename();
 
-        assertTrue(core.load(datei));
+        FileLoadException e = assertThrows(FileLoadException.class, () -> plugin.load(datei));
+
+        assertEquals(grund, e.getReason());
+        assertSame(offen, plugin.getWettkampf());
+        assertEquals(name, plugin.getFilename());
+        return e;
+    }
+
+    @ParameterizedTest
+    @NullSource
+    @ValueSource(strings = { "", "ungueltig\0.wk", "fehlt.wk" })
+    void eineDateiDieEsNichtGibtWirdNichtGefunden(String datei) {
+        assertLadefehler(Reason.NOT_FOUND, core, datei);
     }
 
     @Test
-    void nachEinerAusnahmeBeimLadenLaesstSichDieDateiOeffnen() {
+    void einFehlgeschlagenesLadenBehaeltDieOffeneDateiUndIhreSperre() {
+        String offen = datei("a.wk");
+        assertTrue(core.saveAs(offen));
+
+        assertLadefehler(Reason.NOT_FOUND, core, datei("fehlt.wk"));
+
+        assertLadefehler(Reason.ALREADY_OPEN, zweiteInstanz, offen);
+    }
+
+    @Test
+    void einWettkampfEnthaeltKeineMannschaftsmitgliedermeldung() {
+        CorePlugin teams = createCore(Filemode.Teammembers);
+
+        FileLoadException e = assertLadefehler(Reason.WRONG_CONTENT, teams, gespeicherterWettkampf("a.wk"));
+
+        assertEquals(Mannschaftsmitgliedermeldung.class, e.getExpectedContent());
+    }
+
+    @Test
+    void eineMannschaftsmitgliedermeldungWirdGeladen() throws FileLoadException {
+        CorePlugin teams = createCore(Filemode.Teammembers);
+        String datei = datei("a.wkmm");
+        assertTrue(teams.saveAs(datei));
+        teams.shutDown();
+        CorePlugin neu = createCore(Filemode.Teammembers);
+        try {
+            neu.load(datei);
+
+            assertEquals(datei, neu.getFilename());
+        } finally {
+            neu.shutDown();
+        }
+    }
+
+    @Test
+    void nachFehlgeschlagenemLadenLaesstSichDieDateiOeffnen() throws Exception {
         String datei = datei("a.wk");
-        assertTrue(OutputManager.speichereObject(datei, "kein Wettkampf"));
-        assertThrows(ClassCastException.class, () -> core.load(datei));
+        Files.writeString(Path.of(datei), "kein Wettkampf");
+        assertLadefehler(Reason.UNREADABLE, core, datei);
         gespeicherterWettkampf("a.wk");
 
-        assertTrue(core.load(datei));
+        core.load(datei);
+
+        assertEquals(datei, core.getFilename());
+    }
+
+    @Test
+    void nachFalschemInhaltLaesstSichDieDateiOeffnen() throws FileLoadException {
+        String datei = datei("a.wk");
+        assertTrue(OutputManager.speichereObject(datei, "kein Wettkampf"));
+        assertEquals(AWettkampf.class, assertLadefehler(Reason.WRONG_CONTENT, core, datei).getExpectedContent());
+        gespeicherterWettkampf("a.wk");
+
+        core.load(datei);
+
+        assertEquals(datei, core.getFilename());
     }
 
     @Test
@@ -109,17 +179,17 @@ class CorePluginSperreTest {
         assertThrows(IllegalArgumentException.class, () -> core.saveAs(datei("a.txt")));
 
         assertEquals(offen, core.getFilename());
-        assertFalse(zweiteInstanz.load(offen));
+        assertLadefehler(Reason.ALREADY_OPEN, zweiteInstanz, offen);
         assertThrows(IllegalArgumentException.class, () -> zweiteInstanz.saveAs(datei("a.txt")));
     }
 
     @Test
-    void ladenDerOffenenDateiInAndererSchreibweiseAendertNichts() {
+    void ladenDerOffenenDateiInAndererSchreibweiseAendertNichts() throws FileLoadException {
         String datei = gespeicherterWettkampf("a.wk");
-        assertTrue(core.load(datei));
+        core.load(datei);
         AWettkampf<?> offen = core.getWettkampf();
 
-        assertTrue(core.load(andereSchreibweise("a.wk")));
+        core.load(andereSchreibweise("a.wk"));
 
         assertSame(offen, core.getWettkampf());
         assertEquals(datei, core.getFilename());
@@ -145,24 +215,26 @@ class CorePluginSperreTest {
         assertTrue(core.saveCopyAs(datei, core.getWettkampf()));
         assertTrue(core.saveCopyAs(andereSchreibweise("a.wk"), core.getWettkampf()));
 
-        assertFalse(zweiteInstanz.load(datei));
+        assertLadefehler(Reason.ALREADY_OPEN, zweiteInstanz, datei);
     }
 
     @Test
     void eineZweiteInstanzBekommtDieOffeneDateiInKeinerSchreibweise() {
         assertTrue(core.saveAs(datei("a.wk")));
 
-        assertFalse(zweiteInstanz.load(andereSchreibweise("a.wk")));
+        assertLadefehler(Reason.ALREADY_OPEN, zweiteInstanz, andereSchreibweise("a.wk"));
         assertFalse(zweiteInstanz.saveAs(andereSchreibweise("a.wk")));
         assertFalse(zweiteInstanz.saveCopyAs(andereSchreibweise("a.wk"), zweiteInstanz.getWettkampf()));
     }
 
     @Test
-    void nachDemWechselDerDateiIstDieVorherigeFrei() {
+    void nachDemWechselDerDateiIstDieVorherigeFrei() throws FileLoadException {
         String vorher = datei("a.wk");
         assertTrue(core.saveAs(vorher));
         assertTrue(core.saveAs(datei("b.wk")));
 
-        assertTrue(zweiteInstanz.load(vorher));
+        zweiteInstanz.load(vorher);
+
+        assertEquals(vorher, zweiteInstanz.getFilename());
     }
 }

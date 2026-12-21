@@ -2,9 +2,13 @@ package de.df.jauswertung.gui.veranstaltung;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.io.IOException;
 import java.lang.reflect.Proxy;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
@@ -13,7 +17,11 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import de.df.jauswertung.daten.veranstaltung.Veranstaltung;
 import de.df.jauswertung.gui.UpdateEventConstants;
+import de.df.jauswertung.io.OutputManager;
+import de.df.jauswertung.io.exception.FileLoadException;
+import de.df.jauswertung.io.exception.FileLoadException.Reason;
 import de.df.jutils.plugin.IFeature;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
@@ -83,18 +91,49 @@ class VeranstaltungCorePluginTest {
     }
 
     @Test
-    void ladenUebernimmtDieVeranstaltungOhneAenderung() {
+    void ladenUebernimmtDieVeranstaltungOhneAenderung() throws FileLoadException {
         String datei = verzeichnis.resolve("event.vs").toString();
         core.getVeranstaltung().setName("DMM");
         core.saveAs(datei);
         core.neu();
         aendern();
 
-        assertTrue(core.load(datei));
+        core.load(datei);
 
         assertEquals("DMM", core.getVeranstaltung().getName());
         assertEquals(datei, core.getFilename());
         assertEquals(false, istGeaendert());
+    }
+
+    private void assertLadefehler(Reason grund, String datei) {
+        String offen = verzeichnis.resolve("offen.vs").toString();
+        assertTrue(core.saveAs(offen));
+        Veranstaltung vs = core.getVeranstaltung();
+
+        FileLoadException e = assertThrows(FileLoadException.class, () -> core.load(datei));
+
+        assertEquals(grund, e.getReason());
+        assertSame(vs, core.getVeranstaltung());
+        assertEquals(offen, core.getFilename());
+    }
+
+    @Test
+    void eineFehlendeDateiWirdNichtGefunden() {
+        assertLadefehler(Reason.NOT_FOUND, verzeichnis.resolve("fehlt.vs").toString());
+    }
+
+    @Test
+    void eineTextdateiIstNichtLesbar() throws IOException {
+        assertLadefehler(Reason.UNREADABLE,
+                Files.writeString(verzeichnis.resolve("a.vs"), "keine Veranstaltung").toString());
+    }
+
+    @Test
+    void einAndererInhaltIstKeineVeranstaltung() {
+        String datei = verzeichnis.resolve("a.vs").toString();
+        assertTrue(OutputManager.speichereObject(datei, "keine Veranstaltung"));
+
+        assertLadefehler(Reason.WRONG_CONTENT, datei);
     }
 
     @Test

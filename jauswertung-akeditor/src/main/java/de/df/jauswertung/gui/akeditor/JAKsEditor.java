@@ -34,12 +34,14 @@ import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.gui.util.AboutDialogCreator;
+import de.df.jauswertung.gui.util.FileLoadErrorText;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.io.AgeGroupIOUtils;
 import de.df.jauswertung.io.FileFilters;
 import de.df.jauswertung.io.InputManager;
 import de.df.jauswertung.io.OutputManager;
+import de.df.jauswertung.io.exception.FileLoadException;
 import de.df.jauswertung.print.RulebookSettingsPrintable;
 import de.df.jauswertung.util.PrintManager;
 import de.df.jauswertung.util.ergebnis.FormelDLRG2007;
@@ -53,7 +55,9 @@ import de.df.jutils.gui.util.UIUtils;
 import de.df.jutils.gui.util.WindowUtils;
 import de.df.jutils.gui.window.JAboutDialog;
 import de.df.jutils.print.PrintExecutor;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public class JAKsEditor extends JGlassFrame {
 
     private AKsEditorPanel editor = null;
@@ -413,15 +417,16 @@ public class JAKsEditor extends JGlassFrame {
     }
 
     private void doOpen(String filename) {
-        Regelwerk aks2 = InputManager.ladeAKs(filename);
-        if (aks2 != null) {
-            this.name = filename;
-            aks = aks2;
-            einzel = (name.endsWith(".rwe") || name.endsWith(".ake"));
-            doReinit();
-        } else {
-            DialogUtils.wichtigeMeldung(null, I18n.get("OpenFailedText", filename));
+        try {
+            aks = InputManager.oeffne(filename, Regelwerk.class);
+        } catch (FileLoadException e) {
+            log.warn("Could not load {}", filename, e);
+            DialogUtils.warn(null, I18n.get("OpenFailedText", filename), FileLoadErrorText.describe(e));
+            return;
         }
+        this.name = filename;
+        einzel = (name.endsWith(".rwe") || name.endsWith(".ake"));
+        doReinit();
     }
 
     void doSave() {
