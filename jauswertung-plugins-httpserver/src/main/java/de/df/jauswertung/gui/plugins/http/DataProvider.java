@@ -6,10 +6,11 @@ import java.io.IOException;
 import java.io.InterruptedIOException;
 import java.io.OutputStream;
 import java.util.Optional;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import javax.xml.parsers.ParserConfigurationException;
 import javax.xml.transform.TransformerException;
-import lombok.extern.slf4j.Slf4j;
 import org.w3c.dom.Document;
 
 import de.df.jauswertung.daten.ASchwimmer;
@@ -25,10 +26,10 @@ import de.df.jauswertung.util.CompetitionUtils;
 import de.df.jauswertung.util.Utils;
 import de.df.jutils.io.Transform;
 
-@Slf4j
 class DataProvider {
 
     private static final long WARTEZEIT = 100;
+    private static final Pattern ERGEBNISSE = Pattern.compile("/(female|male)(\\d{1,4})\\.html");
 
     /**
      * Requests are answered one after the other. The EDT must never take this lock: an export may wait for the EDT.
@@ -85,61 +86,6 @@ class DataProvider {
         }
     }
 
-    public boolean knowsFile(String name) throws IOException {
-        if (name.equals("/favicon.ico") || name.equals("/global/layout/access/style/style.css")
-                || name.equals("/style/custom.css")
-                || name.equals("/robots.txt") || name.equals("empty.txt")) {
-            return true;
-        }
-
-        if (name.equals("/wettkampf.wk")) {
-            return true;
-        }
-
-        if (name.startsWith("/export/")) {
-            name = name.substring("/export/".length());
-
-            String[] path = name.split("/");
-            if (path.length < 2) {
-                return false;
-            }
-            String format = path[0].replace("+", " ");
-            name = path[1];
-
-            int index = name.lastIndexOf(".");
-            String prefix = name.substring(0, index).replace("+", " ");
-
-            ImportExportTypes type = getTypeByPrefix(prefix);
-            if (type != null) {
-                if (ExportManager.isSupported(format, type)) {
-                    if (ExportManager.isEnabled(kopiereWettkampf(), type)) {
-                        return true;
-                    }
-                }
-            }
-        }
-
-        if (name.equals("/index.html") || name.equals("/")) {
-            return true;
-        }
-        if (name.equals("/index.xml")) {
-            return true;
-        }
-
-        if (name.equals("/results.html")) {
-            return true;
-        }
-        if ((name.startsWith("/female") || (name.startsWith("/male"))) && name.endsWith(".html")) {
-            return true;
-        }
-        if (name.equals("/groupevaluation.html")) {
-            return true;
-        }
-
-        log.debug("Unknown URL: {}", name);
-        return false;
-    }
-
     private static ImportExportTypes getTypeByPrefix(String prefix) {
         ImportExportTypes type = null;
         for (int x = 0; x < NAMES.length; x++) {
@@ -178,21 +124,17 @@ class DataProvider {
             name = name.substring("/export/".length());
 
             String[] path = name.split("/");
-            String format = path[0].replace("+", " ");
-            name = path[1];
-
-            int index = name.lastIndexOf(".");
-            String prefix = name.substring(0, index).replace("+", " ");
-
-            ImportExportTypes type = getTypeByPrefix(prefix);
-            if (type != null) {
-                if (ExportManager.isSupported(format, type)) {
-                    if (ExportManager.isEnabled(wk, type)) {
-                        createExportData(out, wk, type, format);
-                        return;
-                    }
-                }
+            int index = path.length < 2 ? -1 : path[1].lastIndexOf(".");
+            if (index < 0) {
+                throw new SeiteNichtGefundenException(name);
             }
+            String format = path[0].replace("+", " ");
+            ImportExportTypes type = getTypeByPrefix(path[1].substring(0, index).replace("+", " "));
+            if (type == null || !ExportManager.isSupported(format, type) || !ExportManager.isEnabled(wk, type)) {
+                throw new SeiteNichtGefundenException(name);
+            }
+            createExportData(out, wk, type, format);
+            return;
         }
 
         if (name.equals("/index.html") || name.equals("/")) {
@@ -208,8 +150,13 @@ class DataProvider {
             createResultsIndexData(out, wk);
             return;
         }
-        if ((name.startsWith("/female") || (name.startsWith("/male"))) && name.endsWith(".html")) {
-            createResultsData(out, wk, name);
+        Matcher ergebnisse = ERGEBNISSE.matcher(name);
+        if (ergebnisse.matches()) {
+            int altersklasse = Integer.parseInt(ergebnisse.group(2));
+            if (altersklasse >= wk.getRegelwerk().size()) {
+                throw new SeiteNichtGefundenException(name);
+            }
+            createResultsData(out, wk, altersklasse, ergebnisse.group(1).equals("male"));
             return;
         }
         if (name.equals("/groupevaluation.html")) {
@@ -217,7 +164,7 @@ class DataProvider {
             return;
         }
 
-        throw new IOException("File not found: " + name);
+        throw new SeiteNichtGefundenException(name);
     }
 
     @SuppressWarnings({})
@@ -260,18 +207,10 @@ class DataProvider {
     }
 
     @SuppressWarnings({})
-    private static void createResultsData(OutputStream out, AWettkampf<?> wk, String name) throws IOException {
+    private static void createResultsData(OutputStream out, AWettkampf<?> wk, int altersklasse, boolean male)
+            throws IOException {
         try {
-            boolean male = name.startsWith("/male");
-
-            String prefix = "/male";
-            if (!male) {
-                prefix = "/female";
-            }
-
-            int index = Integer.parseInt(name.substring(prefix.length(), name.length() - ".html".length()));
-
-            Document doc = XmlExporter.generateResults(wk, index, male);
+            Document doc = XmlExporter.generateResults(wk, altersklasse, male);
             if (doc == null) {
                 throw new NullPointerException();
             }
@@ -297,9 +236,6 @@ class DataProvider {
     @SuppressWarnings({})
     private static void createExportData(OutputStream out, AWettkampf<?> wk, ImportExportTypes x, String format)
             throws IOException {
-        if (!ExportManager.isEnabled(wk, x)) {
-            throw new IOException("File not found!");
-        }
         boolean result;
         try {
             result = ExportManager.export(format, out, x, wk, null);

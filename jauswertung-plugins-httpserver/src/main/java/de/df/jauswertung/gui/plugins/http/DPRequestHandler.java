@@ -40,16 +40,15 @@ class DPRequestHandler implements HttpRequestHandler {
         String target = request.getRequestUri();
 
         try {
-            if (dp.knowsFile(target)) {
-                DataProducer producer = new DataProducer(dp, target);
-                byte[] data = producer.writeTo();
-                response.setCode(HttpStatus.SC_OK);
-                response.setEntity(new ByteArrayEntity(data, producer.getContentType()));
-            } else {
-                sendeMeldung(response, HttpStatus.SC_NOT_FOUND, I18n.get("HttpServer.PageNotFound"));
-            }
+            DataProducer producer = new DataProducer(dp, target);
+            byte[] data = producer.writeTo();
+            response.setCode(HttpStatus.SC_OK);
+            response.setEntity(new ByteArrayEntity(data, producer.getContentType()));
         } catch (InterruptedIOException e) {
             throw e;
+        } catch (SeiteNichtGefundenException e) {
+            log.debug("Unknown URL: {}", target);
+            sendeMeldung(response, HttpStatus.SC_NOT_FOUND, I18n.get("HttpServer.PageNotFound"));
         } catch (BereitsProtokollierterFehlerException e) {
             log.error("Could not create {}: {}", target, e.getMessage());
             sendeFehler(response);

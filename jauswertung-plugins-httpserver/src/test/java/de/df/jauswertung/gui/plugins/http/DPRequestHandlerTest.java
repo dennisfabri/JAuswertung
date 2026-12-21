@@ -31,6 +31,8 @@ import org.apache.hc.core5.http.message.BasicClassicHttpResponse;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.MockedStatic;
 import org.slf4j.LoggerFactory;
 
@@ -47,6 +49,7 @@ import de.df.jauswertung.daten.regelwerk.Strafen;
 import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.io.ExportManager;
 import de.df.jauswertung.io.XmlExporter;
+import de.df.jauswertung.util.CompetitionUtils;
 import de.df.jauswertung.util.Utils;
 import de.df.jauswertung.util.ergebnis.FormelILS;
 
@@ -79,14 +82,18 @@ class DPRequestHandlerTest {
         wk.addSchwimmer(wk.createTeilnehmer("1", "Muster", "Max", 2010, true, "Musterstadt", 0, ""));
         core = mock(CorePlugin.class);
         doReturn(Optional.of(wk)).when(core).kopiereWettkampf();
-        Preferences prefs = mock(Preferences.class);
-        doReturn(ExportMode.Everything.value).when(prefs).getInt(any(), anyInt());
-        try (MockedStatic<Utils> utils = mockStatic(Utils.class, CALLS_REAL_METHODS)) {
-            utils.when(Utils::getPreferences).thenReturn(prefs);
-            handler = new DPRequestHandler(new DataProvider(core));
-        }
+        handler = createHandler(ExportMode.Everything);
         protokoll.start();
         logger.addAppender(protokoll);
+    }
+
+    private DPRequestHandler createHandler(ExportMode modus) {
+        Preferences prefs = mock(Preferences.class);
+        doReturn(modus.value).when(prefs).getInt(any(), anyInt());
+        try (MockedStatic<Utils> utils = mockStatic(Utils.class, CALLS_REAL_METHODS)) {
+            utils.when(Utils::getPreferences).thenReturn(prefs);
+            return new DPRequestHandler(new DataProvider(core));
+        }
     }
 
     @AfterEach
@@ -148,11 +155,16 @@ class DPRequestHandlerTest {
     }
 
     @Test
-    void eineAdresseOhneDateiendungWirdMitStatus500Beantwortet() throws Exception {
-        ClassicHttpResponse antwort = rufeAb("/export/CSV/ohneEndung");
+    void eineUnerwarteteRuntimeExceptionWirdMitStatus500BeantwortetUndEinmalProtokolliert() throws Exception {
+        ClassicHttpResponse antwort;
+        try (MockedStatic<XmlExporter> exporter = mockStatic(XmlExporter.class)) {
+            exporter.when(() -> XmlExporter.generateGesamtwertungResults(any())).thenThrow(FEHLER);
+
+            antwort = rufeAb("/groupevaluation.html");
+        }
 
         pruefeFehlerseite(antwort);
-        einzigerStacktrace();
+        assertSame(FEHLER, einzigerStacktrace());
         assertEquals(1, warnungen().size());
     }
 
@@ -164,6 +176,30 @@ class DPRequestHandlerTest {
         String seite = pruefeHtml(antwort);
         assertTrue(seite.contains("Die Seite wurde nicht gefunden."), seite);
         assertFalse(seite.contains("gibtEsNicht"), seite);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = { "/export/CSV/ohneEndung", "/export/CSV/unbekannt.csv", "/export/CSV", "/male99.html",
+            "/male-1.html", "/female.html", "/maleX.html" })
+    void eineAdresseOhneInhaltWirdNichtGefundenUndIstKeinFehlerImProtokoll(String adresse) throws Exception {
+        assertEquals(HttpStatus.SC_NOT_FOUND, rufeAb(adresse).getCode());
+
+        assertEquals(List.of(), warnungen());
+    }
+
+    @Test
+    void einNachDemFilternLeererExportWirdNichtGefunden() throws Exception {
+        ClassicHttpResponse antwort;
+        try (MockedStatic<CompetitionUtils> filter = mockStatic(CompetitionUtils.class, CALLS_REAL_METHODS)) {
+            filter.when(() -> CompetitionUtils.createCompetitionWithCompleteDisciplines(any()))
+                    .thenReturn(new EinzelWettkampf(wk.getRegelwerk(), new Strafen()));
+            handler = createHandler(ExportMode.Completed);
+
+            antwort = rufeAb(MELDUNGEN);
+        }
+
+        assertEquals(HttpStatus.SC_NOT_FOUND, antwort.getCode());
+        assertEquals(List.of(), warnungen());
     }
 
     @Test

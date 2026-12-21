@@ -82,7 +82,6 @@ class DataProviderTest {
         DataProvider dp = dataProvider(modus);
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
-        assertTrue(dp.knowsFile(MELDUNGEN));
         dp.sendData(out, MELDUNGEN);
 
         assertTrue(out.size() > 0);
@@ -94,8 +93,6 @@ class DataProviderTest {
     void ohneWettkampfdatenWirdNichtKopiert() throws IOException {
         DataProvider dp = dataProvider(ExportMode.Everything);
 
-        assertFalse(dp.knowsFile("/empty.txt"));
-        assertTrue(dp.knowsFile("/index.html"));
         dp.sendData(new ByteArrayOutputStream(), "/favicon.ico");
 
         verify(core, never()).kopiereWettkampf();
