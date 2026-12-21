@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assumptions.abort;
 
 import java.io.IOException;
 import java.lang.reflect.Proxy;
@@ -233,6 +234,26 @@ class CorePluginSperreTest {
         assertLadefehler(Reason.ALREADY_OPEN, zweiteInstanz, andereSchreibweise("a.wk"));
         assertFalse(zweiteInstanz.saveAs(andereSchreibweise("a.wk")));
         assertFalse(zweiteInstanz.saveCopyAs(andereSchreibweise("a.wk"), zweiteInstanz.getWettkampf()));
+    }
+
+    @Test
+    void speichernUeberEinenSymbolischenLinkBehaeltDieSperre() throws Exception {
+        String ziel = gespeicherterWettkampf("ziel.wk");
+        String link = symbolischerLink("link.wk", ziel);
+        core.load(link);
+
+        assertTrue(core.save());
+
+        assertLadefehler(Reason.ALREADY_OPEN, zweiteInstanz, link);
+        assertLadefehler(Reason.ALREADY_OPEN, zweiteInstanz, ziel);
+    }
+
+    private String symbolischerLink(String name, String ziel) {
+        try {
+            return Files.createSymbolicLink(verzeichnis.resolve(name), Path.of(ziel)).toString();
+        } catch (IOException | UnsupportedOperationException e) {
+            return abort("Symbolische Links sind hier nicht erlaubt: " + e);
+        }
     }
 
     @Test
