@@ -110,7 +110,6 @@ final class FirstPagePrintable extends ComponentPagePrintable {
                         toHtml(wk.getStringProperty(PropertyConstants.LOCATION)),
                         toHtml(wk.getStringProperty(PropertyConstants.DATE))),
                 "", new XhtmlNamespaceHandler());
-        above.relayout();
 
         XHTMLPanel below = new XHTMLPanel();
         below.setDocumentFromString(
@@ -118,7 +117,6 @@ final class FirstPagePrintable extends ComponentPagePrintable {
                         toHtml(wk.getStringProperty(PropertyConstants.LOCATION)),
                         toHtml(wk.getStringProperty(PropertyConstants.DATE))),
                 "", new XhtmlNamespaceHandler());
-        below.relayout();
 
         BufferedImage bi = null;
         if (wk.getLogo() != null) {

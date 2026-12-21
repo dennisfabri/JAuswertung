@@ -25,15 +25,5 @@
                 <ignoreVersion type="regex">.*-jdk8</ignoreVersion>
             </ignoreVersions>
         </rule>
-        <!-- prevent updates to incompatible changes-->
-        <rule groupId="org.xhtmlrenderer" artifactId="flying-saucer-core">
-            <ignoreVersions>
-                <ignoreVersion type="regex">9.10.*</ignoreVersion>
-                <ignoreVersion type="regex">9.11.*</ignoreVersion>
-                <ignoreVersion type="regex">9.12.*</ignoreVersion>
-                <ignoreVersion type="regex">9.13.*</ignoreVersion>
-                <ignoreVersion type="regex">10.*</ignoreVersion>
-            </ignoreVersions>
-        </rule>
     </rules>
 </ruleset>

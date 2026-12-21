@@ -105,7 +105,6 @@ public final class RefereesTableVeryCompactCreator {
         for (String entry : entries) {
             XHTMLPanel panel = new XHTMLPanel();
             panel.setDocumentFromString(I18n.get("PrintRefereesHtml", css, entry), "", new XhtmlNamespaceHandler());
-            panel.relayout();
             components.add(panel);
         }
         return components.toArray(new Component[components.size()]);
