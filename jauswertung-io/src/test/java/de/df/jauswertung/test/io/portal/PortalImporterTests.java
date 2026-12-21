@@ -1,7 +1,9 @@
 package de.df.jauswertung.test.io.portal;
 
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.Comparator;
 import java.util.LinkedList;
 import java.util.List;
@@ -302,5 +304,40 @@ class PortalImporterTests {
             assertEquals(0, m1.getMeldezeit(3));
             assertEquals(358949, m1.getMeldezeit(4));
         }
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = { "kein json", "", "{\"name\":", "{\"unbekannt\":1}", "{\"registrations\":1}" })
+    void meldetUnlesbareDateiAlsIOException(String inhalt) {
+        MannschaftWettkampf wk = new MannschaftWettkampf(
+                InputManager.ladeAKs("/src/test/resources/rulebooks/DLRG 2023.rwm"), new Strafen());
+        Feedback fb = new NullFeedback();
+
+        assertThrows(IOException.class, () -> importer.registration(stream(inhalt), wk, fb, "Unlesbar"));
+        assertThrows(IOException.class, () -> importer.registrationUpdate(stream(inhalt), wk, fb, "Unlesbar"));
+        assertThrows(IOException.class, () -> importer.teammembers(stream(inhalt), wk, fb));
+        assertThrows(IOException.class, () -> importer.starters(stream(inhalt), wk, fb));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = { "", "\"isSelected\": null," })
+    void importiereMeldungMitFehlendenWahrheitswerten(String isSelected)
+            throws IOException, TableFormatException, TableEntryException, TableException {
+        EinzelWettkampf wk = new EinzelWettkampf(
+                InputManager.ladeAKs("/src/test/resources/rulebooks/DLRG 2023.rwe"), new Strafen());
+        String inhalt;
+        try (InputStream is = getClass().getResourceAsStream("/portal/Einzel-1OG-Male.json")) {
+            inhalt = new String(is.readAllBytes(), StandardCharsets.UTF_8);
+        }
+        inhalt = inhalt.replace("\"isCompleted\": false,", "").replace("\"isSelected\": true,", isSelected);
+
+        LinkedList<Teilnehmer> actual = importer.registration(stream(inhalt), wk, new NullFeedback(), "Einzel");
+
+        assertEquals(1, actual.size());
+        assertArrayEquals(new boolean[6], actual.get(0).getDisciplineChoice());
+    }
+
+    private static InputStream stream(String inhalt) {
+        return new ByteArrayInputStream(inhalt.getBytes(StandardCharsets.UTF_8));
     }
 }

@@ -65,6 +65,52 @@ class AresExportSetFileTest {
     }
 
     @Test
+    void writtenFileKeepsItsFormat() throws Exception {
+        Path file = tempDir.resolve("dm.aex");
+
+        setFile.write(new AresExportSet(
+                List.of(tempDir.resolve("einzel.wk"), tempDir.resolve("staffel/männer.wk")),
+                tempDir.resolve("ares")), file);
+
+        assertEquals("""
+                {
+                  "version" : 1,
+                  "competitions" : [ "einzel.wk", "staffel/männer.wk" ],
+                  "directory" : "ares"
+                }""", Files.readString(file).replace("\r\n", "\n"));
+    }
+
+    @Test
+    void writeReportsFileThatCannotBeWritten() {
+        Path file = tempDir.resolve("missing/dm.aex");
+        AresExportSet set = new AresExportSet(List.of(tempDir.resolve("einzel.wk")), null);
+
+        assertThrows(IOException.class, () -> setFile.write(set, file));
+    }
+
+    @Test
+    void readReportsMissingFile() {
+        assertThrows(IOException.class, () -> setFile.read(tempDir.resolve("missing.aex")));
+    }
+
+    @Test
+    void readRejectsUnknownField() throws IOException {
+        Path file = tempDir.resolve("dm.aex");
+        Files.writeString(file, "{\"version\":1,\"competitions\":[\"einzel.wk\"],\"other\":1}");
+
+        assertThrows(AresExportSetFormatException.class, () -> setFile.read(file));
+    }
+
+    @Test
+    void readRejectsMissingVersion() throws IOException {
+        Path file = tempDir.resolve("dm.aex");
+        Files.writeString(file, "{\"competitions\":[\"einzel.wk\"]}");
+
+        AresExportSetFormatException e = assertThrows(AresExportSetFormatException.class, () -> setFile.read(file));
+        assertEquals("Unsupported version 0", e.getMessage());
+    }
+
+    @Test
     void readRejectsFileThatIsNoAresExportSet() throws IOException {
         Path file = tempDir.resolve("dm.aex");
         Files.writeString(file, "this is not json");

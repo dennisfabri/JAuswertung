@@ -1,6 +1,5 @@
 package de.df.jauswertung.io.portal;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import de.df.jauswertung.daten.*;
 import de.df.jauswertung.daten.kampfrichter.KampfrichterVerwaltung;
 import de.df.jauswertung.daten.regelwerk.Disziplin;
@@ -21,6 +20,9 @@ import de.df.jutils.util.Feedback;
 import de.df.jutils.util.StringTools;
 import org.apache.commons.lang3.NotImplementedException;
 import org.lisasp.competition.base.api.type.Gender;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -30,19 +32,22 @@ import java.util.stream.Stream;
 
 public class PortalImporter implements IImporter {
 
-    private final ObjectMapper mapper = new ObjectMapper();
+    private final ObjectMapper mapper = JsonMapper.builderWithJackson2Defaults().build();
 
-    public PortalImporter() {
-        mapper.findAndRegisterModules();
+    private RegistrationExportModel read(InputStream input) throws IOException {
+        try {
+            return mapper.readValue(input, RegistrationExportModel.class);
+        } catch (JacksonException e) {
+            throw new IOException(e);
+        }
     }
-
 
     @SuppressWarnings("unchecked")
     @Override
     public <T extends ASchwimmer> LinkedList<T> registration(InputStream input, AWettkampf<T> wk, Feedback fb, String filename)
             throws TableFormatException, TableEntryException, TableException, IOException {
         LinkedList<T> data = new LinkedList<>();
-        RegistrationExportModel model = mapper.readValue(input, RegistrationExportModel.class);
+        RegistrationExportModel model = read(input);
         if (wk instanceof MannschaftWettkampf mwk) {
             return (LinkedList<T>) registrationTeam(model, mwk, fb);
         }
@@ -343,7 +348,7 @@ public class PortalImporter implements IImporter {
     public <T extends ASchwimmer> LinkedList<T> registrationUpdate(InputStream input, AWettkampf<T> wk, Feedback fb, String filename)
             throws TableFormatException, TableEntryException, TableException, IOException {
         LinkedList<T> data = new LinkedList<>();
-        RegistrationExportModel model = mapper.readValue(input, RegistrationExportModel.class);
+        RegistrationExportModel model = read(input);
         if (wk instanceof MannschaftWettkampf mwk) {
             return (LinkedList<T>) registrationTeam(model, mwk, fb);
         }
@@ -405,7 +410,7 @@ public class PortalImporter implements IImporter {
         if (wk instanceof MannschaftWettkampf mwk) {
             Map<String, List<Integer>> uuid2sn = mapUUIDs(wk);
 
-            RegistrationExportModel model = mapper.readValue(input, RegistrationExportModel.class);
+            RegistrationExportModel model = read(input);
             return teammembers(model, mwk, uuid2sn, fb);
         }
         return new TeamMembersImportDto();
@@ -461,7 +466,7 @@ public class PortalImporter implements IImporter {
             throws TableFormatException, TableEntryException, TableException, IOException {
         if (wk instanceof MannschaftWettkampf mwk) {
             Map<String, List<Integer>> uuid2sn = mapUUIDs(wk);
-            RegistrationExportModel model = mapper.readValue(input, RegistrationExportModel.class);
+            RegistrationExportModel model = read(input);
             return starters(model, mwk, uuid2sn, fb);
         }
         return new StartersImportDto();

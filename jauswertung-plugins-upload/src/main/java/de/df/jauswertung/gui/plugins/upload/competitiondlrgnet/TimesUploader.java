@@ -1,7 +1,5 @@
 package de.df.jauswertung.gui.plugins.upload.competitiondlrgnet;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.PropertyConstants;
 import de.df.jauswertung.timesextractor.TimesExtractor;
@@ -10,6 +8,9 @@ import de.df.jauswertung.web.uploadstatus.UploadFailure;
 import de.df.jauswertung.web.uploadstatus.UploadHistory;
 import de.df.jauswertung.web.uploadstatus.UploadStatus;
 import lombok.extern.slf4j.Slf4j;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 
 import java.io.IOException;
 import java.net.URI;
@@ -52,7 +53,7 @@ public class TimesUploader {
         String body;
         try {
             body = toJson(results);
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             log.error("Error converting results to JSON: {}", e.getMessage(), e);
             history.recordFailure(UploadFailure.preparation());
             return;
@@ -115,8 +116,8 @@ public class TimesUploader {
         return code < 200 || code >= 300;
     }
 
-    private static String toJson(JAuswertungCompetition results) throws JsonProcessingException {
-        ObjectMapper mapper = new ObjectMapper();
+    private static String toJson(JAuswertungCompetition results) {
+        ObjectMapper mapper = JsonMapper.builderWithJackson2Defaults().build();
         return mapper.writeValueAsString(results);
     }
 
