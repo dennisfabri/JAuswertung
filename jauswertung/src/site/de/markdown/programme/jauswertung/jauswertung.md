@@ -447,6 +447,8 @@ Unter "Filterung festlegen" wählen Sie, welche Daten der HTTP-Server bereitstel
 
 **Hinweis:** Der eigentliche Start des HTTP-Servers erfolgt über den Knopf mit dem Server-Symbol in der oberen Knopfleiste. Mit dem HTTP-Server können Sie, wenn Sie mehrere Rechner vernetzen, direkt auf die Daten von JAuswertung zugreifen, ohne den Auswerter stören zu müssen. Beachten Sie aber, dass jede Anfrage Rechenzeit benötigt und den Rechner des Auswerters damit zusätzlich belastet. Dies gilt vor allem für den Download von PDF-Dateien. Sie sollten den HTTP-Server nur intern nutzen, da er nicht darauf ausgelegt ist, große Mengen an Daten/Anfragen zu bewältigen.
 
+**Hinweis:** Solange der HTTP-Server läuft, kann jeder im selben Netzwerk alle Seiten und Downloads ohne Passwort abrufen. Dazu gehört auch die komplette Wettkampfdatei mit den Daten der Teilnehmer.
+
 ![Druckschrift](optionen-druckschrift.png)
 
 Über die Registerkarte "Druckschrift" können Sie die Schriftart für Ausdrucke auswählen. Standardmäßig wird die Schriftart "DLRG Univers 55 Roman" gewählt, sofern sie vorhanden ist.
