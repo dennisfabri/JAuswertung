@@ -7,6 +7,9 @@ import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.mockStatic;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.spy;
+import static org.mockito.Mockito.verify;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -162,6 +165,20 @@ class JImportWizardAblaufTest {
         reihenfolge.verify(aenderung, timeout(10000)).close();
         reihenfolge.verify(controller, timeout(10000)).sendDataUpdateEvent(any(), anyLong(), any(), any(), any());
         assertEquals(1, beimEnde.get());
+    }
+
+    @Test
+    void einErneutesOeffnenNachAbbruchVerwendetDasGeleseneErgebnisNichtMehr() throws Exception {
+        Lesevorgang vorgang = starteLesen();
+        vorgang.ergebnis().complete(teilnehmer());
+        vorgang.thread().join();
+        SwingUtilities.invokeAndWait(wizard::cancel);
+        EinzelWettkampf beobachtet = spy(wk);
+        doReturn(beobachtet).when(core).getWettkampf();
+
+        SwingUtilities.invokeAndWait(() -> wizard.start(false));
+
+        verify(beobachtet, never()).addSchwimmer(any());
     }
 
     private LinkedList<ASchwimmer> teilnehmer() {

@@ -109,8 +109,8 @@ class JImportWizard extends JWizardFrame implements FinishListener, CancelListen
     @Override
     public void setVisible(boolean visible) {
         beginneNeuenLauf();
+        results = null;
         if (visible) {
-            results = null;
             getWizard().setFinishButtonEnabled(false);
         }
         super.setVisible(visible);
