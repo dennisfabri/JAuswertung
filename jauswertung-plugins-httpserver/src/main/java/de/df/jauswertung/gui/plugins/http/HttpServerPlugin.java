@@ -1,6 +1,7 @@
 package de.df.jauswertung.gui.plugins.http;
 
 import java.awt.event.ItemEvent;
+import java.io.InterruptedIOException;
 import java.net.InetAddress;
 import java.net.NetworkInterface;
 import java.net.SocketException;
@@ -138,6 +139,8 @@ public class HttpServerPlugin extends ANullPlugin {
                         public void onError(final HttpConnection conn, final Exception ex) {
                             if (ex instanceof SocketTimeoutException) {
                                 log.debug("HTTP connection timed out");
+                            } else if (ex instanceof InterruptedIOException) {
+                                log.debug("HTTP request interrupted: {}", ex.getMessage());
                             } else if (ex instanceof ConnectionClosedException) {
                                 log.debug("HTTP connection closed: {}", ex.getMessage());
                             } else {

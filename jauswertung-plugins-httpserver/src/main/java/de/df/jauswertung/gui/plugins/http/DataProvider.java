@@ -229,7 +229,7 @@ class DataProvider {
             }
             Transform.transformDocument2XML(out, null, doc);
         } catch (Exception e) {
-            throw new IOException(e.getMessage());
+            throw new IOException(e.getMessage(), e);
         }
     }
 
@@ -242,7 +242,7 @@ class DataProvider {
             }
             Transform.writeHtmlDocument(out, "xsl/index.xsl", doc);
         } catch (Exception e) {
-            throw new IOException(e.getMessage());
+            throw new IOException(e.getMessage(), e);
         }
     }
 
@@ -255,7 +255,7 @@ class DataProvider {
             }
             Transform.writeHtmlDocument(out, "xsl/multiindex.xsl", doc);
         } catch (Exception e) {
-            throw new IOException(e.getMessage());
+            throw new IOException(e.getMessage(), e);
         }
     }
 
@@ -277,7 +277,7 @@ class DataProvider {
             }
             Transform.writeHtmlDocument(out, "xsl/results.xsl", doc);
         } catch (Exception e) {
-            throw new IOException(e.getMessage());
+            throw new IOException(e.getMessage(), e);
         }
     }
 
@@ -290,7 +290,7 @@ class DataProvider {
             }
             Transform.writeHtmlDocument(out, "xsl/results.xsl", doc);
         } catch (TransformerException | ParserConfigurationException te) {
-            throw new IOException(te.getMessage());
+            throw new IOException(te.getMessage(), te);
         }
     }
 
@@ -300,22 +300,21 @@ class DataProvider {
         if (!ExportManager.isEnabled(wk, x)) {
             throw new IOException("File not found!");
         }
+        boolean result;
         try {
-            boolean result = ExportManager.export(format, out, x, wk, null);
-            if (!result) {
-                throw new IOException("Export failed!");
-            }
-        } catch (IOException ioe) {
-            log.error("Export for the HTTP server failed", ioe);
-            throw ioe;
-        } catch (Exception t) {
-            log.error("Export for the HTTP server failed", t);
-            throw new IOException("Export failed with exception! (" + t.getMessage() + ")");
+            result = ExportManager.export(format, out, x, wk, null);
+        } catch (Exception e) {
+            throw new IOException("Export failed", e);
+        }
+        if (!result) {
+            throw new BereitsProtokollierterFehlerException("Export failed");
         }
     }
 
     @SuppressWarnings("rawtypes")
-    private static void createWettkampfData(OutputStream out, AWettkampf wk) {
-        OutputManager.speichereObject(out, wk);
+    private static void createWettkampfData(OutputStream out, AWettkampf wk) throws IOException {
+        if (!OutputManager.speichereObject(out, wk)) {
+            throw new BereitsProtokollierterFehlerException("The competition could not be written");
+        }
     }
 }

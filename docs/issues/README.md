@@ -13,4 +13,3 @@ Every row has a severity and a size; keep the table ordered by severity (High, M
 
 | Issue | Severity | Size | Summary |
 | --- | --- | --- | --- |
-| [The HTTP server gives no error response when a page or export fails](http-server-no-error-response.md) | Medium | S | `DPRequestHandler` lets the `IOException` through and the connection is dropped; a failed `/wettkampf.wk` is delivered broken with status 200 |

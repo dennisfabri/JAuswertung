@@ -1,5 +1,6 @@
 package de.df.jauswertung.gui.plugins.http;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
@@ -15,8 +16,10 @@ import java.io.IOException;
 import java.net.ConnectException;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.net.SocketException;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
+import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
@@ -27,7 +30,12 @@ import javax.swing.SwingUtilities;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
 import org.mockito.MockedStatic;
+import org.slf4j.LoggerFactory;
 
+import ch.qos.logback.classic.Level;
+import ch.qos.logback.classic.Logger;
+import ch.qos.logback.classic.spi.ILoggingEvent;
+import ch.qos.logback.core.read.ListAppender;
 import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.plugins.MOptionenPlugin;
 import de.df.jauswertung.util.Utils;
@@ -38,6 +46,7 @@ import de.df.jutils.plugin.IPluginManager;
 class HttpServerPluginTest {
 
     private final CountDownLatch kopieAngefordert = new CountDownLatch(1);
+    private volatile boolean unterbrechen;
 
     @Test
     void beendenAufDemEdtWartetNichtAufEineAnfrageDieDenEdtBraucht() throws Exception {
@@ -60,6 +69,33 @@ class HttpServerPluginTest {
         });
     }
 
+    @Test
+    void eineUnterbrocheneAnfrageIstKeinFehlerImProtokoll() throws Exception {
+        Logger logger = (Logger) LoggerFactory.getLogger(HttpServerPlugin.class);
+        ListAppender<ILoggingEvent> protokoll = new ListAppender<>();
+        protokoll.start();
+        logger.addAppender(protokoll);
+        unterbrechen = true;
+        int port = freierPort();
+        HttpServerPlugin plugin = plugin(port);
+        assertTrue(plugin.startUp());
+        try (Socket socket = anfrage(port)) {
+            warteAufVerbindungsende(socket);
+        } finally {
+            logger.detachAppender(protokoll);
+            plugin.shutDown();
+        }
+        assertEquals(List.of(), protokoll.list.stream().filter(e -> e.getLevel() == Level.ERROR).toList());
+    }
+
+    private static void warteAufVerbindungsende(Socket socket) throws IOException {
+        try {
+            assertEquals(-1, socket.getInputStream().read());
+        } catch (SocketException e) {
+            assertEquals("Connection reset", e.getMessage());
+        }
+    }
+
     private static int freierPort() throws IOException {
         try (ServerSocket socket = new ServerSocket(0)) {
             return socket.getLocalPort();
@@ -77,6 +113,10 @@ class HttpServerPluginTest {
         CorePlugin core = mock(CorePlugin.class);
         doAnswer(_ -> {
             kopieAngefordert.countDown();
+            if (unterbrechen) {
+                Thread.currentThread().interrupt();
+                return Optional.empty();
+            }
             Optional<?> kopie = EDTUtils.executeOnEDTwithReturn(Optional::empty);
             return kopie == null ? Optional.empty() : kopie;
         }).when(core).kopiereWettkampf();

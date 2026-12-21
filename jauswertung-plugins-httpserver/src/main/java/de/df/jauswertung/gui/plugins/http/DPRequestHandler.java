@@ -1,6 +1,8 @@
 package de.df.jauswertung.gui.plugins.http;
 
 import java.io.IOException;
+import java.io.InterruptedIOException;
+import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 
 import org.apache.hc.core5.http.ClassicHttpRequest;
@@ -14,7 +16,13 @@ import org.apache.hc.core5.http.io.entity.ByteArrayEntity;
 import org.apache.hc.core5.http.io.entity.StringEntity;
 import org.apache.hc.core5.http.protocol.HttpContext;
 
+import de.df.jauswertung.gui.util.I18n;
+import lombok.extern.slf4j.Slf4j;
+
+@Slf4j
 class DPRequestHandler implements HttpRequestHandler {
+
+    private static final ContentType HTML = ContentType.TEXT_HTML.withCharset(StandardCharsets.UTF_8);
 
     private final DataProvider dp;
 
@@ -31,18 +39,33 @@ class DPRequestHandler implements HttpRequestHandler {
         }
         String target = request.getRequestUri();
 
-        if (dp.knowsFile(target)) {
-            DataProducer producer = new DataProducer(dp, target);
-            response.setCode(HttpStatus.SC_OK);
-            byte[] data = producer.writeTo();
-            ByteArrayEntity body = new ByteArrayEntity(data, producer.getContentType());
-            response.setEntity(body);
-        } else {
-            response.setCode(HttpStatus.SC_NOT_FOUND);
-            StringEntity body = new StringEntity("<html><body><h1>Page not found</h1></body></html>",
-                    ContentType.TEXT_HTML);
-            response.setEntity(body);
+        try {
+            if (dp.knowsFile(target)) {
+                DataProducer producer = new DataProducer(dp, target);
+                byte[] data = producer.writeTo();
+                response.setCode(HttpStatus.SC_OK);
+                response.setEntity(new ByteArrayEntity(data, producer.getContentType()));
+            } else {
+                sendeMeldung(response, HttpStatus.SC_NOT_FOUND, I18n.get("HttpServer.PageNotFound"));
+            }
+        } catch (InterruptedIOException e) {
+            throw e;
+        } catch (BereitsProtokollierterFehlerException e) {
+            log.error("Could not create {}: {}", target, e.getMessage());
+            sendeFehler(response);
+        } catch (IOException | RuntimeException e) {
+            log.error("Could not create {}", target, e);
+            sendeFehler(response);
         }
+    }
+
+    private static void sendeFehler(ClassicHttpResponse response) {
+        sendeMeldung(response, HttpStatus.SC_INTERNAL_SERVER_ERROR, I18n.get("HttpServer.PageFailed"));
+    }
+
+    private static void sendeMeldung(ClassicHttpResponse response, int status, String meldung) {
+        response.setCode(status);
+        response.setEntity(new StringEntity("<html lang=\"de\"><body><h1>" + meldung + "</h1></body></html>", HTML));
     }
 
 }
