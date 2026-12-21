@@ -85,7 +85,6 @@ public final class IOUtils {
     private static XStream instance = null;
 
     private IOUtils() {
-        // Hide constructor
     }
 
     static Object fromXML(InputStream is) throws IOException {
@@ -301,10 +300,6 @@ public final class IOUtils {
     }
 
     private static class StringConverter extends AbstractSingleValueConverter {
-
-        public StringConverter() {
-            // Nothing to do
-        }
 
         @Override
         public boolean canConvert(@SuppressWarnings("rawtypes") Class clazz) {
