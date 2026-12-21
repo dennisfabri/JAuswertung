@@ -7,9 +7,10 @@ import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import java.util.List;
 
-import com.fasterxml.jackson.core.JacksonException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.SerializationFeature;
+import tools.jackson.databind.json.JsonMapper;
 
 public class AresExportSetFile {
 
@@ -20,13 +21,18 @@ public class AresExportSetFile {
     private record Content(int version, List<String> competitions, String directory) {
     }
 
-    private final ObjectMapper objectMapper = new ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT);
+    private final ObjectMapper objectMapper = JsonMapper.builder()
+            .enable(SerializationFeature.INDENT_OUTPUT).build();
 
     public void write(AresExportSet set, Path file) throws IOException {
         Path base = file.toAbsolutePath().getParent();
         List<String> competitions = set.competitions().stream().map(c -> relativize(base, c)).toList();
         String directory = set.directory() == null ? null : relativize(base, set.directory());
-        objectMapper.writeValue(file.toFile(), new Content(VERSION, competitions, directory));
+        try {
+            objectMapper.writeValue(file.toFile(), new Content(VERSION, competitions, directory));
+        } catch (JacksonException e) {
+            throw new IOException(e);
+        }
     }
 
     public AresExportSet read(Path file) throws IOException, AresExportSetFormatException {

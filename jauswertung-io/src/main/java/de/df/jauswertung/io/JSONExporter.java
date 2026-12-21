@@ -1,11 +1,12 @@
 package de.df.jauswertung.io;
 
-import java.io.IOException;
 import java.io.OutputStream;
 import lombok.extern.slf4j.Slf4j;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.SerializationFeature;
+import tools.jackson.databind.json.JsonMapper;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
@@ -16,7 +17,8 @@ import de.df.jutils.util.Feedback;
 @Slf4j
 public class JSONExporter extends EmptyExporter {
 
-    private final ObjectMapper objectMapper = new ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT);
+    private final ObjectMapper objectMapper = JsonMapper.builderWithJackson2Defaults()
+            .enable(SerializationFeature.INDENT_OUTPUT).build();
 
     @Override
     public String getName() {
@@ -44,7 +46,7 @@ public class JSONExporter extends EmptyExporter {
         try {
             objectMapper.writeValue(name, competition);
             return true;
-        } catch (IOException ex) {
+        } catch (JacksonException ex) {
             log.debug("Could not write the times as JSON", ex);
             return false;
         } catch (RuntimeException ex) {
