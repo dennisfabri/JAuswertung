@@ -307,7 +307,8 @@ class PortalImporterTests {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = { "kein json", "", "{\"name\":", "{\"unbekannt\":1}", "{\"registrations\":1}" })
+    @ValueSource(strings = { "kein json", "", "{\"name\":", "{\"unbekannt\":1}", "{\"registrations\":1}",
+            "{\"registrations\":[{\"isCompleted\":null}]}" })
     void meldetUnlesbareDateiAlsIOException(String inhalt) {
         MannschaftWettkampf wk = new MannschaftWettkampf(
                 InputManager.ladeAKs("/src/test/resources/rulebooks/DLRG 2023.rwm"), new Strafen());
@@ -319,9 +320,8 @@ class PortalImporterTests {
         assertThrows(IOException.class, () -> importer.starters(stream(inhalt), wk, fb));
     }
 
-    @ParameterizedTest
-    @ValueSource(strings = { "", "\"isSelected\": null," })
-    void importiereMeldungMitFehlendenWahrheitswerten(String isSelected)
+    @Test
+    void importiereMeldungMitFehlendenWahrheitswerten()
             throws IOException, TableFormatException, TableEntryException, TableException {
         EinzelWettkampf wk = new EinzelWettkampf(
                 InputManager.ladeAKs("/src/test/resources/rulebooks/DLRG 2023.rwe"), new Strafen());
@@ -329,7 +329,7 @@ class PortalImporterTests {
         try (InputStream is = getClass().getResourceAsStream("/portal/Einzel-1OG-Male.json")) {
             inhalt = new String(is.readAllBytes(), StandardCharsets.UTF_8);
         }
-        inhalt = inhalt.replace("\"isCompleted\": false,", "").replace("\"isSelected\": true,", isSelected);
+        inhalt = inhalt.replace("\"isCompleted\": false,", "").replace("\"isSelected\": true,", "");
 
         LinkedList<Teilnehmer> actual = importer.registration(stream(inhalt), wk, new NullFeedback(), "Einzel");
 

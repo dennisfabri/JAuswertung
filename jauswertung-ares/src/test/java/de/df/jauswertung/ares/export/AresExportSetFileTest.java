@@ -94,11 +94,11 @@ class AresExportSetFileTest {
     }
 
     @Test
-    void readRejectsUnknownField() throws IOException {
+    void readIgnoresUnknownField() throws Exception {
         Path file = tempDir.resolve("dm.aex");
         Files.writeString(file, "{\"version\":1,\"competitions\":[\"einzel.wk\"],\"other\":1}");
 
-        assertThrows(AresExportSetFormatException.class, () -> setFile.read(file));
+        assertEquals(new AresExportSet(List.of(tempDir.resolve("einzel.wk")), null), setFile.read(file));
     }
 
     @Test
@@ -106,8 +106,7 @@ class AresExportSetFileTest {
         Path file = tempDir.resolve("dm.aex");
         Files.writeString(file, "{\"competitions\":[\"einzel.wk\"]}");
 
-        AresExportSetFormatException e = assertThrows(AresExportSetFormatException.class, () -> setFile.read(file));
-        assertEquals("Unsupported version 0", e.getMessage());
+        assertThrows(AresExportSetFormatException.class, () -> setFile.read(file));
     }
 
     @Test

@@ -21,6 +21,7 @@ import de.df.jutils.util.StringTools;
 import org.apache.commons.lang3.NotImplementedException;
 import org.lisasp.competition.base.api.type.Gender;
 import tools.jackson.core.JacksonException;
+import tools.jackson.databind.DeserializationFeature;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.json.JsonMapper;
 
@@ -32,7 +33,8 @@ import java.util.stream.Stream;
 
 public class PortalImporter implements IImporter {
 
-    private final ObjectMapper mapper = JsonMapper.builderWithJackson2Defaults().build();
+    private final ObjectMapper mapper = JsonMapper.builder()
+            .enable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES).build();
 
     private RegistrationExportModel read(InputStream input) throws IOException {
         try {

@@ -21,7 +21,7 @@ public class AresExportSetFile {
     private record Content(int version, List<String> competitions, String directory) {
     }
 
-    private final ObjectMapper objectMapper = JsonMapper.builderWithJackson2Defaults()
+    private final ObjectMapper objectMapper = JsonMapper.builder()
             .enable(SerializationFeature.INDENT_OUTPUT).build();
 
     public void write(AresExportSet set, Path file) throws IOException {
