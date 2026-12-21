@@ -114,6 +114,14 @@ class CorePluginSperreTest {
     }
 
     @Test
+    void eineNichtAnlegbareSperrdateiHeisstNichtBereitsGeoeffnet() {
+        String datei = gespeicherterWettkampf("a.wk");
+        System.setProperty("java.io.tmpdir", verzeichnis.resolve("fehlt").toString());
+
+        assertLadefehler(Reason.NOT_LOCKABLE, core, datei);
+    }
+
+    @Test
     void einWettkampfEnthaeltKeineMannschaftsmitgliedermeldung() {
         CorePlugin teams = createCore(Filemode.Teammembers);
 

@@ -10,6 +10,7 @@ public final class FileLoadException extends Exception {
         NOT_FOUND,
         NO_ACCESS,
         ALREADY_OPEN,
+        NOT_LOCKABLE,
         WRONG_CONTENT,
         UNREADABLE
     }
@@ -36,6 +37,10 @@ public final class FileLoadException extends Exception {
 
     public static FileLoadException alreadyOpen(String file) {
         return new FileLoadException(Reason.ALREADY_OPEN, file, null, null);
+    }
+
+    public static FileLoadException notLockable(String file) {
+        return new FileLoadException(Reason.NOT_LOCKABLE, file, null, null);
     }
 
     public static FileLoadException wrongContent(String file, Class<?> expectedContent) {

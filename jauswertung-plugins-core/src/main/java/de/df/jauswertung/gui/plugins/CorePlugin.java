@@ -326,10 +326,7 @@ public class CorePlugin extends AFeature implements FileCore {
             return;
         }
 
-        FileLock f = lockPath(path);
-        if (f == null) {
-            throw FileLoadException.alreadyOpen(filename);
-        }
+        FileLock f = lockForLoading(filename, path);
         try {
             AWettkampf w = switch (mode) {
             case Competition -> InputManager.oeffneWettkampf(filename);
@@ -457,9 +454,18 @@ public class CorePlugin extends AFeature implements FileCore {
         return path == null ? null : lockPath(path);
     }
 
-    private static synchronized FileLock lockPath(String path) {
+    private static FileLock lockPath(String path) {
         FileLock lock = new FileLock(StringTools.md5(path));
         return lock.lock() ? lock : null;
+    }
+
+    private static FileLock lockForLoading(String filename, String path) throws FileLoadException {
+        FileLock lock = new FileLock(StringTools.md5(path));
+        return switch (lock.tryLock()) {
+        case LOCKED -> lock;
+        case HELD_ELSEWHERE -> throw FileLoadException.alreadyOpen(filename);
+        case UNAVAILABLE -> throw FileLoadException.notLockable(filename);
+        };
     }
 
     private boolean isOpenFile(String filename) {

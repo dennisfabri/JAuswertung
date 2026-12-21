@@ -18,6 +18,7 @@ public final class FileLoadErrorText {
             case NOT_FOUND -> I18n.get("OpenFailed.NotFound");
             case NO_ACCESS -> I18n.get("OpenFailed.NoAccess");
             case ALREADY_OPEN -> I18n.get("OpenFailed.AlreadyOpen");
+            case NOT_LOCKABLE -> I18n.get("OpenFailed.NotLockable");
             case WRONG_CONTENT -> wrongContent(e.getExpectedContent());
             case UNREADABLE -> I18n.get("OpenFailed.Unreadable");
         };

@@ -22,6 +22,8 @@ class FileLoadErrorTextTest {
                 Arguments.of("Die Datei existiert nicht.", FileLoadException.notFound("a", null)),
                 Arguments.of("Sie haben keine Berechtigung, die Datei zu lesen.", FileLoadException.noAccess("a", null)),
                 Arguments.of("Die Datei ist bereits in JAuswertung geöffnet.", FileLoadException.alreadyOpen("a")),
+                Arguments.of("Die Datei kann nicht für die Bearbeitung gesperrt werden. Bitte prüfen Sie, "
+                        + "ob das temporäre Verzeichnis beschreibbar ist.", FileLoadException.notLockable("a")),
                 Arguments.of("Die Datei ist beschädigt oder stammt aus einer nicht unterstützten Version.",
                         FileLoadException.unreadable("a", null)),
                 Arguments.of("Die Datei enthält keinen Wettkampf.", FileLoadException.wrongContent("a", AWettkampf.class)),
