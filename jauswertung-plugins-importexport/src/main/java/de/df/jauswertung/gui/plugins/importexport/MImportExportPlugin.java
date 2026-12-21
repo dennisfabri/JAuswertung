@@ -129,7 +129,6 @@ public class MImportExportPlugin extends ANullPlugin {
         if ((due.getChangeReason() & UpdateEventConstants.REASON_FILENAME_CHANGED) > 0) {
             if (core.getFilename() == null) {
                 menu[2].setEnabled(false);
-                // menu[2].setSelected(false);
             } else {
                 menu[2].setEnabled(true);
             }
@@ -138,7 +137,6 @@ public class MImportExportPlugin extends ANullPlugin {
 
     private class AutomaticSave extends Thread {
 
-        // 5 Minuten = 1000 * 60 * 5
         private long delay = 1000 * 60 * 5;
 
         public AutomaticSave() {
@@ -156,8 +154,9 @@ public class MImportExportPlugin extends ANullPlugin {
                     long wait = Math.min(click + delay - time, 100);
                     try {
                         Thread.sleep(wait);
-                    } catch (Exception e) {
-                        // Nothing to do
+                    } catch (InterruptedException e) {
+                        Thread.currentThread().interrupt();
+                        return;
                     }
                     time = System.currentTimeMillis();
                 }

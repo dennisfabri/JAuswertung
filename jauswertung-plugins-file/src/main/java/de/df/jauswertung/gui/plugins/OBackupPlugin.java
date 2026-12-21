@@ -40,10 +40,6 @@ public class OBackupPlugin extends AFeature implements MOptionenPlugin.OptionsPl
     CorePlugin core;
     private Kopiensicherung sicherung;
 
-    public OBackupPlugin() {
-        // Nothing to do
-    }
-
     @Override
     public void setController(IPluginManager plugincontroller, String pluginuid) {
         super.setController(plugincontroller, pluginuid);
@@ -165,7 +161,6 @@ public class OBackupPlugin extends AFeature implements MOptionenPlugin.OptionsPl
 
     @Override
     public void dataUpdated(UpdateEvent due) {
-        // Nothing to do here
     }
 
     private static boolean isDirectoryOk(String d) {
@@ -213,7 +208,6 @@ public class OBackupPlugin extends AFeature implements MOptionenPlugin.OptionsPl
 
     private class TimedBackup extends Thread {
 
-        // 1 Minute = 1000 * 60
         private final static long DELAY = 1000 * 60;
         private long last = System.currentTimeMillis();
 
@@ -231,8 +225,9 @@ public class OBackupPlugin extends AFeature implements MOptionenPlugin.OptionsPl
                 while ((current < last + DELAY * intervall) && !sicherung.istBeendet()) {
                     try {
                         Thread.sleep(500);
-                    } catch (Exception e) {
-                        // Nothing to do
+                    } catch (InterruptedException e) {
+                        Thread.currentThread().interrupt();
+                        return;
                     }
                     current = System.currentTimeMillis();
                 }

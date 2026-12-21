@@ -126,7 +126,6 @@ public class MPointGuessingPlugin extends ANullPlugin {
 
                 @Override
                 protected void done() {
-                    // controller.getWindow().setEnabled(true);
                     dialog.finish();
                     sw = null;
                 }

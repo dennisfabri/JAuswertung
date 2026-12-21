@@ -524,7 +524,6 @@ class JImportWizard extends JWizardFrame implements FinishListener, CancelListen
 
         @Override
         public void update() {
-            // update(false);
         }
 
         private void insertText(int lauf, String t) {

@@ -216,9 +216,6 @@ public class HttpServerPlugin extends ANullPlugin {
 
     @Override
     public void shutDown() {
-        // if (cache != null) {
-        // cache.clearCache();
-        // }
         if (httpServer != null) {
             closeInBackground(httpServer);
             httpServer = null;
