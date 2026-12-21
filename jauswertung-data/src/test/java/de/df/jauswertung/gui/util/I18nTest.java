@@ -17,4 +17,9 @@ class I18nTest {
         assertEquals("Der Rechner „x“ wurde nicht gefunden.\nBitte die Adresse des Zeitnahme-Servers in den Optionen prüfen.",
                 I18n.get("Error.Times.UnknownHost", "x"));
     }
+
+    @Test
+    void namesThePluginThatFailedToLoad() {
+        assertEquals("Das Modul \"core\" konnte nicht geladen werden.", I18n.get("PluginLoadFailed", "core"));
+    }
 }
