@@ -94,7 +94,6 @@ public abstract class AFilePlugin<C extends FileCore> extends ANullPlugin {
 
             @Override
             public void consumedRemoteAction(RemoteAction ra) {
-                // Nothing to do
             }
         });
     }

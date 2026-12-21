@@ -19,8 +19,9 @@ import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import java.nio.file.attribute.BasicFileAttributes;
 import java.util.ArrayList;
-import java.util.Hashtable;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
@@ -30,7 +31,6 @@ public final class InputManager {
     private static final String LOGO_FILENAME = "logo.png";
 
     private InputManager() {
-        // Hide constructor
     }
 
     public static Strafen ladeStrafen(String name, boolean einzel) {
@@ -84,27 +84,23 @@ public final class InputManager {
 
     @SuppressWarnings("rawtypes")
     public static AWettkampf ladeWettkampf(String name) {
-        Hashtable<String, Object> data = ladeObjekte(name);
+        Map<String, Object> data = ladeObjekte(name);
         if (data == null) {
             return null;
         }
         AWettkampf wk = (AWettkampf) data.get("data.xml");
-        if (data.get(LOGO_FILENAME) instanceof byte[]) {
-            wk.setProperty(PropertyConstants.LOGO, data.get(LOGO_FILENAME));
-        }
+        uebernehmeLogo(wk, data);
         return wk;
     }
 
     @SuppressWarnings("rawtypes")
     public static AWettkampf ladeWettkampf(byte[] daten) {
-        Hashtable<String, Object> data = ladeObjekte(daten);
+        Map<String, Object> data = ladeObjekte(daten);
         if (data == null) {
             return null;
         }
         AWettkampf wk = (AWettkampf) data.get("data.xml");
-        if (data.get(LOGO_FILENAME) instanceof byte[]) {
-            wk.setProperty(PropertyConstants.LOGO, data.get(LOGO_FILENAME));
-        }
+        uebernehmeLogo(wk, data);
         return wk;
     }
 
@@ -128,7 +124,7 @@ public final class InputManager {
     @SuppressWarnings("rawtypes")
     public static synchronized AWettkampf oeffneWettkampf(String name) throws FileLoadException {
         return leseErsteLesbare(varianten(name), (datei, is) -> {
-            Hashtable<String, Object> data = leseEintraege(is);
+            Map<String, Object> data = leseEintraege(is);
             if (data.isEmpty()) {
                 throw new IOException("Not a zip archive");
             }
@@ -223,7 +219,7 @@ public final class InputManager {
     }
 
     @SuppressWarnings("rawtypes")
-    private static void uebernehmeLogo(AWettkampf wk, Hashtable<String, Object> data) {
+    private static void uebernehmeLogo(AWettkampf wk, Map<String, Object> data) {
         if (data.get(LOGO_FILENAME) instanceof byte[]) {
             wk.setProperty(PropertyConstants.LOGO, data.get(LOGO_FILENAME));
         }
@@ -243,9 +239,9 @@ public final class InputManager {
         }
     }
 
-    public static synchronized Hashtable<String, Object> ladeObjekte(String name) {
+    public static synchronized Map<String, Object> ladeObjekte(String name) {
         try {
-            Hashtable<String, Object> data = leseErsteLesbare(varianten(name), (_, is) -> leseEintraege(is));
+            Map<String, Object> data = leseErsteLesbare(varianten(name), (_, is) -> leseEintraege(is));
             return data.isEmpty() ? null : data;
         } catch (FileLoadException e) {
             protokolliere(name, e);
@@ -259,11 +255,10 @@ public final class InputManager {
         }
     }
 
-    public static synchronized Hashtable<String, Object> ladeObjekte(byte[] data) {
+    public static synchronized Map<String, Object> ladeObjekte(byte[] data) {
         try {
-            // Try to read XML-Data from Zip-File
             ByteArrayInputStream zf = new ByteArrayInputStream(data);
-            Hashtable<String, Object> o = ladeObjekte(zf);
+            Map<String, Object> o = ladeObjekte(zf);
             zf.close();
             return o;
         } catch (Exception ef) {
@@ -273,7 +268,6 @@ public final class InputManager {
 
     public static synchronized Object ladeObject(InputStream is) {
         try {
-            // Try to read XML-Data from Zip-File
             ZipInputStream zis = new ZipInputStream(is);
             ZipEntry ze = zis.getNextEntry();
             if ((ze != null) && (!ze.getName().equals("data.xml"))) {
@@ -288,9 +282,9 @@ public final class InputManager {
         }
     }
 
-    public static synchronized Hashtable<String, Object> ladeObjekte(InputStream is) {
+    public static synchronized Map<String, Object> ladeObjekte(InputStream is) {
         try {
-            Hashtable<String, Object> result = leseEintraege(is);
+            Map<String, Object> result = leseEintraege(is);
             return result.isEmpty() ? null : result;
         } catch (UnreadableFileContentException ef) {
             log.error("Cannot read an entry of the zip archive", ef);
@@ -301,8 +295,8 @@ public final class InputManager {
         }
     }
 
-    private static Hashtable<String, Object> leseEintraege(InputStream is) throws IOException {
-        Hashtable<String, Object> result = new Hashtable<>();
+    private static Map<String, Object> leseEintraege(InputStream is) throws IOException {
+        Map<String, Object> result = new HashMap<>();
         ZipInputStream zis = new ZipInputStream(is);
         ZipEntry ze = zis.getNextEntry();
         while (ze != null) {
