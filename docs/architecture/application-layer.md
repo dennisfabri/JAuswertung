@@ -11,7 +11,8 @@ else bypasses it.
 
 - Live-event workflows cannot be tested without a GUI ([test-distribution.md](../chores/test-distribution.md)).
 - Validation at the field is re-implemented per panel.
-- Threading discipline is per call site ([model-read-off-edt.md](../issues/model-read-off-edt.md)).
+- Threading discipline is per call site: every background change has to mark itself with
+  `CorePlugin.beginneModellaenderung()`.
 - A UI change (another toolkit, an input station for judges) would be a rewrite, not a port.
 
 Found by the overall architecture review of 2026-12-19; listed in [README.md](README.md) (A2).

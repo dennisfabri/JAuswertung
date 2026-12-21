@@ -95,19 +95,21 @@ public class MPointGuessingPlugin extends ANullPlugin {
                         }
                     }
                     boolean changed = false;
-                    for (int x = 0; x < wk.getRegelwerk().size(); x++) {
-                        for (int y = 0; y < 2; y++) {
-                            EDTUtils.executeOnEDT(dialog::increaseValue);
-                            if (SearchUtils.hasSchwimmer(copy, copy.getRegelwerk().getAk(x), y == 1)) {
-                                JResultTable table = JResultTable.getResultTable(copy, copy.getRegelwerk().getAk(x),
-                                        y == 1, false, true, 0);
-                                for (int z = 0; z < table.getRowCount(); z++) {
-                                    ASchwimmer s = SearchUtils.getSchwimmer(wk, table.getResult(z).getSchwimmer());
-                                    if ((s != null) && (s.getMeldepunkte(0) < 0.005)
-                                            && (table.getResult(z).getPoints() > 0.005)) {
-                                        s.setMeldepunkte(0, table.getResult(z).getPoints());
-                                        EDTUtils.executeOnEDT(new IncreaseNotifier(x, y));
-                                        changed = true;
+                    try (var _ = core.beginneModellaenderung()) {
+                        for (int x = 0; x < wk.getRegelwerk().size(); x++) {
+                            for (int y = 0; y < 2; y++) {
+                                EDTUtils.executeOnEDT(dialog::increaseValue);
+                                if (SearchUtils.hasSchwimmer(copy, copy.getRegelwerk().getAk(x), y == 1)) {
+                                    JResultTable table = JResultTable.getResultTable(copy, copy.getRegelwerk().getAk(x),
+                                            y == 1, false, true, 0);
+                                    for (int z = 0; z < table.getRowCount(); z++) {
+                                        ASchwimmer s = SearchUtils.getSchwimmer(wk, table.getResult(z).getSchwimmer());
+                                        if ((s != null) && (s.getMeldepunkte(0) < 0.005)
+                                                && (table.getResult(z).getPoints() > 0.005)) {
+                                            s.setMeldepunkte(0, table.getResult(z).getPoints());
+                                            EDTUtils.executeOnEDT(new IncreaseNotifier(x, y));
+                                            changed = true;
+                                        }
                                     }
                                 }
                             }

@@ -59,14 +59,14 @@ class JImportWizardTest {
     void erfolgreicherImportLiefertDasErgebnis() throws Exception {
         Object ergebnis = new Object();
 
-        assertEquals(ergebnis, JImportWizard.importiere(null, () -> ergebnis, true));
+        assertEquals(ergebnis, JImportWizard.importiere(null, () -> ergebnis, () -> true));
     }
 
     @ParameterizedTest
     @MethodSource("fehler")
     void fehlgeschlagenerImportLiefertKeinErgebnisUndZeigtDenFehler(Exception fehler) throws Exception {
         try (MockedStatic<DialogUtils> dialoge = Mockito.mockStatic(DialogUtils.class)) {
-            assertNull(JImportWizard.importiere(null, scheitertMit(fehler), true));
+            assertNull(JImportWizard.importiere(null, scheitertMit(fehler), () -> true));
 
             dialoge.verify(() -> DialogUtils.warn(any(), any(), any(), any()));
         }
@@ -76,7 +76,7 @@ class JImportWizardTest {
     @MethodSource("fehler")
     void fehlgeschlagenerImportOhneAnzeigeZeigtKeinenDialog(Exception fehler) throws Exception {
         try (MockedStatic<DialogUtils> dialoge = Mockito.mockStatic(DialogUtils.class)) {
-            assertNull(JImportWizard.importiere(null, scheitertMit(fehler), false));
+            assertNull(JImportWizard.importiere(null, scheitertMit(fehler), () -> false));
 
             dialoge.verifyNoInteractions();
         }

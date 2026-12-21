@@ -1,0 +1,97 @@
+package de.df.jauswertung.gui.plugins.http;
+
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.CALLS_REAL_METHODS;
+import static org.mockito.Mockito.doAnswer;
+import static org.mockito.Mockito.doReturn;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.mockStatic;
+
+import java.io.IOException;
+import java.net.ConnectException;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.nio.charset.StandardCharsets;
+import java.time.Duration;
+import java.util.Optional;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+import java.util.prefs.Preferences;
+
+import javax.swing.SwingUtilities;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Timeout;
+import org.mockito.MockedStatic;
+
+import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.MOptionenPlugin;
+import de.df.jauswertung.util.Utils;
+import de.df.jutils.gui.util.EDTUtils;
+import de.df.jutils.plugin.IPluginManager;
+
+@Timeout(value = 60, threadMode = Timeout.ThreadMode.SEPARATE_THREAD)
+class HttpServerPluginTest {
+
+    private final CountDownLatch kopieAngefordert = new CountDownLatch(1);
+
+    @Test
+    void beendenAufDemEdtWartetNichtAufEineAnfrageDieDenEdtBraucht() throws Exception {
+        int port = freierPort();
+        SwingUtilities.invokeAndWait(() -> {
+            HttpServerPlugin plugin = plugin(port);
+            assertTrue(plugin.startUp());
+            try (Socket _ = anfrage(port)) {
+                assertTrue(kopieAngefordert.await(5, TimeUnit.SECONDS));
+
+                long start = System.nanoTime();
+                plugin.shutDown();
+                Duration dauer = Duration.ofNanos(System.nanoTime() - start);
+
+                assertTrue(dauer.toMillis() < 1000, "Beenden dauerte " + dauer);
+                assertThrows(ConnectException.class, () -> new Socket("127.0.0.1", port).close());
+            } catch (IOException | InterruptedException e) {
+                throw new IllegalStateException(e);
+            }
+        });
+    }
+
+    private static int freierPort() throws IOException {
+        try (ServerSocket socket = new ServerSocket(0)) {
+            return socket.getLocalPort();
+        }
+    }
+
+    private static Socket anfrage(int port) throws IOException {
+        Socket socket = new Socket("127.0.0.1", port);
+        socket.getOutputStream().write(("GET /index.xml HTTP/1.1\r\nHost: 127.0.0.1:" + port + "\r\n\r\n")
+                .getBytes(StandardCharsets.US_ASCII));
+        return socket;
+    }
+
+    private HttpServerPlugin plugin(int port) {
+        CorePlugin core = mock(CorePlugin.class);
+        doAnswer(_ -> {
+            kopieAngefordert.countDown();
+            Optional<?> kopie = EDTUtils.executeOnEDTwithReturn(Optional::empty);
+            return kopie == null ? Optional.empty() : kopie;
+        }).when(core).kopiereWettkampf();
+        IPluginManager controller = mock(IPluginManager.class);
+        doReturn(core).when(controller).getFeature(eq("de.df.jauswertung.core"), any());
+        doReturn(mock(MOptionenPlugin.class)).when(controller).getPlugin(eq("de.df.jauswertung.options"), any());
+        Preferences prefs = mock(Preferences.class);
+        doReturn(ExportMode.Everything.value).when(prefs).getInt(eq("HttpServerExportMode"), anyInt());
+        doReturn(port).when(prefs).getInt(eq("HttpServerPort"), anyInt());
+        try (MockedStatic<Utils> utils = mockStatic(Utils.class, CALLS_REAL_METHODS)) {
+            utils.when(Utils::getPreferences).thenReturn(prefs);
+            HttpServerPlugin plugin = new HttpServerPlugin();
+            plugin.setController(controller, "uid");
+            plugin.getExportMode();
+            return plugin;
+        }
+    }
+}

@@ -142,8 +142,8 @@ class CorePluginSperreTest {
         String datei = datei("a.wk");
         assertTrue(core.saveAs(datei));
 
-        assertTrue(core.saveCopyAs(datei));
-        assertTrue(core.saveCopyAs(andereSchreibweise("a.wk")));
+        assertTrue(core.saveCopyAs(datei, core.getWettkampf()));
+        assertTrue(core.saveCopyAs(andereSchreibweise("a.wk"), core.getWettkampf()));
 
         assertFalse(zweiteInstanz.load(datei));
     }
@@ -154,7 +154,7 @@ class CorePluginSperreTest {
 
         assertFalse(zweiteInstanz.load(andereSchreibweise("a.wk")));
         assertFalse(zweiteInstanz.saveAs(andereSchreibweise("a.wk")));
-        assertFalse(zweiteInstanz.saveCopyAs(andereSchreibweise("a.wk")));
+        assertFalse(zweiteInstanz.saveCopyAs(andereSchreibweise("a.wk"), zweiteInstanz.getWettkampf()));
     }
 
     @Test

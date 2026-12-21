@@ -120,7 +120,7 @@ application variant one composition.
 | 6 | Application context; data and io without static process state | M–L | — | [application-context](application-context.md) |
 | 7 | Domain services beside the persisted model | L | 1, 4 | [domain-services](domain-services.md), [examine-data-util](../chores/examine-data-util.md), [daten-outgoing-references](../chores/daten-outgoing-references.md) |
 | 8 | **Pivot:** `jauswertung-reports`, results first | L | 7 | [export-without-swing-tables](export-without-swing-tables.md), [static-output-options](../chores/static-output-options.md) |
-| 9 | **Pivot:** `jauswertung-app` with `WettkampfSession` | L | 6 | [application-layer](application-layer.md); resolves `model-read-off-edt` |
+| 9 | **Pivot:** `jauswertung-app` with `WettkampfSession` | L | 6 | [application-layer](application-layer.md) |
 | 10 | Workflows into services one by one (time and heat input, timing, penalties, heats, registration) | XL | 9 | [application-layer](application-layer.md), [test-distribution](../chores/test-distribution.md) |
 | 11 | Typed change events | L | 9 | [change-events](change-events.md) |
 | 12 | Plugin API, one composition per application, shared document session | L | 9 | [plugin-api](plugin-api.md), [variant-cores](variant-cores.md) |

@@ -3,6 +3,7 @@ package de.df.jauswertung.gui.plugins;
 import java.io.File;
 import java.io.IOException;
 import java.util.Date;
+import java.util.Optional;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
@@ -12,8 +13,6 @@ import de.df.jauswertung.daten.MannschaftWettkampf;
 import de.df.jauswertung.daten.Mannschaftsmitglied;
 import de.df.jauswertung.daten.Mannschaftsmitgliedermeldung;
 import de.df.jauswertung.daten.Teilnehmer;
-import de.df.jauswertung.daten.regelwerk.Altersklasse;
-import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Strafen;
 import de.df.jauswertung.gui.UpdateEventConstants;
 import de.df.jauswertung.gui.util.I18n;
@@ -23,6 +22,7 @@ import de.df.jauswertung.io.OutputManager;
 import de.df.jauswertung.util.CompetitionUtils;
 import de.df.jauswertung.util.Utils;
 import de.df.jutils.gui.util.DialogUtils;
+import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.plugin.AFeature;
 import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.plugin.io.FileLock;
@@ -40,6 +40,7 @@ public class CorePlugin extends AFeature implements FileCore {
     private AWettkampf wk;
     private String name;
     private Filemode mode = Filemode.Competition;
+    private final Modellsperre modellsperre = new Modellsperre();
 
     public CorePlugin() {
         if (Utils.getPreferences().getBoolean("SingleCompetition", false)) {
@@ -84,7 +85,9 @@ public class CorePlugin extends AFeature implements FileCore {
             throw new NullPointerException();
         }
         if (wk != w) {
-            wk = w;
+            try (var _ = beginneModellaenderung()) {
+                wk = w;
+            }
             if (neu) {
                 unlock();
                 setFilename(null);
@@ -105,6 +108,24 @@ public class CorePlugin extends AFeature implements FileCore {
     @SuppressWarnings("unchecked")
     public <T extends ASchwimmer> AWettkampf<T> getWettkampf() {
         return wk;
+    }
+
+    /**
+     * A copy for work on a background thread, made on the EDT. The caller must not hold a lock that the EDT needs.
+     *
+     * @return empty if a change is marked and no copy is possible now
+     */
+    public <T extends ASchwimmer> Optional<AWettkampf<T>> kopiereWettkampf() {
+        Optional<AWettkampf<T>> kopie = EDTUtils
+                .executeOnEDTwithReturn(() -> modellsperre.kopiere(() -> Utils.copy(this.<T>getWettkampf())));
+        return kopie == null ? Optional.empty() : kopie;
+    }
+
+    /**
+     * Marks a change of the competition on a background thread. The update event is sent after closing.
+     */
+    public Modellaenderung beginneModellaenderung() {
+        return modellsperre.beginneAenderung();
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -355,26 +376,26 @@ public class CorePlugin extends AFeature implements FileCore {
         return result;
     }
 
-    public boolean saveCopyAs(String filename) {
+    public boolean saveCopyAs(String filename, AWettkampf<?> kopie) {
         if (isOpenFile(filename)) {
-            return write(filename);
+            return write(filename, kopie);
         }
         FileLock f = getLock(filename);
         if (f == null) {
             return false;
         }
         try {
-            return write(filename);
+            return write(filename, kopie);
         } finally {
             f.unlock();
         }
     }
 
-    private boolean write(String filename) {
+    private boolean write(String filename, AWettkampf<?> wettkampf) {
         return switch (mode) {
-        case Competition -> OutputManager.speichereWettkampf(filename, wk);
+        case Competition -> OutputManager.speichereWettkampf(filename, wettkampf);
         case Teammembers -> OutputManager.speichereObject(filename,
-                new Mannschaftsmitgliedermeldung((MannschaftWettkampf) wk));
+                new Mannschaftsmitgliedermeldung((MannschaftWettkampf) wettkampf));
         };
     }
 
@@ -387,7 +408,7 @@ public class CorePlugin extends AFeature implements FileCore {
             return false;
         }
         try {
-            if (!write(filename)) {
+            if (!write(filename, wk)) {
                 return false;
             }
             setFilename(filename);
@@ -481,14 +502,8 @@ public class CorePlugin extends AFeature implements FileCore {
         getController().setTitle(title);
     }
 
-    private void checkAks() {
-        Runnable run = this::checkAKsInternal;
-        new Thread(run).start();
-    }
-
     @Override
     public void dataUpdated(UpdateEvent due) {
-        checkAks();
         wk.changedNow();
         if ((due.getChangeReason() & UpdateEventConstants.REASON_NEW_WK) > 0) {
             setFilename(null);
@@ -498,22 +513,6 @@ public class CorePlugin extends AFeature implements FileCore {
         }
         if ((due.getChangeReason() & UpdateEventConstants.REASON_FILENAME_CHANGED) > 0) {
             getController().setChanged(false);
-        }
-    }
-
-    void checkAKsInternal() {
-        Regelwerk aks = wk.getRegelwerk();
-        for (int x = 0; x < aks.size(); x++) {
-            Altersklasse ak = aks.getAk(x);
-            for (int y = 0; y < ak.getDiszAnzahl() - 1; y++) {
-                for (int z = y + 1; z < ak.getDiszAnzahl(); z++) {
-                    for (int a = 0; a < 2; a++) {
-                        if (ak.getDisziplin(y, a == 1) == ak.getDisziplin(z, a == 1)) {
-                            throw new IllegalStateException("Disciplines must not include same objects.");
-                        }
-                    }
-                }
-            }
         }
     }
 

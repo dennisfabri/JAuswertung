@@ -23,9 +23,7 @@ import de.df.jutils.plugin.AFeature;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.util.StringTools;
-import lombok.extern.slf4j.Slf4j;
 
-@Slf4j
 public class OBackupPlugin extends AFeature implements MOptionenPlugin.OptionsPlugin {
 
     private boolean enabled;
@@ -40,6 +38,7 @@ public class OBackupPlugin extends AFeature implements MOptionenPlugin.OptionsPl
 
     MOptionenPlugin optionen;
     CorePlugin core;
+    private Kopiensicherung sicherung;
 
     public OBackupPlugin() {
         // Nothing to do
@@ -65,6 +64,7 @@ public class OBackupPlugin extends AFeature implements MOptionenPlugin.OptionsPl
 
         optionen.addOptionsPlugin(this);
 
+        sicherung = new Kopiensicherung(core);
         new TimedBackup().start();
     }
 
@@ -201,27 +201,15 @@ public class OBackupPlugin extends AFeature implements MOptionenPlugin.OptionsPl
 
     @Override
     public void shutDown() {
-        run = false;
-        while (!finished) {
-            try {
-                Thread.sleep(10);
-            } catch (Exception e) {
-                // Nothing to do
-            }
-        }
+        sicherung.beende();
     }
 
-    void doBackup() {
-        if (enabled) {
-            String filename = directory + File.separator + "backup-" + StringTools.getCompactDateTimeString() + ".wk";
-            if (!core.saveCopyAs(filename)) {
-                log.warn("Backup to {} failed", filename);
-            }
+    private String getBackupFilename() {
+        if (!enabled) {
+            return null;
         }
+        return directory + File.separator + "backup-" + StringTools.getCompactDateTimeString() + ".wk";
     }
-
-    boolean run = true;
-    boolean finished = true;
 
     private class TimedBackup extends Thread {
 
@@ -237,15 +225,10 @@ public class OBackupPlugin extends AFeature implements MOptionenPlugin.OptionsPl
 
         @Override
         public void run() {
-            finished = false;
-            while (run) {
-                synchronized (core.getWettkampf()) {
-                    if (run) {
-                        doBackup();
-                    }
-                }
+            while (!sicherung.istBeendet()) {
+                sicherung.sichere(OBackupPlugin.this::getBackupFilename);
                 long current = System.currentTimeMillis();
-                while ((current < last + DELAY * intervall) && run) {
+                while ((current < last + DELAY * intervall) && !sicherung.istBeendet()) {
                     try {
                         Thread.sleep(500);
                     } catch (Exception e) {
@@ -255,7 +238,6 @@ public class OBackupPlugin extends AFeature implements MOptionenPlugin.OptionsPl
                 }
                 last = System.currentTimeMillis();
             }
-            finished = true;
         }
     }
 }

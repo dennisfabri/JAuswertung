@@ -156,8 +156,19 @@ class JSelectionWizard extends JWizardDialog implements FinishListener, CancelLi
         sw.execute();
     }
 
-    @SuppressWarnings({ "unchecked", "rawtypes" })
     boolean finishSelection() {
+        try (var _ = core.beginneModellaenderung()) {
+            selectSwimmers();
+        }
+
+        controller.sendDataUpdateEvent(I18n.get(i18nprefix + ".Event"), UpdateEventConstants.REASON_SWIMMER_CHANGED,
+                null);
+
+        return true;
+    }
+
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    private void selectSwimmers() {
         LinkedList<? extends ASchwimmer> swimmer = core.getWettkampf().getSchwimmer();
         unselect(swimmer);
 
@@ -230,11 +241,6 @@ class JSelectionWizard extends JWizardDialog implements FinishListener, CancelLi
             break;
         }
         }
-
-        controller.sendDataUpdateEvent(I18n.get(i18nprefix + ".Event"), UpdateEventConstants.REASON_SWIMMER_CHANGED,
-                null);
-
-        return true;
     }
 
     private void unselect(LinkedList<? extends ASchwimmer> swimmer) {

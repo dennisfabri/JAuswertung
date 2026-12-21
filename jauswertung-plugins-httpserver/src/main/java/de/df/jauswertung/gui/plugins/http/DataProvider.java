@@ -8,7 +8,9 @@ import java.awt.print.Paper;
 import java.awt.print.Printable;
 import java.awt.print.PrinterException;
 import java.io.IOException;
+import java.io.InterruptedIOException;
 import java.io.OutputStream;
+import java.util.Optional;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
@@ -18,6 +20,7 @@ import javax.xml.transform.TransformerException;
 import lombok.extern.slf4j.Slf4j;
 import org.w3c.dom.Document;
 
+import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.plugins.core.AgegroupResultSelection;
@@ -34,12 +37,23 @@ import de.df.jutils.io.Transform;
 @Slf4j
 class DataProvider {
 
+    private static final long WARTEZEIT = 100;
+
+    /**
+     * Requests are answered one after the other. The EDT must never take this lock: an export may wait for the EDT.
+     */
+    private final Object exportSperre = new Object();
+
     private CorePlugin core = null;
     private ExportMode mode;
     private AgegroupResultSelection[] selection = new AgegroupResultSelection[0];
 
     public synchronized void setSelection(AgegroupResultSelection[] selection) {
         this.selection = selection;
+    }
+
+    private synchronized AgegroupResultSelection[] getSelection() {
+        return selection;
     }
 
     synchronized ExportMode getExportMode() {
@@ -66,15 +80,26 @@ class DataProvider {
         }
     }
 
-    @SuppressWarnings({ "rawtypes", "unchecked" })
-    public synchronized boolean knowsFile(String name) {
+    private AWettkampf<ASchwimmer> kopiereWettkampf() throws IOException {
+        try {
+            Optional<AWettkampf<ASchwimmer>> kopie = core.kopiereWettkampf();
+            while (kopie.isEmpty()) {
+                Thread.sleep(WARTEZEIT);
+                kopie = core.kopiereWettkampf();
+            }
+            return kopie.get();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new InterruptedIOException("Interrupted while waiting for a copy of the competition");
+        }
+    }
+
+    public boolean knowsFile(String name) throws IOException {
         if (name.equals("/favicon.ico") || name.equals("/global/layout/access/style/style.css")
                 || name.equals("/style/custom.css")
                 || name.equals("/robots.txt") || name.equals("empty.txt")) {
             return true;
         }
-
-        AWettkampf wk = core.getWettkampf();
 
         if (name.startsWith("/images-") && name.substring(12, 13).equals("x") && name.endsWith(".zip")
                 && (name.length() == "/images-0000x0000.zip".length())) {
@@ -103,7 +128,7 @@ class DataProvider {
             ImportExportTypes type = getTypeByPrefix(prefix);
             if (type != null) {
                 if (ExportManager.isSupported(format, type)) {
-                    if (ExportManager.isEnabled(wk, type)) {
+                    if (ExportManager.isEnabled(kopiereWettkampf(), type)) {
                         return true;
                     }
                 }
@@ -131,7 +156,7 @@ class DataProvider {
         return false;
     }
 
-    private ImportExportTypes getTypeByPrefix(String prefix) {
+    private static ImportExportTypes getTypeByPrefix(String prefix) {
         ImportExportTypes type = null;
         for (int x = 0; x < NAMES.length; x++) {
             if (prefix.equals(NAMES[x])) {
@@ -142,27 +167,24 @@ class DataProvider {
         return type;
     }
 
-    @SuppressWarnings({})
-    public synchronized void sendData(OutputStream out, String name) throws IOException {
+    public void sendData(OutputStream out, String name) throws IOException {
         if (name.equals("/favicon.ico") || name.equals("/global/layout/access/style/style.css")
                 || name.equals("/style/custom.css")
                 || name.equals("/robots.txt") || name.equals("empty.txt")) {
             return;
         }
 
-        AWettkampf<?> wk = core.getWettkampf();
-        switch (mode) {
-        default:
-            wk = Utils.copy(wk);
-            break;
-        case Completed:
-            wk = CompetitionUtils.createCompetitionWithCompleteDisciplines(wk);
-            break;
-        case Filtered:
-            wk = ResultSelectionUtils.getResultWettkampf(wk, selection);
-            break;
+        AWettkampf<ASchwimmer> kopie = kopiereWettkampf();
+        synchronized (exportSperre) {
+            sendData(out, name, switch (getExportMode()) {
+            case Everything -> kopie;
+            case Completed -> CompetitionUtils.createCompetitionWithCompleteDisciplines(kopie);
+            case Filtered -> ResultSelectionUtils.getResultWettkampf(kopie, getSelection());
+            });
         }
+    }
 
+    private static void sendData(OutputStream out, String name, AWettkampf<?> wk) throws IOException {
         if (name.startsWith("/images-") && name.substring(12, 13).equals("x") && name.endsWith(".zip")
                 && (name.length() == "/images-0000x0000.zip".length())) {
             createImageData(out, name, wk);

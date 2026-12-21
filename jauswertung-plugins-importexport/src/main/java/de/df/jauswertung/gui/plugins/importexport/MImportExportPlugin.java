@@ -5,6 +5,7 @@ import javax.swing.JMenuItem;
 
 import de.df.jauswertung.gui.UpdateEventConstants;
 import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.Kopiensicherung;
 import de.df.jauswertung.gui.plugins.bugreport.BugreportPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.util.Utils;
@@ -12,9 +13,7 @@ import de.df.jutils.plugin.ANullPlugin;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.MenuInfo;
 import de.df.jutils.plugin.UpdateEvent;
-import lombok.extern.slf4j.Slf4j;
 
-@Slf4j
 public class MImportExportPlugin extends ANullPlugin {
 
     private static final String ITEM_IMPORT = I18n.get("ImportDots");
@@ -28,7 +27,7 @@ public class MImportExportPlugin extends ANullPlugin {
     CorePlugin core = null;
     BugreportPlugin bugreport = null;
     long click = System.currentTimeMillis();
-    boolean run = true;
+    private Kopiensicherung sicherung;
 
     JMenuItem[] menu = null;
 
@@ -67,6 +66,7 @@ public class MImportExportPlugin extends ANullPlugin {
             menu[2].setVisible(false);
         }
 
+        sicherung = new Kopiensicherung(core);
         new AutomaticSave().start();
     }
 
@@ -109,22 +109,14 @@ public class MImportExportPlugin extends ANullPlugin {
         click = System.currentTimeMillis();
     }
 
-    synchronized void autosave() {
-        if (menu[2].isSelected()) {
-            String name = core.getFilename();
-            if (name == null) {
-                return;
-            }
-            if (!(name.toLowerCase().endsWith(".wk"))) {
-                return;
-            }
-            String pre = name.substring(0, name.length() - 3);
-            String suffix = name.substring(name.length() - 3);
-            String filename = pre + "-autosave" + suffix;
-            if (!core.saveCopyAs(filename)) {
-                log.warn("Automatic save to {} failed", filename);
-            }
+    private String getAutosaveFilename() {
+        String name = core.getFilename();
+        if (!menu[2].isSelected() || name == null || !name.toLowerCase().endsWith(".wk")) {
+            return null;
         }
+        String pre = name.substring(0, name.length() - 3);
+        String suffix = name.substring(name.length() - 3);
+        return pre + "-autosave" + suffix;
     }
 
     @Override
@@ -157,15 +149,10 @@ public class MImportExportPlugin extends ANullPlugin {
 
         @Override
         public void run() {
-            while (true) {
-                synchronized (core.getWettkampf()) {
-                    if (!run) {
-                        return;
-                    }
-                    autosave();
-                }
+            while (!sicherung.istBeendet()) {
+                sicherung.sichere(MImportExportPlugin.this::getAutosaveFilename);
                 long time = System.currentTimeMillis();
-                while ((time < click + delay) && run) {
+                while ((time < click + delay) && !sicherung.istBeendet()) {
                     long wait = Math.min(click + delay - time, 100);
                     try {
                         Thread.sleep(wait);
@@ -181,8 +168,6 @@ public class MImportExportPlugin extends ANullPlugin {
 
     @Override
     public void shutDown() {
-        synchronized (core.getWettkampf()) {
-            run = false;
-        }
+        sicherung.beende();
     }
 }

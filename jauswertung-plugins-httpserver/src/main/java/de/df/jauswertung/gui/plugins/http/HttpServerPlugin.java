@@ -20,7 +20,6 @@ import org.apache.hc.core5.http.impl.bootstrap.HttpServer;
 import org.apache.hc.core5.http.impl.bootstrap.ServerBootstrap;
 import org.apache.hc.core5.http.io.SocketConfig;
 import org.apache.hc.core5.io.CloseMode;
-import org.apache.hc.core5.util.TimeValue;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
@@ -30,7 +29,6 @@ import de.df.jauswertung.gui.plugins.core.IWettkampfProvider;
 import de.df.jauswertung.gui.plugins.core.JResultsSelectionButton;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
-import de.df.jauswertung.io.util.HttpUtils;
 import de.df.jauswertung.util.Utils;
 import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.plugin.ANullPlugin;
@@ -222,26 +220,22 @@ public class HttpServerPlugin extends ANullPlugin {
         // cache.clearCache();
         // }
         if (httpServer != null) {
-            httpServer.close(CloseMode.GRACEFUL);
-
-            try {
-                // Send an HTTP-Request to activate the server thread
-                HttpUtils.download("http://localhost:" + port + "/empty.txt");
-            } catch (Exception e) {
-                // Nothing to do
-            }
-
-            try {
-                httpServer.awaitTermination(TimeValue.ofMilliseconds(500));
-            } catch (InterruptedException e) {
-                // Nothing to do
-            }
-
+            closeInBackground(httpServer);
             httpServer = null;
             state = false;
         }
         httpOptions.setEnabled(true);
         filter.setEnabled(false);
+    }
+
+    /**
+     * The port is free on return. The running requests end in the background, because they may be waiting for the EDT.
+     */
+    private static void closeInBackground(HttpServer server) {
+        server.initiateShutdown();
+        Thread thread = new Thread(() -> server.close(CloseMode.GRACEFUL), "HttpServerPlugin.Shutdown");
+        thread.setDaemon(true);
+        thread.start();
     }
 
     void setPort(int p) {

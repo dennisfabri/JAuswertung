@@ -25,7 +25,7 @@ Findings that need a decision before they can be resolved have a *Decide* sectio
 | [Excel2007Utils and ExcelReader are parallel facades](excel-reader-facades.md) | Low | S | Same facade for XSSF and HSSF |
 | [RegisteredTeamnamesPrinter2 copies RegisteredTeamnamesPrinter](jteams-teamnames-printer.md) | Low | S | jteams copies a printer it could use from plugins-print |
 | [Small helpers are copied between plugins](small-plugin-helpers.md) | Low | S | `addInfoToGlass`, arrow-key navigation and `createCompetitionFor` wrappers |
-| [Autosave and timed backup are written twice](background-save-threads.md) | Low | S | `AutomaticSave` and `TimedBackup` are the same save-a-copy loop with the same defects |
+| [Autosave and timed backup are written twice](background-save-threads.md) | Low | S | `AutomaticSave` and `TimedBackup` are the same periodic loop around `Kopiensicherung` |
 | [Editor dialogs copy their frame](editor-dialog-frame.md) | Low | M | Buttons, ENTER/ESC bindings and strategy are copied across five editor dialogs |
 | [AresWriterBlocks copies the ARES writer](ares-writer-blocks.md) | Low | M | Developer tool in misc copies and has drifted from `jauswertung-ares` |
 | [Test code is heavily duplicated](test-code-duplication.md) | Low | L | 235 near-identical championship test classes and copied ILS finals fixtures |
