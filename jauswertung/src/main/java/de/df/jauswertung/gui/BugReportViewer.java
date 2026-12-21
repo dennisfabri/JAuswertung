@@ -7,7 +7,7 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.ListIterator;
 import lombok.extern.slf4j.Slf4j;
-import org.lisasp.swing.filechooser.FileChooserUtils;
+import org.lisasp.swing.filechooser.platform.FileChooserUtils;
 import org.lisasp.swing.filechooser.filefilter.SimpleFileFilter;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.EinzelWettkampf;

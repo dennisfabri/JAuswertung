@@ -10,7 +10,7 @@ import javax.swing.JPanel;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 
-import org.lisasp.swing.filechooser.FileChooserUtils;
+import org.lisasp.swing.filechooser.platform.FileChooserUtils;
 
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;

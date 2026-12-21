@@ -3,7 +3,7 @@ package de.df.jauswertung.util;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jutils.print.PrintManager;
 import org.jdesktop.swinghelper.debug.CheckThreadViolationRepaintManager;
-import org.lisasp.swing.filechooser.platform.PlatformFileChooser;
+import org.lisasp.swing.filechooser.platform.FileChooserUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.bridge.SLF4JBridgeHandler;
@@ -44,7 +44,7 @@ public final class DefaultInit {
         SLF4JBridgeHandler.install();
 
         logger.debug("Initializing file chooser");
-        PlatformFileChooser.initialize();
+        FileChooserUtils.initialize();
         logger.debug("File chooser initialized");
 
         SwingUtilities.invokeLater(() -> {
