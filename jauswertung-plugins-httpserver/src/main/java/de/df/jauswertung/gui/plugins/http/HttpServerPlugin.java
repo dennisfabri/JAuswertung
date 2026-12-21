@@ -1,11 +1,9 @@
 package de.df.jauswertung.gui.plugins.http;
 
 import java.awt.event.ItemEvent;
-import java.io.InterruptedIOException;
 import java.net.InetAddress;
 import java.net.NetworkInterface;
 import java.net.SocketException;
-import java.net.SocketTimeoutException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Enumeration;
@@ -14,9 +12,6 @@ import java.util.concurrent.TimeUnit;
 
 import javax.swing.JToggleButton;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.hc.core5.http.ConnectionClosedException;
-import org.apache.hc.core5.http.ExceptionListener;
-import org.apache.hc.core5.http.HttpConnection;
 import org.apache.hc.core5.http.impl.bootstrap.HttpServer;
 import org.apache.hc.core5.http.impl.bootstrap.ServerBootstrap;
 import org.apache.hc.core5.http.io.SocketConfig;
@@ -51,6 +46,7 @@ public class HttpServerPlugin extends ANullPlugin {
     private int port = 80;
 
     private HttpServer httpServer;
+    private Serverprotokoll serverprotokoll;
 
     private DataProvider source;
     boolean state = false;
@@ -125,30 +121,12 @@ public class HttpServerPlugin extends ANullPlugin {
                     .setTcpNoDelay(true)
                     .build();
 
+            Serverprotokoll protokoll = new Serverprotokoll();
+
             ServerBootstrap httpServerBootstrap = ServerBootstrap.bootstrap()
                     .setListenerPort(port)
                     .setSocketConfig(socketConfig)
-                    .setExceptionListener(new ExceptionListener() {
-
-                        @Override
-                        public void onError(final Exception ex) {
-                            log.error("HTTP server failed", ex);
-                        }
-
-                        @Override
-                        public void onError(final HttpConnection conn, final Exception ex) {
-                            if (ex instanceof SocketTimeoutException) {
-                                log.debug("HTTP connection timed out");
-                            } else if (ex instanceof InterruptedIOException) {
-                                log.debug("HTTP request interrupted: {}", ex.getMessage());
-                            } else if (ex instanceof ConnectionClosedException) {
-                                log.debug("HTTP connection closed: {}", ex.getMessage());
-                            } else {
-                                log.error("HTTP connection failed", ex);
-                            }
-                        }
-
-                    })
+                    .setExceptionListener(protokoll)
                     .register("*", requestHandler)
                     .setCanonicalHostName(InetAddress.getLocalHost().getHostName());
 
@@ -157,12 +135,14 @@ public class HttpServerPlugin extends ANullPlugin {
             }
 
             httpServer = httpServerBootstrap.create();
+            serverprotokoll = protokoll;
 
             httpServer.start();
             Runtime.getRuntime().addShutdownHook(new Thread() {
                 @Override
                 public void run() {
                     if (httpServer != null) {
+                        serverprotokoll.beende();
                         httpServer.close(CloseMode.GRACEFUL);
                     }
                 }
@@ -220,6 +200,7 @@ public class HttpServerPlugin extends ANullPlugin {
     @Override
     public void shutDown() {
         if (httpServer != null) {
+            serverprotokoll.beende();
             closeInBackground(httpServer);
             httpServer = null;
             state = false;

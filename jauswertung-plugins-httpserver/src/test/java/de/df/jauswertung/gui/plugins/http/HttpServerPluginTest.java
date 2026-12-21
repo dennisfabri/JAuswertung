@@ -1,6 +1,7 @@
 package de.df.jauswertung.gui.plugins.http;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
@@ -71,7 +72,7 @@ class HttpServerPluginTest {
 
     @Test
     void eineUnterbrocheneAnfrageIstKeinFehlerImProtokoll() throws Exception {
-        Logger logger = (Logger) LoggerFactory.getLogger(HttpServerPlugin.class);
+        Logger logger = (Logger) LoggerFactory.getLogger(HttpServerPlugin.class.getPackageName());
         ListAppender<ILoggingEvent> protokoll = new ListAppender<>();
         protokoll.start();
         logger.addAppender(protokoll);
@@ -84,6 +85,31 @@ class HttpServerPluginTest {
         } finally {
             logger.detachAppender(protokoll);
             plugin.shutDown();
+        }
+        assertEquals(List.of(), protokoll.list.stream().filter(e -> e.getLevel() == Level.ERROR).toList());
+    }
+
+    @Test
+    void dasBeendenIstKeinFehlerImProtokoll() throws Exception {
+        Logger logger = (Logger) LoggerFactory.getLogger(HttpServerPlugin.class.getPackageName());
+        ListAppender<ILoggingEvent> protokoll = new ListAppender<>();
+        protokoll.start();
+        logger.addAppender(protokoll);
+        try {
+            int port = freierPort();
+            HttpServerPlugin plugin = plugin(port);
+            assertTrue(plugin.startUp());
+            List<Thread> annahme = Thread.getAllStackTraces().keySet().stream()
+                    .filter(t -> t.getName().startsWith("HTTP-listener-" + port)).toList();
+            assertFalse(annahme.isEmpty());
+
+            plugin.shutDown();
+
+            for (Thread thread : annahme) {
+                thread.join();
+            }
+        } finally {
+            logger.detachAppender(protokoll);
         }
         assertEquals(List.of(), protokoll.list.stream().filter(e -> e.getLevel() == Level.ERROR).toList());
     }
