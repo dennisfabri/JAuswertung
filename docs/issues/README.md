@@ -13,7 +13,7 @@ Every row has a severity and a size; keep the table ordered by severity (High, M
 
 | Issue | Severity | Size | Summary |
 | --- | --- | --- | --- |
-| [The HTTP server delivers a shortened page set when a page fails](http-server-shortened-images.md) | Medium | S | `DataProvider.printToZip` treats a `PrinterException` as the end of the document; the ZIP lacks the remaining results without a hint |
+| [The HTTP server gives no error response when a page or export fails](http-server-no-error-response.md) | Medium | S | `DPRequestHandler` lets the `IOException` through and the connection is dropped; a failed `/wettkampf.wk` is delivered broken with status 200 |
 | [A failed load gives no reason](failed-load-gives-no-reason.md) | Medium | M | `InputManager` turns every failure into `null`; not found, corrupt, newer version and open elsewhere show the same message |
 | [The HTTP server serves the complete competition file without authentication](http-server-serves-competition-file.md) | Medium | L | `/wettkampf.wk` with all personal data on port 80 of every interface; needs a decision on the default |
 | [The XStream allowlist is wider than the model needs](xstream-allowlist-too-wide.md) | Low | S | `java.lang.*`, `java.util.*` and all collections are allowed, also for files fetched over HTTP |

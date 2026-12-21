@@ -1,5 +1,6 @@
 package de.df.jauswertung.gui.plugins.http;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -16,6 +17,7 @@ import static org.mockito.Mockito.verify;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CountDownLatch;
@@ -23,6 +25,10 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.prefs.Preferences;
 
+import org.apache.hc.core5.http.ClassicHttpResponse;
+import org.apache.hc.core5.http.HttpStatus;
+import org.apache.hc.core5.http.message.BasicClassicHttpRequest;
+import org.apache.hc.core5.http.message.BasicClassicHttpResponse;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
@@ -94,6 +100,27 @@ class DataProviderTest {
 
         verify(core, never()).kopiereWettkampf();
         verify(core, never()).getWettkampf();
+    }
+
+    @Test
+    void ergebnisseAlsGrafikenSindEineUnbekannteUrl() throws Exception {
+        DPRequestHandler handler = new DPRequestHandler(dataProvider(ExportMode.Everything));
+        ClassicHttpResponse antwort = new BasicClassicHttpResponse(HttpStatus.SC_OK);
+
+        handler.handle(new BasicClassicHttpRequest("GET", "/images-0800x0600.zip"), antwort, null);
+
+        assertEquals(HttpStatus.SC_NOT_FOUND, antwort.getCode());
+    }
+
+    @Test
+    void derIndexVerweistNichtAufGrafiken() throws IOException {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        dataProvider(ExportMode.Everything).sendData(out, "/index.xml");
+
+        String index = out.toString(StandardCharsets.UTF_8);
+        assertTrue(index.contains("agegroup"), index);
+        assertFalse(index.contains("graphics"), index);
     }
 
     @Test

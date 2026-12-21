@@ -125,36 +125,6 @@
       </tr>
       </xsl:for-each>
   </table>
-<!--
-  <p></p>
-  <xsl:for-each select="/index/index/graphics">
-    <table>
-      <xsl:attribute name="width">99%</xsl:attribute>
-      <tr>
-        <td>
-          <xsl:attribute name="colspan">2</xsl:attribute>
-          <xsl:value-of select="@name"/>
-        </td>
-      </tr>
-      <xsl:for-each select="image">
-        <tr>
-          <td>
-            <a>
-              <xsl:attribute name="href"><xsl:value-of select="@link1"/></xsl:attribute>
-              <xsl:value-of select="@name1"/>
-            </a>
-          </td>
-          <td>
-            <a>
-              <xsl:attribute name="href"><xsl:value-of select="@link2"/></xsl:attribute>
-              <xsl:value-of select="@name2"/>
-            </a>
-          </td>
-        </tr>
-      </xsl:for-each>
-    </table>
-  </xsl:for-each>
--->
   <p>
     <xsl:attribute name="align">right</xsl:attribute>
     <a>

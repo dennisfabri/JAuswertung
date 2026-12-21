@@ -2,19 +2,11 @@ package de.df.jauswertung.gui.plugins.http;
 
 import static de.df.jauswertung.io.ExportManager.NAMES;
 
-import java.awt.image.BufferedImage;
-import java.awt.print.PageFormat;
-import java.awt.print.Paper;
-import java.awt.print.Printable;
-import java.awt.print.PrinterException;
 import java.io.IOException;
 import java.io.InterruptedIOException;
 import java.io.OutputStream;
 import java.util.Optional;
-import java.util.zip.ZipEntry;
-import java.util.zip.ZipOutputStream;
 
-import javax.imageio.ImageIO;
 import javax.xml.parsers.ParserConfigurationException;
 import javax.xml.transform.TransformerException;
 import lombok.extern.slf4j.Slf4j;
@@ -29,7 +21,6 @@ import de.df.jauswertung.io.ExportManager;
 import de.df.jauswertung.io.ImportExportTypes;
 import de.df.jauswertung.io.OutputManager;
 import de.df.jauswertung.io.XmlExporter;
-import de.df.jauswertung.print.PrintUtils;
 import de.df.jauswertung.util.CompetitionUtils;
 import de.df.jauswertung.util.Utils;
 import de.df.jutils.io.Transform;
@@ -98,11 +89,6 @@ class DataProvider {
         if (name.equals("/favicon.ico") || name.equals("/global/layout/access/style/style.css")
                 || name.equals("/style/custom.css")
                 || name.equals("/robots.txt") || name.equals("empty.txt")) {
-            return true;
-        }
-
-        if (name.startsWith("/images-") && name.substring(12, 13).equals("x") && name.endsWith(".zip")
-                && (name.length() == "/images-0000x0000.zip".length())) {
             return true;
         }
 
@@ -185,12 +171,6 @@ class DataProvider {
     }
 
     private static void sendData(OutputStream out, String name, AWettkampf<?> wk) throws IOException {
-        if (name.startsWith("/images-") && name.substring(12, 13).equals("x") && name.endsWith(".zip")
-                && (name.length() == "/images-0000x0000.zip".length())) {
-            createImageData(out, name, wk);
-            return;
-        }
-
         if (name.equals("/wettkampf.wk")) {
             createWettkampfData(out, wk);
             return;
@@ -336,55 +316,8 @@ class DataProvider {
         }
     }
 
-    @SuppressWarnings({})
-    private static void createImageData(OutputStream out, String name, AWettkampf<?> wk) throws IOException {
-        try {
-            int width = Integer.parseInt(name.substring(8, 12));
-            int height = Integer.parseInt(name.substring(13, 17));
-            printToZip(out, PrintUtils.getResultsPrintable(wk, false, true, false, 0), width, height);
-        } catch (RuntimeException re) {
-            throw new IOException(re.getMessage());
-        }
-    }
-
     @SuppressWarnings("rawtypes")
     private static void createWettkampfData(OutputStream out, AWettkampf wk) {
         OutputManager.speichereObject(out, wk);
-    }
-
-    private static void printToZip(OutputStream out, Printable printable, int width, int height) throws IOException {
-        Paper p = new Paper();
-        p.setSize(width, height);
-        p.setImageableArea(0, 0, width, height);
-        PageFormat pf = new PageFormat();
-        if (width > height) {
-            pf.setOrientation(PageFormat.PORTRAIT);
-        } else {
-            pf.setOrientation(PageFormat.PORTRAIT);
-        }
-        pf.setPaper(p);
-
-        ZipOutputStream zos = new ZipOutputStream(out);
-        zos.setMethod(ZipOutputStream.DEFLATED);
-        zos.setLevel(0);
-
-        int result = Printable.PAGE_EXISTS;
-        int x = 0;
-        do {
-            BufferedImage i = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
-            try {
-                result = printable.print(i.getGraphics(), pf, x);
-                if (result == Printable.PAGE_EXISTS) {
-                    zos.putNextEntry(new ZipEntry("" + x + ".png"));
-                    ImageIO.write(i, "png", zos);
-                    zos.closeEntry();
-                    x++;
-                }
-            } catch (PrinterException pe) {
-                log.error("Could not print page into zip", pe);
-                result = Printable.NO_SUCH_PAGE;
-            }
-        } while (result == Printable.PAGE_EXISTS);
-        zos.close();
     }
 }
