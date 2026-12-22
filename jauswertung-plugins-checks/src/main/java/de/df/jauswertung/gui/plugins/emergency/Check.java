@@ -11,7 +11,6 @@ import de.df.jauswertung.daten.MannschaftWettkampf;
 import de.df.jauswertung.daten.regelwerk.Altersklasse;
 import de.df.jauswertung.daten.regelwerk.Disziplin;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
-import de.df.jauswertung.gui.plugins.check.EmergencyPlugin;
 import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.io.AgeGroupIOUtils;
 import de.df.jutils.gui.util.DialogUtils;

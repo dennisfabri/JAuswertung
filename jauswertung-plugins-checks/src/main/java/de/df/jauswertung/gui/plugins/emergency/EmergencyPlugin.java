@@ -1,8 +1,7 @@
-package de.df.jauswertung.gui.plugins.check;
+package de.df.jauswertung.gui.plugins.emergency;
 
 import de.df.jauswertung.core.events.UpdateEventConstants;
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.plugins.emergency.Check;
 import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jutils.plugin.ANullPlugin;
 import de.df.jutils.plugin.IPluginManager;
