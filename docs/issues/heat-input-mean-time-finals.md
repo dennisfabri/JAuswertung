@@ -15,7 +15,8 @@ an `Eingabe` addressed by the id of the `OWDisziplin` (`setZeit(d.getId(), …)`
 while `FEditorPlugin.runMeanTimeEditor` and `JMeanTimeEditor` only take a discipline number and write
 `setZeit(int, …)`. They would write the time into the discipline instead of the round.
 
-Found by reading the code while comparing the time input with the heat input (step 2.1 of `docs/migration.md`).
+Found by reading the code while comparing the time input with the heat input (step 2.1 of `docs/migration.md`);
+reproduced in the application on 2026-12-22.
 
 ## Proposal
 
