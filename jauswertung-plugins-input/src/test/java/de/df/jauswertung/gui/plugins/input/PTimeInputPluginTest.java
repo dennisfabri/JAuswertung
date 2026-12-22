@@ -18,6 +18,7 @@ import java.util.List;
 
 import javax.swing.JComboBox;
 import javax.swing.SwingUtilities;
+import javax.swing.text.BadLocationException;
 
 import org.junit.jupiter.api.Test;
 
@@ -152,6 +153,39 @@ class PTimeInputPluginTest {
         type(input(3), "d");
 
         assertEquals(List.of(Strafe.DISQUALIFIKATION), schwimmer.getStrafen(1));
+    }
+
+    @Test
+    void einBefehlsbuchstabeHinterEinerGespeichertenZeitLaesstDieZeitImFeld() throws Exception {
+        open(FormelILS.ID, 0, 0, 6000);
+
+        append(input(0), "#");
+
+        assertEquals("10000", input(0).getText());
+        assertEquals(6000, schwimmer.getZeit(0));
+    }
+
+    @Test
+    void nichtAngetretenWirdHinterEinerGespeichertenZeitNichtVergeben() throws Exception {
+        open(FormelILS.ID, 0, 0, 6000);
+
+        append(input(0), "n");
+
+        assertEquals(List.of(), schwimmer.getStrafen(0));
+    }
+
+    private static void append(JIntegerField field, String text) throws Exception {
+        onEdt(() -> {
+            try {
+                field.getDocument().insertString(field.getDocument().getLength(), text, null);
+            } catch (BadLocationException e) {
+                throw new IllegalStateException(e);
+            }
+        });
+        onEdt(() -> {
+        });
+        onEdt(() -> {
+        });
     }
 
     private JIntegerField startnumber(int row) {

@@ -195,7 +195,7 @@ public class PTimeInputPlugin extends ANullPlugin {
     private JLabel[] agegroups = new JLabel[0];
     private JIntegerField[] inputs = new JIntegerField[0];
     private KeyListener[] kl = new KeyListener[0];
-    private DocumentListener[] dl = new DocumentListener[0];
+    private SessionedDocumentListener[] dl = new SessionedDocumentListener[0];
     private FocusListener[] fl = new FocusListener[0];
     private JTimeField[] times = new JTimeField[0];
     private JLabel[] penaltiestext = new JLabel[0];
@@ -267,7 +267,7 @@ public class PTimeInputPlugin extends ANullPlugin {
         JLabel[] disciplinesNew = new JLabel[length];
         JIntegerField[] inputsNew = new JIntegerField[length];
         KeyListener[] klNew = new KeyListener[length];
-        DocumentListener[] dlNew = new DocumentListener[length];
+        SessionedDocumentListener[] dlNew = new SessionedDocumentListener[length];
         FocusListener[] flNew = new FocusListener[length];
         JTimeField[] timesNew = new JTimeField[length];
         JLabel[] penaltiesTextNew = new JLabel[length];
@@ -929,6 +929,7 @@ public class PTimeInputPlugin extends ANullPlugin {
         if (!value.equals(inputs[x].getText())) {
             inputs[x].getDocument().removeDocumentListener(dl[x]);
             inputs[x].setText(value);
+            dl[x].updateWith(value);
             inputs[x].getDocument().addDocumentListener(dl[x]);
         }
     }
@@ -944,6 +945,7 @@ public class PTimeInputPlugin extends ANullPlugin {
             } else {
                 inputs[x].setInt(value);
             }
+            dl[x].updateWith(inputs[x].getText());
             inputs[x].getDocument().addDocumentListener(dl[x]);
         }
     }
