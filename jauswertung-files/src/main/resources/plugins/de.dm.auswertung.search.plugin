@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<plugin name="Searchplugin" description="" id="de.df.jauswertung.search" classname="de.df.jauswertung.gui.plugins.PSearchPlugin">
+<plugin name="Searchplugin" description="" id="de.df.jauswertung.search" classname="de.df.jauswertung.gui.plugins.input.PSearchPlugin">
     <dependency id="de.df.jauswertung.core"/>
     <dependency id="de.df.jauswertung.editor"/>
     <dependency id="de.df.jauswertung.starter"/>

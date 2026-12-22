@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<plugin name="Hohe Zeiten" description="" id="de.df.jauswertung.hightimes" classname="de.df.jauswertung.gui.plugins.HighTimesPlugin">
+<plugin name="Hohe Zeiten" description="" id="de.df.jauswertung.hightimes" classname="de.df.jauswertung.gui.plugins.check.HighTimesPlugin">
     <dependency id="de.df.jauswertung.core"/>
 </plugin>

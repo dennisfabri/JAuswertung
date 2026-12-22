@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<plugin name="Heatinputplugin" description="" id="de.df.jauswertung.heatinput" classname="de.df.jauswertung.gui.plugins.PHeatInputPlugin">
+<plugin name="Heatinputplugin" description="" id="de.df.jauswertung.heatinput" classname="de.df.jauswertung.gui.plugins.input.PHeatInputPlugin">
     <dependency id="de.df.jauswertung.core"/>
     <dependency id="de.df.jauswertung.editor"/>
     <dependency id="de.df.jauswertung.zielrichterentscheid"/>

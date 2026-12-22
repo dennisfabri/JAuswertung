@@ -2,5 +2,5 @@
 <plugin name="Konfigurationsplugin" 
         description="" 
         id="de.df.jauswertung.options" 
-        classname="de.df.jauswertung.gui.plugins.MOptionenPlugin">
+        classname="de.df.jauswertung.gui.plugins.editor.MOptionenPlugin">
 </plugin>

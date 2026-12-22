@@ -6,10 +6,10 @@ import static de.df.jauswertung.daten.PropertyConstants.NAME;
 import static de.df.jauswertung.daten.PropertyConstants.SHORTNAME;
 
 import de.df.jauswertung.daten.AWettkampf;
+import de.df.jauswertung.gui.plugins.editor.WarningPlugin;
 import de.df.jauswertung.gui.plugins.PrintQueueStatus;
 import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.plugins.UpdateEvents;
-import de.df.jauswertung.gui.plugins.WarningPlugin;
 import de.df.jauswertung.gui.util.PrintManager;
 import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.io.IOUtils;

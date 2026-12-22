@@ -2,7 +2,7 @@
 <plugin name="Penaltylist-Plugin" 
 		description="" 
 		id="de.df.jauswertung.penaltylist" 
-		classname="de.df.jauswertung.gui.plugins.MPenaltylistPlugin">
+		classname="de.df.jauswertung.gui.plugins.input.MPenaltylistPlugin">
     <dependency id="de.df.jauswertung.core"/>
     <dependency id="de.df.jauswertung.editor"/>
 </plugin>

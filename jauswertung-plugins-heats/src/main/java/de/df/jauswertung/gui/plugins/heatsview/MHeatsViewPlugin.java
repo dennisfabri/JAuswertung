@@ -5,8 +5,8 @@ import java.awt.GraphicsEnvironment;
 import javax.swing.JMenuItem;
 
 import de.df.jauswertung.daten.AWettkampf;
+import de.df.jauswertung.gui.plugins.editor.WarningPlugin;
 import de.df.jauswertung.gui.plugins.SessionPlugin;
-import de.df.jauswertung.gui.plugins.WarningPlugin;
 import de.df.jauswertung.i18n.I18n;
 import de.df.jutils.plugin.ANullPlugin;
 import de.df.jutils.plugin.IPluginManager;
