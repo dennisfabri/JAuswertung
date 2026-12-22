@@ -57,7 +57,8 @@ class WettkampfSessionSperreTest {
     }
 
     private static WettkampfSession neueSession(Filemode mode) {
-        WettkampfSession neu = new WettkampfSession(leer());
+        WettkampfSession neu = new WettkampfSession(leer(), (grund, gruende) -> {
+        });
         neu.setMode(mode, leer());
         return neu;
     }

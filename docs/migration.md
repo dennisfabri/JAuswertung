@@ -74,6 +74,7 @@ As of the architecture review of 2026-12-19 (`main` at 722b092d):
 | One package per use case (`core.zeiteingabe`, …) | The use case is the unit of migration and of tests |
 | Plugins reach services through the session plugin | No new plugin lookups or dependencies until the plugin API exists |
 | Services publish through the port `Aenderungen`, implemented by the plugin adapter with `sendDataUpdateEvent` | Same reason bits as before; typed events later replace the adapter, not the services |
+| `UpdateEventConstants` lives in `jauswertung-core` and keeps its package `de.df.jauswertung.gui`; the prepared event `EVERYTHING_CHANGED` moved to `UpdateEvents` in the plugin module | Services need the reason bits, but core must not see jutils-plugin; keeping the package avoids touching 80 files before the bits are replaced by typed events (phase 4) |
 
 ## Rules for Every Step
 
@@ -103,7 +104,7 @@ Size as in [architecture/README.md](architecture/README.md): S < 1 day, M 1–3 
 | --- | --- | --- | --- | --- | --- |
 | 1.1 | Module `jauswertung-core` between io/integrations and `plugins-core`, with an ArchUnit rule for its classes; `Modellaenderung` and `Modellsperre` moved there | S | 0.2 | `jauswertung-core/.../ModulregelnTest` | done |
 | 1.2 | `WettkampfSession` with competition, file name, `Modellaenderung`, `Modellsperre`, `kopiereWettkampf`; `CorePlugin` delegates and keeps its API | M | 1.1 | — | done |
-| 1.3 | Port `Aenderungen`; plugin adapter sends the unchanged reason bits | S | 1.2 | — | open |
+| 1.3 | Port `Aenderungen`; plugin adapter sends the unchanged reason bits | S | 1.2 | — | done |
 | 1.4 | Preferences and clock that the session and the first services need are passed in, not read statically | S | 1.2 | [application-context](architecture/application-context.md) (part) | open |
 | 1.5 | Rename `CorePlugin` → `SessionPlugin` (plugin id unchanged) | S | 1.2 | — | open |
 | 1.6 | Rename module `jauswertung-plugins-core` → `jauswertung-plugins-base` | M | 1.2 | — | open |

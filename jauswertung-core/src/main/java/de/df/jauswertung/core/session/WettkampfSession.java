@@ -1,5 +1,11 @@
 package de.df.jauswertung.core.session;
 
+import static de.df.jauswertung.gui.UpdateEventConstants.REASON_FILENAME_CHANGED;
+import static de.df.jauswertung.gui.UpdateEventConstants.REASON_FILTERS_CHANGED;
+import static de.df.jauswertung.gui.UpdateEventConstants.REASON_FILTER_SELECTION;
+import static de.df.jauswertung.gui.UpdateEventConstants.REASON_LOAD_WK;
+import static de.df.jauswertung.gui.UpdateEventConstants.REASON_NEW_WK;
+
 import java.io.File;
 import java.io.IOException;
 import java.util.Optional;
@@ -28,10 +34,12 @@ public class WettkampfSession {
     private String name;
     private Filemode mode = Filemode.Competition;
     private final Modellsperre modellsperre = new Modellsperre();
+    private final Aenderungen aenderungen;
     private FileLock lock = null;
 
-    public WettkampfSession(AWettkampf<?> wk) {
+    public WettkampfSession(AWettkampf<?> wk, Aenderungen aenderungen) {
         this.wk = wk;
+        this.aenderungen = aenderungen;
     }
 
     public Filemode getMode() {
@@ -52,10 +60,11 @@ public class WettkampfSession {
     }
 
     /**
-     * @param neu a new competition without a file; the lock of the previous file is released
+     * @param neu   a new competition without a file; the lock of the previous file is released
+     * @param grund name of the change that is published
      * @return false if the competition is already the current one
      */
-    public boolean setWettkampf(AWettkampf<?> w, boolean neu) {
+    public boolean setWettkampf(AWettkampf<?> w, boolean neu, String grund) {
         if (w == null) {
             throw new NullPointerException();
         }
@@ -68,6 +77,10 @@ public class WettkampfSession {
         if (neu) {
             unlock();
             setFilename(null);
+            aenderungen.melde(grund,
+                    REASON_NEW_WK | REASON_FILENAME_CHANGED | REASON_FILTER_SELECTION | REASON_FILTERS_CHANGED);
+        } else {
+            aenderungen.melde(grund, REASON_LOAD_WK | REASON_FILTER_SELECTION | REASON_FILTERS_CHANGED);
         }
         return true;
     }
@@ -109,6 +122,8 @@ public class WettkampfSession {
         } finally {
             unlockUnlessKept(f);
         }
+        aenderungen.melde("Load",
+                REASON_LOAD_WK | REASON_FILENAME_CHANGED | REASON_FILTER_SELECTION | REASON_FILTERS_CHANGED);
         return true;
     }
 
@@ -181,6 +196,7 @@ public class WettkampfSession {
         } finally {
             unlockUnlessKept(f);
         }
+        aenderungen.melde("SaveAs", REASON_FILENAME_CHANGED);
         return true;
     }
 

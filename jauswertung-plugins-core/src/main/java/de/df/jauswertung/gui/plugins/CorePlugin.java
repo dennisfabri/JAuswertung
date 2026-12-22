@@ -2,7 +2,6 @@ package de.df.jauswertung.gui.plugins;
 
 import java.io.File;
 import java.util.Date;
-import java.util.Objects;
 import java.util.Optional;
 
 import de.df.jauswertung.core.session.Filemode;
@@ -33,7 +32,7 @@ public class CorePlugin extends AFeature implements FileCore {
     private final WettkampfSession session;
 
     public CorePlugin() {
-        session = new WettkampfSession(neuerWettkampf(Filemode.Competition));
+        session = new WettkampfSession(neuerWettkampf(Filemode.Competition), this::melde);
     }
 
     @SuppressWarnings("rawtypes")
@@ -61,21 +60,14 @@ public class CorePlugin extends AFeature implements FileCore {
 
     @SuppressWarnings("rawtypes")
     public void setWettkampf(AWettkampf w, boolean neu, String reason) {
-        if (session.setWettkampf(w, neu)) {
-            if (neu) {
-                zeigeDateiname();
-                getController().sendDataUpdateEvent(reason,
-                        UpdateEventConstants.REASON_NEW_WK | UpdateEventConstants.REASON_FILENAME_CHANGED
-                                | UpdateEventConstants.REASON_FILTER_SELECTION
-                                | UpdateEventConstants.REASON_FILTERS_CHANGED,
-                        this);
-            } else {
-                getController().sendDataUpdateEvent(reason,
-                        UpdateEventConstants.REASON_LOAD_WK | UpdateEventConstants.REASON_FILTER_SELECTION
-                                | UpdateEventConstants.REASON_FILTERS_CHANGED,
-                        this);
-            }
+        session.setWettkampf(w, neu, reason);
+    }
+
+    private void melde(String grund, long gruende) {
+        if ((gruende & UpdateEventConstants.REASON_FILENAME_CHANGED) != 0) {
+            zeigeDateiname();
         }
+        getController().sendDataUpdateEvent(grund, gruende, this);
     }
 
     public <T extends ASchwimmer> AWettkampf<T> getWettkampf() {
@@ -291,14 +283,7 @@ public class CorePlugin extends AFeature implements FileCore {
 
     @Override
     public void load(String filename) throws FileLoadException {
-        if (!session.load(filename)) {
-            return;
-        }
-        zeigeDateiname();
-        getController().sendDataUpdateEvent("Load",
-                UpdateEventConstants.REASON_LOAD_WK | UpdateEventConstants.REASON_FILENAME_CHANGED
-                        | UpdateEventConstants.REASON_FILTER_SELECTION | UpdateEventConstants.REASON_FILTERS_CHANGED,
-                this);
+        session.load(filename);
     }
 
     @Override
@@ -316,17 +301,11 @@ public class CorePlugin extends AFeature implements FileCore {
 
     @Override
     public boolean saveAs(String filename) {
-        String bisher = session.getFilename();
         boolean result = session.saveAs(filename);
-        if (!result) {
-            return false;
+        if (result) {
+            getController().setChanged(false);
         }
-        if (!Objects.equals(bisher, session.getFilename())) {
-            zeigeDateiname();
-            getController().sendDataUpdateEvent("SaveAs", UpdateEventConstants.REASON_FILENAME_CHANGED, this);
-        }
-        getController().setChanged(false);
-        return true;
+        return result;
     }
 
     @Override
