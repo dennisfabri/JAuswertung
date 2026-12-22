@@ -1,4 +1,4 @@
-package de.df.jauswertung.print;
+package de.df.jauswertung.util.valueobjects;
 
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.laufliste.Lauf;

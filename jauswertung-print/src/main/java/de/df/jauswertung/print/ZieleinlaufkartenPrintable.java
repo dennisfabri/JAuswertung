@@ -14,6 +14,7 @@ import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.util.PrintManager;
 import de.df.jauswertung.util.SchwimmerUtils;
+import de.df.jauswertung.util.valueobjects.Zieleinlaufkarte;
 import de.df.jutils.gui.JMiddleline;
 import de.df.jutils.gui.border.ExtendedLineBorder;
 import de.df.jutils.gui.layout.SimpleTableBuilder;
