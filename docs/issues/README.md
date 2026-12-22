@@ -13,6 +13,7 @@ Every row has a severity and a size; keep the table ordered by severity (High, M
 
 | Issue | Severity | Size | Summary |
 | --- | --- | --- | --- |
+| [Penalties typed into the time input go to the discipline numbered like the row](time-input-penalty-wrong-discipline.md) | High | S | Other rows penalise the wrong discipline or fail |
 | [The web server answers with an error when the filter matches nobody](http-server-empty-filter-error.md) | Medium | S | Links on the start page lead to status 500 instead of not being offered |
 | [Saving and opening a competition with a logo changes its "last changed" date](last-change-stamped-by-logo.md) | Medium | S | Printouts show the time of saving or opening as "Stand" |
 | [A long backup path pushes the "…" button out of the options dialog](backup-options-long-path.md) | Low | S | The directory can then only be typed |
