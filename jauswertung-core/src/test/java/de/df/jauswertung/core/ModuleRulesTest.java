@@ -16,7 +16,7 @@ import de.df.jauswertung.util.Utils;
 /**
  * The application layer stays free of UI, printing and plugins, so its use cases run and are tested without a GUI. Its
  * dependencies bring Swing onto the class path, so only this rule keeps it out. Process-wide state (preferences,
- * system properties such as {@code user.dir}, beta flags) is passed in by the plugin layer, not read here.
+ * system properties such as {@code user.dir}, environment variables, beta flags) is passed in by the plugin layer, not read here.
  */
 class ModuleRulesTest {
 
@@ -41,6 +41,12 @@ class ModuleRulesTest {
                 .orShould().dependOnClassesThat().belongToAnyOf(BetaFeature.class)
                 .orShould().callMethod(System.class, "getProperty", String.class)
                 .orShould().callMethod(System.class, "getProperty", String.class, String.class)
+                .orShould().callMethod(System.class, "getProperties")
+                .orShould().callMethod(System.class, "getenv")
+                .orShould().callMethod(System.class, "getenv", String.class)
+                .orShould().callMethod(Boolean.class, "getBoolean", String.class)
+                .orShould().callMethod(Integer.class, "getInteger", String.class)
+                .orShould().callMethod(Long.class, "getLong", String.class)
                 .check(classes);
     }
 }
