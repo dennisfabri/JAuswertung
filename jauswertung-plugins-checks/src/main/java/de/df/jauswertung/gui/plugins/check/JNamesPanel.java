@@ -20,10 +20,10 @@ import com.jgoodies.forms.layout.FormLayout;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.Teilnehmer;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.plugins.editor.FEditorPlugin;
-import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.io.TextFileUtils;
 import de.df.jauswertung.util.SearchUtils;
 import de.df.jauswertung.util.format.StartnumberFormatManager;
@@ -49,14 +49,14 @@ public class JNamesPanel extends JGlassPanel<JPanel> {
         FIRSTNAMES_FEMALE = TextFileUtils.fileToStringArray("names", "VornamenW.txt", new String[0], true);
     }
 
-    private CorePlugin core;
+    private SessionPlugin core;
     private FEditorPlugin editor;
     private JMissingInputFrame parent;
 
     private Hashtable<String, Teilnehmer[]> organizations;
     private JPanel panel;
 
-    public JNamesPanel(JMissingInputFrame parent, CorePlugin core, FEditorPlugin editor) {
+    public JNamesPanel(JMissingInputFrame parent, SessionPlugin core, FEditorPlugin editor) {
         super(new JPanel());
         panel = getComponent();
         this.core = core;

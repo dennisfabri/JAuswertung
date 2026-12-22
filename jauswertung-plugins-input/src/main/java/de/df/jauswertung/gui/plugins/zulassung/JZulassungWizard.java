@@ -17,14 +17,14 @@ import javax.swing.SwingWorker;
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 
+import de.df.jauswertung.core.events.UpdateEventConstants;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.PropertyConstants;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
-import de.df.jauswertung.gui.UpdateEventConstants;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.gui.util.WizardUIElementsProvider;
+import de.df.jauswertung.gui.plugins.editor.WizardUIElementsProvider;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.io.ExportManager;
 import de.df.jauswertung.util.CompetitionUtils;
 import de.df.jauswertung.util.SearchUtils;
@@ -53,7 +53,7 @@ class JZulassungWizard extends JWizardFrame implements FinishListener, CancelLis
             I18n.get("TeamCompetition") };
     static final String[] FORMATS = ExportManager.getSupportedFormats();
 
-    CorePlugin core = null;
+    SessionPlugin core = null;
     IPluginManager controller = null;
 
     JKeepQualifiedPanel keepqualified = null;
@@ -66,7 +66,7 @@ class JZulassungWizard extends JWizardFrame implements FinishListener, CancelLis
     Zulassung<ASchwimmer> zulassung;
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    public JZulassungWizard(JFrame parent, CorePlugin c, IPluginManager con) {
+    public JZulassungWizard(JFrame parent, SessionPlugin c, IPluginManager con) {
         super(parent, I18n.get("Zulassung"), WizardUIElementsProvider.getInstance(), false);
         if (c == null) {
             throw new NullPointerException("coreplugin must not be null");
@@ -170,7 +170,7 @@ class JZulassungWizard extends JWizardFrame implements FinishListener, CancelLis
         zulassung.calculate(amount.getInts(), direct.getInts(), hopers.getInts(), keepqualified.getKeep(),
                 protocol.getPreferProtocol(),
                 meldung.getSelectedIndex());
-        try (var _ = core.beginneModellaenderung()) {
+        try (var _ = core.startModelChange()) {
             zulassung.execute();
         }
         controller.sendDataUpdateEvent("Import", UpdateEventConstants.REASON_SWIMMER_CHANGED, null, null, null);

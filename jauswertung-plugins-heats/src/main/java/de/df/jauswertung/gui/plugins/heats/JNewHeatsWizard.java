@@ -22,6 +22,8 @@ import com.blogspot.rabbithole.JSmoothList;
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 
+import de.df.jauswertung.core.events.UpdateEventConstants;
+import de.df.jauswertung.core.session.ModelChange;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.PropertyConstants;
@@ -30,12 +32,10 @@ import de.df.jauswertung.daten.laufliste.Reihenfolge;
 import de.df.jauswertung.daten.regelwerk.Altersklasse;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Startgruppe;
-import de.df.jauswertung.gui.UpdateEventConstants;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.plugins.Modellaenderung;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.gui.plugins.editor.WizardUIElementsProvider;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.IconManager;
-import de.df.jauswertung.gui.util.WizardUIElementsProvider;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.util.BetaFeature;
 import de.df.jauswertung.util.SearchUtils;
 import de.df.jauswertung.util.Utils;
@@ -62,7 +62,7 @@ public final class JNewHeatsWizard<T extends ASchwimmer> extends JWizardDialog
 
     private final AWettkampf<T> wk;
     private final IFeature origin;
-    private final Supplier<Modellaenderung> modellaenderung;
+    private final Supplier<ModelChange> modelChange;
 
     private final NumberPage numbers;
     private final TypePage type;
@@ -74,8 +74,8 @@ public final class JNewHeatsWizard<T extends ASchwimmer> extends JWizardDialog
     private final JSwitchAgegroupPanel moving;
     private final JFrame parent;
 
-    public JNewHeatsWizard(JFrame parent, IFeature origin, CorePlugin core) {
-        this(parent, origin, core.getWettkampf(), false, core::beginneModellaenderung);
+    public JNewHeatsWizard(JFrame parent, IFeature origin, SessionPlugin core) {
+        this(parent, origin, core.getWettkampf(), false, core::startModelChange);
     }
 
     /**
@@ -87,10 +87,10 @@ public final class JNewHeatsWizard<T extends ASchwimmer> extends JWizardDialog
     }
 
     private JNewHeatsWizard(JFrame parent, IFeature origin, AWettkampf<T> wk, boolean reducedMode,
-                            Supplier<Modellaenderung> modellaenderung) {
+                            Supplier<ModelChange> modelChange) {
         super(parent, I18n.get("GenerateNewHeats"), WizardUIElementsProvider.getInstance(), false);
         this.origin = origin;
-        this.modellaenderung = modellaenderung;
+        this.modelChange = modelChange;
         this.parent = parent;
         this.wk = wk;
 
@@ -1029,7 +1029,7 @@ public final class JNewHeatsWizard<T extends ASchwimmer> extends JWizardDialog
             protected Boolean doInBackground() {
                 try {
                     long eventtype = 0;
-                    try (var _ = modellaenderung.get()) {
+                    try (var _ = modelChange.get()) {
                         switch (aksort.getSelection()) {
                             case AKSortPage.BLOCKS: {
                                 boolean reordered = wk.getLaufliste().erzeugen(aksort.getBlocks());

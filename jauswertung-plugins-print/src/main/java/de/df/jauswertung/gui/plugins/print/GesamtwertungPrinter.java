@@ -12,10 +12,10 @@ import javax.swing.JLabel;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
+import de.df.jauswertung.gui.util.PrintManager;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.print.PrintUtils;
-import de.df.jauswertung.util.PrintManager;
 import de.df.jauswertung.util.Utils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
@@ -26,7 +26,7 @@ class GesamtwertungPrinter extends APrinter<Boolean> {
     
     private JComboBox<String> type = null;
 
-    public GesamtwertungPrinter(IPluginManager window, CorePlugin plugin) {
+    public GesamtwertungPrinter(IPluginManager window, SessionPlugin plugin) {
         super(window, plugin, I18n.get(TITLE));
         initGUI();
     }

@@ -4,7 +4,7 @@ import java.util.List;
 
 import javax.swing.table.AbstractTableModel;
 
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.util.CompetitionUtils.MedalCount;
 
 class MedalTableModel extends AbstractTableModel {

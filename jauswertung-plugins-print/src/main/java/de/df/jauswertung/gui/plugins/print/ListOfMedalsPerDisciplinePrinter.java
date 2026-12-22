@@ -1,6 +1,6 @@
 package de.df.jauswertung.gui.plugins.print;
 
-import static de.df.jauswertung.gui.UpdateEventConstants.*;
+import static de.df.jauswertung.core.events.UpdateEventConstants.*;
 
 import java.awt.*;
 import java.awt.print.Printable;
@@ -19,14 +19,14 @@ import com.jgoodies.forms.layout.FormLayout;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Wertungsgruppe;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
+import de.df.jauswertung.gui.util.PrintManager;
 import de.df.jauswertung.gui.util.WertungsgruppenPruefung;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.print.PrintUtils;
 import de.df.jauswertung.print.PseudoTable;
 import de.df.jauswertung.util.ergebnis.ResultCalculator;
 import de.df.jauswertung.util.ergebnis.SchwimmerResult;
-import de.df.jauswertung.util.PrintManager;
 import de.df.jauswertung.util.ResultUtils;
 import de.df.jutils.gui.jtable.ExtendedTableModel;
 import de.df.jutils.gui.layout.FormLayoutUtils;
@@ -49,7 +49,7 @@ class ListOfMedalsPerDisciplinePrinter extends APrinter<ListOfMedalsPerDisciplin
     private final float fontscale = 1.8f;
     private static final int gapscale = 50;
 
-    public ListOfMedalsPerDisciplinePrinter(IPluginManager window, CorePlugin plugin) {
+    public ListOfMedalsPerDisciplinePrinter(IPluginManager window, SessionPlugin plugin) {
         super(window, plugin, I18n.get("ListOfMedalsPerDiscipline"));
         initGUI();
     }

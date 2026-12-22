@@ -12,6 +12,7 @@ import javax.swing.border.CompoundBorder;
 import javax.swing.border.EmptyBorder;
 
 import de.df.jauswertung.daten.ASchwimmer;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.util.Utils;
 import de.df.jauswertung.util.format.StartnumberFormatManager;
 import de.df.jutils.gui.border.ExtendedLineBorder;

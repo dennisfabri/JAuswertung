@@ -1,7 +1,7 @@
 package de.df.jauswertung.gui.plugins.elektronischezeit;
 
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_PENALTY;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_POINTS_CHANGED;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_PENALTY;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_POINTS_CHANGED;
 
 import java.util.LinkedList;
 import java.util.ListIterator;
@@ -10,6 +10,7 @@ import java.util.Random;
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 
+import de.df.jauswertung.core.events.UpdateEventConstants;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.PropertyConstants;
@@ -17,14 +18,13 @@ import de.df.jauswertung.daten.laufliste.HeatsNumberingScheme;
 import de.df.jauswertung.daten.laufliste.Lauf;
 import de.df.jauswertung.daten.regelwerk.Strafarten;
 import de.df.jauswertung.daten.regelwerk.Strafe;
-import de.df.jauswertung.gui.UpdateEventConstants;
-import de.df.jauswertung.gui.penalties.PenaltyUtils;
 import de.df.jauswertung.gui.plugins.elektronischezeit.layer.HeatInfo;
 import de.df.jauswertung.gui.plugins.elektronischezeit.layer.LaneInfo;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.i18n.I18n;
+import de.df.jauswertung.util.PenaltyUtils;
 import de.df.jauswertung.util.SchwimmerUtils;
-import de.df.jauswertung.gui.util.TimeStatus;
 import de.df.jauswertung.util.RandomUtils;
+import de.df.jauswertung.util.valueobjects.TimeStatus;
 import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.plugin.IPlugin;
 import de.df.jutils.plugin.IPluginManager;

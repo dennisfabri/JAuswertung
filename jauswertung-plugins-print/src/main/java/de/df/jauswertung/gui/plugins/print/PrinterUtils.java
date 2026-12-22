@@ -2,9 +2,9 @@ package de.df.jauswertung.gui.plugins.print;
 
 import java.util.LinkedList;
 
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.plugins.WarningPlugin;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.gui.plugins.editor.WarningPlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jutils.plugin.IPluginManager;
 
 public final class PrinterUtils {
@@ -13,7 +13,7 @@ public final class PrinterUtils {
         super();
     }
 
-    static Printer[] createPrinters(IPluginManager controller, CorePlugin plugin, WarningPlugin warn) {
+    static Printer[] createPrinters(IPluginManager controller, SessionPlugin plugin, WarningPlugin warn) {
 
         PrinterCollection competition = new PrinterCollection(I18n.get("Competition"));
         competition.add(new RegistrationPrinter(controller, plugin));

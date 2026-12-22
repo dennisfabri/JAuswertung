@@ -26,16 +26,15 @@ import javax.swing.event.DocumentListener;
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 
+import de.df.jauswertung.core.events.UpdateEventConstants;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.HLWStates;
 import de.df.jauswertung.daten.Mannschaft;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Strafe;
-import de.df.jauswertung.gui.UpdateEventConstants;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.gui.util.JZWStatusPanel;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.MessagePanel;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.io.util.ZWUtils;
 import de.df.jauswertung.util.SearchUtils;
 import de.df.jutils.gui.JCollapsiblePanel;
@@ -55,7 +54,7 @@ class JSimpleInputPanel extends JPanel {
     private static final String INPUT = I18n.get("ZWInput");
 
     private final IPluginManager controller;
-    private final CorePlugin core;
+    private final SessionPlugin core;
     private final PZWInputPlugin parent;
 
     private JPanel inputPanel = null;
@@ -92,7 +91,7 @@ class JSimpleInputPanel extends JPanel {
 
     private MoreInputListener moreInputListener = null;
 
-    JSimpleInputPanel(PZWInputPlugin parent, IPluginManager controller, CorePlugin core) {
+    JSimpleInputPanel(PZWInputPlugin parent, IPluginManager controller, SessionPlugin core) {
         this.controller = controller;
         this.core = core;
         this.parent = parent;

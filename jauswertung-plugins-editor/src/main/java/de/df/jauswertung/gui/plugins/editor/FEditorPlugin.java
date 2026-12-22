@@ -6,15 +6,14 @@ import java.util.LinkedList;
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 
+import de.df.jauswertung.core.events.UpdateEventConstants;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.Mannschaft;
 import de.df.jauswertung.daten.Teilnehmer;
 import de.df.jauswertung.daten.regelwerk.Strafen;
-import de.df.jauswertung.gui.UpdateEventConstants;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.plugins.OGeneralOptionsPlugin;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.util.SearchUtils;
 import de.df.jutils.functional.BooleanConsumer;
 import de.df.jutils.gui.util.DialogUtils;
@@ -26,14 +25,14 @@ import de.df.jutils.plugin.UpdateEvent;
 public class FEditorPlugin extends AFeature {
 
     private OGeneralOptionsPlugin penaltyPrint = null;
-    private CorePlugin core = null;
+    private SessionPlugin core = null;
 
     @Override
     public void setController(IPluginManager plugincontroller, String pluginuid) {
         super.setController(plugincontroller, pluginuid);
         penaltyPrint = (OGeneralOptionsPlugin) plugincontroller.getFeature("de.df.jauswertung.generaloptions",
                 pluginuid);
-        core = (CorePlugin) plugincontroller.getFeature("de.df.jauswertung.core", pluginuid);
+        core = (SessionPlugin) plugincontroller.getFeature("de.df.jauswertung.core", pluginuid);
     }
 
     @Override

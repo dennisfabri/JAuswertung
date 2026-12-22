@@ -1,7 +1,7 @@
 package de.df.jauswertung.gui.plugins.properties;
 
 import de.df.jauswertung.daten.laufliste.HeatsNumberingScheme;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.i18n.I18n;
 
 import static java.util.Arrays.stream;
 

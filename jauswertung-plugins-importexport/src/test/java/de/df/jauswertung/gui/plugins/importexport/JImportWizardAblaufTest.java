@@ -44,7 +44,9 @@ import org.junit.jupiter.api.io.TempDir;
 import org.mockito.InOrder;
 import org.mockito.MockedStatic;
 
+import de.df.jauswertung.core.session.ModelChange;
 import de.df.jauswertung.daten.ASchwimmer;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.io.IImporter;
 import de.df.jauswertung.io.ImportManager;
 import de.df.jutils.plugin.IPluginManager;
@@ -55,8 +57,6 @@ import de.df.jauswertung.daten.regelwerk.Altersklasse;
 import de.df.jauswertung.daten.regelwerk.Disziplin;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Strafen;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.plugins.Modellaenderung;
 import de.df.jauswertung.util.ergebnis.FormelILS;
 import de.df.jutils.gui.util.UIStateUtils;
 
@@ -75,8 +75,8 @@ class JImportWizardAblaufTest {
 
     private final BlockingQueue<Lesevorgang> lesevorgaenge = new LinkedBlockingQueue<>();
     private EinzelWettkampf wk;
-    private CorePlugin core;
-    private Modellaenderung aenderung;
+    private SessionPlugin core;
+    private ModelChange change;
     private IPluginManager controller;
     private JFrame fenster;
     private JImportWizard wizard;
@@ -88,10 +88,10 @@ class JImportWizardAblaufTest {
         Regelwerk regelwerk = new Regelwerk(1, true, FormelILS.ID);
         regelwerk.setAk(0, new Altersklasse("AK", new Disziplin[][] { disziplinen, disziplinen }, false));
         wk = new EinzelWettkampf(regelwerk, new Strafen());
-        core = mock(CorePlugin.class);
+        core = mock(SessionPlugin.class);
         doReturn(wk).when(core).getWettkampf();
-        aenderung = mock(Modellaenderung.class);
-        doReturn(aenderung).when(core).beginneModellaenderung();
+        change = mock(ModelChange.class);
+        doReturn(change).when(core).startModelChange();
         controller = mock(IPluginManager.class);
 
         IImporter importer = mock(IImporter.class);
@@ -150,7 +150,7 @@ class JImportWizardAblaufTest {
         doAnswer(_ -> {
             beimEnde.set(wk.getSchwimmeranzahl());
             return null;
-        }).when(aenderung).close();
+        }).when(change).close();
         Lesevorgang vorgang = starteLesen();
         vorgang.ergebnis().complete(teilnehmer());
         vorgang.thread().join();
@@ -160,10 +160,10 @@ class JImportWizardAblaufTest {
             wizard.finish();
         });
 
-        InOrder reihenfolge = inOrder(core, aenderung, controller);
-        reihenfolge.verify(core, timeout(10000)).beginneModellaenderung();
-        reihenfolge.verify(aenderung, timeout(10000)).close();
-        reihenfolge.verify(controller, timeout(10000)).sendDataUpdateEvent(any(), anyLong(), any(), any(), any());
+        InOrder order = inOrder(core, change, controller);
+        order.verify(core, timeout(10000)).startModelChange();
+        order.verify(change, timeout(10000)).close();
+        order.verify(controller, timeout(10000)).sendDataUpdateEvent(any(), anyLong(), any(), any(), any());
         assertEquals(1, beimEnde.get());
     }
 

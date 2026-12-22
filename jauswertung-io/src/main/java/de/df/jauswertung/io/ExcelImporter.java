@@ -6,6 +6,7 @@ import java.io.InputStream;
 import java.util.Hashtable;
 import java.util.LinkedList;
 
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.io.model.StartersImportDto;
 import de.df.jauswertung.io.model.TeamMembersImportDto;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
@@ -16,7 +17,6 @@ import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.EinzelWettkampf;
 import de.df.jauswertung.daten.kampfrichter.KampfrichterVerwaltung;
-import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.io.value.ZWStartnummer;
 import de.df.jutils.io.FileUtils;
 import de.df.jutils.util.Feedback;

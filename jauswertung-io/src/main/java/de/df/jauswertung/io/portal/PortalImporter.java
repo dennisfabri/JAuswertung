@@ -4,7 +4,7 @@ import de.df.jauswertung.daten.*;
 import de.df.jauswertung.daten.kampfrichter.KampfrichterVerwaltung;
 import de.df.jauswertung.daten.regelwerk.Disziplin;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.io.*;
 import de.df.jauswertung.io.model.StartersImportDto;
 import de.df.jauswertung.io.model.TeamMembersImportDto;

@@ -45,6 +45,7 @@
         <!-- Dependencies: test -->
         <junit.version>6.1.3</junit.version>
         <mockito.version>5.25.0</mockito.version>
+        <archunit.version>1.5.1</archunit.version>
 
         <!-- Plugins -->
         <install4j-maven.version>13.2</install4j-maven.version>
@@ -97,7 +98,8 @@
         <module>jauswertung-plugins-info</module>
         <module>jauswertung-akeditor</module>
         <module>jauswertung-web</module>
-        <module>jauswertung-plugins-core</module>
+        <module>jauswertung-core</module>
+        <module>jauswertung-plugins-base</module>
         <module>jauswertung-plugins-editor</module>
         <module>jauswertung-plugins-undoredo</module>
         <module>jauswertung-plugins-bugreport</module>
@@ -181,6 +183,13 @@
             </dependency>
             <dependency>
                 <groupId>de.dennisfabri.jauswertung</groupId>
+                <artifactId>jauswertung-data</artifactId>
+                <version>${project.version}</version>
+                <type>test-jar</type>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>de.dennisfabri.jauswertung</groupId>
                 <artifactId>jauswertung-swing</artifactId>
                 <version>${project.version}</version>
             </dependency>
@@ -221,7 +230,12 @@
             </dependency>
             <dependency>
                 <groupId>de.dennisfabri.jauswertung</groupId>
-                <artifactId>jauswertung-plugins-core</artifactId>
+                <artifactId>jauswertung-core</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>de.dennisfabri.jauswertung</groupId>
+                <artifactId>jauswertung-plugins-base</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
@@ -533,6 +547,12 @@
                 <groupId>org.mockito</groupId>
                 <artifactId>mockito-core</artifactId>
                 <version>${mockito.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.tngtech.archunit</groupId>
+                <artifactId>archunit</artifactId>
+                <version>${archunit.version}</version>
+                <scope>test</scope>
             </dependency>
         </dependencies>
     </dependencyManagement>

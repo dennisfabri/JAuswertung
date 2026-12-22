@@ -1,7 +1,7 @@
 package de.df.jauswertung.gui.plugins.editor;
 
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_PENALTY;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_POINTS_CHANGED;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_PENALTY;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_POINTS_CHANGED;
 
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -21,9 +21,9 @@ import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.laufliste.OWDisziplin;
 import de.df.jauswertung.daten.regelwerk.Strafe;
-import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.gui.util.PenaltyImageListCellRenderer;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.util.format.StartnumberFormatManager;
 import de.df.jutils.gui.border.BorderUtils;
 import de.df.jutils.gui.layout.SimpleFormBuilder;

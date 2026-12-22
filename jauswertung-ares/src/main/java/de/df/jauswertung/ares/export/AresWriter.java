@@ -11,7 +11,7 @@ import de.df.jauswertung.daten.PropertyConstants;
 import de.df.jauswertung.daten.laufliste.*;
 import de.df.jauswertung.daten.regelwerk.Startgruppe;
 import de.df.jauswertung.daten.regelwerk.Wertungsgruppe;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.io.InputManager;
 import de.df.jauswertung.util.SearchUtils;
 import de.df.jauswertung.util.Utils;

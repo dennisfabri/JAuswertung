@@ -17,8 +17,8 @@ import de.df.jauswertung.daten.kampfrichter.KampfrichterEinheit;
 import de.df.jauswertung.daten.kampfrichter.KampfrichterPosition;
 import de.df.jauswertung.daten.kampfrichter.KampfrichterStufe;
 import de.df.jauswertung.daten.kampfrichter.KampfrichterVerwaltung;
-import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.util.PrintManager;
+import de.df.jauswertung.gui.util.PrintManager;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.print.printables.ComponentListPrintable2;
 

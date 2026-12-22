@@ -2,13 +2,13 @@ package de.df.jauswertung.gui.plugins.elektronischezeit;
 
 import javax.swing.JMenuItem;
 
+import de.df.jauswertung.core.events.UpdateEventConstants;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.UpdateEventConstants;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.plugins.MOptionenPlugin;
+import de.df.jauswertung.gui.plugins.editor.MOptionenPlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.plugins.editor.FEditorPlugin;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jutils.gui.util.ModalFrameUtil;
 import de.df.jutils.plugin.ANullPlugin;
 import de.df.jutils.plugin.IPluginManager;
@@ -19,7 +19,7 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public class MElektronischeZeitPlugin extends ANullPlugin {
 
-    private CorePlugin core = null;
+    private SessionPlugin core = null;
     MOptionenPlugin optionen = null;
     private FEditorPlugin editor = null;
 
@@ -29,7 +29,7 @@ public class MElektronischeZeitPlugin extends ANullPlugin {
     @Override
     public void setController(IPluginManager plugincontroller, String pluginuid) {
         super.setController(plugincontroller, pluginuid);
-        core = (CorePlugin) plugincontroller.getFeature("de.df.jauswertung.core", pluginuid);
+        core = (SessionPlugin) plugincontroller.getFeature("de.df.jauswertung.core", pluginuid);
         optionen = (MOptionenPlugin) plugincontroller.getPlugin("de.df.jauswertung.options", pluginuid);
         editor = (FEditorPlugin) plugincontroller.getFeature("de.df.jauswertung.editor", pluginuid);
 

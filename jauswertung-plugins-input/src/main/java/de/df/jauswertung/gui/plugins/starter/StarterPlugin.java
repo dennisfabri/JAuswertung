@@ -2,8 +2,8 @@ package de.df.jauswertung.gui.plugins.starter;
 
 import javax.swing.JFrame;
 
+import de.df.jauswertung.core.events.UpdateEventConstants;
 import de.df.jauswertung.daten.Mannschaft;
-import de.df.jauswertung.gui.UpdateEventConstants;
 import de.df.jutils.plugin.AFeature;
 import de.df.jutils.plugin.UpdateEvent;
 

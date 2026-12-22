@@ -4,7 +4,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
 
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.i18n.I18n;
+
 
 class DisziplinenTextTest {
 

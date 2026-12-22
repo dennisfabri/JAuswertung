@@ -139,7 +139,7 @@ java.desktop/sun.awt.X11=ALL-UNNAMED</content>
     <launcher name="JTeams" id="354">
       <executable name="JTeams" iconSet="true" stderrFile="~/.JAuswertungHome/jteams-error.log" executableMode="gui" />
       <splashScreen show="true" bitmapFile="../target/distribution/main/images/banner.png" />
-      <java mainClass="de.df.jauswertung.gui.JAuswertungTeammembersLauncher">
+      <java mainClass="de.df.jauswertung.jteams.JAuswertungTeammembersLauncher">
         <classPath>
           <scanDirectory location="libs" failOnError="false" />
           <directory location="." failOnError="false" />

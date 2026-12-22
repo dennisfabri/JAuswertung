@@ -8,8 +8,8 @@ import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.util.PrintManager;
+import de.df.jauswertung.gui.util.PrintManager;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jutils.gui.JMiddleline;
 import de.df.jutils.gui.border.ExtendedLineBorder;
 import de.df.jutils.gui.layout.SimpleTableBuilder;

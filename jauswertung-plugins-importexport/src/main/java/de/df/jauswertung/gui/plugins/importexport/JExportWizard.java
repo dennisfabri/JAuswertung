@@ -27,10 +27,10 @@ import com.jgoodies.forms.layout.FormLayout;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.regelwerk.WertungsgruppeException;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.editor.WizardUIElementsProvider;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.plugins.bugreport.BugreportPlugin;
-import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.gui.util.WizardUIElementsProvider;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.io.ExportManager;
 import de.df.jauswertung.io.ImportExportTypes;
 import de.df.jauswertung.util.CompetitionUtils;
@@ -59,7 +59,7 @@ class JExportWizard extends JWizardFrame implements FinishListener, CancelListen
             I18n.get("TeamCompetition")};
     static final String[] FORMATS = ExportManager.getSupportedFormats();
 
-    CorePlugin core = null;
+    SessionPlugin core = null;
     BugreportPlugin bugreport = null;
 
     JTypeChooser type = null;
@@ -68,7 +68,7 @@ class JExportWizard extends JWizardFrame implements FinishListener, CancelListen
     JResultPanel result = null;
     String organisation = null;
 
-    public JExportWizard(JFrame parent, CorePlugin c, BugreportPlugin br, ImportExportMode mode, String organisation) {
+    public JExportWizard(JFrame parent, SessionPlugin c, BugreportPlugin br, ImportExportMode mode, String organisation) {
         super(parent, I18n.get("Export"), WizardUIElementsProvider.getInstance(), false);
         if (c == null) {
             throw new NullPointerException("coreplugin must not be null");

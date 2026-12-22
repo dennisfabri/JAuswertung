@@ -1,13 +1,13 @@
 package de.df.jauswertung.gui.plugins.heatsow;
 
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_AKS_CHANGED;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_LAUF_LIST_CHANGED;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_LOAD_WK;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_NEW_TN;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_NEW_WK;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_PROPERTIES_CHANGED;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_SWIMMER_CHANGED;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_SWIMMER_DELETED;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_AKS_CHANGED;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_LAUF_LIST_CHANGED;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_LOAD_WK;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_NEW_TN;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_NEW_WK;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_PROPERTIES_CHANGED;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_SWIMMER_CHANGED;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_SWIMMER_DELETED;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -23,24 +23,24 @@ import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 import javax.swing.JSeparator;
 
+import de.df.jauswertung.core.events.UpdateEventConstants;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.laufliste.Laufliste;
 import de.df.jauswertung.daten.laufliste.OWDisziplin;
 import de.df.jauswertung.daten.laufliste.OWSelection;
-import de.df.jauswertung.gui.UpdateEventConstants;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.plugins.heats.EditHeatlistUtils;
 import de.df.jauswertung.gui.plugins.heats.JNewHeatsWizard;
 import de.df.jauswertung.gui.plugins.heatsow.define.JOWHeatsEditWindow;
 import de.df.jauswertung.gui.util.EditMode;
-import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.gui.util.OWUtils;
+import de.df.jauswertung.gui.util.PrintManager;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.print.PrintUtils;
 import de.df.jauswertung.print.RecorderPrintable;
 import de.df.jauswertung.print.SprecherlistePrintable;
-import de.df.jauswertung.util.PrintManager;
 import de.df.jauswertung.util.ResultUtils;
 import de.df.jauswertung.util.data.HeatsUtils;
 import de.df.jauswertung.util.data.HeatsUtils.TeilnehmerAenderung;
@@ -65,7 +65,7 @@ public class JOWHeatsPlugin extends ANullPlugin {
     private static final String ITEM_MENU = I18n.get("Laufliste");
     private static final String MENU = I18n.get("Execute");
 
-    CorePlugin core = null;
+    SessionPlugin core = null;
     private JMenuItem[] menu = null;
     JButton[] buttons = null;
 
@@ -77,7 +77,7 @@ public class JOWHeatsPlugin extends ANullPlugin {
     @Override
     public void setController(IPluginManager c, String uid) {
         super.setController(c, uid);
-        core = (CorePlugin) c.getFeature("de.df.jauswertung.core", uid);
+        core = (SessionPlugin) c.getFeature("de.df.jauswertung.core", uid);
 
         initMenues();
         initButtons();

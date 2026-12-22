@@ -1,15 +1,15 @@
 package de.df.jauswertung.gui.plugins.registration;
 
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_LOAD_WK;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_NEW_WK;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_LOAD_WK;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_NEW_WK;
 
 import javax.swing.JPanel;
 
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.EinzelWettkampf;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.IconManager;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.plugin.ANullPlugin;
 import de.df.jutils.plugin.IPluginManager;
@@ -19,7 +19,7 @@ import net.miginfocom.swing.MigLayout;
 
 public class PRegistrationPlugin extends ANullPlugin {
 
-    private CorePlugin core = null;
+    private SessionPlugin core = null;
 
     private PRegistrationInternalEinzelPlugin peep = null;
     private PRegistrationInternalMannschaftStaffelPlugin pemsp = null;
@@ -34,7 +34,7 @@ public class PRegistrationPlugin extends ANullPlugin {
     @Override
     public void setController(IPluginManager controller, String uid) {
         super.setController(controller, uid);
-        core = (CorePlugin) controller.getFeature("de.df.jauswertung.core", uid);
+        core = (SessionPlugin) controller.getFeature("de.df.jauswertung.core", uid);
         peep = (PRegistrationInternalEinzelPlugin) controller.getFeature("de.df.jauswertung.singleregistration", uid);
         pemsp = (PRegistrationInternalMannschaftStaffelPlugin) controller
                 .getFeature("de.df.jauswertung.teamteamregistration", uid);

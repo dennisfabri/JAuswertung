@@ -28,7 +28,7 @@ import de.df.jauswertung.daten.EinzelWettkampf;
 import de.df.jauswertung.daten.kampfrichter.KampfrichterVerwaltung;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Strafen;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.io.OutputManager;
 import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.gui.util.UIStateUtils;
@@ -54,7 +54,7 @@ class JKampfrichterManagerLadenTest {
         SwingUtilities.invokeAndWait(() -> {
             EinzelWettkampf wk = new EinzelWettkampf(new Regelwerk(1, true, "DLRG2007"), new Strafen());
             wk.setKampfrichterverwaltung(new KampfrichterVerwaltung());
-            CorePlugin core = mock(CorePlugin.class);
+            SessionPlugin core = mock(SessionPlugin.class);
             when(core.getWettkampf()).thenAnswer(_ -> wk);
             JFrame parent = new JFrame();
             JKampfrichterManager manager = null;

@@ -8,10 +8,10 @@ import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.MannschaftWettkampf;
-import de.df.jauswertung.gui.UpdateEventConstants;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
+import de.df.jauswertung.gui.plugins.UpdateEvents;
 import de.df.jauswertung.gui.util.IconManager;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jutils.gui.JGlassPanel;
 import de.df.jutils.gui.border.BorderUtils;
 import de.df.jutils.plugin.ANullPlugin;
@@ -24,7 +24,7 @@ public class PTeammembersScanPlugin extends ANullPlugin {
     private static final String INPUT = I18n.get("Members");
 
     private IPluginManager controller = null;
-    private CorePlugin core = null;
+    private SessionPlugin core = null;
     private JGlassPanel<JPanel> input = null;
     private JTeammembersBarcodeScanPanel barcode = null;
 
@@ -62,7 +62,7 @@ public class PTeammembersScanPlugin extends ANullPlugin {
             public JPanel getPanelI() {
                 if (input == null) {
                     initPanel();
-                    dataUpdated(UpdateEventConstants.EVERYTHING_CHANGED);
+                    dataUpdated(UpdateEvents.EVERYTHING_CHANGED);
                 }
                 return input;
             }
@@ -73,7 +73,7 @@ public class PTeammembersScanPlugin extends ANullPlugin {
     public void setController(IPluginManager controller, String uid) {
         super.setController(controller, uid);
         this.controller = controller;
-        core = (CorePlugin) controller.getFeature("de.df.jauswertung.core", uid);
+        core = (SessionPlugin) controller.getFeature("de.df.jauswertung.core", uid);
     }
 
     @Override

@@ -1,7 +1,7 @@
 package de.df.jauswertung.gui.plugins.editor;
 
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_PENALTY;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_POINTS_CHANGED;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_PENALTY;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_POINTS_CHANGED;
 
 import java.awt.Component;
 import java.awt.event.ActionEvent;
@@ -32,11 +32,10 @@ import de.df.jauswertung.daten.laufliste.OWDisziplin;
 import de.df.jauswertung.daten.regelwerk.Strafarten;
 import de.df.jauswertung.daten.regelwerk.Strafe;
 import de.df.jauswertung.gui.penalties.PenaltyUIUtils;
-import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.PenaltyShortTextListRenderer;
-import de.df.jauswertung.gui.util.WizardUIElementsProvider;
+import de.df.jauswertung.gui.util.PrintManager;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.print.StrafpunktePrintable;
-import de.df.jauswertung.util.PrintManager;
 import de.df.jauswertung.util.format.StartnumberFormatManager;
 import de.df.jutils.gui.JIntegerField;
 import de.df.jutils.gui.util.EDTUtils;

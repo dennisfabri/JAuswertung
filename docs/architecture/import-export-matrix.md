@@ -12,10 +12,10 @@ Found by the overall architecture review of 2026-12-19; listed in [README.md](RE
 
 ## Suggested approach
 
-After the first report model exists ([export-without-swing-tables.md](export-without-swing-tables.md)): content
+After the first report model exists (phase 5 of [../migration.md](../migration.md)): content
 providers produce report models, format writers render any tabular report. Imports: format readers produce neutral rows,
 a per-content mapper and validator produces a change set, one applier mutates through the use-case services
-([application-layer.md](application-layer.md)).
+([../migration.md](../migration.md)).
 
 ## Done when
 

@@ -1,9 +1,9 @@
 package de.df.jauswertung.gui.plugins.aselection;
 
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_LOAD_WK;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_NEW_TN;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_NEW_WK;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_PROPERTIES_CHANGED;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_LOAD_WK;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_NEW_TN;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_NEW_WK;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_PROPERTIES_CHANGED;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -11,9 +11,9 @@ import java.awt.event.ActionListener;
 import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.plugins.editor.FEditorPlugin;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jutils.gui.util.ModalFrameUtil;
 import de.df.jutils.plugin.ANullPlugin;
 import de.df.jutils.plugin.IPluginManager;
@@ -25,7 +25,7 @@ public abstract class AMSelectionPlugin extends ANullPlugin {
     private static final String MENU = I18n.get("Execute");
 
     // private String uid = null;
-    CorePlugin core = null;
+    SessionPlugin core = null;
     FEditorPlugin editor = null;
 
     private JMenuItem[] menu = null;
@@ -46,7 +46,7 @@ public abstract class AMSelectionPlugin extends ANullPlugin {
     @Override
     public void setController(IPluginManager c, String uid) {
         super.setController(c, uid);
-        core = (CorePlugin) c.getFeature("de.df.jauswertung.core", uid);
+        core = (SessionPlugin) c.getFeature("de.df.jauswertung.core", uid);
         editor = (FEditorPlugin) c.getFeature("de.df.jauswertung.editor", uid);
     }
 

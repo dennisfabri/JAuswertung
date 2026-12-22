@@ -16,13 +16,13 @@ import javax.swing.JTabbedPane;
 import javax.swing.ScrollPaneConstants;
 import javax.swing.WindowConstants;
 
+import de.df.jauswertung.core.events.UpdateEventConstants;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.UpdateEventConstants;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.plugins.editor.FEditorPlugin;
-import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.util.SearchUtils;
 import de.df.jutils.gui.JGlassFrame;
 import de.df.jutils.gui.border.BorderUtils;
@@ -33,7 +33,7 @@ import de.df.jutils.plugin.IPluginManager;
 class JSelectionFrame extends JGlassFrame {
 
     private final JFrame parent;
-    private final CorePlugin core;
+    private final SessionPlugin core;
     private final FEditorPlugin editor;
     private final IPluginManager controller;
 
@@ -48,7 +48,7 @@ class JSelectionFrame extends JGlassFrame {
     private final String i18nprefix;
     private final AMSelectionPlugin root;
 
-    public JSelectionFrame(JFrame parent, AMSelectionPlugin root, CorePlugin core, FEditorPlugin editor,
+    public JSelectionFrame(JFrame parent, AMSelectionPlugin root, SessionPlugin core, FEditorPlugin editor,
             IPluginManager con, String i18nprefix,
             String meldekey) {
         super(I18n.get(i18nprefix + ".Title"));

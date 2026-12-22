@@ -5,7 +5,8 @@ import java.awt.Container;
 
 import javax.swing.JButton;
 
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.i18n.I18n;
+
 
 final class Buttons {
 

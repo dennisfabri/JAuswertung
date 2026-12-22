@@ -16,16 +16,16 @@ import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.regelwerk.Wertungsgruppe;
 import de.df.jauswertung.daten.regelwerk.WertungsgruppeException;
+import de.df.jauswertung.gui.plugins.editor.WarningPlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.plugins.core.AgegroupResultSelection;
 import de.df.jauswertung.gui.plugins.core.IWettkampfProvider;
 import de.df.jauswertung.gui.plugins.core.JResultsSelectionButton;
 import de.df.jauswertung.gui.plugins.core.ResultSelectionUtils;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.plugins.WarningPlugin;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.gui.util.PrintManager;
 import de.df.jauswertung.gui.util.WertungsgruppenPruefung;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.print.PrintUtils;
-import de.df.jauswertung.util.PrintManager;
 import de.df.jauswertung.util.SearchUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
@@ -54,7 +54,7 @@ class ResultsWithDetailedFilterPrinter extends APrinter<ResultsWithDetailedFilte
         }
     }
 
-    public ResultsWithDetailedFilterPrinter(IPluginManager window, CorePlugin plugin, WarningPlugin warn) {
+    public ResultsWithDetailedFilterPrinter(IPluginManager window, SessionPlugin plugin, WarningPlugin warn) {
         super(window, plugin, I18n.get("Results"));
         this.warn = warn;
         initGUI();

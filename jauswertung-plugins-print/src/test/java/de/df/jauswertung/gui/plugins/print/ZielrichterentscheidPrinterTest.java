@@ -19,8 +19,8 @@ import org.mockito.MockedStatic;
 
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.Zielrichterentscheid;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.util.ZielrichterentscheidUtils;
 import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.plugin.IPluginManager;
@@ -61,7 +61,7 @@ class ZielrichterentscheidPrinterTest {
 
     @SuppressWarnings({ "rawtypes", "unchecked" })
     private static void mitFehlerhaftenEntscheiden(boolean trotzdemAusgeben, Pruefung pruefung) throws Exception {
-        CorePlugin core = mock(CorePlugin.class);
+        SessionPlugin core = mock(SessionPlugin.class);
         doReturn(mock(AWettkampf.class)).when(core).getFilteredWettkampf();
         LinkedList[] entscheide = { new LinkedList<>(), new LinkedList<>(List.of(mock(Zielrichterentscheid.class))) };
         aufDemEdt(() -> {

@@ -16,8 +16,9 @@ import org.apache.hc.core5.http.io.entity.ByteArrayEntity;
 import org.apache.hc.core5.http.io.entity.StringEntity;
 import org.apache.hc.core5.http.protocol.HttpContext;
 
-import de.df.jauswertung.gui.util.I18n;
 import lombok.extern.slf4j.Slf4j;
+
+import de.df.jauswertung.i18n.I18n;
 
 @Slf4j
 class DPRequestHandler implements HttpRequestHandler {

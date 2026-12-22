@@ -14,12 +14,12 @@ import de.df.jauswertung.daten.EinzelWettkampf;
 import de.df.jauswertung.daten.MannschaftWettkampf;
 import de.df.jauswertung.daten.misc.BugReport;
 import de.df.jauswertung.daten.regelwerk.Altersklasse;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.gui.util.DefaultInit;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.io.ExportManager;
 import de.df.jauswertung.io.ImportExportTypes;
 import de.df.jauswertung.io.InputManager;
 import de.df.jauswertung.io.OutputManager;
-import de.df.jauswertung.util.DefaultInit;
 import de.df.jutils.gui.util.DesignInit;
 import de.df.jutils.gui.util.DialogUtils;
 

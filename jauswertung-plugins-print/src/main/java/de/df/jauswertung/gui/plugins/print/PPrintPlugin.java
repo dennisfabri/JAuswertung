@@ -19,18 +19,18 @@ import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.UpdateEventConstants;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.editor.WarningPlugin;
 import de.df.jauswertung.gui.plugins.PrintQueueStatus;
-import de.df.jauswertung.gui.plugins.WarningPlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
+import de.df.jauswertung.gui.plugins.UpdateEvents;
 import de.df.jauswertung.gui.plugins.print.JSelectionDialog.PrintCallBack;
-import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
+import de.df.jauswertung.gui.util.PrintManager;
 import de.df.jauswertung.gui.util.WertungsgruppenPruefung;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.io.IOUtils;
 import de.df.jauswertung.print.PrintUtils;
 import de.df.jauswertung.print.UnterschriftPrintable;
-import de.df.jauswertung.util.PrintManager;
 import de.df.jauswertung.util.SearchUtils;
 import de.df.jutils.gui.JCollapsiblePanel;
 import de.df.jutils.gui.layout.FormLayoutUtils;
@@ -56,7 +56,7 @@ public class PPrintPlugin extends ANullPlugin {
     private JComponent[] panels;
     private MenuInfo[] menu;
 
-    private CorePlugin core = null;
+    private SessionPlugin core = null;
     WarningPlugin warner;
 
     PanelInfo panelInfo = null;
@@ -69,7 +69,7 @@ public class PPrintPlugin extends ANullPlugin {
             public JPanel getPanelI() {
                 if (panel == null) {
                     createPanel();
-                    dataUpdated(UpdateEventConstants.EVERYTHING_CHANGED);
+                    dataUpdated(UpdateEvents.EVERYTHING_CHANGED);
                 }
                 return panel;
             }
@@ -85,7 +85,7 @@ public class PPrintPlugin extends ANullPlugin {
 
         initPrinters();
         initGUI();
-        dataUpdated(UpdateEventConstants.EVERYTHING_CHANGED);
+        dataUpdated(UpdateEvents.EVERYTHING_CHANGED);
     }
 
     void createMenu() {
@@ -143,7 +143,7 @@ public class PPrintPlugin extends ANullPlugin {
     public void setController(IPluginManager controller, String pluginuid) {
         super.setController(controller, pluginuid);
 
-        core = (CorePlugin) controller.getFeature("de.df.jauswertung.core", pluginuid);
+        core = (SessionPlugin) controller.getFeature("de.df.jauswertung.core", pluginuid);
         warner = (WarningPlugin) controller.getFeature("de.df.jauswertung.warning", pluginuid);
     }
 

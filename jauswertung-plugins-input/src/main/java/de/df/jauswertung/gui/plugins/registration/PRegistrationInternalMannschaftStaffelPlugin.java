@@ -2,13 +2,14 @@ package de.df.jauswertung.gui.plugins.registration;
 
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
+import de.df.jauswertung.core.events.UpdateEventConstants;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
-import de.df.jauswertung.gui.UpdateEventConstants;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.util.DisciplinesPanel;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.gui.plugins.editor.DisciplinesPanel;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
+import de.df.jauswertung.gui.plugins.UpdateEvents;
 import de.df.jauswertung.gui.util.IconManager;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.util.SearchUtils;
 import de.df.jutils.gui.JCollapsiblePanel;
 import de.df.jutils.gui.JDoubleField;
@@ -29,8 +30,8 @@ import javax.swing.event.DocumentListener;
 import java.awt.*;
 import java.awt.event.*;
 
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_AKS_CHANGED;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_GLIEDERUNG_CHANGED;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_AKS_CHANGED;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_GLIEDERUNG_CHANGED;
 
 public class PRegistrationInternalMannschaftStaffelPlugin extends AFeature {
 
@@ -41,7 +42,7 @@ public class PRegistrationInternalMannschaftStaffelPlugin extends AFeature {
 
     static final String WRONG_INPUT = I18n.get("WrongInput");
 
-    CorePlugin core = null;
+    SessionPlugin core = null;
 
     JPanel panel;
 
@@ -167,7 +168,7 @@ public class PRegistrationInternalMannschaftStaffelPlugin extends AFeature {
         if (c == null) {
             throw new NullPointerException();
         }
-        core = (CorePlugin) c.getFeature("de.df.jauswertung.core", uid);
+        core = (SessionPlugin) c.getFeature("de.df.jauswertung.core", uid);
     }
 
     @Override
@@ -286,7 +287,7 @@ public class PRegistrationInternalMannschaftStaffelPlugin extends AFeature {
     public JPanel getPanel() {
         if (panel == null) {
             initialize();
-            dataUpdated(UpdateEventConstants.EVERYTHING_CHANGED);
+            dataUpdated(UpdateEvents.EVERYTHING_CHANGED);
         }
         return panel;
     }

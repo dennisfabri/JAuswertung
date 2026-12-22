@@ -12,11 +12,11 @@ import javax.swing.JLabel;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.laufliste.OWSelection;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
+import de.df.jauswertung.gui.util.PrintManager;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.print.PrintUtils;
 import de.df.jauswertung.print.SprecherlistePrintable;
-import de.df.jauswertung.util.PrintManager;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.print.printables.MultiplePrintable;
@@ -25,7 +25,7 @@ class SprecherlistePrinter extends APrinter<SprecherlistePrinter.Optionen> {
 
     private JComboBox<String> columns;
 
-    public SprecherlistePrinter(IPluginManager window, CorePlugin plugin) {
+    public SprecherlistePrinter(IPluginManager window, SessionPlugin plugin) {
         super(window, plugin);
         initGUI();
     }

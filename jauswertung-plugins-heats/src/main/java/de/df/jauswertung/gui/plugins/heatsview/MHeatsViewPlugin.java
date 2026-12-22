@@ -5,9 +5,9 @@ import java.awt.GraphicsEnvironment;
 import javax.swing.JMenuItem;
 
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.plugins.WarningPlugin;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.gui.plugins.editor.WarningPlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jutils.plugin.ANullPlugin;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.MenuInfo;
@@ -15,14 +15,14 @@ import de.df.jutils.plugin.UpdateEvent;
 
 public class MHeatsViewPlugin extends ANullPlugin {
 
-    CorePlugin core;
+    SessionPlugin core;
     WarningPlugin warner;
     private JMenuItem menu;
 
     @Override
     public void setController(IPluginManager plugincontroller, String pluginuid) {
         super.setController(plugincontroller, pluginuid);
-        core = (CorePlugin) plugincontroller.getFeature("de.df.jauswertung.core", pluginuid);
+        core = (SessionPlugin) plugincontroller.getFeature("de.df.jauswertung.core", pluginuid);
         warner = (WarningPlugin) plugincontroller.getFeature("de.df.jauswertung.warning", pluginuid);
     }
 

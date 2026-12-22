@@ -13,14 +13,14 @@ import javax.swing.*;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.EinzelWettkampf;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
+import de.df.jauswertung.gui.util.DataTableUtils;
+import de.df.jauswertung.gui.util.DataTableUtils.Meldespalte;
 import de.df.jauswertung.gui.util.IconManager;
+import de.df.jauswertung.gui.util.PrintManager;
+import de.df.jauswertung.gui.util.SelectionConstructor;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.util.CompetitionUtils;
-import de.df.jauswertung.util.DataTableUtils;
-import de.df.jauswertung.util.DataTableUtils.Meldespalte;
-import de.df.jauswertung.util.PrintManager;
-import de.df.jauswertung.util.SelectionConstructor;
 import de.df.jutils.gui.jtable.ExtendedTableModel;
 import de.df.jutils.gui.jtable.JTableUtils;
 import de.df.jutils.gui.window.JSelectionDialog;
@@ -41,7 +41,7 @@ class RegistrationPrinter extends APrinter<RegistrationPrinter.Optionen> {
     private JSelectionDialog mannschaft = null;
     private JSelectionDialog selection = null;
 
-    public RegistrationPrinter(IPluginManager window, CorePlugin plugin) {
+    public RegistrationPrinter(IPluginManager window, SessionPlugin plugin) {
         super(window, plugin, I18n.get("Registrations"));
         initGUI();
     }

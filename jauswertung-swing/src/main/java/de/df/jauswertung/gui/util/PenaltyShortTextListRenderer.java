@@ -6,7 +6,7 @@ import javax.swing.DefaultListCellRenderer;
 import javax.swing.JList;
 
 import de.df.jauswertung.daten.regelwerk.Strafe;
-import de.df.jauswertung.gui.penalties.PenaltyUtils;
+import de.df.jauswertung.util.PenaltyUtils;
 
 public class PenaltyShortTextListRenderer extends DefaultListCellRenderer {
 

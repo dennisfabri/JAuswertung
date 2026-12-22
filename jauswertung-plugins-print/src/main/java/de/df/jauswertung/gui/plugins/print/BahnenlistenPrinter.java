@@ -10,10 +10,9 @@ import javax.swing.JComponent;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.util.BahnenListe;
-import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.util.PrintManager;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
+import de.df.jauswertung.gui.util.PrintManager;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.print.printables.JTablePrintable;
@@ -23,7 +22,7 @@ class BahnenlistenPrinter extends APrinter<BahnenlistenPrinter.Optionen> {
 
     private JComboBox<String> number = null;
 
-    public BahnenlistenPrinter(IPluginManager window, CorePlugin plugin) {
+    public BahnenlistenPrinter(IPluginManager window, SessionPlugin plugin) {
         super(window, plugin, I18n.get("Lanelist"));
         initGUI();
     }

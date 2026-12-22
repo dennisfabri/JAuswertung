@@ -5,11 +5,11 @@ import java.util.ListIterator;
 
 import javax.swing.JButton;
 
+import de.df.jauswertung.core.events.UpdateEventConstants;
 import de.df.jauswertung.daten.ASchwimmer;
-import de.df.jauswertung.gui.UpdateEventConstants;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.IconManager;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.util.BetaFeature;
 import de.df.jauswertung.util.CompetitionUtils;
 import de.df.jutils.gui.util.DialogUtils;
@@ -23,7 +23,7 @@ public class BSwitchAgeGroupsPlugin extends ANullPlugin {
     private final ButtonInfo bi;
     private final JButton button;
 
-    private CorePlugin core = null;
+    private SessionPlugin core = null;
 
     private final static boolean ENABLED = BetaFeature.SWITCH_AGE_GROUPS.isEnabled();
 
@@ -45,7 +45,7 @@ public class BSwitchAgeGroupsPlugin extends ANullPlugin {
     @Override
     public void setController(IPluginManager plugincontroller, String pluginuid) {
         super.setController(plugincontroller, pluginuid);
-        core = (CorePlugin) plugincontroller.getFeature("de.df.jauswertung.core", pluginuid);
+        core = (SessionPlugin) plugincontroller.getFeature("de.df.jauswertung.core", pluginuid);
     }
 
     @Override

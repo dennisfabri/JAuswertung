@@ -1,6 +1,6 @@
 package de.df.jauswertung.gui.plugins.print;
 
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_LOAD_WK;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_LOAD_WK;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.doReturn;
@@ -16,13 +16,13 @@ import de.df.jauswertung.daten.regelwerk.Altersklasse;
 import de.df.jauswertung.daten.regelwerk.Disziplin;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Strafen;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jutils.plugin.IPluginManager;
 
 class ResultsPerDisciplinePrinterTest {
 
     private final ResultsPerDisciplinePrinter printer = new ResultsPerDisciplinePrinter(mock(IPluginManager.class),
-            mock(CorePlugin.class));
+            mock(SessionPlugin.class));
 
     @Test
     void exportIstImLaufbasiertenWettkampfMitLaeufenMoeglich() {

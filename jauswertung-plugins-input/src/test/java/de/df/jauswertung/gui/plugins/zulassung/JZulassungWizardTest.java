@@ -20,6 +20,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.InOrder;
 import org.mockito.MockedStatic;
 
+import de.df.jauswertung.core.session.ModelChange;
 import de.df.jauswertung.daten.Qualifikation;
 import de.df.jauswertung.daten.EinzelWettkampf;
 import de.df.jauswertung.daten.Teilnehmer;
@@ -27,8 +28,7 @@ import de.df.jauswertung.daten.regelwerk.Altersklasse;
 import de.df.jauswertung.daten.regelwerk.Disziplin;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Strafen;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.plugins.Modellaenderung;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.util.ergebnis.FormelILS;
 import de.df.jutils.gui.util.UIStateUtils;
 import de.df.jutils.plugin.IPluginManager;
@@ -44,19 +44,19 @@ class JZulassungWizardTest {
         EinzelWettkampf wk = new EinzelWettkampf(regelwerk, new Strafen());
         Teilnehmer schwimmer = wk.createTeilnehmer("1", "Muster", "Max", 2010, true, "Musterstadt", 0, "");
         wk.addSchwimmer(schwimmer);
-        Modellaenderung aenderung = mock(Modellaenderung.class);
-        CorePlugin core = mock(CorePlugin.class);
+        ModelChange change = mock(ModelChange.class);
+        SessionPlugin core = mock(SessionPlugin.class);
         doReturn(wk).when(core).getWettkampf();
         AtomicReference<Qualifikation> beimBeginn = new AtomicReference<>();
         AtomicReference<Qualifikation> beimEnde = new AtomicReference<>();
         doAnswer(_ -> {
             beimBeginn.set(schwimmer.getQualifikation());
-            return aenderung;
-        }).when(core).beginneModellaenderung();
+            return change;
+        }).when(core).startModelChange();
         doAnswer(_ -> {
             beimEnde.set(schwimmer.getQualifikation());
             return null;
-        }).when(aenderung).close();
+        }).when(change).close();
         IPluginManager controller = mock(IPluginManager.class);
 
         SwingUtilities.invokeAndWait(() -> {
@@ -69,9 +69,9 @@ class JZulassungWizardTest {
             fenster.dispose();
         });
 
-        InOrder reihenfolge = inOrder(aenderung, controller);
-        reihenfolge.verify(aenderung).close();
-        reihenfolge.verify(controller).sendDataUpdateEvent(any(), anyLong(), any(), any(), any());
+        InOrder order = inOrder(change, controller);
+        order.verify(change).close();
+        order.verify(controller).sendDataUpdateEvent(any(), anyLong(), any(), any(), any());
         assertEquals(Qualifikation.OFFEN, beimBeginn.get());
         assertEquals(Qualifikation.QUALIFIZIERT, beimEnde.get());
     }

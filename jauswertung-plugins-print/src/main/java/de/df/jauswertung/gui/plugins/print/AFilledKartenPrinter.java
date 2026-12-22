@@ -13,8 +13,9 @@ import javax.swing.JLabel;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.*;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.print.PrintUtils;
 import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.plugin.IPluginManager;
@@ -35,7 +36,7 @@ abstract class AFilledKartenPrinter extends APrinter<AFilledKartenPrinter.Option
     private int minheat = 0;
     private int maxheat = 0;
 
-    AFilledKartenPrinter(IPluginManager pm, CorePlugin plugin, String text, boolean bahnauswahl) {
+    AFilledKartenPrinter(IPluginManager pm, SessionPlugin plugin, String text, boolean bahnauswahl) {
         super(pm, plugin, text);
         this.text = text;
         this.bahnauswahl = bahnauswahl;

@@ -11,9 +11,9 @@ import javax.swing.JTabbedPane;
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.IconManager;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jutils.gui.JGlassFrame;
 import de.df.jutils.gui.util.UIStateUtils;
 import de.df.jutils.gui.util.WindowUtils;
@@ -24,7 +24,7 @@ class JStatisticsFrame extends JGlassFrame {
 
     private JButton closebutton;
 
-    public JStatisticsFrame(JFrame parent, CorePlugin core) {
+    public JStatisticsFrame(JFrame parent, SessionPlugin core) {
         super(I18n.get("Statistics"));
         setIconImages(IconManager.getTitleImages());
         this.parent = parent;
@@ -38,7 +38,7 @@ class JStatisticsFrame extends JGlassFrame {
         });
     }
 
-    private static Collection<JComponent> preparePanels(CorePlugin core) {
+    private static Collection<JComponent> preparePanels(SessionPlugin core) {
         LinkedList<JComponent> panels = new LinkedList<>();
         panels.add(new JOverviewPanel(core));
         panels.add(new JRegistrationOverviewPanel(core));

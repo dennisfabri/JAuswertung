@@ -15,7 +15,7 @@ import de.df.jauswertung.daten.Mannschaft;
 import de.df.jauswertung.daten.PropertyConstants;
 import de.df.jauswertung.daten.Teilnehmer;
 import de.df.jauswertung.daten.regelwerk.Strafarten;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.print.urkunden.UrkundenSeite;
 import de.df.jauswertung.print.util.GraphUtils;
 import de.df.jauswertung.util.ergebnis.ResultCalculator;

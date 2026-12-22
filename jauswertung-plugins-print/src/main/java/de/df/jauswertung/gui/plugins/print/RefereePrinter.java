@@ -4,16 +4,16 @@ import java.awt.print.Printable;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
+import de.df.jauswertung.gui.util.PrintManager;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.print.RefereesPrintableCreator;
-import de.df.jauswertung.util.PrintManager;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
 
 public class RefereePrinter extends APrinter<Void> {
 
-    public RefereePrinter(IPluginManager window, CorePlugin plugin) {
+    public RefereePrinter(IPluginManager window, SessionPlugin plugin) {
         super(window, plugin, I18n.get("Referees"));
     }
 

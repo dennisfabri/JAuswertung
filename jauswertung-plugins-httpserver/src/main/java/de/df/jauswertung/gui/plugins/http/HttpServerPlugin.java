@@ -19,12 +19,12 @@ import org.apache.hc.core5.io.CloseMode;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.plugins.MOptionenPlugin;
+import de.df.jauswertung.gui.plugins.editor.MOptionenPlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.plugins.core.IWettkampfProvider;
 import de.df.jauswertung.gui.plugins.core.JResultsSelectionButton;
-import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.util.Utils;
 import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.plugin.ANullPlugin;
@@ -35,7 +35,7 @@ import de.df.jutils.plugin.UpdateEvent;
 @Slf4j
 public class HttpServerPlugin extends ANullPlugin {
 
-    private CorePlugin core;
+    private SessionPlugin core;
     MOptionenPlugin optionen;
 
     private ButtonInfo[] quicks;
@@ -81,7 +81,7 @@ public class HttpServerPlugin extends ANullPlugin {
     @Override
     public void setController(IPluginManager plugincontroller, String pluginuid) {
         super.setController(plugincontroller, pluginuid);
-        core = (CorePlugin) plugincontroller.getFeature("de.df.jauswertung.core", pluginuid);
+        core = (SessionPlugin) plugincontroller.getFeature("de.df.jauswertung.core", pluginuid);
         if (core == null) {
             throw new NullPointerException();
         }

@@ -49,7 +49,7 @@ import de.df.jauswertung.daten.regelwerk.Altersklasse;
 import de.df.jauswertung.daten.regelwerk.Disziplin;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Strafen;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.io.ExportManager;
 import de.df.jauswertung.io.ImportExportTypes;
 import de.df.jauswertung.io.XmlExporter;
@@ -73,7 +73,7 @@ class DPRequestHandlerTest {
     private final Logger logger = (Logger) LoggerFactory.getLogger(org.slf4j.Logger.ROOT_LOGGER_NAME);
     private final ListAppender<ILoggingEvent> protokoll = new ListAppender<>();
 
-    private CorePlugin core;
+    private SessionPlugin core;
     private EinzelWettkampf wk;
     private DPRequestHandler handler;
 
@@ -84,8 +84,8 @@ class DPRequestHandlerTest {
         regelwerk.setAk(0, new Altersklasse("AK", new Disziplin[][] { disziplinen, disziplinen }, false));
         wk = new EinzelWettkampf(regelwerk, new Strafen());
         wk.addSchwimmer(wk.createTeilnehmer("1", "Muster", "Max", 2010, true, "Musterstadt", 0, ""));
-        core = mock(CorePlugin.class);
-        doReturn(Optional.of(wk)).when(core).kopiereWettkampf();
+        core = mock(SessionPlugin.class);
+        doReturn(Optional.of(wk)).when(core).copyWettkampf();
         handler = createHandler(ExportMode.Everything);
         protokoll.start();
         logger.addAppender(protokoll);
@@ -223,7 +223,7 @@ class DPRequestHandlerTest {
 
     @Test
     void eineUnterbrocheneAnfrageIstKeinFehlerImProtokoll() {
-        doReturn(Optional.empty()).when(core).kopiereWettkampf();
+        doReturn(Optional.empty()).when(core).copyWettkampf();
         Thread.currentThread().interrupt();
         try {
             assertThrows(InterruptedIOException.class, () -> rufeAb("/index.html"));

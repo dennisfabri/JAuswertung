@@ -1,7 +1,7 @@
 package de.df.jauswertung.gui.plugins.print;
 
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_LOAD_WK;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_PENALTY;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_LOAD_WK;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_PENALTY;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.doReturn;
@@ -20,8 +20,8 @@ import de.df.jauswertung.daten.regelwerk.Altersklasse;
 import de.df.jauswertung.daten.regelwerk.Disziplin;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Strafen;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.util.ergebnis.FormelILS;
 import de.df.jutils.plugin.IPluginManager;
 
@@ -40,7 +40,7 @@ class BrokenRecordsPrinterTest {
         wk = new EinzelWettkampf(regelwerk, new Strafen());
         wk.addSchwimmer(wk.createTeilnehmer("1", "Muster", "Max", 2010, true, "DLRG Musterstadt", 1, ""));
 
-        CorePlugin core = mock(CorePlugin.class);
+        SessionPlugin core = mock(SessionPlugin.class);
         doReturn(wk).when(core).getWettkampf();
         doReturn(wk).when(core).getFilteredWettkampf();
         printer = new BrokenRecordsPrinter(mock(IPluginManager.class), core);

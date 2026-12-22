@@ -1,10 +1,10 @@
 package de.df.jauswertung.daten.regelwerk;
 
-import de.df.jauswertung.gui.penalties.PenaltyUtils;
-
 import java.util.Comparator;
 import java.util.LinkedList;
 import java.util.ListIterator;
+
+import de.df.jauswertung.util.PenaltyUtils;
 
 public final class Strafen {
 

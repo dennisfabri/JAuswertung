@@ -17,8 +17,8 @@ import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.daten.Timelimits;
 import de.df.jauswertung.daten.TimelimitsContainer;
-import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jutils.gui.jlist.ModifiableListModel;
 import de.df.jutils.gui.layout.FormLayoutUtils;
 import de.df.jutils.gui.util.DialogUtils;

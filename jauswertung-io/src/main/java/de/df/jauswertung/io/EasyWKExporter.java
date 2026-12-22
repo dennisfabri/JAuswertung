@@ -6,7 +6,7 @@ import java.io.OutputStream;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.PropertyConstants;
-import de.df.jauswertung.util.DataTableUtils;
+import de.df.jauswertung.gui.util.DataTableUtils;
 import de.df.jutils.gui.jtable.ExtendedTableModel;
 import de.df.jutils.util.Feedback;
 import lombok.extern.slf4j.Slf4j;

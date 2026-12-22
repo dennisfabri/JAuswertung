@@ -16,17 +16,17 @@ import org.lisasp.swing.filechooser.filefilter.SimpleFileFilter;
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 
+import de.df.jauswertung.core.events.UpdateEventConstants;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.kampfrichter.KampfrichterVerwaltung;
-import de.df.jauswertung.gui.UpdateEventConstants;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.util.FileLoadErrorText;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.IconManager;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.io.FileFilters;
 import de.df.jauswertung.io.InputManager;
 import de.df.jauswertung.io.OutputManager;
 import de.df.jauswertung.io.exception.FileLoadException;
+import de.df.jauswertung.io.util.FileLoadErrorText;
 import de.df.jutils.gui.JGlassFrame;
 import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.gui.util.EDTUtils;
@@ -51,7 +51,7 @@ class JKampfrichterManager extends JGlassFrame {
     private JFrame parent;
     private IPluginManager controller;
 
-    JKampfrichterManager(JFrame parent, CorePlugin core, IPluginManager controller) {
+    JKampfrichterManager(JFrame parent, SessionPlugin core, IPluginManager controller) {
         this.parent = parent;
         this.controller = controller;
         wk = core.getWettkampf();

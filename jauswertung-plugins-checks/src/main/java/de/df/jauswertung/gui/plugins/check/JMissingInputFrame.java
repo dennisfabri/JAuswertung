@@ -10,14 +10,14 @@ import javax.swing.SwingWorker;
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 
+import de.df.jauswertung.core.events.UpdateEventConstants;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.EinzelWettkampf;
-import de.df.jauswertung.gui.UpdateEventConstants;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.plugins.editor.FEditorPlugin;
-import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jutils.gui.JInfiniteProgressFrame;
 import de.df.jutils.gui.util.InfiniteProgressUtils;
 import de.df.jutils.gui.util.UIStateUtils;
@@ -30,7 +30,7 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 class JMissingInputFrame extends JInfiniteProgressFrame {
 
-    private final CorePlugin core;
+    private final SessionPlugin core;
     private final FEditorPlugin editor;
     private final JFrame parent;
 
@@ -50,7 +50,7 @@ class JMissingInputFrame extends JInfiniteProgressFrame {
 
     private Consumer<JMissingInputFrame> callback;
 
-    public JMissingInputFrame(JFrame parent, CorePlugin core, FEditorPlugin editor,
+    public JMissingInputFrame(JFrame parent, SessionPlugin core, FEditorPlugin editor,
             Consumer<JMissingInputFrame> cb) {
         super(I18n.get("CheckInput"));
         setIconImages(IconManager.getTitleImages());

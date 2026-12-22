@@ -7,17 +7,17 @@ import javax.swing.JTable;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
+import de.df.jauswertung.gui.util.PrintManager;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.print.PrintUtils;
-import de.df.jauswertung.util.PrintManager;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.print.printables.JTablePrintable;
 
 public class DisciplinesPrinter extends APrinter<Void> {
 
-    public DisciplinesPrinter(IPluginManager window, CorePlugin plugin) {
+    public DisciplinesPrinter(IPluginManager window, SessionPlugin plugin) {
         super(window, plugin, I18n.get("Disciplines"));
     }
 

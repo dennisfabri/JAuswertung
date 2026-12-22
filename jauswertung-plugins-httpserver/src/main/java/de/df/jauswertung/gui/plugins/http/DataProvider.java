@@ -17,7 +17,7 @@ import org.w3c.dom.Document;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.plugins.core.AgegroupResultSelection;
 import de.df.jauswertung.gui.plugins.core.ResultSelectionUtils;
 import de.df.jauswertung.io.ExportManager;
@@ -38,7 +38,7 @@ class DataProvider {
      */
     private final Object exportSperre = new Object();
 
-    private CorePlugin core = null;
+    private SessionPlugin core = null;
     private ExportMode mode;
     private AgegroupResultSelection[] selection = new AgegroupResultSelection[0];
 
@@ -59,7 +59,7 @@ class DataProvider {
         Utils.getPreferences().putInt("HttpServerExportMode", e.value);
     }
 
-    public DataProvider(CorePlugin c) {
+    public DataProvider(SessionPlugin c) {
         if (c == null) {
             throw new NullPointerException();
         }
@@ -74,14 +74,14 @@ class DataProvider {
         }
     }
 
-    private AWettkampf<ASchwimmer> kopiereWettkampf() throws IOException {
+    private AWettkampf<ASchwimmer> copyWettkampf() throws IOException {
         try {
-            Optional<AWettkampf<ASchwimmer>> kopie = core.kopiereWettkampf();
-            while (kopie.isEmpty()) {
+            Optional<AWettkampf<ASchwimmer>> copy = core.copyWettkampf();
+            while (copy.isEmpty()) {
                 Thread.sleep(WARTEZEIT);
-                kopie = core.kopiereWettkampf();
+                copy = core.copyWettkampf();
             }
-            return kopie.get();
+            return copy.get();
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             throw new InterruptedIOException("Interrupted while waiting for a copy of the competition");
@@ -106,12 +106,12 @@ class DataProvider {
             return;
         }
 
-        AWettkampf<ASchwimmer> kopie = kopiereWettkampf();
+        AWettkampf<ASchwimmer> copy = copyWettkampf();
         synchronized (exportSperre) {
             sendData(out, name, switch (getExportMode()) {
-            case Everything -> kopie;
-            case Completed -> CompetitionUtils.createCompetitionWithCompleteDisciplines(kopie);
-            case Filtered -> ResultSelectionUtils.getResultWettkampf(kopie, getSelection());
+            case Everything -> copy;
+            case Completed -> CompetitionUtils.createCompetitionWithCompleteDisciplines(copy);
+            case Filtered -> ResultSelectionUtils.getResultWettkampf(copy, getSelection());
             });
         }
     }

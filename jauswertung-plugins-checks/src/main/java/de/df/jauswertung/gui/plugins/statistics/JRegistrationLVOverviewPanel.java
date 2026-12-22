@@ -6,8 +6,8 @@ import java.util.LinkedList;
 import javax.swing.JPanel;
 
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.print.util.StatisticsUtils;
 import de.df.jutils.gui.JGlassPanel;
 import de.df.jutils.gui.layout.SimpleListBuilder;
@@ -15,9 +15,9 @@ import de.df.jutils.gui.util.UIUtils;
 
 public class JRegistrationLVOverviewPanel extends JGlassPanel<JPanel> {
 
-    private CorePlugin core;
+    private SessionPlugin core;
 
-    public JRegistrationLVOverviewPanel(CorePlugin core) {
+    public JRegistrationLVOverviewPanel(SessionPlugin core) {
         super(new JPanel());
         this.core = core;
         init();

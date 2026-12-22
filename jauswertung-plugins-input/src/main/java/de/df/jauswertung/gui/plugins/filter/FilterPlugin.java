@@ -1,6 +1,6 @@
 package de.df.jauswertung.gui.plugins.filter;
 
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_FILTERS_CHANGED;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_FILTERS_CHANGED;
 
 import java.awt.event.ItemListener;
 import java.util.function.Consumer;
@@ -11,11 +11,11 @@ import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JMenuItem;
 
+import de.df.jauswertung.core.events.UpdateEventConstants;
 import de.df.jauswertung.daten.Filter;
-import de.df.jauswertung.gui.UpdateEventConstants;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.plugins.WarningPlugin;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.gui.plugins.editor.WarningPlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jutils.gui.util.ModalFrameUtil;
 import de.df.jutils.plugin.ANullPlugin;
 import de.df.jutils.plugin.ButtonInfo;
@@ -32,13 +32,13 @@ public class FilterPlugin extends ANullPlugin {
     private JMenuItem menu = null;
     private MenuInfo[] mi = null;
 
-    private CorePlugin core = null;
+    private SessionPlugin core = null;
     private WarningPlugin warn = null;
 
     @Override
     public void setController(IPluginManager plugincontroller, String pluginuid) {
         super.setController(plugincontroller, pluginuid);
-        core = (CorePlugin) plugincontroller.getFeature("de.df.jauswertung.core", pluginuid);
+        core = (SessionPlugin) plugincontroller.getFeature("de.df.jauswertung.core", pluginuid);
         warn = (WarningPlugin) plugincontroller.getFeature("de.df.jauswertung.warning", pluginuid);
     }
 
@@ -103,7 +103,7 @@ public class FilterPlugin extends ANullPlugin {
                     new Thread() {
                         @Override
                         public void run() {
-                            try (var _ = core.beginneModellaenderung()) {
+                            try (var _ = core.startModelChange()) {
                                 core.getWettkampf().setCurrentFilterIndex(0);
                             }
                             getController().sendDataUpdateEvent("FiltersChanged",

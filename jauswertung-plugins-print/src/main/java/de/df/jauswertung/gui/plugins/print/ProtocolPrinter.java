@@ -8,17 +8,17 @@ import java.util.Set;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
+import de.df.jauswertung.gui.util.PrintManager;
 import de.df.jauswertung.gui.util.WertungsgruppenPruefung;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.print.ProtocolPrintable;
-import de.df.jauswertung.util.PrintManager;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
 
 public class ProtocolPrinter extends APrinter<Void> {
 
-    public ProtocolPrinter(IPluginManager window, CorePlugin plugin) {
+    public ProtocolPrinter(IPluginManager window, SessionPlugin plugin) {
         super(window, plugin, I18n.get("Protocol"));
         initGUI();
     }

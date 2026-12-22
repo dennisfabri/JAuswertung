@@ -5,8 +5,8 @@ import javax.swing.JMenuItem;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jutils.gui.util.ModalFrameUtil;
 import de.df.jutils.plugin.ANullPlugin;
 import de.df.jutils.plugin.IPluginManager;
@@ -15,7 +15,7 @@ import de.df.jutils.plugin.MenuInfo;
 public class MUrkundenPlugin extends ANullPlugin {
 
     private MenuInfo[] menues;
-    private CorePlugin core;
+    private SessionPlugin core;
 
     public MUrkundenPlugin() {
         JMenuItem item = new JMenuItem(I18n.get("Mehrkampf"));
@@ -41,7 +41,7 @@ public class MUrkundenPlugin extends ANullPlugin {
     @Override
     public void setController(IPluginManager controller, String pluginuid) {
         super.setController(controller, pluginuid);
-        core = (CorePlugin) controller.getFeature("de.df.jauswertung.core", pluginuid);
+        core = (SessionPlugin) controller.getFeature("de.df.jauswertung.core", pluginuid);
     }
 
     @Override

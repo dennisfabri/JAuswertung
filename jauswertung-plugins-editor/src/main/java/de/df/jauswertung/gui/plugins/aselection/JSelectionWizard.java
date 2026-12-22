@@ -21,13 +21,13 @@ import javax.swing.SwingWorker;
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 
+import de.df.jauswertung.core.events.UpdateEventConstants;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.regelwerk.Strafarten;
-import de.df.jauswertung.gui.UpdateEventConstants;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.gui.util.WizardUIElementsProvider;
+import de.df.jauswertung.gui.plugins.editor.WizardUIElementsProvider;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.io.ExportManager;
 import de.df.jauswertung.util.RandomUtils;
 import de.df.jauswertung.util.SearchUtils;
@@ -59,7 +59,7 @@ class JSelectionWizard extends JWizardDialog implements FinishListener, CancelLi
             I18n.get("TeamCompetition") };
     static final String[] FORMATS = ExportManager.getSupportedFormats();
 
-    final CorePlugin core;
+    final SessionPlugin core;
     final IPluginManager controller;
 
     final JWizard wizard;
@@ -76,7 +76,7 @@ class JSelectionWizard extends JWizardDialog implements FinishListener, CancelLi
 
     private Random random = RandomUtils.getRandomNumberGenerator();
 
-    public JSelectionWizard(JFrame parent, AMSelectionPlugin root, CorePlugin c, IPluginManager con, String i18nprefix,
+    public JSelectionWizard(JFrame parent, AMSelectionPlugin root, SessionPlugin c, IPluginManager con, String i18nprefix,
             String meldekey) {
         super(parent, I18n.get(i18nprefix + ".Title"), WizardUIElementsProvider.getInstance(), false);
         if (c == null) {
@@ -158,7 +158,7 @@ class JSelectionWizard extends JWizardDialog implements FinishListener, CancelLi
     }
 
     boolean finishSelection() {
-        try (var _ = core.beginneModellaenderung()) {
+        try (var _ = core.startModelChange()) {
             selectSwimmers();
         }
 

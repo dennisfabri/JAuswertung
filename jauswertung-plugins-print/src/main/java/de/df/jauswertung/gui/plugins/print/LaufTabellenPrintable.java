@@ -10,7 +10,7 @@ import javax.swing.JTable;
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 
-import de.df.jauswertung.util.PrintManager;
+import de.df.jauswertung.gui.util.PrintManager;
 import de.df.jutils.gui.jtable.JPrintTable;
 import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.print.printables.ComponentListPrintable;

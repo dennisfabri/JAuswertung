@@ -4,7 +4,7 @@
 
 Plugins assemble menus, panels and the three application variants well, but they are not a modularity boundary:
 
-- 114 imports of the concrete `CorePlugin`, 20 of `FEditorPlugin`; 46 `getFeature("de.df.jauswertung.core")` casts.
+- 114 imports of the concrete `CorePlugin` (now `SessionPlugin`), 20 of `FEditorPlugin`; 46 `getFeature("de.df.jauswertung.core")` casts.
 - Plugins compile against each other's classes (print → input, input → akeditor and web).
 - Composition is declared three times: descriptor, `<dependency>`, Maven
   (`PluginDescriptorsTest` checks that descriptors and Maven agree, which treats the symptom).
@@ -25,7 +25,7 @@ Found by the overall architecture review of 2026-12-19; listed in [README.md](RE
   generated or checked.
 - Decide whether dynamic discovery from `user.dir` is still needed; static composition removes a failure class.
 
-Prerequisite: [application-layer.md](application-layer.md) (the session is the main interface).
+Prerequisite: the session of [../migration.md](../migration.md) (the main interface).
 
 ## Done when
 

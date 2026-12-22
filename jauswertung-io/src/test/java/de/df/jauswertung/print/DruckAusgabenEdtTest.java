@@ -27,8 +27,8 @@ import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.MannschaftWettkampf;
 import de.df.jauswertung.daten.regelwerk.Strafarten;
 import de.df.jauswertung.daten.regelwerk.Strafe;
+import de.df.jauswertung.gui.util.PrintManager;
 import de.df.jauswertung.io.InputManager;
-import de.df.jauswertung.util.PrintManager;
 import de.df.jutils.print.PageMode;
 import de.df.jutils.print.printables.JTablePrintable;
 

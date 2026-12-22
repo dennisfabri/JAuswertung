@@ -10,6 +10,7 @@ import javax.swing.ListCellRenderer;
 import javax.swing.border.EmptyBorder;
 
 import de.df.jauswertung.daten.regelwerk.Strafe;
+import de.df.jauswertung.i18n.I18n;
 
 public class PenaltyImageListCellRenderer<T> implements ListCellRenderer<T> {
 

@@ -2,8 +2,10 @@
 
 JAuswertung is a Swing desktop application for running lifesaving competitions (primarily DLRG): registrations,
 heats, time entry, scoring, checks, printing, import/export. It is a Maven multi-module project (Java 25, root
-`pom.xml`, groupId `de.dennisfabri.jauswertung`); all code lives under `de.df.jauswertung.*`. Packages are split across
-modules (e.g. `de.df.jauswertung.gui.plugins` spans every plugin module); there is no JPMS.
+`pom.xml`, groupId `de.dennisfabri.jauswertung`); all code lives under `de.df.jauswertung.*`. Every package of the
+main sources belongs to exactly one module (`PackageOwnershipTest` in `jauswertung`); a plugin module puts its classes
+into `de.df.jauswertung.gui.plugins.<topic>`, while `de.df.jauswertung.gui.plugins` itself belongs to
+`jauswertung-plugins-base`. There is no JPMS.
 
 ## Desktop, Not a Backend
 
@@ -28,13 +30,14 @@ Listed bottom-up; the order of `<modules>` in the root `pom.xml` follows this la
 | Module | Purpose |
 | --- | --- |
 | `jauswertung-files` | No Java. Runtime resource tree: `plugins/`, `plugins-mmm/` and `plugins-veranstaltung/` (plugin descriptors), `aks/` (`.rwe`/`.rwm` rulebooks), `penalties/`, icons, images, `logback.xml`, `development/`. **This is the runtime working directory.** |
-| `jauswertung-data` | Domain model `de.df.jauswertung.daten` (`AWettkampf`, `EinzelWettkampf`/`MannschaftWettkampf`, `ASchwimmer`, `Laufliste`, `regelwerk.*`), `util.Utils`, `gui.util.I18n`. Lowest level. |
-| `jauswertung-swing` | Shared Swing utilities, `util.DefaultInit` (application init). |
+| `jauswertung-data` | Domain model `de.df.jauswertung.daten` (`AWettkampf`, `EinzelWettkampf`/`MannschaftWettkampf`, `ASchwimmer`, `Laufliste`, `regelwerk.*`), `util.Utils`, `i18n.I18n`. Lowest level. |
+| `jauswertung-swing` | Shared Swing utilities (`gui.util`), `gui.util.DefaultInit` (application init). |
 | `jauswertung-print` | Printing infrastructure (flying-saucer, certificate page `UrkundenSeite`). |
 | `jauswertung-io` | Load/save (`InputManager`, `OutputManager`, `IOUtils`), CSV/Excel/HTML/PDF/XML/JSON import/export, portal model. Holds almost all tests. |
 | `jauswertung-times-extractor`, `-ares`, `-dp-extensions`, `-web` | Integrations: time extraction, Ares timing, display tool/splitter, result upload. |
 | `jauswertung-akeditor` | Rulebook/age-group editor (`JAKsEditor`). |
-| `jauswertung-plugins-*` | GUI plugins. `-core` (`CorePlugin`: holds the current competition, load/save) and `-editor` are the base most others build on; `-input` (time entry, electronic timing, referees, …), `-print` (all printers), `-heats`, `-checks`, `-importexport` (wizards, autosave), `-undoredo`, etc. |
+| `jauswertung-core` | Application layer without UI (`de.df.jauswertung.core`): the session around the current competition and the use cases, being built up step by step (`docs/migration.md`). Domain rules stay in `jauswertung-data`. Its `ModuleRulesTest` forbids Swing, AWT, printing, jutils GUI/print/plugin, the packages `de.df.jauswertung.gui..` (plugins, Swing helpers) and `de.df.jauswertung.print..`, and reading preferences, system properties, environment variables or beta flags (only in calls made by core classes themselves, not inside the io and data classes they call); the plugin layer passes such values in. One exception remains: the file locks (jutils `FileLock`) put their lock files into `java.io.tmpdir`, so the session tests point it to a temporary directory. |
+| `jauswertung-plugins-*` | GUI plugins. `-base` (`SessionPlugin`: connects the `WettkampfSession` of `jauswertung-core` to the plugins: title, update events, dirty flag) and `-editor` are the base most others build on; `-input` (time entry, electronic timing, referees, …), `-print` (all printers), `-heats`, `-checks`, `-importexport` (wizards, autosave), `-undoredo`, etc. |
 | `jauswertung-veranstaltungswertung` | Event-wide scoring app (`.vs` files, uses `plugins-veranstaltung/`). |
 | `jteams` | Team-member registration app (uses `plugins-mmm/`). |
 | `jauswertung` | Aggregator: entry points (`gui.JAuswertungLauncher`, `gui.Launcher` file-association dispatcher, `AresLauncher`, …) and the German user manual (`src/site/de/markdown`). |
@@ -44,13 +47,15 @@ Listed bottom-up; the order of `<modules>` in the root `pom.xml` follows this la
 
 ### Dependency Rules
 
-- `data` → `swing` → `print` → `io` → integrations → `plugins-core` → `plugins-editor` → other plugins → `jteams` /
+- `data` → `swing` → `print` → `io` → integrations → `core` → `plugins-base` → `plugins-editor` → other plugins → `jteams` /
   `jauswertung` → `misc` / `setup`.
 - Lower modules never depend on plugin or GUI-aggregator modules. The domain model in `jauswertung-data` must not depend
   on Swing panels, plugins, or I/O formats.
-  Two deliberate exceptions: `I18n.getKeyStroke` may return a `javax.swing.KeyStroke` (`gui.util` is UI support, and
+  Two deliberate exceptions: `I18n.getKeyStroke` may return a `javax.swing.KeyStroke` (`I18n` is UI support, and
   the UI is Swing), and the model carries its own persistence mapping (XStream annotations, commons.xmt
   `VersionedDocument`/`migrateN`), because the file format and the model are tied.
+  `ModuleRulesTest` (ArchUnit) and the Enforcer execution `enforce-no-ui-libraries` in `jauswertung-data` check this
+  in every build.
 - Avoid cyclic dependencies; when two modules need to share something, move it down to the lowest module that both
   already depend on.
 
@@ -60,8 +65,7 @@ Listed bottom-up; the order of `<modules>` in the root `pom.xml` follows this la
   (`allowTypesByWildcard("de.df.jauswertung.daten.**")` in `IOUtils`), which is one more reason to keep anything else
   out. Every reference from `daten` to another package is examined individually; the open ones are tracked in
   `docs/chores/daten-outgoing-references.md`.
-- `de.df.jauswertung.gui` and `de.df.jauswertung.print` in this module hold only data classes for scoped subdomains
-  (DTOs, temporary models) — no utilities, no logic beyond the data they carry.
+- `de.df.jauswertung.i18n` holds `I18n`, the text lookup for all modules.
 - `de.df.jauswertung.util` is not classified yet; see `docs/chores/examine-data-util.md`.
 
 ## Plugin Architecture
@@ -69,7 +73,7 @@ Listed bottom-up; the order of `<modules>` in the root `pom.xml` follows this la
 The plugin framework is `jutils-plugin` in the sibling project `jutils-legacy` (`de.df.jutils.plugin`: `IPlugin`,
 `APlugin`, `AFeature`, `PluginManager`, `UpdateEvent`).
 
-- Each plugin has an XML descriptor **without file extension** in `jauswertung-files/src/main/resources/plugins/`
+- Each plugin has an XML descriptor `<name>.plugin` in `jauswertung-files/src/main/resources/plugins/`
   (and `plugins-mmm/` if jteams needs it; the Veranstaltungswertung has its own set in `plugins-veranstaltung/`), e.g.
   `<plugin name="Printplugin" id="de.df.jauswertung.print" classname="de.df.jauswertung.gui.plugins.print.PPrintPlugin"><dependency id="de.df.jauswertung.core"/></plugin>`.
 - `PluginManager` scans the plugin directory of the application (`user.dir/plugins` for JAuswertung), sorts plugins
@@ -77,9 +81,9 @@ The plugin framework is `jutils-plugin` in the sibling project `jutils-legacy` (
 - Adding a plugin means: the class, its descriptor, a `<dependency>` element for every plugin it looks up, and a Maven
   dependency on its module in `jauswertung/pom.xml` (and `jteams/pom.xml` if applicable). Missing any of these fails
   only at runtime.
-- Plugins look each other up in `setController`, e.g. `(CorePlugin) controller.getFeature("de.df.jauswertung.core", uid)`.
+- Plugins look each other up in `setController`, e.g. `(SessionPlugin) controller.getFeature("de.df.jauswertung.core", uid)`.
 - Model changes are propagated with `sendDataUpdateEvent(text, reasonBits)`; reason bits are defined in
-  `jauswertung-plugins-core/.../gui/UpdateEventConstants.java`. Send the narrowest correct reason bits — listeners use
+  `jauswertung-core/.../core/events/UpdateEventConstants.java`. Send the narrowest correct reason bits — listeners use
   them to decide what to refresh.
 - Class-name prefixes follow the existing convention (`M…` menu, `P…` panel, `O…` options); match it for new plugins.
 
@@ -94,10 +98,10 @@ The plugin framework is `jutils-plugin` in the sibling project `jutils-legacy` (
 - When background work reads or changes the model, prevent concurrent edits to the same data for its duration (e.g.
   keep the parent window disabled, as `PrintExecutor` does), and update the UI afterwards on the EDT.
 - Every change of the current competition on a background thread is marked with
-  `try (var _ = core.beginneModellaenderung())`; send the update event after the block. A missing mark is not detected
+  `try (var _ = core.startModelChange())`; send the update event after the block. A missing mark is not detected
   and lets autosave, backup, web server and upload pick up a half-changed competition.
 - Background work that only reads the current competition while the user can go on editing works on
-  `core.kopiereWettkampf()`, which is empty while a change is marked.
+  `core.copyWettkampf()`, which is empty while a change is marked.
 - Printing: call `PrintExecutor.print(...)` / `PrintExecutor.preview(...)` (jutils-print) on the EDT. It builds the
   `Printable` in the background. Read widget state on the EDT first and pass it into the creator; never read Swing
   components inside the lambda:
@@ -143,13 +147,14 @@ The plugin framework is `jutils-plugin` in the sibling project `jutils-legacy` (
   groups of all `Einzel`/`Mannschaft` files; those groups were reduced to the valid "Senioren" (AK 15/16, AK 17/18,
   AK Offen) inside the files and `RESULTS.csv` was updated, because the merged age group now requires matching
   disciplines and settings.
-- Autosave and backup (`Kopiensicherung`) reuse the same serialization — changes to it affect them too.
+- Autosave and backup (`BackupWriter`) reuse the same serialization — changes to it affect them too.
 - Undo/redo keeps deep copies of the whole competition (`Utils.copy`), not serialized snapshots; saving a competition
   with a logo copies it the same way. Every class reachable from `AWettkampf` must be copyable by it: records are
   rebuilt through their canonical constructor, and a cycle that runs through a record fails with
   `RecordCycleException`.
 - `VollstaendigesModell` (`jauswertung-data` tests) builds competitions with every model class; update it with every
-  change to the model. `VollstaendigesModellKopieTest` fails for a model class that is missing there.
+  change to the model. `VollstaendigesModellKopieTest` fails for a model class that is missing there;
+  `VollstaendigesModellSpeichernTest` (`jauswertung-io`, through the test-jar of `jauswertung-data`) saves and loads it.
 
 ## Validation
 
@@ -172,7 +177,7 @@ There is no server behind the UI, so the desktop application is the only line of
 
 ## Documentation and Issues
 
-- `docs/` holds user-facing documents (pptx/docx); the user manual is in `jauswertung/src/site/de/markdown`. The site
+- `docs/` holds user-facing documents (pptx/docx), apart from the developer documents listed below; the user manual is in `jauswertung/src/site/de/markdown`. The site
   plugin renders the locale `de` only from `src/site/de/` (into `target/site/de/`), which `assembly-site.xml` packs as
   the installer's `handbuch/`. Its logo and favicon are copied from `jauswertung-files` at build time.
 - `docs/issues/` tracks open findings from code work. Each open issue is a self-contained file listed in
@@ -187,6 +192,9 @@ There is no server behind the UI, so the desktop application is the only line of
 - `docs/architecture/` tracks structural findings with the same rules as `docs/issues/`: one file per finding, listed in
   `docs/architecture/README.md`, deleted once resolved. The README also holds the current state, the target picture and
   the roadmap; update the roadmap when a finding is resolved.
+- `docs/migration.md` is the step-by-step plan for separating domain logic from the UI (`jauswertung-core`,
+  typed change events, report models). Work on it follows its step tables: a step sets its status in the commit that
+  completes it, and the file is deleted when every step is done.
 - `docs/reviews/README.md` logs the latest structured review per module/folder and review type (skill
   `.agents/skills/structured-review/`); its findings go to `docs/issues/`, `docs/chores/` or `docs/duplication/`.
 - Every row in both tables has a severity (High/Medium/Low) and a size (S/M/L) as defined in the respective
@@ -259,8 +267,11 @@ There is no server behind the UI, so the desktop application is the only line of
   ids, and public APIs used by other modules or sibling projects unless the task explicitly requires changing them.
   When in doubt, make the smallest change that satisfies the requirement — but escalate to the stricter rule when the
   concern is file compatibility, data integrity of a running competition, or correctness of results.
-- **Language**: identifiers in the domain and GUI follow the existing German vocabulary (`Wettkampf`, `Schwimmer`,
-  `Laufliste`, `Altersklasse`, `Strafe`); reuse those terms instead of introducing English synonyms for the same concept.
+- **Language**: domain concepts are named in German, following the existing vocabulary (`Wettkampf`, `Schwimmer`,
+  `Laufliste`, `Altersklasse`, `Strafe`, `Zeiteingabe`); reuse those terms instead of introducing English synonyms
+  for the same concept. Basic technical concepts are named in English (session, lock, change, copy, load/save, event,
+  listener, file). Names combine both, e.g. `WettkampfSession` or `copyWettkampf()`. Existing code still mixes this up
+  (`InputManager.oeffneWettkampf`, `OutputManager.speichereWettkampf`); new code follows the rule, and old names are not renamed for it alone.
 
 ## Git Workflow
 

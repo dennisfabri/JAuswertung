@@ -3,11 +3,11 @@ package de.df.jauswertung.gui.plugins.importexport;
 import javax.swing.JCheckBoxMenuItem;
 import javax.swing.JMenuItem;
 
-import de.df.jauswertung.gui.UpdateEventConstants;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.plugins.Kopiensicherung;
+import de.df.jauswertung.core.events.UpdateEventConstants;
+import de.df.jauswertung.gui.plugins.BackupWriter;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.plugins.bugreport.BugreportPlugin;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.util.Utils;
 import de.df.jutils.plugin.ANullPlugin;
 import de.df.jutils.plugin.IPluginManager;
@@ -24,10 +24,10 @@ public class MImportExportPlugin extends ANullPlugin {
     private JImportWizard importWizard = null;
     private JExportWizard exportWizard = null;
 
-    CorePlugin core = null;
+    SessionPlugin core = null;
     BugreportPlugin bugreport = null;
     long click = System.currentTimeMillis();
-    private Kopiensicherung sicherung;
+    private BackupWriter backupWriter;
 
     JMenuItem[] menu = null;
 
@@ -44,9 +44,9 @@ public class MImportExportPlugin extends ANullPlugin {
     @Override
     public void setController(IPluginManager c, String uid) {
         super.setController(c, uid);
-        core = (CorePlugin) c.getFeature("de.df.jauswertung.core", uid);
+        core = (SessionPlugin) c.getFeature("de.df.jauswertung.core", uid);
         if (core == null) {
-            throw new NullPointerException("CorePlugin must not be null!");
+            throw new NullPointerException("SessionPlugin must not be null!");
         }
         bugreport = (BugreportPlugin) c.getFeature("de.df.jauswertung.bugreport", uid);
         if (bugreport == null) {
@@ -66,7 +66,7 @@ public class MImportExportPlugin extends ANullPlugin {
             menu[2].setVisible(false);
         }
 
-        sicherung = new Kopiensicherung(core);
+        backupWriter = new BackupWriter(core);
         new AutomaticSave().start();
     }
 
@@ -147,10 +147,10 @@ public class MImportExportPlugin extends ANullPlugin {
 
         @Override
         public void run() {
-            while (!sicherung.istBeendet()) {
-                sicherung.sichere(MImportExportPlugin.this::getAutosaveFilename);
+            while (!backupWriter.isFinished()) {
+                backupWriter.save(MImportExportPlugin.this::getAutosaveFilename);
                 long time = System.currentTimeMillis();
-                while ((time < click + delay) && !sicherung.istBeendet()) {
+                while ((time < click + delay) && !backupWriter.isFinished()) {
                     long wait = Math.min(click + delay - time, 100);
                     try {
                         Thread.sleep(wait);
@@ -167,6 +167,6 @@ public class MImportExportPlugin extends ANullPlugin {
 
     @Override
     public void shutDown() {
-        sicherung.beende();
+        backupWriter.finish();
     }
 }

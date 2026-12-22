@@ -2,9 +2,9 @@ package de.df.jauswertung.gui.plugins.zielrichterentscheid;
 
 import javax.swing.JMenuItem;
 
-import de.df.jauswertung.gui.UpdateEventConstants;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.core.events.UpdateEventConstants;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jutils.plugin.ANullPlugin;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.MenuInfo;
@@ -15,7 +15,7 @@ public class MZielrichterentscheidPlugin extends ANullPlugin {
     private JMenuItem menu;
     @SuppressWarnings("rawtypes")
     JZielrichterentscheidFrame dialog;
-    CorePlugin core;
+    SessionPlugin core;
 
     public MZielrichterentscheidPlugin() {
         menu = new JMenuItem(I18n.get("Zielrichterentscheid"));
@@ -29,7 +29,7 @@ public class MZielrichterentscheidPlugin extends ANullPlugin {
     @Override
     public void setController(IPluginManager plugincontroller, String pluginuid) {
         super.setController(plugincontroller, pluginuid);
-        core = (CorePlugin) plugincontroller.getFeature("de.df.jauswertung.core", pluginuid);
+        core = (SessionPlugin) plugincontroller.getFeature("de.df.jauswertung.core", pluginuid);
         if (core == null) {
             throw new IllegalStateException("Core not available");
         }

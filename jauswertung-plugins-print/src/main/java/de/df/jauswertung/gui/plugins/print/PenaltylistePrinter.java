@@ -11,12 +11,12 @@ import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JComponent;
 
+import de.df.jauswertung.core.events.UpdateEventConstants;
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.penalties.PenaltyUtils;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.UpdateEventConstants;
-import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.util.PrintManager;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
+import de.df.jauswertung.gui.util.PrintManager;
+import de.df.jauswertung.i18n.I18n;
+import de.df.jauswertung.util.PenaltyUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
 
@@ -42,7 +42,7 @@ public class PenaltylistePrinter extends APrinter<PenaltylistePrinter.Optionen> 
 
     private JComboBox<String> disziplin;
 
-    public PenaltylistePrinter(IPluginManager window, CorePlugin plugin) {
+    public PenaltylistePrinter(IPluginManager window, SessionPlugin plugin) {
         super(window, plugin, I18n.get("Penaltylist"));
         initGUI();
     }
@@ -114,7 +114,7 @@ public class PenaltylistePrinter extends APrinter<PenaltylistePrinter.Optionen> 
         disziplin.setSelectedIndex(index);
     }
 
-    static Printable getPrintable(CorePlugin core, int index, boolean[][] selected, boolean kurz) {
+    static Printable getPrintable(SessionPlugin core, int index, boolean[][] selected, boolean kurz) {
         return de.df.jauswertung.print.PrintableCreator.createPenaltiesPrintable(core.getFilteredWettkampf(), index,
                 selected, kurz);
     }

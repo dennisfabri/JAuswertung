@@ -37,8 +37,8 @@ import ch.qos.logback.classic.Level;
 import ch.qos.logback.classic.Logger;
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.read.ListAppender;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.plugins.MOptionenPlugin;
+import de.df.jauswertung.gui.plugins.editor.MOptionenPlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.util.Utils;
 import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.gui.util.EDTUtils;
@@ -159,7 +159,7 @@ class HttpServerPluginTest {
     }
 
     private HttpServerPlugin plugin(int port) {
-        CorePlugin core = mock(CorePlugin.class);
+        SessionPlugin core = mock(SessionPlugin.class);
         doAnswer(_ -> {
             kopieAngefordert.countDown();
             if (unterbrechen) {
@@ -168,7 +168,7 @@ class HttpServerPluginTest {
             }
             Optional<?> kopie = EDTUtils.executeOnEDTwithReturn(Optional::empty);
             return kopie == null ? Optional.empty() : kopie;
-        }).when(core).kopiereWettkampf();
+        }).when(core).copyWettkampf();
         IPluginManager controller = mock(IPluginManager.class);
         doReturn(core).when(controller).getFeature(eq("de.df.jauswertung.core"), any());
         doReturn(mock(MOptionenPlugin.class)).when(controller).getPlugin(eq("de.df.jauswertung.options"), any());

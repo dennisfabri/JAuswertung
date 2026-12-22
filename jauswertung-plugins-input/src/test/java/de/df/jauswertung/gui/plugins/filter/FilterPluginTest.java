@@ -17,13 +17,13 @@ import javax.swing.SwingUtilities;
 import org.junit.jupiter.api.Test;
 import org.mockito.InOrder;
 
+import de.df.jauswertung.core.events.UpdateEventConstants;
+import de.df.jauswertung.core.session.ModelChange;
 import de.df.jauswertung.daten.EinzelWettkampf;
 import de.df.jauswertung.daten.Filter;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Strafen;
-import de.df.jauswertung.gui.UpdateEventConstants;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.plugins.Modellaenderung;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.util.ergebnis.FormelILSFinals;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
@@ -37,17 +37,17 @@ class FilterPluginTest {
         wk.setCurrentFilterIndex(1);
         AtomicInteger beimBeginn = new AtomicInteger(-1);
         AtomicInteger beimEnde = new AtomicInteger(-1);
-        Modellaenderung aenderung = mock(Modellaenderung.class);
+        ModelChange change = mock(ModelChange.class);
         doAnswer(_ -> {
             beimEnde.set(wk.getCurrentFilterIndex());
             return null;
-        }).when(aenderung).close();
-        CorePlugin core = mock(CorePlugin.class);
+        }).when(change).close();
+        SessionPlugin core = mock(SessionPlugin.class);
         doReturn(wk).when(core).getWettkampf();
         doAnswer(_ -> {
             beimBeginn.set(wk.getCurrentFilterIndex());
-            return aenderung;
-        }).when(core).beginneModellaenderung();
+            return change;
+        }).when(core).startModelChange();
         IPluginManager controller = mock(IPluginManager.class);
         doReturn(core).when(controller).getFeature(eq("de.df.jauswertung.core"), any());
 
@@ -59,9 +59,9 @@ class FilterPluginTest {
             plugin.dataUpdated(new UpdateEvent("Test", UpdateEventConstants.REASON_FILTERS_CHANGED, null, null, null));
         });
 
-        InOrder reihenfolge = inOrder(aenderung, controller);
-        reihenfolge.verify(aenderung, timeout(5000)).close();
-        reihenfolge.verify(controller, timeout(5000)).sendDataUpdateEvent(any(), anyLong(), any());
+        InOrder order = inOrder(change, controller);
+        order.verify(change, timeout(5000)).close();
+        order.verify(controller, timeout(5000)).sendDataUpdateEvent(any(), anyLong(), any());
         assertEquals(1, beimBeginn.get());
         assertEquals(0, beimEnde.get());
     }

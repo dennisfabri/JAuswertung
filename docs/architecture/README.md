@@ -14,9 +14,10 @@ project are tracked there (see *Findings in other projects*).
  apps        jauswertung (launcher/dispatcher, depends on jteams + veranstaltungswertung)   jteams   veranstaltungswertung
                  composition = descriptor directory under user.dir + Maven classpath
  plugins     input (81 files) print heats importexport file httpserver upload zusatzwertung ...   akeditor
-                 114 imports of concrete CorePlugin, string lookups + casts
-             plugins-editor        plugins-core (CorePlugin: current AWettkampf, load/save)
+                 imports of the concrete SessionPlugin, string lookups + casts
+             plugins-editor        plugins-base (SessionPlugin: plugin adapter of the session)
                  global bus: 90 send sites -> 96 listeners, 23 reason bits
+ core        WettkampfSession (current AWettkampf, file, locks, load/save, change marking)
  integr.     ares   web   dp-extensions   times-extractor
  io          InputManager/OutputManager (XStream), 9 exporters, 4 importers, portal
  print       printables, PrintUtils, StatisticsUtils
@@ -56,14 +57,11 @@ library; the process boundary to AlphaTiming.
 
 | # | Finding | Severity | Size |
 | --- | --- | --- | --- |
-| A3 | [The read model is Swing table models](export-without-swing-tables.md) | High | L |
 | S1 | [jutils-legacy: separate repository, not a separate library](merge-jutils-into-jauswertung.md) | High | L |
 | A1 | [The competition variant is not a concept](competition-format-concept.md) | High | XL |
-| A2 | [No application or presentation layer](application-layer.md) | High | XL |
 | A5 | [Model = file format = undo snapshot (contain it)](contain-persisted-model.md) | Medium | M |
 | S3 | [Third-party versions kept in step by hand](shared-bom.md) | Medium | M |
 | S4 | [No rule for versioned contracts](contract-catalogue.md) | Medium | M |
-| A4 | [Hand-fired global change bus](change-events.md) | Medium | L |
 | A6 | [Plugin system is a service locator](plugin-api.md) | Medium | L |
 | A7 | [Domain behaviour in statics and persisted classes](domain-services.md) | Medium | L |
 | A8 | [Import/export content-by-format matrix](import-export-matrix.md) | Medium | L |
@@ -94,7 +92,7 @@ Keep the table ordered by severity, then by size.
  apps           jauswertung | jteams | veranstaltungswertung        one explicit plugin composition each
  ui (Swing)     capability modules: eingabe, zeitnahme-ui, laeufe, druck, pruefungen, import-export, ...
  plugin-api     interfaces + typed ids (session, editor, warnings, options), typed change events
- app            WettkampfSession (owner of the competition, dirty flag, undo, change publication, snapshots)
+ core           WettkampfSession (owner of the competition, dirty flag, undo, change publication, snapshots)
                 use-case services (Zeiteingabe, Strafen, Laufeinteilung, Meldung, Zeitnahme port, Import)
                 Anwendungskontext (directories, preferences, clock)
  adapters       persistence (XStream + migration engine) | exchange formats | ares | timing sources | upload | http
@@ -112,20 +110,18 @@ application variant one composition.
 
 | Step | What | Size | Needs | Entries |
 | --- | --- | --- | --- | --- |
-| 1 | Safety net: full-model round trip and golden-XML snapshot | S | — | [full-model-round-trip](../chores/full-model-round-trip.md), [contain-persisted-model](contain-persisted-model.md) |
-| 2 | Enforce what already holds: layer order (plugin descriptors are checked by the build already) | M | — | [enforce-module-rules](../chores/enforce-module-rules.md) |
+| 1 | Safety net: golden-XML snapshot (the full-model round trip exists) | S | — | [contain-persisted-model](contain-persisted-model.md) |
+| 2 | Enforce what already holds: layer order between modules (plugin descriptors and `jauswertung-data` are checked by the build already) | M | — | — |
 | 3 | Contract catalogue; shared AGENTS rules; workspace BOM | S–M | — | [contract-catalogue](contract-catalogue.md), [shared-agents-rules](shared-agents-rules.md), [shared-bom](shared-bom.md) |
 | 4 | `Wettkampfformat`: route all format flags through it | M | 1 | [competition-format-concept](competition-format-concept.md) |
 | 5 | Timing adapter with a neutral heat-times model | M | — | [timing-adapter](timing-adapter.md) |
 | 6 | Application context; data and io without static process state | M–L | — | [application-context](application-context.md) |
 | 7 | Domain services beside the persisted model | L | 1, 4 | [domain-services](domain-services.md), [examine-data-util](../chores/examine-data-util.md), [daten-outgoing-references](../chores/daten-outgoing-references.md) |
-| 8 | **Pivot:** `jauswertung-reports`, results first | L | 7 | [export-without-swing-tables](export-without-swing-tables.md), [static-output-options](../chores/static-output-options.md) |
-| 9 | **Pivot:** `jauswertung-app` with `WettkampfSession` | L | 6 | [application-layer](application-layer.md) |
-| 10 | Workflows into services one by one (time and heat input, timing, penalties, heats, registration) | XL | 9 | [application-layer](application-layer.md), [test-distribution](../chores/test-distribution.md) |
-| 11 | Typed change events | L | 9 | [change-events](change-events.md) |
-| 12 | Plugin API, one composition per application, shared document session | L | 9 | [plugin-api](plugin-api.md), [variant-cores](variant-cores.md) |
-| 13 | Move jutils into the reactor, then organise it by concept (jutils-legacy chore) | L | 3 | [merge-jutils-into-jauswertung](merge-jutils-into-jauswertung.md) |
-| 14 | Import/export: providers and writers; read → validate → apply | L | 8, 10 | [import-export-matrix](import-export-matrix.md) |
-| 15 | Re-cut modules | L | 10, 12 | [module-boundaries](module-boundaries.md) |
+| 8 | **Pivot:** separate domain logic and UI — `jauswertung-core` with `WettkampfSession` and use-case services, typed change events, `jauswertung-reports` | XL | 1, 2 | [../migration.md](../migration.md) |
+| 9 | Plugin API, one composition per application, shared document session | L | 8 | [plugin-api](plugin-api.md), [variant-cores](variant-cores.md) |
+| 10 | Move jutils into the reactor, then organise it by concept (jutils-legacy chore) | L | 3 | [merge-jutils-into-jauswertung](merge-jutils-into-jauswertung.md) |
+| 11 | Import/export: providers and writers; read → validate → apply | L | 8 | [import-export-matrix](import-export-matrix.md) |
+| 12 | Re-cut modules | L | 8, 9 | [module-boundaries](module-boundaries.md) |
 
-Steps 1–6 are independent and cheap; steps 8 and 9 are the structural pivots.
+Steps 1–6 are independent and cheap; step 8 is the structural pivot, planned step by step in
+[../migration.md](../migration.md).

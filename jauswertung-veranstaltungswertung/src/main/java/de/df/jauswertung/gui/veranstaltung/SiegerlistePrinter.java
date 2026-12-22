@@ -18,12 +18,12 @@ import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.veranstaltung.Veranstaltung;
-import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
+import de.df.jauswertung.gui.util.PrintManager;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.util.GesamtwertungSchwimmer;
 import de.df.jauswertung.util.GesamtwertungWettkampf;
 import de.df.jauswertung.print.PseudoTable;
-import de.df.jauswertung.util.PrintManager;
 import de.df.jutils.gui.jtable.ExtendedTableModel;
 import de.df.jutils.gui.layout.FormLayoutUtils;
 import de.df.jutils.gui.util.EDTUtils;

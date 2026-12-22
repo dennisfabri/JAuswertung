@@ -10,7 +10,7 @@
 	<dependencies>
 		<dependency>
 			<groupId>de.dennisfabri.jauswertung</groupId>
-			<artifactId>jauswertung-plugins-core</artifactId>
+			<artifactId>jauswertung-plugins-base</artifactId>
 		</dependency>
 	</dependencies>
 </project>

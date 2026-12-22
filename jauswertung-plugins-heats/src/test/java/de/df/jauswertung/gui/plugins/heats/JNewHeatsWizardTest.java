@@ -21,14 +21,14 @@ import org.junit.jupiter.api.Test;
 import org.mockito.InOrder;
 import org.mockito.MockedStatic;
 
+import de.df.jauswertung.core.session.ModelChange;
 import de.df.jauswertung.daten.EinzelWettkampf;
 import de.df.jauswertung.daten.Teilnehmer;
 import de.df.jauswertung.daten.regelwerk.Altersklasse;
 import de.df.jauswertung.daten.regelwerk.Disziplin;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Strafen;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.plugins.Modellaenderung;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.util.ergebnis.FormelILS;
 import de.df.jutils.gui.util.UIStateUtils;
 import de.df.jutils.plugin.IFeature;
@@ -44,15 +44,15 @@ class JNewHeatsWizardTest {
         EinzelWettkampf wk = new EinzelWettkampf(regelwerk, new Strafen());
         Teilnehmer schwimmer = wk.createTeilnehmer("1", "Muster", "Max", 2010, true, "Musterstadt", 0, "");
         wk.addSchwimmer(schwimmer);
-        Modellaenderung aenderung = mock(Modellaenderung.class);
-        CorePlugin core = mock(CorePlugin.class);
+        ModelChange change = mock(ModelChange.class);
+        SessionPlugin core = mock(SessionPlugin.class);
         doReturn(wk).when(core).getWettkampf();
-        doReturn(aenderung).when(core).beginneModellaenderung();
+        doReturn(change).when(core).startModelChange();
         AtomicInteger beimEnde = new AtomicInteger();
         doAnswer(_ -> {
             beimEnde.set(wk.getLaufliste().getLaufliste().size());
             return null;
-        }).when(aenderung).close();
+        }).when(change).close();
         IFeature quelle = mock(IFeature.class);
 
         SwingUtilities.invokeAndWait(() -> {
@@ -61,10 +61,10 @@ class JNewHeatsWizardTest {
             }
         });
 
-        InOrder reihenfolge = inOrder(core, aenderung, quelle);
-        reihenfolge.verify(core, timeout(10000)).beginneModellaenderung();
-        reihenfolge.verify(aenderung, timeout(10000)).close();
-        reihenfolge.verify(quelle, timeout(10000)).sendDataUpdateEvent(any(), anyLong());
+        InOrder order = inOrder(core, change, quelle);
+        order.verify(core, timeout(10000)).startModelChange();
+        order.verify(change, timeout(10000)).close();
+        order.verify(quelle, timeout(10000)).sendDataUpdateEvent(any(), anyLong());
         assertEquals(1, beimEnde.get());
     }
 }

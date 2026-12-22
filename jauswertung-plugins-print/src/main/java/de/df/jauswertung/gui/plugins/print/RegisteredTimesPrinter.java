@@ -12,13 +12,13 @@ import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.EinzelWettkampf;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
+import de.df.jauswertung.gui.util.DataTableUtils;
 import de.df.jauswertung.gui.util.IconManager;
-import de.df.jauswertung.util.DataTableUtils;
-import de.df.jauswertung.util.PrintManager;
+import de.df.jauswertung.gui.util.PrintManager;
+import de.df.jauswertung.gui.util.SelectionConstructor;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.util.SearchUtils;
-import de.df.jauswertung.util.SelectionConstructor;
 import de.df.jauswertung.util.vergleicher.SchwimmerGliederungVergleicher;
 import de.df.jauswertung.util.vergleicher.SchwimmerMeldepunkteVergleicher;
 import de.df.jutils.gui.jtable.ExtendedTableModel;
@@ -36,7 +36,7 @@ class RegisteredTimesPrinter extends APrinter<boolean[]> {
     private JSelectionDialog mannschaft = null;
     private JSelectionDialog selection = null;
 
-    public RegisteredTimesPrinter(IPluginManager window, CorePlugin plugin) {
+    public RegisteredTimesPrinter(IPluginManager window, SessionPlugin plugin) {
         super(window, plugin, I18n.get("Meldezeiten"));
         initGUI();
     }

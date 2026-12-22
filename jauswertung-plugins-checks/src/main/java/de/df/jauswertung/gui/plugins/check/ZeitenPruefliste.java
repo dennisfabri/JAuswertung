@@ -6,7 +6,7 @@ import java.util.List;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.util.TimeStatus;
+import de.df.jauswertung.util.valueobjects.TimeStatus;
 
 /**
  * Swimmers with a missing or implausible time per discipline. A swimmer stays in the list after a correction, so that

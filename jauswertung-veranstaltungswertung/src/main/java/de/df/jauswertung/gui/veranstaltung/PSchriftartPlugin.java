@@ -4,8 +4,8 @@ import java.awt.Font;
 
 import javax.swing.JPanel;
 
-import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jutils.plugin.ANullPlugin;
 import de.df.jutils.plugin.PanelInfo;
 

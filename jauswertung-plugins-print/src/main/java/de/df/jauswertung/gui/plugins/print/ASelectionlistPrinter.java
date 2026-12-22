@@ -18,16 +18,16 @@ import javax.swing.SwingConstants;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.EinzelWettkampf;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.plugins.aselection.ISelection;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.gui.util.DataTableUtils;
+import de.df.jauswertung.gui.util.DataTableUtils.Meldespalte;
 import de.df.jauswertung.gui.util.IconManager;
+import de.df.jauswertung.gui.util.PrintManager;
+import de.df.jauswertung.gui.util.SelectionConstructor;
 import de.df.jauswertung.gui.util.TableHeatUtils;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.util.CompetitionUtils;
-import de.df.jauswertung.util.DataTableUtils;
-import de.df.jauswertung.util.DataTableUtils.Meldespalte;
-import de.df.jauswertung.util.PrintManager;
-import de.df.jauswertung.util.SelectionConstructor;
 import de.df.jauswertung.util.Utils;
 import de.df.jutils.gui.jtable.ExtendedTableModel;
 import de.df.jutils.gui.jtable.JTableUtils;
@@ -54,7 +54,7 @@ abstract class ASelectionlistPrinter extends APrinter<ASelectionlistPrinter.Opti
     private JSelectionDialog mannschaft = null;
     private JSelectionDialog selection = null;
 
-    public ASelectionlistPrinter(IPluginManager window, CorePlugin plugin, String title, ISelection selector) {
+    public ASelectionlistPrinter(IPluginManager window, SessionPlugin plugin, String title, ISelection selector) {
         super(window, plugin, title);
 
         this.title = title;

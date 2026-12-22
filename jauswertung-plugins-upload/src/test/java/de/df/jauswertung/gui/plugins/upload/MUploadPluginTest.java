@@ -18,13 +18,13 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
 
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jutils.plugin.IPluginManager;
 
 @Timeout(value = 30, threadMode = Timeout.ThreadMode.SEPARATE_THREAD)
 class MUploadPluginTest {
 
-    private final CorePlugin core = mock(CorePlugin.class);
+    private final SessionPlugin core = mock(SessionPlugin.class);
     private MUploadPlugin plugin;
 
     @BeforeEach
@@ -41,7 +41,7 @@ class MUploadPluginTest {
     void ohneAktivenUploadWirdNichtKopiert() throws Exception {
         plugin.upload();
 
-        verify(core, never()).kopiereWettkampf();
+        verify(core, never()).copyWettkampf();
     }
 
     @Test
@@ -49,11 +49,11 @@ class MUploadPluginTest {
         SwingUtilities.invokeAndWait(() -> ((AbstractButton) plugin.getQuickButtons()[0].getButtons()[0]).doClick());
         AWettkampf<?> kopie = mock(AWettkampf.class);
         doReturn("").when(kopie).getStringProperty(any(), any());
-        doReturn(Optional.empty()).doReturn(Optional.of(kopie)).when(core).kopiereWettkampf();
+        doReturn(Optional.empty()).doReturn(Optional.of(kopie)).when(core).copyWettkampf();
 
         plugin.upload();
 
-        verify(core, times(2)).kopiereWettkampf();
+        verify(core, times(2)).copyWettkampf();
         verify(kopie).getStringProperty(any(), any());
         verify(core, never()).getWettkampf();
     }

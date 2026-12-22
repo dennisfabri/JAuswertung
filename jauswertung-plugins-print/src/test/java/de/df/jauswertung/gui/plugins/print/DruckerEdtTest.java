@@ -30,8 +30,8 @@ import de.df.jauswertung.daten.regelwerk.Altersklasse;
 import de.df.jauswertung.daten.regelwerk.Disziplin;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Strafen;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.util.DataTableUtils;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
+import de.df.jauswertung.gui.util.DataTableUtils;
 import de.df.jauswertung.util.ergebnis.FormelILS;
 import de.df.jutils.plugin.IPluginManager;
 
@@ -40,7 +40,7 @@ class DruckerEdtTest {
     private final List<String> verletzungen = new CopyOnWriteArrayList<>();
     private RepaintManager vorher;
     private EinzelWettkampf wk;
-    private CorePlugin core;
+    private SessionPlugin core;
 
     @BeforeEach
     void setUp() throws Exception {
@@ -61,7 +61,7 @@ class DruckerEdtTest {
         }
         wk.getLaufliste().erzeugen(1);
 
-        core = mock(CorePlugin.class);
+        core = mock(SessionPlugin.class);
         doReturn(wk).when(core).getWettkampf();
         doReturn(wk).when(core).getFilteredWettkampf();
         doReturn(new Date()).when(core).getLastChangedDate();

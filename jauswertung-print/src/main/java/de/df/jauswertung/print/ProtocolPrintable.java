@@ -2,8 +2,8 @@ package de.df.jauswertung.print;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.util.PrintManager;
+import de.df.jauswertung.gui.util.PrintManager;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jutils.print.printables.MultiplePrintable;
 import de.df.jutils.print.printables.RotatingPrintable;
 

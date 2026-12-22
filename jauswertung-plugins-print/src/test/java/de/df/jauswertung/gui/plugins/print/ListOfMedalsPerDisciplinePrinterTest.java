@@ -1,7 +1,7 @@
 package de.df.jauswertung.gui.plugins.print;
 
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_LOAD_WK;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_PENALTY;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_LOAD_WK;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_PENALTY;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 
@@ -18,8 +18,8 @@ import de.df.jauswertung.daten.regelwerk.Altersklasse;
 import de.df.jauswertung.daten.regelwerk.Disziplin;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Strafen;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.util.ergebnis.FormelILS;
 import de.df.jutils.plugin.IPluginManager;
 
@@ -47,7 +47,7 @@ class ListOfMedalsPerDisciplinePrinterTest {
     @Test
     void unrelatedUpdateKeepsPrintingEnabled() {
         ListOfMedalsPerDisciplinePrinter printer = new ListOfMedalsPerDisciplinePrinter(mock(IPluginManager.class),
-                mock(CorePlugin.class));
+                mock(SessionPlugin.class));
         printer.checkMeldungen(wk, REASON_LOAD_WK);
 
         printer.checkMeldungen(wk, REASON_PENALTY);

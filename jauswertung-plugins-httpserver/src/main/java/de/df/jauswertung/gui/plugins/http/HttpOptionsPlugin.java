@@ -11,8 +11,8 @@ import javax.swing.event.DocumentListener;
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 
-import de.df.jauswertung.gui.plugins.MOptionenPlugin;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.gui.plugins.editor.MOptionenPlugin;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jutils.gui.JIntegerField;
 import de.df.jutils.gui.layout.FormLayoutUtils;
 

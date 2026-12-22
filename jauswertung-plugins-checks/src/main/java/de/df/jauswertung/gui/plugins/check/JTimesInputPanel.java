@@ -5,14 +5,14 @@ import com.jgoodies.forms.layout.FormLayout;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.regelwerk.Disziplin;
-import de.df.jauswertung.gui.penalties.PenaltyUtils;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.plugins.editor.FEditorPlugin;
-import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
-import de.df.jauswertung.gui.util.TimeStatus;
 import de.df.jauswertung.gui.util.TimeWarnings;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.util.format.StartnumberFormatManager;
+import de.df.jauswertung.util.PenaltyUtils;
+import de.df.jauswertung.util.valueobjects.TimeStatus;
 import de.df.jutils.gui.JGlassPanel;
 import de.df.jutils.gui.JIntegerField;
 import de.df.jutils.gui.JIntegerField.Validator;
@@ -34,7 +34,7 @@ import java.util.LinkedList;
 
 public class JTimesInputPanel extends JGlassPanel<JPanel> {
 
-    private final CorePlugin core;
+    private final SessionPlugin core;
     private final FEditorPlugin editor;
     private final JMissingInputFrame parent;
 
@@ -61,7 +61,7 @@ public class JTimesInputPanel extends JGlassPanel<JPanel> {
 
     private boolean changed = false;
 
-    JTimesInputPanel(JMissingInputFrame parent, CorePlugin core, FEditorPlugin editor, Zeitart art) {
+    JTimesInputPanel(JMissingInputFrame parent, SessionPlugin core, FEditorPlugin editor, Zeitart art) {
         super(new JPanel());
         panel = getComponent();
         panel.setBorder(BorderUtils.createSpaceBorder());

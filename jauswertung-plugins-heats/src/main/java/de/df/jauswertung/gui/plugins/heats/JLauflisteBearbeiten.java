@@ -2,7 +2,6 @@ package de.df.jauswertung.gui.plugins.heats;
 
 import java.awt.Point;
 
-
 import java.awt.Window;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
@@ -38,12 +37,12 @@ import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.PropertyConstants;
 import de.df.jauswertung.daten.laufliste.Lauf;
 import de.df.jauswertung.daten.laufliste.Laufliste;
-import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
+import de.df.jauswertung.gui.util.PrintManager;
 import de.df.jauswertung.gui.util.SchwimmerDisziplin;
 import de.df.jauswertung.gui.util.TableHeatUtils;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.print.PrintUtils;
-import de.df.jauswertung.util.PrintManager;
 import de.df.jauswertung.util.Utils;
 import de.df.jauswertung.util.format.StartnumberFormatManager;
 import de.df.jutils.gui.JCollapsiblePanel;

@@ -1,6 +1,6 @@
 package de.df.jauswertung.gui.plugins.print;
 
-import static de.df.jauswertung.gui.UpdateEventConstants.*;
+import static de.df.jauswertung.core.events.UpdateEventConstants.*;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -24,17 +24,17 @@ import de.df.jauswertung.daten.laufliste.OWSelection;
 import de.df.jauswertung.daten.regelwerk.Altersklasse;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Wertungsgruppe;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.EditMode;
-import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.OWUtils;
+import de.df.jauswertung.gui.util.PrintManager;
 import de.df.jauswertung.gui.util.WertungsgruppenPruefung;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.io.ExportManager;
 import de.df.jauswertung.io.ImportExportTypes;
 import de.df.jauswertung.util.ergebnis.DataType;
 import de.df.jauswertung.util.ergebnis.FormelILS;
 import de.df.jauswertung.util.ergebnis.FormelILSOutdoor;
-import de.df.jauswertung.util.PrintManager;
 import de.df.jauswertung.util.ResultUtils;
 import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.plugin.IPluginManager;
@@ -58,7 +58,7 @@ abstract class APerDisciplinePrinter extends APrinter<APerDisciplinePrinter.Opti
     private JSelectionDialog previewDialog = null;
     private JSelectionDialog printDialog = null;
 
-    public APerDisciplinePrinter(IPluginManager window, CorePlugin plugin, boolean hasHeader) {
+    public APerDisciplinePrinter(IPluginManager window, SessionPlugin plugin, boolean hasHeader) {
         super(window, plugin, I18n.get("Einzelwertung"));
         this.hasHeader = hasHeader;
         initGUI();

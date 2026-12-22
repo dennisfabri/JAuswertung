@@ -1,6 +1,6 @@
 package de.df.jauswertung.gui.veranstaltung;
 
-import de.df.jauswertung.gui.PluginApplicationLauncher;
+import de.df.jauswertung.gui.plugins.PluginApplicationLauncher;
 import de.df.jutils.plugin.JPanelContainer;
 
 public final class VeranstaltungswertungLauncher {

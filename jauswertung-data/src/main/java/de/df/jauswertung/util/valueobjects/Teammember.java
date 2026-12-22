@@ -2,7 +2,7 @@ package de.df.jauswertung.util.valueobjects;
 
 import de.df.jauswertung.daten.Geschlecht;
 import de.df.jauswertung.daten.Mannschaft;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.i18n.I18n;
 
 public class Teammember {
 

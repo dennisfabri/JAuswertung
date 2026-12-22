@@ -10,11 +10,11 @@ import javax.swing.JTable;
 import javax.swing.table.TableModel;
 
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
+import de.df.jauswertung.gui.util.PrintManager;
 import de.df.jauswertung.gui.util.TableHeatUtils;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.print.PrintUtils;
-import de.df.jauswertung.util.PrintManager;
 import de.df.jauswertung.util.SearchUtils;
 import de.df.jutils.gui.jtable.ExtendedTableModel;
 import de.df.jutils.plugin.IPluginManager;
@@ -26,7 +26,7 @@ class LaufeinteilungPrinter extends APrinter<Integer> {
 
     private JComboBox<String> selection;
 
-    public LaufeinteilungPrinter(IPluginManager window, CorePlugin plugin) {
+    public LaufeinteilungPrinter(IPluginManager window, SessionPlugin plugin) {
         super(window, plugin, I18n.get("Heatarrangement"));
         initGUI();
     }

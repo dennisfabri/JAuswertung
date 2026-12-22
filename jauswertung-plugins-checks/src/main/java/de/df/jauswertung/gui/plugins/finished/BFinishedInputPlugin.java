@@ -4,8 +4,8 @@ import javax.swing.JLabel;
 
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.regelwerk.Altersklasse;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jutils.plugin.ANullPlugin;
 import de.df.jutils.plugin.ButtonInfo;
 import de.df.jutils.plugin.IPluginManager;
@@ -15,7 +15,7 @@ public class BFinishedInputPlugin extends ANullPlugin {
 
     private ButtonInfo[] buttons;
     private JStatusButton button;
-    private CorePlugin core;
+    private SessionPlugin core;
 
     private JLabel text = new JLabel();
 
@@ -27,7 +27,7 @@ public class BFinishedInputPlugin extends ANullPlugin {
     public void setController(IPluginManager plugincontroller, String pluginuid) {
         super.setController(plugincontroller, pluginuid);
 
-        core = (CorePlugin) plugincontroller.getFeature("de.df.jauswertung.core", pluginuid);
+        core = (SessionPlugin) plugincontroller.getFeature("de.df.jauswertung.core", pluginuid);
     }
 
     @SuppressWarnings("rawtypes")

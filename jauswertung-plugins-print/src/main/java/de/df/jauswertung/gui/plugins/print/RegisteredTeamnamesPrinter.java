@@ -10,12 +10,12 @@ import javax.swing.JComboBox;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
 
+import de.df.jauswertung.core.events.UpdateEventConstants;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.Mannschaft;
 import de.df.jauswertung.daten.MannschaftWettkampf;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.UpdateEventConstants;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.print.TeamnamesRegistrationPrintable;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
@@ -25,7 +25,7 @@ class RegisteredTeamnamesPrinter extends APrinter<String> {
     private JComboBox<String> organisation;
     private DefaultComboBoxModel<String> model = new DefaultComboBoxModel<>();
 
-    public RegisteredTeamnamesPrinter(IPluginManager window, CorePlugin plugin) {
+    public RegisteredTeamnamesPrinter(IPluginManager window, SessionPlugin plugin) {
         super(window, plugin, I18n.get("RegisteredTeamnames"));
         initGUI();
     }

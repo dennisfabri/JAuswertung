@@ -17,7 +17,7 @@ Found by the overall architecture review of 2026-12-19; listed in [README.md](RE
 
 - Treat `daten.*` as the persisted model with a frozen shape; put new behaviour beside it (services, see
   [domain-services.md](domain-services.md)), not into it.
-- Make the shape visible: the full-model round trip ([full-model-round-trip.md](../chores/full-model-round-trip.md)) plus a
+- Make the shape visible: the full-model round trip (`VollstaendigesModellSpeichernTest` in `jauswertung-io`) plus a
   golden-XML snapshot of `VollstaendigesModell`, so any format change shows up as a diff.
 - Use explicitly versioned DTOs only for new aggregates whose shape is expected to change (for example a future
   rule-set configuration). No full DTO split.

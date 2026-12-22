@@ -13,8 +13,8 @@ import java.util.LinkedList;
 import javax.print.PrintService;
 
 import de.df.jauswertung.daten.misc.BugReport;
-import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.util.PrintManager;
+import de.df.jauswertung.gui.util.PrintManager;
+import de.df.jauswertung.i18n.I18n;
 
 /**
  * Collects the system, font and printer information of a bug report.

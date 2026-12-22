@@ -12,9 +12,9 @@ import lombok.extern.slf4j.Slf4j;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.IconManager;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.util.BetaFeature;
 import de.df.jauswertung.web.iscupload.ResultUploader;
 import de.df.jauswertung.web.uploadstatus.UploadState;
@@ -38,7 +38,7 @@ public class MUploadPlugin extends ANullPlugin {
 
     private final ButtonInfo[] buttons;
 
-    private CorePlugin core;
+    private SessionPlugin core;
 
     private final JToggleButton uploadButton;
     private volatile boolean active = false;
@@ -83,7 +83,7 @@ public class MUploadPlugin extends ANullPlugin {
     void upload() throws InterruptedException {
         while (active) {
             int revision = iscResultUploader.getRevision();
-            Optional<AWettkampf<ASchwimmer>> copy = core.kopiereWettkampf();
+            Optional<AWettkampf<ASchwimmer>> copy = core.copyWettkampf();
             if (copy.isPresent()) {
                 upload(copy.get(), revision);
                 return;
@@ -142,7 +142,7 @@ public class MUploadPlugin extends ANullPlugin {
     @Override
     public void setController(IPluginManager controller, String pluginuid) {
         super.setController(controller, pluginuid);
-        core = (CorePlugin) controller.getFeature("de.df.jauswertung.core", pluginuid);
+        core = (SessionPlugin) controller.getFeature("de.df.jauswertung.core", pluginuid);
     }
 
     @Override

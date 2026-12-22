@@ -4,6 +4,7 @@ import java.awt.Toolkit;
 import java.awt.Window;
 
 import de.df.jauswertung.daten.ASchwimmer;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.util.SchwimmerUtils;
 import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.util.StringTools;

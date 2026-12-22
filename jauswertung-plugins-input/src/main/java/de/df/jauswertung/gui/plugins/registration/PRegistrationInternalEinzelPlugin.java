@@ -1,7 +1,7 @@
 package de.df.jauswertung.gui.plugins.registration;
 
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_AKS_CHANGED;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_GLIEDERUNG_CHANGED;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_AKS_CHANGED;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_GLIEDERUNG_CHANGED;
 
 import java.awt.*;
 import java.awt.event.*;
@@ -12,6 +12,11 @@ import javax.swing.*;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 
+import de.df.jauswertung.core.events.UpdateEventConstants;
+import de.df.jauswertung.gui.plugins.editor.DisciplinesPanel;
+import de.df.jauswertung.gui.plugins.editor.DisciplinesPanel.DataChangeListener;
+import de.df.jauswertung.gui.plugins.UpdateEvents;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jutils.gui.JCollapsiblePanel;
 import de.df.jutils.gui.util.EDTUtils;
 import org.jdesktop.swingx.util.ComboBoxUtil;
@@ -23,11 +28,7 @@ import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.EinzelWettkampf;
 import de.df.jauswertung.daten.PropertyConstants;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
-import de.df.jauswertung.gui.UpdateEventConstants;
-import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.util.DisciplinesPanel;
-import de.df.jauswertung.gui.util.DisciplinesPanel.DataChangeListener;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.util.SchwimmerUtils;
 import de.df.jauswertung.util.SearchUtils;
@@ -48,7 +49,7 @@ public class PRegistrationInternalEinzelPlugin extends AFeature {
     private static final String ADD = I18n.get("add");
     private static final String WRONG_INPUT = I18n.get("WrongInput");
 
-    private CorePlugin core = null;
+    private SessionPlugin core = null;
 
     private JPanel panel;
     private JIntegerField startnummer;
@@ -189,7 +190,7 @@ public class PRegistrationInternalEinzelPlugin extends AFeature {
         if (c == null) {
             throw new NullPointerException();
         }
-        core = (CorePlugin) c.getFeature("de.df.jauswertung.core", uid);
+        core = (SessionPlugin) c.getFeature("de.df.jauswertung.core", uid);
     }
 
     @Override
@@ -290,7 +291,7 @@ public class PRegistrationInternalEinzelPlugin extends AFeature {
     public JPanel getPanel() {
         if (panel == null) {
             initialize();
-            dataUpdated(UpdateEventConstants.EVERYTHING_CHANGED);
+            dataUpdated(UpdateEvents.EVERYTHING_CHANGED);
         }
         return panel;
     }
