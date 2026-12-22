@@ -1,4 +1,4 @@
-package de.df.jauswertung.gui.penalties;
+package de.df.jauswertung.util;
 
 import java.text.NumberFormat;
 import java.util.ListIterator;
