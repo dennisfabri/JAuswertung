@@ -98,6 +98,7 @@
         <module>jauswertung-plugins-info</module>
         <module>jauswertung-akeditor</module>
         <module>jauswertung-web</module>
+        <module>jauswertung-core</module>
         <module>jauswertung-plugins-core</module>
         <module>jauswertung-plugins-editor</module>
         <module>jauswertung-plugins-undoredo</module>
@@ -225,6 +226,11 @@
             <dependency>
                 <groupId>de.dennisfabri.jauswertung</groupId>
                 <artifactId>jauswertung-akeditor</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>de.dennisfabri.jauswertung</groupId>
+                <artifactId>jauswertung-core</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>

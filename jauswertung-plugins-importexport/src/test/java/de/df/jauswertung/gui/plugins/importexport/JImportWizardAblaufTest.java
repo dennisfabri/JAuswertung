@@ -44,6 +44,7 @@ import org.junit.jupiter.api.io.TempDir;
 import org.mockito.InOrder;
 import org.mockito.MockedStatic;
 
+import de.df.jauswertung.core.session.Modellaenderung;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.io.IImporter;
 import de.df.jauswertung.io.ImportManager;
@@ -56,7 +57,6 @@ import de.df.jauswertung.daten.regelwerk.Disziplin;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Strafen;
 import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.plugins.Modellaenderung;
 import de.df.jauswertung.util.ergebnis.FormelILS;
 import de.df.jutils.gui.util.UIStateUtils;
 

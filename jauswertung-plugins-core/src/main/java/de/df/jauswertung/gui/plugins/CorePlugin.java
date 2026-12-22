@@ -5,6 +5,8 @@ import java.io.IOException;
 import java.util.Date;
 import java.util.Optional;
 
+import de.df.jauswertung.core.session.Modellaenderung;
+import de.df.jauswertung.core.session.Modellsperre;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.EinzelWettkampf;

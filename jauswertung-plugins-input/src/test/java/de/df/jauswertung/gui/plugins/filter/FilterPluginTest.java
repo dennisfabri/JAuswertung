@@ -17,13 +17,13 @@ import javax.swing.SwingUtilities;
 import org.junit.jupiter.api.Test;
 import org.mockito.InOrder;
 
+import de.df.jauswertung.core.session.Modellaenderung;
 import de.df.jauswertung.daten.EinzelWettkampf;
 import de.df.jauswertung.daten.Filter;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Strafen;
 import de.df.jauswertung.gui.UpdateEventConstants;
 import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.plugins.Modellaenderung;
 import de.df.jauswertung.util.ergebnis.FormelILSFinals;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;

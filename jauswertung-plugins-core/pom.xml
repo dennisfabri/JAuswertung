@@ -15,7 +15,7 @@
 		</dependency>
 		<dependency>
 			<groupId>de.dennisfabri.jauswertung</groupId>
-			<artifactId>jauswertung-io</artifactId>
+			<artifactId>jauswertung-core</artifactId>
 		</dependency>
 	</dependencies>
 </project>
