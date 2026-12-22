@@ -1,8 +1,8 @@
 package de.df.jauswertung.gui.plugins.print;
 
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_LOAD_WK;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_SWIMMER_DELETED;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_GLIEDERUNG_CHANGED;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_LOAD_WK;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_SWIMMER_DELETED;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_GLIEDERUNG_CHANGED;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.mock;
 

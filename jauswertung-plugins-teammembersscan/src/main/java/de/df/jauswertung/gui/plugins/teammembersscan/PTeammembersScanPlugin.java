@@ -8,8 +8,8 @@ import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.MannschaftWettkampf;
-import de.df.jauswertung.gui.UpdateEvents;
 import de.df.jauswertung.gui.plugins.SessionPlugin;
+import de.df.jauswertung.gui.plugins.UpdateEvents;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
 import de.df.jutils.gui.JGlassPanel;

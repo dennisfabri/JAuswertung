@@ -4,6 +4,7 @@ import java.io.File;
 import java.util.Date;
 import java.util.Optional;
 
+import de.df.jauswertung.core.events.UpdateEventConstants;
 import de.df.jauswertung.core.session.Filemode;
 import de.df.jauswertung.core.session.ModelChange;
 import de.df.jauswertung.core.session.WettkampfSession;
@@ -15,7 +16,6 @@ import de.df.jauswertung.daten.MannschaftWettkampf;
 import de.df.jauswertung.daten.Mannschaftsmitglied;
 import de.df.jauswertung.daten.Teilnehmer;
 import de.df.jauswertung.daten.regelwerk.Strafen;
-import de.df.jauswertung.gui.UpdateEventConstants;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.io.AgeGroupIOUtils;
 import de.df.jauswertung.io.InputManager;

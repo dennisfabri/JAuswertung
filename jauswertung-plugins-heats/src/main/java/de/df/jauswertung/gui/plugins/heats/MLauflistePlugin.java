@@ -1,14 +1,14 @@
 package de.df.jauswertung.gui.plugins.heats;
 
 import static de.df.jauswertung.daten.PropertyConstants.HEAT_CHANGE_BLOCKED;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_AKS_CHANGED;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_LAUF_LIST_CHANGED;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_LOAD_WK;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_NEW_TN;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_NEW_WK;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_PROPERTIES_CHANGED;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_SWIMMER_CHANGED;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_SWIMMER_DELETED;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_AKS_CHANGED;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_LAUF_LIST_CHANGED;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_LOAD_WK;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_NEW_TN;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_NEW_WK;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_PROPERTIES_CHANGED;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_SWIMMER_CHANGED;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_SWIMMER_DELETED;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;

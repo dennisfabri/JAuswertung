@@ -5,8 +5,8 @@ import java.util.ListIterator;
 
 import javax.swing.JButton;
 
+import de.df.jauswertung.core.events.UpdateEventConstants;
 import de.df.jauswertung.daten.ASchwimmer;
-import de.df.jauswertung.gui.UpdateEventConstants;
 import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;

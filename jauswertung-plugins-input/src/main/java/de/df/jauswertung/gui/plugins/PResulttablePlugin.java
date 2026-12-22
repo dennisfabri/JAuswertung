@@ -1,16 +1,16 @@
 package de.df.jauswertung.gui.plugins;
 
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_AKS_CHANGED;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_GLIEDERUNG_CHANGED;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_LAUF_LIST_CHANGED;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_LOAD_WK;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_NEW_TN;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_NEW_WK;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_PENALTY;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_POINTS_CHANGED;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_PROPERTIES_CHANGED;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_SWIMMER_CHANGED;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_SWIMMER_DELETED;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_AKS_CHANGED;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_GLIEDERUNG_CHANGED;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_LAUF_LIST_CHANGED;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_LOAD_WK;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_NEW_TN;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_NEW_WK;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_PENALTY;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_POINTS_CHANGED;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_PROPERTIES_CHANGED;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_SWIMMER_CHANGED;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_SWIMMER_DELETED;
 
 import java.awt.event.ItemEvent;
 import java.awt.event.ItemListener;
@@ -34,6 +34,7 @@ import javax.swing.JScrollPane;
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 
+import de.df.jauswertung.core.events.UpdateEventConstants;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.EinzelWettkampf;
@@ -44,8 +45,6 @@ import de.df.jauswertung.daten.regelwerk.Disziplin;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Strafarten;
 import de.df.jauswertung.daten.regelwerk.Strafe;
-import de.df.jauswertung.gui.UpdateEventConstants;
-import de.df.jauswertung.gui.UpdateEvents;
 import de.df.jauswertung.gui.plugins.editor.FEditorPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;

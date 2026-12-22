@@ -3,7 +3,7 @@ package de.df.jauswertung.gui.plugins.importexport;
 import javax.swing.JCheckBoxMenuItem;
 import javax.swing.JMenuItem;
 
-import de.df.jauswertung.gui.UpdateEventConstants;
+import de.df.jauswertung.core.events.UpdateEventConstants;
 import de.df.jauswertung.gui.plugins.BackupWriter;
 import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.plugins.bugreport.BugreportPlugin;

@@ -6,9 +6,9 @@ import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 import javax.swing.table.DefaultTableModel;
 
+import de.df.jauswertung.core.events.UpdateEventConstants;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.TimelimitsContainer;
-import de.df.jauswertung.gui.UpdateEventConstants;
 import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.DataTableUtils;
 import de.df.jauswertung.gui.util.I18n;

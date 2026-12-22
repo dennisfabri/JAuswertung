@@ -1,12 +1,12 @@
 package de.df.jauswertung.gui.plugins;
 
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_AKS_CHANGED;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_GLIEDERUNG_CHANGED;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_LOAD_WK;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_NEW_TN;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_NEW_WK;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_SWIMMER_CHANGED;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_SWIMMER_DELETED;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_AKS_CHANGED;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_GLIEDERUNG_CHANGED;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_LOAD_WK;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_NEW_TN;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_NEW_WK;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_SWIMMER_CHANGED;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_SWIMMER_DELETED;
 
 import java.awt.Component;
 import java.awt.event.ItemEvent;
@@ -39,6 +39,7 @@ import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 import com.xduke.xswing.DataTipManager;
 
+import de.df.jauswertung.core.events.UpdateEventConstants;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.EinzelWettkampf;
@@ -46,8 +47,6 @@ import de.df.jauswertung.daten.Mannschaft;
 import de.df.jauswertung.daten.MannschaftWettkampf;
 import de.df.jauswertung.daten.Teilnehmer;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
-import de.df.jauswertung.gui.UpdateEventConstants;
-import de.df.jauswertung.gui.UpdateEvents;
 import de.df.jauswertung.gui.plugins.editor.FEditorPlugin;
 import de.df.jauswertung.gui.plugins.starter.StarterPlugin;
 import de.df.jauswertung.gui.util.I18n;

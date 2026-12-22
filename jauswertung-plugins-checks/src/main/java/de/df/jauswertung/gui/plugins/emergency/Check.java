@@ -5,12 +5,12 @@ import java.util.ListIterator;
 
 import javax.swing.SwingUtilities;
 
+import de.df.jauswertung.core.events.UpdateEventConstants;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.MannschaftWettkampf;
 import de.df.jauswertung.daten.regelwerk.Altersklasse;
 import de.df.jauswertung.daten.regelwerk.Disziplin;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
-import de.df.jauswertung.gui.UpdateEventConstants;
 import de.df.jauswertung.gui.plugins.EmergencyPlugin;
 import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.io.AgeGroupIOUtils;

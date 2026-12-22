@@ -12,7 +12,7 @@ import javax.swing.JMenuItem;
 import org.lisasp.swing.filechooser.platform.FileChooserUtils;
 import org.lisasp.swing.filechooser.filefilter.SimpleFileFilter;
 
-import de.df.jauswertung.gui.UpdateEventConstants;
+import de.df.jauswertung.core.events.UpdateEventConstants;
 import de.df.jauswertung.gui.util.FileLoadErrorText;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;

@@ -2,11 +2,11 @@ package de.df.jauswertung.gui.plugins.registration;
 
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
+import de.df.jauswertung.core.events.UpdateEventConstants;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
-import de.df.jauswertung.gui.UpdateEventConstants;
-import de.df.jauswertung.gui.UpdateEvents;
 import de.df.jauswertung.gui.plugins.SessionPlugin;
+import de.df.jauswertung.gui.plugins.UpdateEvents;
 import de.df.jauswertung.gui.util.DisciplinesPanel;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
@@ -30,8 +30,8 @@ import javax.swing.event.DocumentListener;
 import java.awt.*;
 import java.awt.event.*;
 
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_AKS_CHANGED;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_GLIEDERUNG_CHANGED;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_AKS_CHANGED;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_GLIEDERUNG_CHANGED;
 
 public class PRegistrationInternalMannschaftStaffelPlugin extends AFeature {
 

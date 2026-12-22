@@ -1,4 +1,4 @@
-package de.df.jauswertung.gui;
+package de.df.jauswertung.gui.plugins;
 
 import java.awt.Color;
 import java.awt.Font;
@@ -19,6 +19,7 @@ import javax.imageio.ImageIO;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 
+import de.df.jauswertung.core.events.UpdateEventConstants;
 import de.df.jauswertung.gui.util.DefaultInit;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;

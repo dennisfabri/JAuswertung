@@ -2,6 +2,7 @@ package de.df.jauswertung.gui;
 
 import java.awt.Toolkit;
 
+import de.df.jauswertung.gui.plugins.PluginApplicationLauncher;
 import de.df.jauswertung.util.Utils;
 import de.df.jutils.plugin.JPanelContainer;
 import lombok.extern.slf4j.Slf4j;

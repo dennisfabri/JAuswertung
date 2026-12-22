@@ -1,7 +1,7 @@
 package de.df.jauswertung.gui.plugins.editor;
 
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_PENALTY;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_POINTS_CHANGED;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_PENALTY;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_POINTS_CHANGED;
 
 import java.awt.Component;
 import java.awt.event.ActionEvent;

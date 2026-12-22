@@ -1,7 +1,7 @@
 package de.df.jauswertung.gui.plugins.registration;
 
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_AKS_CHANGED;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_GLIEDERUNG_CHANGED;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_AKS_CHANGED;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_GLIEDERUNG_CHANGED;
 
 import java.awt.*;
 import java.awt.event.*;
@@ -12,6 +12,8 @@ import javax.swing.*;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 
+import de.df.jauswertung.core.events.UpdateEventConstants;
+import de.df.jauswertung.gui.plugins.UpdateEvents;
 import de.df.jutils.gui.JCollapsiblePanel;
 import de.df.jutils.gui.util.EDTUtils;
 import org.jdesktop.swingx.util.ComboBoxUtil;
@@ -23,8 +25,6 @@ import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.EinzelWettkampf;
 import de.df.jauswertung.daten.PropertyConstants;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
-import de.df.jauswertung.gui.UpdateEventConstants;
-import de.df.jauswertung.gui.UpdateEvents;
 import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.DisciplinesPanel;
 import de.df.jauswertung.gui.util.DisciplinesPanel.DataChangeListener;

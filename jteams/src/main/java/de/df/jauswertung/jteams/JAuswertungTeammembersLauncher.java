@@ -1,5 +1,6 @@
-package de.df.jauswertung.gui;
+package de.df.jauswertung.jteams;
 
+import de.df.jauswertung.gui.plugins.PluginApplicationLauncher;
 import de.df.jutils.plugin.JPanelContainer;
 
 public final class JAuswertungTeammembersLauncher {

@@ -1,6 +1,6 @@
 package de.df.jauswertung.gui.plugins.print;
 
-import static de.df.jauswertung.gui.UpdateEventConstants.*;
+import static de.df.jauswertung.core.events.UpdateEventConstants.*;
 
 import java.awt.*;
 import java.awt.print.Printable;

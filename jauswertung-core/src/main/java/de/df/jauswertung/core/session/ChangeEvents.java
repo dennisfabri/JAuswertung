@@ -9,7 +9,7 @@ public interface ChangeEvents {
 
     /**
      * @param reason     name of the change, passed on as the text of the update event
-     * @param reasonBits reason bits from {@link de.df.jauswertung.gui.UpdateEventConstants}
+     * @param reasonBits reason bits from {@link de.df.jauswertung.core.events.UpdateEventConstants}
      */
     void publish(String reason, long reasonBits);
 }

@@ -2,9 +2,9 @@ package de.df.jauswertung.gui.plugins.heats;
 
 import java.util.function.Consumer;
 
+import de.df.jauswertung.core.events.UpdateEventConstants;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.UpdateEventConstants;
 import de.df.jutils.gui.util.ModalFrameUtil;
 import de.df.jutils.plugin.IFeature;
 import de.df.jutils.plugin.IPluginManager;

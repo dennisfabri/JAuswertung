@@ -1,10 +1,10 @@
 package de.df.jauswertung.core.session;
 
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_FILENAME_CHANGED;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_FILTERS_CHANGED;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_FILTER_SELECTION;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_LOAD_WK;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_NEW_WK;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_FILENAME_CHANGED;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_FILTERS_CHANGED;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_FILTER_SELECTION;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_LOAD_WK;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_NEW_WK;
 
 import java.io.File;
 import java.io.IOException;

@@ -8,6 +8,7 @@ import de.df.jauswertung.gui.util.UIPreferences;
 import de.df.jauswertung.gui.veranstaltung.VeranstaltungswertungLauncher;
 import de.df.jauswertung.io.InputManager;
 import de.df.jauswertung.io.util.PrinterInit;
+import de.df.jauswertung.jteams.JAuswertungTeammembersLauncher;
 import de.df.jauswertung.util.Utils;
 import de.df.jutils.gui.util.DesignInit;
 import de.df.jutils.gui.util.DialogUtils;

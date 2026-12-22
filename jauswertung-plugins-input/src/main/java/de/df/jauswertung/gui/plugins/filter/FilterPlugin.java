@@ -1,6 +1,6 @@
 package de.df.jauswertung.gui.plugins.filter;
 
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_FILTERS_CHANGED;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_FILTERS_CHANGED;
 
 import java.awt.event.ItemListener;
 import java.util.function.Consumer;
@@ -11,8 +11,8 @@ import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JMenuItem;
 
+import de.df.jauswertung.core.events.UpdateEventConstants;
 import de.df.jauswertung.daten.Filter;
-import de.df.jauswertung.gui.UpdateEventConstants;
 import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.plugins.WarningPlugin;
 import de.df.jauswertung.gui.util.I18n;

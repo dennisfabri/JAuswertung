@@ -1,4 +1,4 @@
-package de.df.jauswertung.gui;
+package de.df.jauswertung.gui.plugins;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 

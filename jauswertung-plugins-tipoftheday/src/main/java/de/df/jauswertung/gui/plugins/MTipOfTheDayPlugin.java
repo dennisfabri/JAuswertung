@@ -8,7 +8,7 @@ import javax.swing.JDialog;
 import javax.swing.JMenuItem;
 import javax.swing.SwingUtilities;
 
-import de.df.jauswertung.gui.UpdateEventConstants;
+import de.df.jauswertung.core.events.UpdateEventConstants;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.util.Utils;

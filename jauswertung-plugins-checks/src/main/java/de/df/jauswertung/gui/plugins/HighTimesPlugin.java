@@ -1,9 +1,9 @@
 package de.df.jauswertung.gui.plugins;
 
+import de.df.jauswertung.core.events.UpdateEventConstants;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.Mannschaft;
 import de.df.jauswertung.daten.regelwerk.Altersklasse;
-import de.df.jauswertung.gui.UpdateEventConstants;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.TimeWarnings;
 import de.df.jutils.gui.util.DialogUtils;

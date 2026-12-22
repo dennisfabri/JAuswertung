@@ -1,4 +1,4 @@
-package de.df.jauswertung.gui;
+package de.df.jauswertung.core.events;
 
 public final class UpdateEventConstants {
 

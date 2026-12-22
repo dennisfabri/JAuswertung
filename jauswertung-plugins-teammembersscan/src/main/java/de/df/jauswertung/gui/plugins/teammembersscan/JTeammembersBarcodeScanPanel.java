@@ -13,6 +13,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
+import de.df.jauswertung.core.events.UpdateEventConstants;
 import de.df.jutils.gui.JCollapsiblePanel;
 import de.df.jutils.gui.util.EDTUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -24,7 +25,6 @@ import de.df.jauswertung.daten.Mannschaft;
 import de.df.jauswertung.daten.MannschaftWettkampf;
 import de.df.jauswertung.daten.Mannschaftsmitglied;
 import de.df.jauswertung.daten.PropertyConstants;
-import de.df.jauswertung.gui.UpdateEventConstants;
 import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.JTeammembersStatusPanel;

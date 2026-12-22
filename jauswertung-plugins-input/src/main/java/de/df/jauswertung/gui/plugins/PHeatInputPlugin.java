@@ -1,7 +1,7 @@
 package de.df.jauswertung.gui.plugins;
 
 import static de.df.jauswertung.daten.PropertyConstants.HEATS_LANES;
-import static de.df.jauswertung.gui.UpdateEventConstants.REASON_LAUF_LIST_CHANGED;
+import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_LAUF_LIST_CHANGED;
 
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
@@ -24,6 +24,7 @@ import javax.swing.SwingConstants;
 
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
+import de.df.jauswertung.core.events.UpdateEventConstants;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.Eingabe;
@@ -32,7 +33,6 @@ import de.df.jauswertung.daten.TimelimitsContainer;
 import de.df.jauswertung.daten.laufliste.*;
 import de.df.jauswertung.daten.regelwerk.Altersklasse;
 import de.df.jauswertung.daten.regelwerk.Strafe;
-import de.df.jauswertung.gui.UpdateEventConstants;
 import de.df.jauswertung.gui.plugins.editor.FEditorPlugin;
 import de.df.jauswertung.gui.plugins.zielrichterentscheid.MZielrichterentscheidPlugin;
 import de.df.jauswertung.gui.util.I18n;

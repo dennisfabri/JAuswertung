@@ -2,8 +2,8 @@ package de.df.jauswertung.gui.veranstaltung;
 
 import java.nio.file.Path;
 
+import de.df.jauswertung.core.events.UpdateEventConstants;
 import de.df.jauswertung.daten.veranstaltung.Veranstaltung;
-import de.df.jauswertung.gui.UpdateEventConstants;
 import de.df.jauswertung.gui.plugins.FileCore;
 import de.df.jauswertung.io.exception.FileLoadException;
 import de.df.jutils.plugin.AFeature;
