@@ -266,8 +266,11 @@ There is no server behind the UI, so the desktop application is the only line of
   ids, and public APIs used by other modules or sibling projects unless the task explicitly requires changing them.
   When in doubt, make the smallest change that satisfies the requirement — but escalate to the stricter rule when the
   concern is file compatibility, data integrity of a running competition, or correctness of results.
-- **Language**: identifiers in the domain and GUI follow the existing German vocabulary (`Wettkampf`, `Schwimmer`,
-  `Laufliste`, `Altersklasse`, `Strafe`); reuse those terms instead of introducing English synonyms for the same concept.
+- **Language**: domain concepts are named in German, following the existing vocabulary (`Wettkampf`, `Schwimmer`,
+  `Laufliste`, `Altersklasse`, `Strafe`, `Zeiteingabe`); reuse those terms instead of introducing English synonyms
+  for the same concept. Basic technical concepts are named in English (session, lock, change, copy, load/save, event,
+  listener, file). Names combine both, e.g. `WettkampfSession` or `copyWettkampf()`. Existing code still mixes this up
+  (`kopiereWettkampf`, `Modellsperre`); new code follows the rule, and old names are not renamed for it alone.
 
 ## Git Workflow
 
