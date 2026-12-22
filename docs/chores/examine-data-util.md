@@ -6,9 +6,10 @@ leaves it unclassified until it has been examined; the model already depends on 
 `daten-outgoing-references.md`).
 
 Known findings so far: the team-code format has moved from `Team` to `valueobjects.TeamCode`, `SchwimmerUtils` has
-moved here from `gui.util`, `RandomUtils` only returns `new Random()`. Since step 1.7 of `docs/migration.md`, `util` also holds `PenaltyUtils`
-(formats penalty texts, referenced from `Strafen`), and `valueobjects` holds `LaufInfo`, `TimeStatus`, `Zieleinlaufkarte`
-and `SchwimmerInfo`, whose `getHeatDifference` and `isSimilar` carry comparison logic.
+moved here from `gui.util`, `RandomUtils` only returns `new Random()`. Since step 1.7 of `docs/migration.md`, `util`
+also holds `PenaltyUtils` (formats penalty texts, referenced from `Strafen`), and `valueobjects` holds `LaufInfo`,
+`TimeStatus`, `Zieleinlaufkarte` and `SchwimmerInfo`, whose `getHeatDifference` and `isSimilar` carry comparison
+logic. Its name collides with the unrelated `util.ergebnis.SchwimmerInfo`.
 
 ## Done when
 

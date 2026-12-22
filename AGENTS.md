@@ -2,9 +2,10 @@
 
 JAuswertung is a Swing desktop application for running lifesaving competitions (primarily DLRG): registrations,
 heats, time entry, scoring, checks, printing, import/export. It is a Maven multi-module project (Java 25, root
-`pom.xml`, groupId `de.dennisfabri.jauswertung`); all code lives under `de.df.jauswertung.*`. Every package of the main sources belongs to exactly one
-module (`PackageOwnershipTest` in `jauswertung`); a plugin module puts its classes into `de.df.jauswertung.gui.plugins.<topic>`,
-while `de.df.jauswertung.gui.plugins` itself belongs to `jauswertung-plugins-base`. There is no JPMS.
+`pom.xml`, groupId `de.dennisfabri.jauswertung`); all code lives under `de.df.jauswertung.*`. Every package of the
+main sources belongs to exactly one module (`PackageOwnershipTest` in `jauswertung`); a plugin module puts its classes
+into `de.df.jauswertung.gui.plugins.<topic>`, while `de.df.jauswertung.gui.plugins` itself belongs to
+`jauswertung-plugins-base`. There is no JPMS.
 
 ## Desktop, Not a Backend
 
