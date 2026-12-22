@@ -26,6 +26,7 @@ import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 import de.df.jauswertung.core.events.UpdateEventConstants;
 import de.df.jauswertung.core.zeiteingabe.Zeiteingabe;
+import de.df.jauswertung.core.zeiteingabe.Zeitpruefung;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.Eingabe;
@@ -560,12 +561,17 @@ public class PHeatInputPlugin extends ANullPlugin {
         }
     }
 
+    private boolean confirmStoredTime(ASchwimmer s, int disziplin) {
+        int zeit = s.getZeit(disziplin);
+        return zeiteingabe.pruefeZeit(s, disziplin, zeit) == Zeitpruefung.PLAUSIBEL
+                || TimeWarnings.confirmTime(controller.getWindow(), s, zeit);
+    }
+
     private boolean hasHighPoints(int index) {
         if (swimmers[index] == null) {
             return true;
         }
-        if (!TimeWarnings.checkTimeAndNotify(controller.getWindow(), swimmers[index],
-                                             strategy.getDiscipline(index))) {
+        if (!confirmStoredTime(swimmers[index], strategy.getDiscipline(index))) {
             JIntegerField input = inputs[index];
             EDTUtils.requestFocus(controller.getWindow(), input);
             return false;
