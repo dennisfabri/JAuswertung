@@ -2,20 +2,26 @@ package de.df.jauswertung.gui.plugins.input;
 
 import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_POINTS_CHANGED;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.mockStatic;
 import static org.mockito.Mockito.verify;
 
 import java.awt.Component;
 import java.awt.Container;
+import java.awt.event.FocusEvent;
+import java.awt.event.FocusListener;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import javax.swing.SwingUtilities;
 
 import org.junit.jupiter.api.Test;
+import org.mockito.MockedStatic;
 
 import de.df.jauswertung.daten.EinzelWettkampf;
 import de.df.jauswertung.daten.PropertyConstants;
@@ -29,9 +35,11 @@ import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Strafen;
 import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.plugins.zielrichterentscheid.MZielrichterentscheidPlugin;
+import de.df.jauswertung.util.ergebnis.FormelDLRG2007;
 import de.df.jauswertung.util.ergebnis.FormelILS;
 import de.df.jauswertung.util.ergebnis.FormelILSFinals;
 import de.df.jutils.gui.JIntegerField;
+import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.plugin.IPluginManager;
 
 /**
@@ -112,6 +120,42 @@ class PHeatInputPluginTest {
         assertEquals(6000, schwimmer.getZeit(round.getId()));
         assertEquals(0, schwimmer.getZeit(DISZIPLIN));
         verify(controller).sendDataUpdateEvent("ChangeTime", REASON_POINTS_CHANGED, schwimmer, DISZIPLIN, plugin);
+    }
+
+    private int askedOnFocusLost() throws Exception {
+        AtomicInteger gefragt = new AtomicInteger();
+        SwingUtilities.invokeAndWait(() -> {
+            try (MockedStatic<DialogUtils> dialogs = mockStatic(DialogUtils.class)) {
+                dialogs.when(() -> DialogUtils.askAndWarn(any(), anyString(), anyString(), anyString())).then(_ -> {
+                    gefragt.incrementAndGet();
+                    return true;
+                });
+                for (FocusListener listener : input.getFocusListeners()) {
+                    listener.focusLost(new FocusEvent(input, FocusEvent.FOCUS_LOST));
+                }
+            }
+        });
+        return gefragt.get();
+    }
+
+    @Test
+    void nachEinerZeitSchnellerAlsDerRekordWirdBeimVerlassenGefragt() throws Exception {
+        competition(FormelDLRG2007.ID);
+        heat();
+        open();
+        type("5900");
+
+        assertEquals(1, askedOnFocusLost());
+    }
+
+    @Test
+    void nachEinerZeitLangsamerAlsDerRekordWirdBeimVerlassenNichtGefragt() throws Exception {
+        competition(FormelDLRG2007.ID);
+        heat();
+        open();
+        type("10001");
+
+        assertEquals(0, askedOnFocusLost());
     }
 
     private void type(String text) throws Exception {
