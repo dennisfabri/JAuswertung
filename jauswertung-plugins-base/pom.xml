@@ -7,7 +7,7 @@
 		<artifactId>jauswertung-project</artifactId>
 		<version>19.0.0</version>
 	</parent>
-	<artifactId>jauswertung-plugins-core</artifactId>
+	<artifactId>jauswertung-plugins-base</artifactId>
 	<dependencies>
 		<dependency>
 			<groupId>de.dennisfabri.jutils</groupId>

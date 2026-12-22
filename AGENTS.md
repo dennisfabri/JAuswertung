@@ -35,7 +35,7 @@ Listed bottom-up; the order of `<modules>` in the root `pom.xml` follows this la
 | `jauswertung-times-extractor`, `-ares`, `-dp-extensions`, `-web` | Integrations: time extraction, Ares timing, display tool/splitter, result upload. |
 | `jauswertung-akeditor` | Rulebook/age-group editor (`JAKsEditor`). |
 | `jauswertung-core` | Application layer without UI (`de.df.jauswertung.core`): the session around the current competition and the use cases, being built up step by step (`docs/migration.md`). Domain rules stay in `jauswertung-data`. Its `ModulregelnTest` forbids Swing, AWT, printing, jutils GUI/print/plugin and plugin classes, and reading preferences, system properties or beta flags (only in calls made by core classes themselves, not inside the io and data classes they call); the plugin layer passes such values in. |
-| `jauswertung-plugins-*` | GUI plugins. `-core` (`SessionPlugin`: connects the `WettkampfSession` of `jauswertung-core` to the plugins: title, update events, dirty flag) and `-editor` are the base most others build on; `-input` (time entry, electronic timing, referees, …), `-print` (all printers), `-heats`, `-checks`, `-importexport` (wizards, autosave), `-undoredo`, etc. |
+| `jauswertung-plugins-*` | GUI plugins. `-base` (`SessionPlugin`: connects the `WettkampfSession` of `jauswertung-core` to the plugins: title, update events, dirty flag) and `-editor` are the base most others build on; `-input` (time entry, electronic timing, referees, …), `-print` (all printers), `-heats`, `-checks`, `-importexport` (wizards, autosave), `-undoredo`, etc. |
 | `jauswertung-veranstaltungswertung` | Event-wide scoring app (`.vs` files, uses `plugins-veranstaltung/`). |
 | `jteams` | Team-member registration app (uses `plugins-mmm/`). |
 | `jauswertung` | Aggregator: entry points (`gui.JAuswertungLauncher`, `gui.Launcher` file-association dispatcher, `AresLauncher`, …) and the German user manual (`src/site/de/markdown`). |
@@ -45,7 +45,7 @@ Listed bottom-up; the order of `<modules>` in the root `pom.xml` follows this la
 
 ### Dependency Rules
 
-- `data` → `swing` → `print` → `io` → integrations → `core` → `plugins-core` → `plugins-editor` → other plugins → `jteams` /
+- `data` → `swing` → `print` → `io` → integrations → `core` → `plugins-base` → `plugins-editor` → other plugins → `jteams` /
   `jauswertung` → `misc` / `setup`.
 - Lower modules never depend on plugin or GUI-aggregator modules. The domain model in `jauswertung-data` must not depend
   on Swing panels, plugins, or I/O formats.

@@ -107,7 +107,7 @@ Size as in [architecture/README.md](architecture/README.md): S < 1 day, M 1–3 
 | 1.3 | Port `Aenderungen`; plugin adapter sends the unchanged reason bits | S | 1.2 | — | done |
 | 1.4 | Preferences and clock that the session and the first services need are passed in, not read statically; `ModulregelnTest` forbids preferences, system properties and beta flags in core, in calls made by core classes themselves (no clock needed yet) | S | 1.2 | [application-context](architecture/application-context.md) (part) | done |
 | 1.5 | Rename `CorePlugin` → `SessionPlugin` (plugin id unchanged) | S | 1.2 | — | done |
-| 1.6 | Rename module `jauswertung-plugins-core` → `jauswertung-plugins-base` | M | 1.2 | — | open |
+| 1.6 | Rename module `jauswertung-plugins-core` → `jauswertung-plugins-base` | M | 1.2 | — | done |
 
 ### Phase 2: Pilot `Zeiteingabe`
 
