@@ -1,6 +1,7 @@
 package de.df.jauswertung.gui;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -16,7 +17,7 @@ import org.junit.jupiter.api.Test;
 
 /**
  * Every package of the main sources belongs to exactly one module, so that a package says where its classes live and
- * no class reaches package-private members across modules.
+ * no main class reaches package-private members across modules.
  */
 class PackageOwnershipTest {
 
@@ -33,6 +34,9 @@ class PackageOwnershipTest {
                 }
             }
         }
+
+        assertTrue(modulesByPackage.containsKey("de.df.jauswertung.daten"),
+                "no module sources found below " + MODULES.toAbsolutePath());
 
         List<String> shared = modulesByPackage.entrySet().stream().filter(e -> e.getValue().size() > 1)
                 .map(e -> e.getKey() + " " + e.getValue()).toList();

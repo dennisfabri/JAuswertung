@@ -16,7 +16,8 @@ import de.df.jauswertung.util.Utils;
 /**
  * The application layer stays free of UI, printing and plugins, so its use cases run and are tested without a GUI. Its
  * dependencies bring Swing onto the class path, so only this rule keeps it out. Process-wide state (preferences,
- * system properties such as {@code user.dir}, environment variables, beta flags) is passed in by the plugin layer, not read here.
+ * system properties such as {@code user.dir}, environment variables, beta flags) is passed in by the plugin layer, not
+ * read here.
  */
 class ModuleRulesTest {
 

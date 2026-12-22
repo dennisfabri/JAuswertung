@@ -81,10 +81,12 @@ class ModelLockTest {
         awaitLatch(copying);
 
         CompletableFuture<ModelChange> change = CompletableFuture.supplyAsync(lock::startChange);
-        assertThrows(TimeoutException.class, () -> change.get(300, TimeUnit.MILLISECONDS));
-        assertFalse(copy.isDone());
-
-        proceed.countDown();
+        try {
+            assertThrows(TimeoutException.class, () -> change.get(300, TimeUnit.MILLISECONDS));
+            assertFalse(copy.isDone());
+        } finally {
+            proceed.countDown();
+        }
         change.get().close();
         assertEquals(Optional.of("copy"), copy.get());
     }

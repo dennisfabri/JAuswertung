@@ -38,7 +38,7 @@ class JImportWizardTest {
         assertEquals("Fehler in \"Tabelle1 C7\"", JImportWizard.getEntryErrorTitle(tee));
     }
 
-    static Stream<Exception> fehler() {
+    static Stream<Exception> failures() {
         return Stream.of(new TableEntryException("x", "a.xlsx", "Tabelle1", 6, 2),
                          new TableFormatException(new int[]{0}, "a.xlsx", "Tabelle1"),
                          new TableException("x", "a.xlsx", "Tabelle1"),
@@ -49,9 +49,9 @@ class JImportWizardTest {
                          new LeftoverDataException(1, 2));
     }
 
-    private static JImportWizard.ImportCall scheitertMit(Exception fehler) throws Exception {
+    private static JImportWizard.ImportCall failingWith(Exception failure) throws Exception {
         JImportWizard.ImportCall importCall = Mockito.mock(JImportWizard.ImportCall.class);
-        Mockito.when(importCall.call()).thenThrow(fehler);
+        Mockito.when(importCall.call()).thenThrow(failure);
         return importCall;
     }
 
@@ -63,20 +63,20 @@ class JImportWizardTest {
     }
 
     @ParameterizedTest
-    @MethodSource("fehler")
-    void fehlgeschlagenerImportLiefertKeinErgebnisUndZeigtDenFehler(Exception fehler) throws Exception {
+    @MethodSource("failures")
+    void fehlgeschlagenerImportLiefertKeinErgebnisUndZeigtDenFehler(Exception failure) throws Exception {
         try (MockedStatic<DialogUtils> dialoge = Mockito.mockStatic(DialogUtils.class)) {
-            assertNull(JImportWizard.importiere(null, scheitertMit(fehler), () -> true));
+            assertNull(JImportWizard.importiere(null, failingWith(failure), () -> true));
 
             dialoge.verify(() -> DialogUtils.warn(any(), any(), any(), any()));
         }
     }
 
     @ParameterizedTest
-    @MethodSource("fehler")
-    void fehlgeschlagenerImportOhneAnzeigeZeigtKeinenDialog(Exception fehler) throws Exception {
+    @MethodSource("failures")
+    void fehlgeschlagenerImportOhneAnzeigeZeigtKeinenDialog(Exception failure) throws Exception {
         try (MockedStatic<DialogUtils> dialoge = Mockito.mockStatic(DialogUtils.class)) {
-            assertNull(JImportWizard.importiere(null, scheitertMit(fehler), () -> false));
+            assertNull(JImportWizard.importiere(null, failingWith(failure), () -> false));
 
             dialoge.verifyNoInteractions();
         }
