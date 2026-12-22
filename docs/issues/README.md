@@ -15,5 +15,6 @@ Every row has a severity and a size; keep the table ordered by severity (High, M
 | --- | --- | --- | --- |
 | [The web server answers with an error when the filter matches nobody](http-server-empty-filter-error.md) | Medium | S | Links on the start page lead to status 500 instead of not being offered |
 | [Saving and opening a competition with a logo changes its "last changed" date](last-change-stamped-by-logo.md) | Medium | S | Printouts show the time of saving or opening as "Stand" |
+| [The mean time cannot be entered in the heat input of competitions with heats](heat-input-mean-time-finals.md) | Medium | M | "m" does nothing in finals; the mean time editor only knows disciplines, not rounds |
 | [A long backup path pushes the "…" button out of the options dialog](backup-options-long-path.md) | Low | S | The directory can then only be typed |
 | [Headings of columns without values are cut off in the printed results](results-print-cut-headings.md) | Low | M | "100m R…" and "Z…" although the page has room |
