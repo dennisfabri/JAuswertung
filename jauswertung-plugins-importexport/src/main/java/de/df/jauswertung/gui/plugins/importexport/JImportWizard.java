@@ -37,7 +37,9 @@ import java.awt.*;
 import java.awt.event.*;
 import java.io.File;
 import java.io.IOException;
+import java.lang.reflect.UndeclaredThrowableException;
 import java.util.*;
+import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutionException;
 import java.util.function.BooleanSupplier;
 
@@ -108,7 +110,7 @@ class JImportWizard extends JWizardFrame implements FinishListener, CancelListen
 
     @Override
     public void setVisible(boolean visible) {
-        beginneNeuenLauf();
+        neuerLauf();
         results = null;
         if (visible) {
             getWizard().setFinishButtonEnabled(false);
@@ -119,7 +121,7 @@ class JImportWizard extends JWizardFrame implements FinishListener, CancelListen
     /**
      * A reader that was started before belongs to an outdated run, and its result is ignored.
      */
-    private int beginneNeuenLauf() {
+    private int neuerLauf() {
         return ++aktuellerLauf;
     }
 
@@ -511,7 +513,7 @@ class JImportWizard extends JWizardFrame implements FinishListener, CancelListen
             results = null;
             String filename = file.getText().trim();
             if (!filename.isEmpty()) {
-                Runnable r = new ImportRunner(beginneNeuenLauf(), getSelectedImportType(), filename.split(";"),
+                Runnable r = new ImportRunner(neuerLauf(), getSelectedImportType(), filename.split(";"),
                                               format.getSelectedItemname(), core.getWettkampf());
                 new Thread(r, "ProgressPageUpdate").start();
             }
@@ -534,7 +536,7 @@ class JImportWizard extends JWizardFrame implements FinishListener, CancelListen
             });
         }
 
-        private void uebernimm(int lauf, Object ergebnis) {
+        private void accept(int lauf, Object ergebnis) {
             if (!istAktuell(lauf)) {
                 return;
             }
@@ -567,7 +569,7 @@ class JImportWizard extends JWizardFrame implements FinishListener, CancelListen
                                              () -> ImportManager.importData(importType, filenames, formatName, wk,
                                                                             s -> insertText(lauf, s)),
                                              () -> istAktuell(lauf));
-                EDTUtils.executeOnEDT(() -> uebernimm(lauf, ergebnis));
+                EDTUtils.executeOnEDT(() -> accept(lauf, ergebnis));
             }
         }
 
@@ -727,13 +729,9 @@ class JImportWizard extends JWizardFrame implements FinishListener, CancelListen
         setVisible(false);
     }
 
-    interface Importaufruf {
-        Object importiere() throws TableEntryException, TableFormatException, TableException, IOException;
-    }
-
-    static Object importiere(Window parent, Importaufruf aufruf, BooleanSupplier display) {
+    static Object importiere(Window parent, Callable<Object> importCall, BooleanSupplier display) {
         try {
-            return aufruf.importiere();
+            return importCall.call();
         } catch (TableEntryException tee) {
             if (display.getAsBoolean()) {
                 DialogUtils.warn(parent, getEntryErrorTitle(tee), tee.getData(), null);
@@ -765,6 +763,10 @@ class JImportWizard extends JWizardFrame implements FinishListener, CancelListen
                 DialogUtils.warn(parent, I18n.get("Error"), I18n.get("ReadErrorOccured"),
                                  I18n.get("OldFileExcelFormat"));
             }
+        } catch (RuntimeException e) {
+            throw e;
+        } catch (Exception e) {
+            throw new UndeclaredThrowableException(e);
         }
         return null;
     }

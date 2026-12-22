@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.ArgumentMatchers.any;
 
 import java.io.IOException;
+import java.util.concurrent.Callable;
 import java.util.stream.Stream;
 
 import org.apache.poi.hssf.OldExcelFormatException;
@@ -49,10 +50,11 @@ class JImportWizardTest {
                          new LeftoverDataException(1, 2));
     }
 
-    private static JImportWizard.Importaufruf scheitertMit(Exception fehler) throws Exception {
-        JImportWizard.Importaufruf aufruf = Mockito.mock(JImportWizard.Importaufruf.class);
-        Mockito.when(aufruf.importiere()).thenThrow(fehler);
-        return aufruf;
+    @SuppressWarnings("unchecked")
+    private static Callable<Object> scheitertMit(Exception fehler) throws Exception {
+        Callable<Object> importCall = Mockito.mock(Callable.class);
+        Mockito.when(importCall.call()).thenThrow(fehler);
+        return importCall;
     }
 
     @Test
