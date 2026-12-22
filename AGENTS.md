@@ -72,7 +72,7 @@ Listed bottom-up; the order of `<modules>` in the root `pom.xml` follows this la
 The plugin framework is `jutils-plugin` in the sibling project `jutils-legacy` (`de.df.jutils.plugin`: `IPlugin`,
 `APlugin`, `AFeature`, `PluginManager`, `UpdateEvent`).
 
-- Each plugin has an XML descriptor **without file extension** in `jauswertung-files/src/main/resources/plugins/`
+- Each plugin has an XML descriptor `<name>.plugin` in `jauswertung-files/src/main/resources/plugins/`
   (and `plugins-mmm/` if jteams needs it; the Veranstaltungswertung has its own set in `plugins-veranstaltung/`), e.g.
   `<plugin name="Printplugin" id="de.df.jauswertung.print" classname="de.df.jauswertung.gui.plugins.print.PPrintPlugin"><dependency id="de.df.jauswertung.core"/></plugin>`.
 - `PluginManager` scans the plugin directory of the application (`user.dir/plugins` for JAuswertung), sorts plugins
