@@ -119,7 +119,7 @@ public class PTimeInputPlugin extends ANullPlugin {
             if (swimmers[index].getStrafen(disciplineNumber).isEmpty() && penalties.isEmpty()) {
                 return false;
             }
-            swimmers[index].setStrafen(index, penalties);
+            swimmers[index].setStrafen(disciplineNumber, penalties);
             return true;
         }
 
@@ -130,7 +130,7 @@ public class PTimeInputPlugin extends ANullPlugin {
 
         @Override
         public void addStrafe(Strafe penalty) {
-            swimmers[index].addStrafe(index, penalty);
+            swimmers[index].addStrafe(disciplineNumber, penalty);
 
         }
 

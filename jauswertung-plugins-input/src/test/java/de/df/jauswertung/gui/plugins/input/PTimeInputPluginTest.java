@@ -26,6 +26,7 @@ import de.df.jauswertung.daten.Teilnehmer;
 import de.df.jauswertung.daten.regelwerk.Altersklasse;
 import de.df.jauswertung.daten.regelwerk.Disziplin;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
+import de.df.jauswertung.daten.regelwerk.Strafe;
 import de.df.jauswertung.daten.regelwerk.Strafen;
 import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.util.ergebnis.FormelILS;
@@ -46,6 +47,10 @@ class PTimeInputPluginTest {
     private JComboBox<?> discipline;
 
     private void open(String formel) throws Exception {
+        open(formel, 0, 0, 0);
+    }
+
+    private void open(String formel, int row, int disz, int storedTime) throws Exception {
         Disziplin[] disziplinen = { new Disziplin("A", 6000, 50, 1), new Disziplin("B", 6000, 50, 1) };
         Regelwerk regelwerk = new Regelwerk(1, true, formel);
         regelwerk.setAk(0, new Altersklasse("AK", new Disziplin[][] { disziplinen, disziplinen }, false));
@@ -53,6 +58,9 @@ class PTimeInputPluginTest {
         schwimmer = wk.createTeilnehmer("1", "Muster", "Max", 2010, true, "Musterstadt", 0, "");
         wk.addSchwimmer(schwimmer);
         schwimmer.setDisciplineChoice(new boolean[] { true, true });
+        if (storedTime > 0) {
+            schwimmer.setZeit(disz, storedTime);
+        }
 
         SessionPlugin core = mock(SessionPlugin.class);
         doReturn(wk).when(core).getWettkampf();
@@ -67,8 +75,9 @@ class PTimeInputPluginTest {
             List<JComboBox<?>> boxes = new ArrayList<>();
             collect(panel, fields, boxes);
             discipline = boxes.getFirst();
+            discipline.setSelectedIndex(disz);
         });
-        type(startnumber(0), String.valueOf(schwimmer.getStartnummer()));
+        type(startnumber(row), String.valueOf(schwimmer.getStartnummer()));
     }
 
     @Test
@@ -124,6 +133,25 @@ class PTimeInputPluginTest {
 
         assertEquals(0, schwimmer.getZeit(0));
         verify(controller, times(2)).sendDataUpdateEvent("ChangeTime", REASON_POINTS_CHANGED, schwimmer, 0, plugin);
+    }
+
+    @Test
+    void eineStrafeGehoertZurGewaehltenDisziplinUndNichtZurZeile() throws Exception {
+        open(FormelILS.ID, 1, 0, 0);
+
+        type(input(1), "d");
+
+        assertEquals(List.of(Strafe.DISQUALIFIKATION), schwimmer.getStrafen(0));
+        assertEquals(List.of(), schwimmer.getStrafen(1));
+    }
+
+    @Test
+    void eineStrafeInEinerZeileJenseitsDerDisziplinanzahlWirdVergeben() throws Exception {
+        open(FormelILS.ID, 3, 1, 0);
+
+        type(input(3), "d");
+
+        assertEquals(List.of(Strafe.DISQUALIFIKATION), schwimmer.getStrafen(1));
     }
 
     private JIntegerField startnumber(int row) {
