@@ -56,7 +56,7 @@ class JImportWizard extends JWizardFrame implements FinishListener, CancelListen
     private final JFilePage file;
     private final SelectionPage selection;
     private Object results = null;
-    private volatile int aktuellerLauf = 0;
+    private volatile int currentRunId = 0;
 
     public JImportWizard(JFrame parent, SessionPlugin c, IPluginManager con, ImportExportMode mode) {
         super(parent, I18n.get("Import"), WizardUIElementsProvider.getInstance(), false);
@@ -110,7 +110,7 @@ class JImportWizard extends JWizardFrame implements FinishListener, CancelListen
 
     @Override
     public void setVisible(boolean visible) {
-        neuerLauf();
+        startNewRun();
         results = null;
         if (visible) {
             getWizard().setFinishButtonEnabled(false);
@@ -121,12 +121,12 @@ class JImportWizard extends JWizardFrame implements FinishListener, CancelListen
     /**
      * A reader that was started before belongs to an outdated run, and its result is ignored.
      */
-    private int neuerLauf() {
-        return ++aktuellerLauf;
+    private int startNewRun() {
+        return ++currentRunId;
     }
 
-    private boolean istAktuell(int lauf) {
-        return lauf == aktuellerLauf;
+    private boolean isCurrent(int runId) {
+        return runId == currentRunId;
     }
 
     void browseFile() {
@@ -513,7 +513,7 @@ class JImportWizard extends JWizardFrame implements FinishListener, CancelListen
             results = null;
             String filename = file.getText().trim();
             if (!filename.isEmpty()) {
-                Runnable r = new ImportRunner(neuerLauf(), getSelectedImportType(), filename.split(";"),
+                Runnable r = new ImportRunner(startNewRun(), getSelectedImportType(), filename.split(";"),
                                               format.getSelectedItemname(), core.getWettkampf());
                 new Thread(r, "ProgressPageUpdate").start();
             }
@@ -528,19 +528,19 @@ class JImportWizard extends JWizardFrame implements FinishListener, CancelListen
         public void update() {
         }
 
-        private void insertText(int lauf, String t) {
+        private void insertText(int runId, String t) {
             EDTUtils.executeOnEDT(() -> {
-                if (istAktuell(lauf)) {
+                if (isCurrent(runId)) {
                     new TextRunnable(t).run();
                 }
             });
         }
 
-        private void accept(int lauf, Object ergebnis) {
-            if (!istAktuell(lauf)) {
+        private void accept(int runId, Object result) {
+            if (!isCurrent(runId)) {
                 return;
             }
-            results = ergebnis;
+            results = result;
             if (getWizard().isCurrentPage(this)) {
                 getWizard().setNextButtonEnabled(results != null);
             }
@@ -548,15 +548,15 @@ class JImportWizard extends JWizardFrame implements FinishListener, CancelListen
 
         private final class ImportRunner implements Runnable {
 
-            private final int lauf;
+            private final int runId;
             private final ImportExportTypes importType;
             private final String[] filenames;
             private final String formatName;
             private final AWettkampf<?> wk;
 
-            private ImportRunner(int lauf, ImportExportTypes importType, String[] filenames, String formatName,
+            private ImportRunner(int runId, ImportExportTypes importType, String[] filenames, String formatName,
                                  AWettkampf<?> wk) {
-                this.lauf = lauf;
+                this.runId = runId;
                 this.importType = importType;
                 this.filenames = filenames;
                 this.formatName = formatName;
@@ -565,11 +565,11 @@ class JImportWizard extends JWizardFrame implements FinishListener, CancelListen
 
             @Override
             public void run() {
-                Object ergebnis = importiere(JImportWizard.this,
+                Object result = importiere(JImportWizard.this,
                                              () -> ImportManager.importData(importType, filenames, formatName, wk,
-                                                                            s -> insertText(lauf, s)),
-                                             () -> istAktuell(lauf));
-                EDTUtils.executeOnEDT(() -> accept(lauf, ergebnis));
+                                                                            s -> insertText(runId, s)),
+                                             () -> isCurrent(runId));
+                EDTUtils.executeOnEDT(() -> accept(runId, result));
             }
         }
 
