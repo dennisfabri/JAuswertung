@@ -12,7 +12,18 @@ import java.io.OutputStreamWriter;
 import java.io.Reader;
 import java.io.Writer;
 import java.nio.charset.StandardCharsets;
-import java.util.Collection;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Hashtable;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.Vector;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.text.StringEscapeUtils;
 import org.mozilla.universalchardet.UniversalDetector;
@@ -74,7 +85,6 @@ public final class IOUtils {
     private static XStream instance = null;
 
     private IOUtils() {
-        // Hide constructor
     }
 
     static Object fromXML(InputStream is) throws IOException {
@@ -278,17 +288,18 @@ public final class IOUtils {
         xstream.addPermission(NullPermission.NULL);
         xstream.addPermission(PrimitiveTypePermission.PRIMITIVES);
         xstream.addPermission(ArrayTypePermission.ARRAYS);
-        xstream.allowTypeHierarchy(Collection.class);
-        xstream.allowTypesByWildcard(new String[] { "de.df.jauswertung.daten.**", "java.util.*", "java.lang.*",
+        xstream.allowTypes(new Class[] { String.class, Boolean.class, Byte.class, Character.class, Double.class,
+                Float.class, Integer.class, Long.class, Short.class, Date.class, ArrayList.class, HashMap.class,
+                HashSet.class, Hashtable.class, LinkedHashMap.class, LinkedHashSet.class, LinkedList.class,
+                Vector.class });
+        // XStream saves ArrayList, HashMap and HashSet under the names of these interfaces
+        xstream.allowTypes(new Class[] { List.class, Map.class, Set.class });
+        xstream.allowTypesByWildcard(new String[] { "de.df.jauswertung.daten.**",
                 "de.df.jauswertung.print.graphics.*",
                 "de.df.jutils.print.PageSetting" });
     }
 
     private static class StringConverter extends AbstractSingleValueConverter {
-
-        public StringConverter() {
-            // Nothing to do
-        }
 
         @Override
         public boolean canConvert(@SuppressWarnings("rawtypes") Class clazz) {

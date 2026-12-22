@@ -93,6 +93,11 @@ The plugin framework is `jutils-plugin` in the sibling project `jutils-legacy` (
   helpers — and must not touch Swing components.
 - When background work reads or changes the model, prevent concurrent edits to the same data for its duration (e.g.
   keep the parent window disabled, as `PrintExecutor` does), and update the UI afterwards on the EDT.
+- Every change of the current competition on a background thread is marked with
+  `try (var _ = core.beginneModellaenderung())`; send the update event after the block. A missing mark is not detected
+  and lets autosave, backup, web server and upload pick up a half-changed competition.
+- Background work that only reads the current competition while the user can go on editing works on
+  `core.kopiereWettkampf()`, which is empty while a change is marked.
 - Printing: call `PrintExecutor.print(...)` / `PrintExecutor.preview(...)` (jutils-print) on the EDT. It builds the
   `Printable` in the background. Read widget state on the EDT first and pass it into the creator; never read Swing
   components inside the lambda:
@@ -138,7 +143,7 @@ The plugin framework is `jutils-plugin` in the sibling project `jutils-legacy` (
   groups of all `Einzel`/`Mannschaft` files; those groups were reduced to the valid "Senioren" (AK 15/16, AK 17/18,
   AK Offen) inside the files and `RESULTS.csv` was updated, because the merged age group now requires matching
   disciplines and settings.
-- Autosave (`MImportExportPlugin.autosave()`) reuses the same serialization — changes to it affect autosave too.
+- Autosave and backup (`Kopiensicherung`) reuse the same serialization — changes to it affect them too.
 - Undo/redo keeps deep copies of the whole competition (`Utils.copy`), not serialized snapshots; saving a competition
   with a logo copies it the same way. Every class reachable from `AWettkampf` must be copyable by it: records are
   rebuilt through their canonical constructor, and a cycle that runs through a record fails with

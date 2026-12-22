@@ -12,12 +12,12 @@ import javax.swing.JPanel;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.util.PrintManager;
 import de.df.jauswertung.util.SchwimmerUtils;
 import de.df.jutils.gui.JMiddleline;
 import de.df.jutils.gui.border.ExtendedLineBorder;
 import de.df.jutils.gui.layout.SimpleTableBuilder;
 import de.df.jutils.print.PageMode;
-import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.printables.AComponentMultiOnPagePrintable;
 
 public final class ZieleinlaufkartenPrintable<T extends ASchwimmer> extends AComponentMultiOnPagePrintable {

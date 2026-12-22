@@ -20,18 +20,22 @@ import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.kampfrichter.KampfrichterVerwaltung;
 import de.df.jauswertung.gui.UpdateEventConstants;
 import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.util.FileLoadErrorText;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.io.FileFilters;
 import de.df.jauswertung.io.InputManager;
 import de.df.jauswertung.io.OutputManager;
+import de.df.jauswertung.io.exception.FileLoadException;
 import de.df.jutils.gui.JGlassFrame;
 import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.gui.util.UIStateUtils;
 import de.df.jutils.gui.util.WindowUtils;
 import de.df.jutils.plugin.IPluginManager;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 class JKampfrichterManager extends JGlassFrame {
 
     @SuppressWarnings("rawtypes")
@@ -121,15 +125,16 @@ class JKampfrichterManager extends JGlassFrame {
     void laden() {
         String name = FileChooserUtils.openFile(controller.getWindow(), FILTER);
         if (name != null) {
-            KampfrichterVerwaltung neu = InputManager.ladeKampfrichter(name);
-            if (neu == null) {
+            try {
+                kv = InputManager.oeffneKampfrichter(name);
+            } catch (FileLoadException e) {
+                log.warn("Could not load {}", name, e);
                 DialogUtils.warn(this, I18n.get("OpenFailed"), I18n.get("OpenFailedText", name),
-                        I18n.get("OpenFailedText.Note", name));
-            } else {
-                kv = neu;
-                updateGUI();
-                changed = true;
+                        FileLoadErrorText.describe(e));
+                return;
             }
+            updateGUI();
+            changed = true;
         }
     }
 

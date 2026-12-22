@@ -1,6 +1,7 @@
 package de.df.jauswertung.gui.plugins.upload;
 
 import java.util.Map;
+import java.util.Optional;
 import java.util.Timer;
 import java.util.TimerTask;
 
@@ -9,6 +10,7 @@ import javax.swing.JToggleButton;
 import de.df.jauswertung.gui.plugins.upload.competitiondlrgnet.TimesUploader;
 import lombok.extern.slf4j.Slf4j;
 
+import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.util.I18n;
@@ -29,6 +31,7 @@ public class MUploadPlugin extends ANullPlugin {
 
     private static final long ONE_MINUTE = 60 * 1000;
     private static final long FIFTEEN_SECOND = 15 * 1000;
+    private static final long RETRY_DELAY = 500;
 
     private static final Map<UploadState, String> ICONS = Map.of(UploadState.OK, "upload", UploadState.WARNING,
             "uploadwarning", UploadState.ERROR, "uploaderror");
@@ -38,6 +41,7 @@ public class MUploadPlugin extends ANullPlugin {
     private CorePlugin core;
 
     private final JToggleButton uploadButton;
+    private volatile boolean active = false;
 
     private final ResultUploader iscResultUploader = new ResultUploader();
 
@@ -49,6 +53,7 @@ public class MUploadPlugin extends ANullPlugin {
         uploadButton = new JToggleButton(IconManager.getSmallIcon("upload"));
         uploadButton.setToolTipText(I18n.getToolTip("ISCUpload"));
         uploadButton.addActionListener(event -> {
+            active = uploadButton.isSelected();
             iscResultUploader.setActive(uploadButton.isSelected());
             timesUploader.setActive(uploadButton.isSelected());
             showUploadStatus();
@@ -64,28 +69,40 @@ public class MUploadPlugin extends ANullPlugin {
             @Override
             public void run() {
                 try {
-                    uploadResultsToISC();
+                    upload();
+                } catch (InterruptedException ex) {
+                    Thread.currentThread().interrupt();
                 } catch (Exception ex) {
-                    log.warn("Could not execute isc-upload", ex);
-                }
-                try {
-                    uploadResultsToCompetitionDlrgNet();
-                } catch (Exception ex) {
-                    log.warn("Could not execute results-upload", ex);
+                    log.warn("Could not copy the competition for the upload", ex);
                 }
                 showUploadStatus();
             }
         }, period, period);
     }
 
-    private void uploadResultsToISC() {
-        AWettkampf<?> wk = core.getWettkampf();
-        iscResultUploader.uploadResultsToISC(wk);
+    void upload() throws InterruptedException {
+        while (active) {
+            int revision = iscResultUploader.getRevision();
+            Optional<AWettkampf<ASchwimmer>> copy = core.kopiereWettkampf();
+            if (copy.isPresent()) {
+                upload(copy.get(), revision);
+                return;
+            }
+            Thread.sleep(RETRY_DELAY);
+        }
     }
 
-    private void uploadResultsToCompetitionDlrgNet() {
-        AWettkampf<?> wk = core.getWettkampf();
-        timesUploader.uploadJson(wk);
+    private void upload(AWettkampf<?> wk, int revision) {
+        try {
+            iscResultUploader.uploadResultsToISC(wk, revision);
+        } catch (Exception ex) {
+            log.warn("Could not execute isc-upload", ex);
+        }
+        try {
+            timesUploader.uploadJson(wk);
+        } catch (Exception ex) {
+            log.warn("Could not execute results-upload", ex);
+        }
     }
 
     private void showUploadStatus() {

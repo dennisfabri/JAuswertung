@@ -10,6 +10,7 @@ import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.*;
+import java.util.function.Supplier;
 
 import javax.swing.*;
 import javax.swing.event.ChangeEvent;
@@ -31,6 +32,7 @@ import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Startgruppe;
 import de.df.jauswertung.gui.UpdateEventConstants;
 import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.Modellaenderung;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.gui.util.WizardUIElementsProvider;
@@ -60,6 +62,7 @@ public final class JNewHeatsWizard<T extends ASchwimmer> extends JWizardDialog
 
     private final AWettkampf<T> wk;
     private final IFeature origin;
+    private final Supplier<Modellaenderung> modellaenderung;
 
     private final NumberPage numbers;
     private final TypePage type;
@@ -72,12 +75,22 @@ public final class JNewHeatsWizard<T extends ASchwimmer> extends JWizardDialog
     private final JFrame parent;
 
     public JNewHeatsWizard(JFrame parent, IFeature origin, CorePlugin core) {
-        this(parent, origin, core.getWettkampf(), false);
+        this(parent, origin, core.getWettkampf(), false, core::beginneModellaenderung);
     }
 
+    /**
+     * @param wk a competition of its own, not the live one: its changes are not marked
+     */
     public JNewHeatsWizard(JFrame parent, IFeature origin, AWettkampf<T> wk, boolean reducedMode) {
+        this(parent, origin, wk, reducedMode, () -> () -> {
+        });
+    }
+
+    private JNewHeatsWizard(JFrame parent, IFeature origin, AWettkampf<T> wk, boolean reducedMode,
+                            Supplier<Modellaenderung> modellaenderung) {
         super(parent, I18n.get("GenerateNewHeats"), WizardUIElementsProvider.getInstance(), false);
         this.origin = origin;
+        this.modellaenderung = modellaenderung;
         this.parent = parent;
         this.wk = wk;
 
@@ -1016,35 +1029,37 @@ public final class JNewHeatsWizard<T extends ASchwimmer> extends JWizardDialog
             protected Boolean doInBackground() {
                 try {
                     long eventtype = 0;
-                    switch (aksort.getSelection()) {
-                        case AKSortPage.BLOCKS: {
-                            boolean reordered = wk.getLaufliste().erzeugen(aksort.getBlocks());
-                            eventtype = UpdateEventConstants.REASON_LAUF_LIST_CHANGED
-                                    | (reordered
-                                    ? UpdateEventConstants.REASON_AKS_CHANGED
-                                      | UpdateEventConstants.REASON_MELDEZEITEN_CHANGED
-                                      | UpdateEventConstants.REASON_PENALTY
-                                      | UpdateEventConstants.REASON_POINTS_CHANGED
-                                      | UpdateEventConstants.REASON_SWIMMER_CHANGED
-                                    : UpdateEventConstants.NOTHING);
-                            break;
-                        }
-                        case AKSortPage.DETAILED: {
-                            boolean reordered = wk.getLaufliste().erzeugen(aksort.getReihenfolge());
-                            eventtype = UpdateEventConstants.REASON_LAUF_LIST_CHANGED
-                                    | (reordered
-                                    ? UpdateEventConstants.REASON_AKS_CHANGED
-                                      | UpdateEventConstants.REASON_MELDEZEITEN_CHANGED
-                                      | UpdateEventConstants.REASON_PENALTY
-                                      | UpdateEventConstants.REASON_POINTS_CHANGED
-                                      | UpdateEventConstants.REASON_SWIMMER_CHANGED
-                                    : UpdateEventConstants.NOTHING);
-                            break;
-                        }
-                        default: {
-                            wk.getLaufliste().erzeugen();
-                            eventtype = UpdateEventConstants.REASON_LAUF_LIST_CHANGED;
-                            break;
+                    try (var _ = modellaenderung.get()) {
+                        switch (aksort.getSelection()) {
+                            case AKSortPage.BLOCKS: {
+                                boolean reordered = wk.getLaufliste().erzeugen(aksort.getBlocks());
+                                eventtype = UpdateEventConstants.REASON_LAUF_LIST_CHANGED
+                                        | (reordered
+                                        ? UpdateEventConstants.REASON_AKS_CHANGED
+                                          | UpdateEventConstants.REASON_MELDEZEITEN_CHANGED
+                                          | UpdateEventConstants.REASON_PENALTY
+                                          | UpdateEventConstants.REASON_POINTS_CHANGED
+                                          | UpdateEventConstants.REASON_SWIMMER_CHANGED
+                                        : UpdateEventConstants.NOTHING);
+                                break;
+                            }
+                            case AKSortPage.DETAILED: {
+                                boolean reordered = wk.getLaufliste().erzeugen(aksort.getReihenfolge());
+                                eventtype = UpdateEventConstants.REASON_LAUF_LIST_CHANGED
+                                        | (reordered
+                                        ? UpdateEventConstants.REASON_AKS_CHANGED
+                                          | UpdateEventConstants.REASON_MELDEZEITEN_CHANGED
+                                          | UpdateEventConstants.REASON_PENALTY
+                                          | UpdateEventConstants.REASON_POINTS_CHANGED
+                                          | UpdateEventConstants.REASON_SWIMMER_CHANGED
+                                        : UpdateEventConstants.NOTHING);
+                                break;
+                            }
+                            default: {
+                                wk.getLaufliste().erzeugen();
+                                eventtype = UpdateEventConstants.REASON_LAUF_LIST_CHANGED;
+                                break;
+                            }
                         }
                     }
                     origin.sendDataUpdateEvent("NewHeatlist", eventtype);

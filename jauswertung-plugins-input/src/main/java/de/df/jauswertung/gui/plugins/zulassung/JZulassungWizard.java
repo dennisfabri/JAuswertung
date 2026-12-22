@@ -170,7 +170,9 @@ class JZulassungWizard extends JWizardFrame implements FinishListener, CancelLis
         zulassung.calculate(amount.getInts(), direct.getInts(), hopers.getInts(), keepqualified.getKeep(),
                 protocol.getPreferProtocol(),
                 meldung.getSelectedIndex());
-        zulassung.execute();
+        try (var _ = core.beginneModellaenderung()) {
+            zulassung.execute();
+        }
         controller.sendDataUpdateEvent("Import", UpdateEventConstants.REASON_SWIMMER_CHANGED, null, null, null);
         return 1;
     }

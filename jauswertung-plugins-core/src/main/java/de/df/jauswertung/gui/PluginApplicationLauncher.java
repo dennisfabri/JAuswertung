@@ -36,6 +36,7 @@ import de.df.jutils.plugin.PluginManager;
 import de.df.jutils.plugin.RemoteAction;
 import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.plugin.exception.MissingPluginDependencyException;
+import de.df.jutils.plugin.exception.PluginLoadException;
 import de.df.jutils.util.TimeMeasurement;
 import lombok.extern.slf4j.Slf4j;
 
@@ -96,11 +97,11 @@ public final class PluginApplicationLauncher {
             } catch (MissingPluginDependencyException e) {
                 log.error("Cannot start {}: plugin {} needs the missing plugin {}", name, e.getPluginId(),
                         e.getDependencyId(), e);
-                EDTUtils.setVisible(splash, false);
-                DialogUtils.error(null, I18n.get("StartFailed"),
-                        I18n.get("MissingPluginDependency", e.getPluginId(), e.getDependencyId()),
-                        I18n.get("MissingPluginDependency.Note"));
-                System.exit(1);
+                exitAfterFailedStart(splash, I18n.get("MissingPluginDependency", e.getPluginId(), e.getDependencyId()));
+                return;
+            } catch (PluginLoadException e) {
+                log.error("Cannot start {}: plugin {} could not be loaded", name, e.getPluginId(), e);
+                exitAfterFailedStart(splash, I18n.get("PluginLoadFailed", e.getPluginId()));
                 return;
             }
             japm.setVerbose(BetaFeature.VERBOSE_PLUGIN_MANAGER.isEnabled());
@@ -121,6 +122,12 @@ public final class PluginApplicationLauncher {
             tm.quit(name + " loaded");
             watchdog.finished();
         });
+    }
+
+    private static void exitAfterFailedStart(ProgressSplashWindow splash, String reason) {
+        EDTUtils.setVisible(splash, false);
+        DialogUtils.error(null, I18n.get("StartFailed"), reason, I18n.get("MissingPluginDependency.Note"));
+        System.exit(1);
     }
 
     /**

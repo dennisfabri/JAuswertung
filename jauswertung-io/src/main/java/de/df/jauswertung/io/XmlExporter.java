@@ -609,41 +609,6 @@ public class XmlExporter extends EmptyExporter {
             }
             root.appendChild(e);
         }
-
-        if (wk.hasSchwimmer()) {
-            Element f = xmldoc.createElementNS(null, "graphics");
-            f.setAttribute("name", I18n.get("ResultsAsGraphics"));
-
-            Element e = xmldoc.createElementNS(null, "image");
-            e.setAttribute("name1", "800x600");
-            e.setAttribute("link1", "/images-0800x0600.zip");
-            e.setAttribute("name2", "600x800");
-            e.setAttribute("link2", "/images-0600x0800.zip");
-            f.appendChild(e);
-
-            e = xmldoc.createElementNS(null, "image");
-            e.setAttribute("name1", "1024x768");
-            e.setAttribute("link1", "/images-1024x0768.zip");
-            e.setAttribute("name2", "768x1024");
-            e.setAttribute("link2", "/images-0768x1024.zip");
-            f.appendChild(e);
-
-            e = xmldoc.createElementNS(null, "image");
-            e.setAttribute("name1", "1280x1024");
-            e.setAttribute("link1", "/images-1280x1024.zip");
-            e.setAttribute("name2", "1024x1280");
-            e.setAttribute("link2", "/images-1024x1280.zip");
-            f.appendChild(e);
-
-            // e = xmldoc.createElementNS(null, "image");
-            // e.setAttribute("name1", "1600x1200");
-            // e.setAttribute("link1", "/images-1600x1200.zip");
-            // e.setAttribute("name2", "1600x1200");
-            // e.setAttribute("link2", "/images-1600x1200.zip");
-            // f.appendChild(e);
-
-            root.appendChild(f);
-        }
         return root;
     }
 

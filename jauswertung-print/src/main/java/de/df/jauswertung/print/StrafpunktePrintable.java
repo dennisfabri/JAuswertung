@@ -30,12 +30,12 @@ import de.df.jauswertung.daten.laufliste.OWLauf;
 import de.df.jauswertung.daten.regelwerk.Strafe;
 import de.df.jauswertung.gui.penalties.PenaltyUtils;
 import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.util.PrintManager;
 import de.df.jauswertung.util.SearchUtils;
 import de.df.jauswertung.util.Utils;
 import de.df.jutils.gui.border.ExtendedLineBorder;
 import de.df.jutils.gui.layout.FormLayoutUtils;
 import de.df.jutils.gui.util.EDTUtils;
-import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.printables.ComponentPagePrintable;
 
 public final class StrafpunktePrintable<T extends ASchwimmer> implements Printable {

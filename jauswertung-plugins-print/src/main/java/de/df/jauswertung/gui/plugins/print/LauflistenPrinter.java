@@ -12,11 +12,11 @@ import de.df.jauswertung.daten.laufliste.OWSelection;
 import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.util.*;
 import de.df.jauswertung.print.PrintUtils;
+import de.df.jauswertung.util.PrintManager;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.print.printables.JTablePrintable;
 import de.df.jutils.print.printables.MultiplePrintable;
-import de.df.jutils.print.PrintManager;
 
 class LauflistenPrinter extends APrinter<OWSelection[]> {
 

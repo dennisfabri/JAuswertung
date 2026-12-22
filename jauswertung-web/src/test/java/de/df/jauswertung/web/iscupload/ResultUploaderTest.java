@@ -2,8 +2,10 @@ package de.df.jauswertung.web.iscupload;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoMoreInteractions;
 
 import java.io.IOException;
@@ -48,7 +50,7 @@ class ResultUploaderTest {
 
     @Test
     void withoutCompetitionNothingIsUploaded() {
-        uploader.uploadResultsToISC(null);
+        uploader.uploadResultsToISC(null, uploader.getRevision());
 
         verifyNoMoreInteractions(exporter);
         verifyNoMoreInteractions(repository);
@@ -58,7 +60,7 @@ class ResultUploaderTest {
 
     @Test
     void successfulUploadIsRecorded() {
-        uploader.uploadResultsToISC(wk);
+        uploader.uploadResultsToISC(wk, uploader.getRevision());
 
         assertEquals(new UploadStatus(UploadState.OK, 0, 1, null), uploader.getUploadStatus());
     }
@@ -67,7 +69,7 @@ class ResultUploaderTest {
     void rejectedUploadIsRecordedWithStatusCode() throws Exception {
         given(httpClient.put(any(), any())).willReturn(503);
 
-        uploader.uploadResultsToISC(wk);
+        uploader.uploadResultsToISC(wk, uploader.getRevision());
 
         assertEquals(new UploadStatus(UploadState.WARNING, 1, 1, UploadFailure.httpStatus(503)),
                 uploader.getUploadStatus());
@@ -77,7 +79,7 @@ class ResultUploaderTest {
     void unreachableServerIsRecorded() throws Exception {
         given(httpClient.put(any(), any())).willThrow(new IOException("unreachable"));
 
-        uploader.uploadResultsToISC(wk);
+        uploader.uploadResultsToISC(wk, uploader.getRevision());
 
         assertEquals(new UploadStatus(UploadState.WARNING, 1, 1, UploadFailure.connection()),
                 uploader.getUploadStatus());
@@ -87,7 +89,7 @@ class ResultUploaderTest {
     void failedExportIsRecorded() throws Exception {
         given(exporter.export(any())).willThrow(new IOException("export"));
 
-        uploader.uploadResultsToISC(wk);
+        uploader.uploadResultsToISC(wk, uploader.getRevision());
 
         assertEquals(new UploadStatus(UploadState.WARNING, 1, 1, UploadFailure.preparation()),
                 uploader.getUploadStatus());
@@ -95,9 +97,9 @@ class ResultUploaderTest {
 
     @Test
     void unchangedResultsAreNotUploadedAgain() {
-        uploader.uploadResultsToISC(wk);
+        uploader.uploadResultsToISC(wk, uploader.getRevision());
         uploader.setDirtyFlag();
-        uploader.uploadResultsToISC(wk);
+        uploader.uploadResultsToISC(wk, uploader.getRevision());
 
         assertEquals(1, uploader.getUploadStatus().attempts());
     }
@@ -106,10 +108,30 @@ class ResultUploaderTest {
     void failedUploadIsRetriedWithoutChanges() throws Exception {
         given(httpClient.put(any(), any())).willReturn(503);
 
-        uploader.uploadResultsToISC(wk);
-        uploader.uploadResultsToISC(wk);
-        uploader.uploadResultsToISC(wk);
+        uploader.uploadResultsToISC(wk, uploader.getRevision());
+        uploader.uploadResultsToISC(wk, uploader.getRevision());
+        uploader.uploadResultsToISC(wk, uploader.getRevision());
 
         assertEquals(UploadState.ERROR, uploader.getUploadStatus().state());
+    }
+
+    @Test
+    void changeAfterTheCopyIsUploadedNextTime() throws Exception {
+        int revision = uploader.getRevision();
+        uploader.setDirtyFlag();
+        uploader.uploadResultsToISC(wk, revision);
+
+        given(exporter.export(any())).willReturn("changed");
+        uploader.uploadResultsToISC(wk, uploader.getRevision());
+
+        verify(httpClient).put(any(), eq("changed"));
+    }
+
+    @Test
+    void withoutChangesNothingIsExportedAgain() throws Exception {
+        uploader.uploadResultsToISC(wk, uploader.getRevision());
+        uploader.uploadResultsToISC(wk, uploader.getRevision());
+
+        verify(exporter).export(any());
     }
 }

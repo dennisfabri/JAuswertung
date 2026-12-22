@@ -412,7 +412,7 @@ public final class ErzeugeKompatibilitaetsWettkaempfe {
     private static <T extends ASchwimmer> void filter(AWettkampf<T> wk) {
         Set<String> gliederungen = new HashSet<>();
         for (T s : wk.getSchwimmer()) {
-            gliederungen.add(s.getGliederung());
+            gliederungen.add(s.getGliederungMitQGliederung());
             if (gliederungen.size() == 2) {
                 break;
             }

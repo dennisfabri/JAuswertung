@@ -13,7 +13,6 @@ Every row has a severity and a size; keep the table ordered by severity (High, M
 
 | Issue | Severity | Size | Summary |
 | --- | --- | --- | --- |
-| [Background threads read the live competition without coordination](model-read-off-edt.md) | High | M | Autosave, backup, HTTP, `checkAks` and the import wizard read the model off the EDT; torn snapshots or swallowed `ConcurrentModificationException` |
-| [A failed load keeps the file lock and gives no reason](failed-load-keeps-lock.md) | Medium | M | `CorePlugin.load` does not release the lock when loading fails; `InputManager` turns every failure into `null` |
-| [The HTTP server serves the complete competition file without authentication](http-server-serves-competition-file.md) | Medium | L | `/wettkampf.wk` with all personal data on port 80 of every interface; needs a decision on the default |
-| [The XStream allowlist is wider than the model needs](xstream-allowlist-too-wide.md) | Low | S | `java.lang.*`, `java.util.*` and all collections are allowed, also for files fetched over HTTP |
+| [The web server answers with an error when the filter matches nobody](http-server-empty-filter-error.md) | Medium | S | Links on the start page lead to status 500 instead of not being offered |
+| [A long backup path pushes the "…" button out of the options dialog](backup-options-long-path.md) | Low | S | The directory can then only be typed |
+| [Headings of columns without values are cut off in the printed results](results-print-cut-headings.md) | Low | M | "100m R…" and "Z…" although the page has room |

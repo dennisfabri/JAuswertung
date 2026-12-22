@@ -48,6 +48,7 @@ import de.df.jauswertung.print.urkunden.UrkundenFeld;
 import de.df.jauswertung.print.urkunden.UrkundenSeite;
 import de.df.jauswertung.print.urkunden.UrkundenSeiteInteraktion;
 import de.df.jauswertung.print.util.GraphUtils;
+import de.df.jauswertung.util.PrintManager;
 import de.df.jauswertung.util.Utils;
 import de.df.jutils.gui.border.ShadowBorder;
 import de.df.jutils.gui.layout.CenterLayout;
@@ -57,7 +58,6 @@ import de.df.jutils.gui.util.WindowUtils;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.print.PageSetup;
 import de.df.jutils.print.PrintExecutor;
-import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.api.PrintableCreator;
 import de.df.jutils.print.elements.RulerBorder;
 

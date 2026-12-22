@@ -25,12 +25,12 @@ import de.df.jauswertung.daten.regelwerk.Altersklasse;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Strafe;
 import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.util.PrintManager;
 import de.df.jauswertung.util.SearchUtils;
 import de.df.jauswertung.util.Utils;
 import de.df.jutils.graphics.ColorUtils;
 import de.df.jutils.gui.JRotatingLabel;
 import de.df.jutils.gui.layout.FormLayoutUtils;
-import de.df.jutils.print.PrintManager;
 
 public class StatisticsUtils {
 

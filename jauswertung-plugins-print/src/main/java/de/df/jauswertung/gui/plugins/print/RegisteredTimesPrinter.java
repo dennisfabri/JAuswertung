@@ -16,6 +16,7 @@ import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.util.DataTableUtils;
+import de.df.jauswertung.util.PrintManager;
 import de.df.jauswertung.util.SearchUtils;
 import de.df.jauswertung.util.SelectionConstructor;
 import de.df.jauswertung.util.vergleicher.SchwimmerGliederungVergleicher;
@@ -26,7 +27,6 @@ import de.df.jutils.gui.window.JSelectionDialog;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.print.printables.JTablePrintable;
-import de.df.jutils.print.PrintManager;
 
 class RegisteredTimesPrinter extends APrinter<boolean[]> {
 

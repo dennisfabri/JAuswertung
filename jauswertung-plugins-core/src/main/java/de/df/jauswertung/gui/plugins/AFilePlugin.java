@@ -13,8 +13,10 @@ import org.lisasp.swing.filechooser.platform.FileChooserUtils;
 import org.lisasp.swing.filechooser.filefilter.SimpleFileFilter;
 
 import de.df.jauswertung.gui.UpdateEventConstants;
+import de.df.jauswertung.gui.util.FileLoadErrorText;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
+import de.df.jauswertung.io.exception.FileLoadException;
 import de.df.jauswertung.util.Utils;
 import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.plugin.ANullPlugin;
@@ -25,7 +27,9 @@ import de.df.jutils.plugin.MenuInfo;
 import de.df.jutils.plugin.RemoteAction;
 import de.df.jutils.plugin.UpdateEvent;
 import de.df.jutils.util.RecentlyUsedFiles;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public abstract class AFilePlugin<C extends FileCore> extends ANullPlugin {
 
     record SaveActions(boolean save, boolean saveAs, boolean saveButton) {
@@ -90,7 +94,6 @@ public abstract class AFilePlugin<C extends FileCore> extends ANullPlugin {
 
             @Override
             public void consumedRemoteAction(RemoteAction ra) {
-                // Nothing to do
             }
         });
     }
@@ -211,12 +214,14 @@ public abstract class AFilePlugin<C extends FileCore> extends ANullPlugin {
     }
 
     private boolean load(String name) {
-        if (core.load(name)) {
+        try {
+            core.load(name);
             return true;
+        } catch (FileLoadException e) {
+            log.warn("Could not load {}", name, e);
+            DialogUtils.warn(controller.getWindow(), I18n.get("OpenFailedText", name), FileLoadErrorText.describe(e));
+            return false;
         }
-        DialogUtils.warn(controller.getWindow(), I18n.get("OpenFailedText", name),
-                I18n.get("OpenFailedText.Note", name));
-        return false;
     }
 
     private void saveFile() {

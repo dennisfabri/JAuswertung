@@ -6,6 +6,7 @@ import de.df.jauswertung.daten.PropertyConstants;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import de.df.jauswertung.web.uploadstatus.UploadFailure;
 import de.df.jauswertung.web.uploadstatus.UploadHistory;
@@ -24,7 +25,8 @@ public class ResultUploader {
     private String lastUpload = "";
 
     private volatile boolean isActive = false;
-    private volatile boolean isDirty = true;
+    private volatile int uploadedRevision = 0;
+    private final AtomicInteger revision = new AtomicInteger(1);
 
     public ResultUploader() {
         this(new CSVResultExporter(), new ISCUploadCredentialRepository(), new SimpleHttpClient());
@@ -36,12 +38,20 @@ public class ResultUploader {
         this.httpClient = httpClient;
     }
 
-    public void uploadResultsToISC(AWettkampf<?> wk) {
+    public int getRevision() {
+        return revision.get();
+    }
+
+    /**
+     * @param wk       a copy of the competition
+     * @param revision the revision read before the copy was made, so that a later change is uploaded next time
+     */
+    public void uploadResultsToISC(AWettkampf<?> wk, int revision) {
         if (!isActive) {
             return;
         }
 
-        if (!isDirty) {
+        if (uploadedRevision == revision) {
             log.debug("Upload - not dirty");
             return;
         }
@@ -85,17 +95,17 @@ public class ResultUploader {
 
             if (lastUpload.equals(resultsAsCsv)) {
                 log.debug("Upload - No changes detected");
-                isDirty = false;
+                uploadedRevision = revision;
                 return;
             }
-            upload(url, resultsAsCsv);
+            upload(url, resultsAsCsv, revision);
         } catch (Exception ex) {
             log.warn("Upload to ISC failed.", ex);
             history.recordFailure(UploadFailure.preparation());
         }
     }
 
-    private void upload(String url, String resultsAsCsv) {
+    private void upload(String url, String resultsAsCsv, int revision) {
         int statusCode;
         try {
             statusCode = httpClient.put(url, resultsAsCsv);
@@ -110,7 +120,7 @@ public class ResultUploader {
             return;
         }
         lastUpload = resultsAsCsv;
-        isDirty = false;
+        uploadedRevision = revision;
         history.recordSuccess();
     }
 
@@ -119,7 +129,7 @@ public class ResultUploader {
     }
 
     public void setDirtyFlag() {
-        isDirty = true;
+        revision.incrementAndGet();
     }
 
     public void setActive(boolean isActive) {

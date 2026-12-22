@@ -1,7 +1,9 @@
 package de.df.jauswertung.gui.plugins;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.Date;
+import java.util.Optional;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
@@ -11,22 +13,24 @@ import de.df.jauswertung.daten.MannschaftWettkampf;
 import de.df.jauswertung.daten.Mannschaftsmitglied;
 import de.df.jauswertung.daten.Mannschaftsmitgliedermeldung;
 import de.df.jauswertung.daten.Teilnehmer;
-import de.df.jauswertung.daten.regelwerk.Altersklasse;
-import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Strafen;
 import de.df.jauswertung.gui.UpdateEventConstants;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.io.AgeGroupIOUtils;
 import de.df.jauswertung.io.InputManager;
 import de.df.jauswertung.io.OutputManager;
+import de.df.jauswertung.io.exception.FileLoadException;
 import de.df.jauswertung.util.CompetitionUtils;
 import de.df.jauswertung.util.Utils;
 import de.df.jutils.gui.util.DialogUtils;
+import de.df.jutils.gui.util.EDTUtils;
+import de.df.jutils.io.FileLock;
 import de.df.jutils.plugin.AFeature;
 import de.df.jutils.plugin.UpdateEvent;
-import de.df.jutils.plugin.io.FileLock;
 import de.df.jutils.util.StringTools;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public class CorePlugin extends AFeature implements FileCore {
 
     public enum Filemode {
@@ -37,6 +41,7 @@ public class CorePlugin extends AFeature implements FileCore {
     private AWettkampf wk;
     private String name;
     private Filemode mode = Filemode.Competition;
+    private final Modellsperre modellsperre = new Modellsperre();
 
     public CorePlugin() {
         if (Utils.getPreferences().getBoolean("SingleCompetition", false)) {
@@ -81,7 +86,9 @@ public class CorePlugin extends AFeature implements FileCore {
             throw new NullPointerException();
         }
         if (wk != w) {
-            wk = w;
+            try (var _ = beginneModellaenderung()) {
+                wk = w;
+            }
             if (neu) {
                 unlock();
                 setFilename(null);
@@ -102,6 +109,24 @@ public class CorePlugin extends AFeature implements FileCore {
     @SuppressWarnings("unchecked")
     public <T extends ASchwimmer> AWettkampf<T> getWettkampf() {
         return wk;
+    }
+
+    /**
+     * A copy for work on a background thread, made on the EDT. The caller must not hold a lock that the EDT needs.
+     *
+     * @return empty if a change is marked and no copy is possible now
+     */
+    public <T extends ASchwimmer> Optional<AWettkampf<T>> kopiereWettkampf() {
+        Optional<AWettkampf<T>> kopie = EDTUtils
+                .executeOnEDTwithReturn(() -> modellsperre.kopiere(() -> Utils.copy(this.<T>getWettkampf())));
+        return kopie == null ? Optional.empty() : kopie;
+    }
+
+    /**
+     * Marks a change of the competition on a background thread. The update event is sent after closing.
+     */
+    public Modellaenderung beginneModellaenderung() {
+        return modellsperre.beginneAenderung();
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -294,41 +319,48 @@ public class CorePlugin extends AFeature implements FileCore {
     }
 
     @SuppressWarnings("rawtypes")
-    public boolean load(String filename) {
-        if (filename == null) {
-            return false;
-        }
-        if (filename.equals(getFilename())) {
-            return true;
+    @Override
+    public void load(String filename) throws FileLoadException {
+        String path = resolve(filename);
+        if (isOpenFile(filename)) {
+            return;
         }
 
-        FileLock f = getLock(filename);
-        if (f == null) {
-            return false;
+        FileLock f = lockForLoading(filename, path);
+        try {
+            AWettkampf w = switch (mode) {
+            case Competition -> InputManager.oeffneWettkampf(filename);
+            case Teammembers -> oeffneMannschaftsmitglieder(filename);
+            };
+            setFilename(filename);
+            setLock(f);
+            wk = w;
+        } finally {
+            unlockUnlessKept(f);
         }
-        AWettkampf w = null;
-        switch (mode) {
-        case Competition:
-            w = InputManager.ladeWettkampf(filename);
-            break;
-        case Teammembers:
-            Mannschaftsmitgliedermeldung mm = (Mannschaftsmitgliedermeldung) InputManager.ladeObject(filename);
-            if (mm != null) {
-                w = mm.getWettkampf();
-            }
-            break;
-        }
-        if (w == null) {
-            return false;
-        }
-        setLock(f);
-        wk = w;
-        setFilename(filename);
         getController().sendDataUpdateEvent("Load",
                 UpdateEventConstants.REASON_LOAD_WK | UpdateEventConstants.REASON_FILENAME_CHANGED
                         | UpdateEventConstants.REASON_FILTER_SELECTION | UpdateEventConstants.REASON_FILTERS_CHANGED,
                 this);
-        return true;
+    }
+
+    private static MannschaftWettkampf oeffneMannschaftsmitglieder(String filename) throws FileLoadException {
+        MannschaftWettkampf w = InputManager.oeffne(filename, Mannschaftsmitgliedermeldung.class).getWettkampf();
+        if (w == null) {
+            throw FileLoadException.wrongContent(filename, Mannschaftsmitgliedermeldung.class);
+        }
+        return w;
+    }
+
+    private static String resolve(String filename) throws FileLoadException {
+        if (filename == null || filename.isEmpty()) {
+            throw FileLoadException.notFound(filename, null);
+        }
+        try {
+            return new File(filename).getCanonicalPath();
+        } catch (IOException e) {
+            throw FileLoadException.notFound(filename, e);
+        }
     }
 
     public boolean save() {
@@ -348,50 +380,49 @@ public class CorePlugin extends AFeature implements FileCore {
         return result;
     }
 
-    public boolean saveCopyAs(String filename) {
+    public boolean saveCopyAs(String filename, AWettkampf<?> kopie) {
+        if (isOpenFile(filename)) {
+            return write(filename, kopie);
+        }
         FileLock f = getLock(filename);
         if (f == null) {
             return false;
         }
-        boolean result = false;
-        switch (mode) {
-        case Competition:
-            result = OutputManager.speichereWettkampf(filename, wk);
-            break;
-        case Teammembers:
-            Mannschaftsmitgliedermeldung mmm = new Mannschaftsmitgliedermeldung((MannschaftWettkampf) wk);
-            result = OutputManager.speichereObject(filename, mmm);
-            break;
+        try {
+            return write(filename, kopie);
+        } finally {
+            f.unlock();
         }
-        f.unlock();
-        return result;
+    }
+
+    private boolean write(String filename, AWettkampf<?> wettkampf) {
+        return switch (mode) {
+        case Competition -> OutputManager.speichereWettkampf(filename, wettkampf);
+        case Teammembers -> OutputManager.speichereObject(filename,
+                new Mannschaftsmitgliedermeldung((MannschaftWettkampf) wettkampf));
+        };
     }
 
     public boolean saveAs(String filename) {
-        if ((filename != null) && (filename.equals(name))) {
+        if (isOpenFile(filename)) {
             return save();
         }
         FileLock f = getLock(filename);
         if (f == null) {
             return false;
         }
-        boolean result = false;
-        switch (mode) {
-        case Competition:
-            result = OutputManager.speichereWettkampf(filename, wk);
-            break;
-        case Teammembers:
-            Mannschaftsmitgliedermeldung mmm = new Mannschaftsmitgliedermeldung((MannschaftWettkampf) wk);
-            result = OutputManager.speichereObject(filename, mmm);
-            break;
-        }
-        if (result) {
-            setLock(f);
+        try {
+            if (!write(filename, wk)) {
+                return false;
+            }
             setFilename(filename);
-            getController().sendDataUpdateEvent("SaveAs", UpdateEventConstants.REASON_FILENAME_CHANGED, this);
-            getController().setChanged(false);
+            setLock(f);
+        } finally {
+            unlockUnlessKept(f);
         }
-        return result;
+        getController().sendDataUpdateEvent("SaveAs", UpdateEventConstants.REASON_FILENAME_CHANGED, this);
+        getController().setChanged(false);
+        return true;
     }
 
     public String getFilename() {
@@ -412,15 +443,53 @@ public class CorePlugin extends AFeature implements FileCore {
         this.lock = lock;
     }
 
-    private static synchronized FileLock getLock(String filename) {
-        if ((filename != null) && (filename.length() > 0)) {
-            filename = StringTools.md5(filename);
-            FileLock lock = new FileLock(filename);
-            if (lock.lock()) {
-                return lock;
-            }
+    private synchronized void unlockUnlessKept(FileLock f) {
+        if (lock != f) {
+            f.unlock();
         }
-        return null;
+    }
+
+    private static FileLock getLock(String filename) {
+        String path = canonicalPath(filename);
+        return path == null ? null : lockPath(path);
+    }
+
+    private static FileLock lockPath(String path) {
+        FileLock lock = new FileLock(StringTools.md5(path));
+        return lock.lock() ? lock : null;
+    }
+
+    private static FileLock lockForLoading(String filename, String path) throws FileLoadException {
+        FileLock lock = new FileLock(StringTools.md5(path));
+        return switch (lock.tryLock()) {
+        case LOCKED -> lock;
+        case HELD_ELSEWHERE -> throw FileLoadException.alreadyOpen(filename);
+        case UNAVAILABLE -> throw FileLoadException.notLockable(filename);
+        };
+    }
+
+    private boolean isOpenFile(String filename) {
+        String open = name;
+        if ((filename == null) || (open == null)) {
+            return false;
+        }
+        if (filename.equals(open)) {
+            return true;
+        }
+        String path = canonicalPath(filename);
+        return (path != null) && path.equals(canonicalPath(open));
+    }
+
+    private static String canonicalPath(String filename) {
+        if ((filename == null) || filename.isEmpty()) {
+            return null;
+        }
+        try {
+            return new File(filename).getCanonicalPath();
+        } catch (IOException e) {
+            log.warn("Could not resolve the path {}", filename, e);
+            return null;
+        }
     }
 
     private void setFilename(String filename) {
@@ -447,14 +516,8 @@ public class CorePlugin extends AFeature implements FileCore {
         getController().setTitle(title);
     }
 
-    private void checkAks() {
-        Runnable run = this::checkAKsInternal;
-        new Thread(run).start();
-    }
-
     @Override
     public void dataUpdated(UpdateEvent due) {
-        checkAks();
         wk.changedNow();
         if ((due.getChangeReason() & UpdateEventConstants.REASON_NEW_WK) > 0) {
             setFilename(null);
@@ -464,22 +527,6 @@ public class CorePlugin extends AFeature implements FileCore {
         }
         if ((due.getChangeReason() & UpdateEventConstants.REASON_FILENAME_CHANGED) > 0) {
             getController().setChanged(false);
-        }
-    }
-
-    void checkAKsInternal() {
-        Regelwerk aks = wk.getRegelwerk();
-        for (int x = 0; x < aks.size(); x++) {
-            Altersklasse ak = aks.getAk(x);
-            for (int y = 0; y < ak.getDiszAnzahl() - 1; y++) {
-                for (int z = y + 1; z < ak.getDiszAnzahl(); z++) {
-                    for (int a = 0; a < 2; a++) {
-                        if (ak.getDisziplin(y, a == 1) == ak.getDisziplin(z, a == 1)) {
-                            throw new IllegalStateException("Disciplines must not include same objects.");
-                        }
-                    }
-                }
-            }
         }
     }
 

@@ -4,7 +4,6 @@ import java.awt.event.ItemEvent;
 import java.net.InetAddress;
 import java.net.NetworkInterface;
 import java.net.SocketException;
-import java.net.SocketTimeoutException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Enumeration;
@@ -13,14 +12,10 @@ import java.util.concurrent.TimeUnit;
 
 import javax.swing.JToggleButton;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.hc.core5.http.ConnectionClosedException;
-import org.apache.hc.core5.http.ExceptionListener;
-import org.apache.hc.core5.http.HttpConnection;
 import org.apache.hc.core5.http.impl.bootstrap.HttpServer;
 import org.apache.hc.core5.http.impl.bootstrap.ServerBootstrap;
 import org.apache.hc.core5.http.io.SocketConfig;
 import org.apache.hc.core5.io.CloseMode;
-import org.apache.hc.core5.util.TimeValue;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
@@ -30,7 +25,6 @@ import de.df.jauswertung.gui.plugins.core.IWettkampfProvider;
 import de.df.jauswertung.gui.plugins.core.JResultsSelectionButton;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
-import de.df.jauswertung.io.util.HttpUtils;
 import de.df.jauswertung.util.Utils;
 import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.plugin.ANullPlugin;
@@ -52,6 +46,7 @@ public class HttpServerPlugin extends ANullPlugin {
     private int port = 80;
 
     private HttpServer httpServer;
+    private Serverprotokoll serverprotokoll;
 
     private DataProvider source;
     boolean state = false;
@@ -124,30 +119,15 @@ public class HttpServerPlugin extends ANullPlugin {
             final SocketConfig socketConfig = SocketConfig.custom()
                     .setSoTimeout(15, TimeUnit.SECONDS)
                     .setTcpNoDelay(true)
+                    .setSoReuseAddress(true)
                     .build();
+
+            Serverprotokoll protokoll = new Serverprotokoll();
 
             ServerBootstrap httpServerBootstrap = ServerBootstrap.bootstrap()
                     .setListenerPort(port)
                     .setSocketConfig(socketConfig)
-                    .setExceptionListener(new ExceptionListener() {
-
-                        @Override
-                        public void onError(final Exception ex) {
-                            log.error("HTTP server failed", ex);
-                        }
-
-                        @Override
-                        public void onError(final HttpConnection conn, final Exception ex) {
-                            if (ex instanceof SocketTimeoutException) {
-                                log.debug("HTTP connection timed out");
-                            } else if (ex instanceof ConnectionClosedException) {
-                                log.debug("HTTP connection closed: {}", ex.getMessage());
-                            } else {
-                                log.error("HTTP connection failed", ex);
-                            }
-                        }
-
-                    })
+                    .setExceptionListener(protokoll)
                     .register("*", requestHandler)
                     .setCanonicalHostName(InetAddress.getLocalHost().getHostName());
 
@@ -156,12 +136,14 @@ public class HttpServerPlugin extends ANullPlugin {
             }
 
             httpServer = httpServerBootstrap.create();
+            serverprotokoll = protokoll;
 
             httpServer.start();
             Runtime.getRuntime().addShutdownHook(new Thread() {
                 @Override
                 public void run() {
                     if (httpServer != null) {
+                        serverprotokoll.beende();
                         httpServer.close(CloseMode.GRACEFUL);
                     }
                 }
@@ -186,7 +168,7 @@ public class HttpServerPlugin extends ANullPlugin {
 
     private static List<String> listInterfaces() throws SocketException {
         Enumeration<NetworkInterface> nets = NetworkInterface.getNetworkInterfaces();
-        ArrayList<NetworkInterface> list = Collections.list(nets);
+        List<NetworkInterface> list = Collections.list(nets);
         return list.stream().map(HttpServerPlugin::displayInterfaceInformation)
                 .flatMap(i -> i.stream())
                 .distinct().toList();
@@ -218,30 +200,24 @@ public class HttpServerPlugin extends ANullPlugin {
 
     @Override
     public void shutDown() {
-        // if (cache != null) {
-        // cache.clearCache();
-        // }
         if (httpServer != null) {
-            httpServer.close(CloseMode.GRACEFUL);
-
-            try {
-                // Send an HTTP-Request to activate the server thread
-                HttpUtils.download("http://localhost:" + port + "/empty.txt");
-            } catch (Exception e) {
-                // Nothing to do
-            }
-
-            try {
-                httpServer.awaitTermination(TimeValue.ofMilliseconds(500));
-            } catch (InterruptedException e) {
-                // Nothing to do
-            }
-
+            serverprotokoll.beende();
+            closeInBackground(httpServer);
             httpServer = null;
             state = false;
         }
         httpOptions.setEnabled(true);
         filter.setEnabled(false);
+    }
+
+    /**
+     * The port is free on return. The running requests end in the background, because they may be waiting for the EDT.
+     */
+    private static void closeInBackground(HttpServer server) {
+        server.initiateShutdown();
+        Thread thread = new Thread(() -> server.close(CloseMode.GRACEFUL), "HttpServerPlugin.Shutdown");
+        thread.setDaemon(true);
+        thread.start();
     }
 
     void setPort(int p) {

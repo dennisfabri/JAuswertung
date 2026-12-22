@@ -31,8 +31,8 @@ import de.df.jauswertung.daten.laufliste.HeatsNumberingScheme;
 import de.df.jauswertung.daten.laufliste.Lauf;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
+import de.df.jauswertung.util.PrintManager;
 import de.df.jutils.gui.util.WindowUtils;
-import de.df.jutils.print.PrintManager;
 
 public class JHeatPresentationFrame<T extends ASchwimmer> extends JFrame {
 

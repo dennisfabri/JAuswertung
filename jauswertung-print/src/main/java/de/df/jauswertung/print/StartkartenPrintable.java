@@ -19,6 +19,7 @@ import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.util.SchwimmerUtils;
 import de.df.jauswertung.print.util.JTimeSpacer;
+import de.df.jauswertung.util.PrintManager;
 import de.df.jauswertung.util.valueobjects.Startkarte;
 import de.df.jutils.gui.JDottingLabel;
 import de.df.jutils.gui.JMiddleline;
@@ -26,7 +27,6 @@ import de.df.jutils.gui.border.ExtendedLineBorder;
 import de.df.jutils.gui.layout.FormLayoutUtils;
 import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.print.PageMode;
-import de.df.jutils.print.PrintManager;
 import de.df.jutils.print.printables.AComponentMultiOnPagePrintable;
 
 public final class StartkartenPrintable extends AComponentMultiOnPagePrintable {

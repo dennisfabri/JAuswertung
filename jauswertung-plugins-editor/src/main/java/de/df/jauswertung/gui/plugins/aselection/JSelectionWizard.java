@@ -5,6 +5,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.Collections;
 import java.util.LinkedList;
+import java.util.List;
 import java.util.ListIterator;
 import java.util.Random;
 
@@ -156,13 +157,24 @@ class JSelectionWizard extends JWizardDialog implements FinishListener, CancelLi
         sw.execute();
     }
 
-    @SuppressWarnings({ "unchecked", "rawtypes" })
     boolean finishSelection() {
-        LinkedList<? extends ASchwimmer> swimmer = core.getWettkampf().getSchwimmer();
+        try (var _ = core.beginneModellaenderung()) {
+            selectSwimmers();
+        }
+
+        controller.sendDataUpdateEvent(I18n.get(i18nprefix + ".Event"), UpdateEventConstants.REASON_SWIMMER_CHANGED,
+                null);
+
+        return true;
+    }
+
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    private void selectSwimmers() {
+        List<? extends ASchwimmer> swimmer = core.getWettkampf().getSchwimmer();
         unselect(swimmer);
 
         if (!options.isSelected(0)) {
-            LinkedList<ASchwimmer> swimmer2 = new LinkedList<>();
+            List<ASchwimmer> swimmer2 = new LinkedList<>();
             for (ASchwimmer s : swimmer) {
                 boolean na = false;
                 boolean times = false;
@@ -186,7 +198,6 @@ class JSelectionWizard extends JWizardDialog implements FinishListener, CancelLi
         default:
         case 0: {
             // None
-            // Nothing to do
             break;
         }
         case 1: {
@@ -204,7 +215,7 @@ class JSelectionWizard extends JWizardDialog implements FinishListener, CancelLi
         case 3: {
             // Anzahl je Gliederung
             AWettkampf wk = core.getWettkampf();
-            LinkedList<String> gliederungen = wk.getGliederungenMitQGliederung();
+            List<String> gliederungen = wk.getGliederungenMitQGliederung();
             ListIterator<String> gli = gliederungen.listIterator();
             while (gli.hasNext()) {
                 select(SearchUtils.getSchwimmer(wk, new String[] { gli.next() }, true), amount.getInt(0));
@@ -230,14 +241,9 @@ class JSelectionWizard extends JWizardDialog implements FinishListener, CancelLi
             break;
         }
         }
-
-        controller.sendDataUpdateEvent(I18n.get(i18nprefix + ".Event"), UpdateEventConstants.REASON_SWIMMER_CHANGED,
-                null);
-
-        return true;
     }
 
-    private void unselect(LinkedList<? extends ASchwimmer> swimmer) {
+    private void unselect(List<? extends ASchwimmer> swimmer) {
         ListIterator<? extends ASchwimmer> li = swimmer.listIterator();
         while (li.hasNext()) {
             root.getSelection().setValue(li.next(), false);
@@ -248,7 +254,7 @@ class JSelectionWizard extends JWizardDialog implements FinishListener, CancelLi
      * Schwimmer werden gewichtet gewählt: Der Schwimmer mit der höchsten Meldepunktzahl hat das Gewicht 1,
      * der 2. das Gewicht (3/4)^1, der 3. das Gewicht (3/4)^2 usw.
      */
-    private void select(LinkedList<? extends ASchwimmer> swimmer, int anzahl, boolean weighted) {
+    private void select(List<? extends ASchwimmer> swimmer, int anzahl, boolean weighted) {
         if (anzahl >= swimmer.size()) {
             select(swimmer, anzahl);
             return;
@@ -294,7 +300,7 @@ class JSelectionWizard extends JWizardDialog implements FinishListener, CancelLi
         }
     }
 
-    private void select(LinkedList<? extends ASchwimmer> swimmer, int anzahl) {
+    private void select(List<? extends ASchwimmer> swimmer, int anzahl) {
         if (anzahl < swimmer.size()) {
             Collections.shuffle(swimmer);
         }

@@ -1,7 +1,6 @@
 package de.df.jauswertung.util;
 
 import de.df.jauswertung.gui.util.I18n;
-import de.df.jutils.print.PrintManager;
 import org.jdesktop.swinghelper.debug.CheckThreadViolationRepaintManager;
 import org.lisasp.swing.filechooser.platform.FileChooserUtils;
 import org.slf4j.Logger;
@@ -10,7 +9,6 @@ import org.slf4j.bridge.SLF4JBridgeHandler;
 import skt.swing.scroll.ScrollGestureRecognizer;
 
 import javax.swing.*;
-import java.awt.*;
 import java.text.MessageFormat;
 
 /**
@@ -70,24 +68,5 @@ public final class DefaultInit {
 
         PrintManager.setHeaderMessages(leftHeader, rightHeader);
         PrintManager.setFooterMessages(leftFooter, centerFooter, rightFooter);
-
-        Font font = null;
-        Font[] fonts = GraphicsEnvironment.getLocalGraphicsEnvironment().getAllFonts();
-        for (Font font1 : fonts) {
-            String fontname = font1.getName();
-            if (fontname.equals("DLRG Univers 55 Roman")) {
-                font = font1;
-                break;
-            }
-            if (fontname.equals("DLRG-Jugend Sans")) {
-                font = font1;
-            }
-        }
-        if (font != null) {
-            font = font.deriveFont(Font.PLAIN, 10);
-        }
-        if (font != null) {
-            PrintManager.setFont(font);
-        }
     }
 }
