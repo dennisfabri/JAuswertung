@@ -7,6 +7,8 @@ import static org.mockito.Mockito.verify;
 
 import org.junit.jupiter.api.Test;
 
+import de.df.jauswertung.core.session.WettkampfSession;
+import de.df.jauswertung.core.zeiteingabe.Zeiteingabe;
 import de.df.jauswertung.daten.EinzelWettkampf;
 import de.df.jauswertung.daten.PropertyConstants;
 import de.df.jauswertung.daten.Teilnehmer;
@@ -19,8 +21,7 @@ import de.df.jutils.plugin.IPlugin;
 import de.df.jutils.plugin.IPluginManager;
 
 /**
- * Pins how electronic timing stores a time typed for a lane before it moves into the service
- * {@code core.zeiteingabe.Zeiteingabe}.
+ * Electronic timing stores a time typed for a lane through the service {@code core.zeiteingabe.Zeiteingabe}.
  */
 class ETDLRGStrategyTest {
 
@@ -36,7 +37,10 @@ class ETDLRGStrategyTest {
         wk.getLaufliste().add(Integer.MAX_VALUE).setSchwimmer(schwimmer, 1, 2);
         IPluginManager controller = mock(IPluginManager.class);
         IPlugin plugin = mock(IPlugin.class);
-        ETDLRGStrategy<Teilnehmer> strategy = new ETDLRGStrategy<>(controller, plugin, null, wk);
+        Zeiteingabe zeiteingabe = new Zeiteingabe(new WettkampfSession(wk, (_, _, _, _) -> {
+        }), (reason, reasonBits, data, additionalInformation) -> controller.sendDataUpdateEvent(reason, reasonBits,
+                data, additionalInformation, plugin));
+        ETDLRGStrategy<Teilnehmer> strategy = new ETDLRGStrategy<>(controller, plugin, null, wk, zeiteingabe);
 
         strategy.setTime(0, 2, 6000);
 

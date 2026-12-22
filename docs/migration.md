@@ -116,8 +116,9 @@ Size as in [architecture/README.md](architecture/README.md): S < 1 day, M 1–3 
 | --- | --- | --- | --- | --- | --- |
 | 2.1 | Tests that pin today's time entry: which value is stored, which event is sent (`PTimeInputPlugin` around line 910) | S | 1.3 | — | done |
 | 2.2 | Service `core.zeiteingabe.Zeiteingabe`: mark, set time, publish `REASON_POINTS_CHANGED` | S | 2.1 | — | done |
-| 2.3 | Move the 22 `setZeit` callers in 10 files, one file per commit (`PTimeInputPlugin`, `PHeatInputPlugin`, `JTimeEditor`, `JMeanTimeEditor`, `JTimesInputPanel`, …) | M | 2.2 | — | open |
-| 2.4 | Validation (time range, start number exists) into the service as a typed result; panels show the I18n text | M | 2.3 | — | open |
+| 2.3 | Move the time entries on the current competition that send `ChangeTime` right away, one file per commit: `PTimeInputPlugin`, `PHeatInputPlugin` (also per round, `setZeit(schwimmer, runde, zeit)`), `ETDLRGStrategy.setTime`. Not this use case: `ResultSelectionUtils` and `MPointGuessingPlugin` (work on copies), `VeranstaltungsUtils` (builds the event-scoring competition), `ETHeatStrategy.setTime` and `ETDLRGStrategy.setTimes` (time and penalty together, step 3.2) | M | 2.2 | `ZeiteingabeComparisonTest` | done |
+| 2.4 | Validation (time range, start number exists, `TimeWarnings`) into the service as a typed result; panels show the I18n text. Then `JTimeEditor` and `JMeanTimeEditor` move: today they set the time, check it and take it back when the user rejects it | M | 2.3 | — | open |
+| 2.5 | Check list (`JTimesInputPanel` with `Zeitart.ZEIT`): it changes times without an event per entry; it moves when the service can take several times with one event | S | 2.3 | — | open |
 
 ### Phase 3: Further use cases
 

@@ -73,7 +73,7 @@ class JElektronischeZeit<T extends ASchwimmer> extends JFrame {
         if (w.isHeatBased()) {
             strategy = new ETHeatStrategy(getController(), getPlugin(), this, w);
         } else {
-            strategy = new ETDLRGStrategy(getController(), getPlugin(), this, w);
+            strategy = new ETDLRGStrategy(getController(), getPlugin(), this, w, electric.getZeiteingabe());
         }
 
         switch (SourcesConfig.getSource()) {
