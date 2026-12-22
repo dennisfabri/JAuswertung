@@ -27,7 +27,7 @@ As of the architecture review of 2026-12-19 (`main` at 722b092d):
   Swing/AWT/jutils-gui import; about 330 `core.get…Wettkampf()` calls and about 200 direct model mutator calls sit there
   (22 of them `setZeit` in 10 files). `CorePlugin` is a partial facade (`addTeilnehmer`, `remove`, `load`, `save`);
   everything else bypasses it. Validation at the field is re-implemented per panel; threading discipline is per call
-  site (every background change has to mark itself with `beginneModellaenderung()`); another UI (a judges' input
+  site (every background change has to mark itself with `startModelChange()`); another UI (a judges' input
   station, another toolkit) would be a rewrite.
 - **Live workflows are untested.** 6,826 of about 7,190 test methods are in `jauswertung-io`.
   `jauswertung-plugins-input` (16,158 lines, 32 tests; `PHeatInputPlugin` 1,433 lines, `PTimeInputPlugin` 1,144),
@@ -49,7 +49,7 @@ As of the architecture review of 2026-12-19 (`main` at 722b092d):
 ```
  plugins (Swing)          input, editor, checks, heats, print, ...   read widgets -> call service -> render result
  jauswertung-plugins-base plugin infrastructure, SessionPlugin (connects the session to the plugin system)
- jauswertung-core         de.df.jauswertung.core.session      WettkampfSession, Modellaenderung, Modellsperre, Aenderungen
+ jauswertung-core         de.df.jauswertung.core.session      WettkampfSession, ModelChange, ModelLock, ChangeEvents
                           de.df.jauswertung.core.<use case>   Zeiteingabe, Strafvergabe, ...
  jauswertung-io / integr. persistence, exchange formats, timing
  jauswertung-reports      UI-free report models + providers (above data; renderers live in print/io/swing)
@@ -73,7 +73,7 @@ As of the architecture review of 2026-12-19 (`main` at 722b092d):
 | Plugin id `de.df.jauswertung.core` stays | Plugin ids are kept (48 lookups, 54 descriptors, existing installations); typed ids come with the plugin API ([architecture/plugin-api.md](architecture/plugin-api.md)) |
 | One package per use case (`core.zeiteingabe`, …) | The use case is the unit of migration and of tests |
 | Plugins reach services through the session plugin | No new plugin lookups or dependencies until the plugin API exists |
-| Services publish through the port `Aenderungen`, implemented by the plugin adapter with `sendDataUpdateEvent` | Same reason bits as before; typed events later replace the adapter, not the services |
+| Services publish through the port `ChangeEvents`, implemented by the plugin adapter with `sendDataUpdateEvent` | Same reason bits as before; typed events later replace the adapter, not the services |
 | `UpdateEventConstants` lives in `jauswertung-core` and keeps its package `de.df.jauswertung.gui`; the prepared event `EVERYTHING_CHANGED` moved to `UpdateEvents` in the plugin module | Services need the reason bits, but core must not see jutils-plugin; keeping the package avoids touching 80 files before the bits are replaced by typed events (phase 4) |
 
 ## Rules for Every Step
@@ -96,16 +96,16 @@ Size as in [architecture/README.md](architecture/README.md): S < 1 day, M 1–3 
 | # | Step | Size | Needs | Entries | Status |
 | --- | --- | --- | --- | --- | --- |
 | 0.1 | Save and load the complete model (`VollstaendigesModell`) through `OutputManager`/`InputManager` | S | — | `VollstaendigesModellSpeichernTest`, [last-change-stamped-by-logo](issues/last-change-stamped-by-logo.md) | done |
-| 0.2 | ArchUnit and Maven Enforcer rules for `jauswertung-data` | M | — | `ModulregelnTest`, `enforce-no-ui-libraries` in `jauswertung-data/pom.xml` | done |
+| 0.2 | ArchUnit and Maven Enforcer rules for `jauswertung-data` | M | — | `ModuleRulesTest`, `enforce-no-ui-libraries` in `jauswertung-data/pom.xml` | done |
 
 ### Phase 1: The layer, without moving logic
 
 | # | Step | Size | Needs | Entries | Status |
 | --- | --- | --- | --- | --- | --- |
-| 1.1 | Module `jauswertung-core` between io/integrations and `plugins-core`, with an ArchUnit rule for its classes; `Modellaenderung` and `Modellsperre` moved there | S | 0.2 | `jauswertung-core/.../ModulregelnTest` | done |
-| 1.2 | `WettkampfSession` with competition, file name, `Modellaenderung`, `Modellsperre`, `kopiereWettkampf`; `CorePlugin` delegates and keeps its API | M | 1.1 | — | done |
-| 1.3 | Port `Aenderungen`; plugin adapter sends the unchanged reason bits | S | 1.2 | — | done |
-| 1.4 | Preferences and clock that the session and the first services need are passed in, not read statically; `ModulregelnTest` forbids preferences, system properties and beta flags in core, in calls made by core classes themselves (no clock needed yet) | S | 1.2 | [application-context](architecture/application-context.md) (part) | done |
+| 1.1 | Module `jauswertung-core` between io/integrations and `plugins-core`, with an ArchUnit rule for its classes; `Modellaenderung` and `Modellsperre` moved there (now `ModelChange`, `ModelLock`) | S | 0.2 | `jauswertung-core/.../ModuleRulesTest` | done |
+| 1.2 | `WettkampfSession` with competition, file name, `ModelChange`, `ModelLock`, `copyWettkampf`; `CorePlugin` (now `SessionPlugin`) delegates to it | M | 1.1 | — | done |
+| 1.3 | Port `ChangeEvents`; plugin adapter sends the unchanged reason bits | S | 1.2 | — | done |
+| 1.4 | Preferences and clock that the session and the first services need are passed in, not read statically; `ModuleRulesTest` forbids preferences, system properties and beta flags in core, in calls made by core classes themselves (no clock needed yet) | S | 1.2 | [application-context](architecture/application-context.md) (part) | done |
 | 1.5 | Rename `CorePlugin` → `SessionPlugin` (plugin id unchanged) | S | 1.2 | — | done |
 | 1.6 | Rename module `jauswertung-plugins-core` → `jauswertung-plugins-base` | M | 1.2 | — | done |
 

@@ -36,7 +36,7 @@ class KopiensicherungTest {
     @BeforeEach
     void vorbereiten() {
         core = mock(SessionPlugin.class);
-        doAnswer(_ -> EDTUtils.executeOnEDTwithReturn(() -> Optional.of(kopie))).when(core).kopiereWettkampf();
+        doAnswer(_ -> EDTUtils.executeOnEDTwithReturn(() -> Optional.of(kopie))).when(core).copyWettkampf();
         doReturn(true).when(core).saveCopyAs(any(), any());
         sicherung = new Kopiensicherung(core);
     }
@@ -52,13 +52,13 @@ class KopiensicherungTest {
     void ohneDateinamenWirdNichtKopiert() {
         sicherung.sichere(() -> null);
 
-        verify(core, never()).kopiereWettkampf();
+        verify(core, never()).copyWettkampf();
         verify(core, never()).saveCopyAs(any(), any());
     }
 
     @Test
     void versuchtEsErneutWennGeradeKeineKopieMoeglichIst() {
-        doReturn(Optional.empty()).doReturn(Optional.of(kopie)).when(core).kopiereWettkampf();
+        doReturn(Optional.empty()).doReturn(Optional.of(kopie)).when(core).copyWettkampf();
 
         sicherung.sichere(() -> "a.wk");
 
@@ -69,7 +69,7 @@ class KopiensicherungTest {
     void eineFehlgeschlageneKopieBeendetDenAufruferNicht() {
         doAnswer(_ -> {
             throw new IllegalStateException("Kopieren schlägt fehl");
-        }).when(core).kopiereWettkampf();
+        }).when(core).copyWettkampf();
 
         sicherung.sichere(() -> "a.wk");
 

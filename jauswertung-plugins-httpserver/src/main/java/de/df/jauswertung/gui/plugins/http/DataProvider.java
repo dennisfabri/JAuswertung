@@ -74,14 +74,14 @@ class DataProvider {
         }
     }
 
-    private AWettkampf<ASchwimmer> kopiereWettkampf() throws IOException {
+    private AWettkampf<ASchwimmer> copyWettkampf() throws IOException {
         try {
-            Optional<AWettkampf<ASchwimmer>> kopie = core.kopiereWettkampf();
-            while (kopie.isEmpty()) {
+            Optional<AWettkampf<ASchwimmer>> copy = core.copyWettkampf();
+            while (copy.isEmpty()) {
                 Thread.sleep(WARTEZEIT);
-                kopie = core.kopiereWettkampf();
+                copy = core.copyWettkampf();
             }
-            return kopie.get();
+            return copy.get();
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             throw new InterruptedIOException("Interrupted while waiting for a copy of the competition");
@@ -106,12 +106,12 @@ class DataProvider {
             return;
         }
 
-        AWettkampf<ASchwimmer> kopie = kopiereWettkampf();
+        AWettkampf<ASchwimmer> copy = copyWettkampf();
         synchronized (exportSperre) {
             sendData(out, name, switch (getExportMode()) {
-            case Everything -> kopie;
-            case Completed -> CompetitionUtils.createCompetitionWithCompleteDisciplines(kopie);
-            case Filtered -> ResultSelectionUtils.getResultWettkampf(kopie, getSelection());
+            case Everything -> copy;
+            case Completed -> CompetitionUtils.createCompetitionWithCompleteDisciplines(copy);
+            case Filtered -> ResultSelectionUtils.getResultWettkampf(copy, getSelection());
             });
         }
     }

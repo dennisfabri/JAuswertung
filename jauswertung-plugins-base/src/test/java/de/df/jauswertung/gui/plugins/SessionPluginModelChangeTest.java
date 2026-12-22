@@ -20,7 +20,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
 
-import de.df.jauswertung.core.session.Modellaenderung;
+import de.df.jauswertung.core.session.ModelChange;
 import de.df.jauswertung.daten.EinzelWettkampf;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Strafen;
@@ -29,21 +29,21 @@ import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.plugin.IPluginManager;
 
 @Timeout(value = 30, threadMode = Timeout.ThreadMode.SEPARATE_THREAD)
-class SessionPluginModellaenderungTest {
+class SessionPluginModelChangeTest {
 
-    private static volatile Runnable beimKopieren;
+    private static volatile Runnable onCopy;
 
-    record Beobachter(int wert) {
-        Beobachter {
-            beimKopieren.run();
+    record Probe(int value) {
+        Probe {
+            onCopy.run();
         }
     }
 
     private SessionPlugin core;
 
     @BeforeEach
-    void vorbereiten() {
-        beimKopieren = () -> {
+    void setUp() {
+        onCopy = () -> {
         };
         String userDir = System.setProperty("user.dir",
                 Path.of("..", "jauswertung-files", "src", "main", "resources").toAbsolutePath().toString());
@@ -55,95 +55,95 @@ class SessionPluginModellaenderungTest {
         core.setController((IPluginManager) Proxy.newProxyInstance(getClass().getClassLoader(),
                 new Class<?>[] { IPluginManager.class }, (proxy, method, args) -> null), "uid");
         EinzelWettkampf wk = new EinzelWettkampf(new Regelwerk(1, true, FormelDLRG2007.ID), new Strafen());
-        wk.setProperty("Beobachter", new Beobachter(1));
+        wk.setProperty("Probe", new Probe(1));
         core.setWettkampf(wk, false);
     }
 
     @AfterEach
-    void aufraeumen() {
+    void tearDown() {
         core.shutDown();
     }
 
     @Test
     void dieKopieEntstehtAufDemEdt() {
-        CompletableFuture<Boolean> aufEdt = new CompletableFuture<>();
-        beimKopieren = () -> aufEdt.complete(SwingUtilities.isEventDispatchThread());
+        CompletableFuture<Boolean> onEdt = new CompletableFuture<>();
+        onCopy = () -> onEdt.complete(SwingUtilities.isEventDispatchThread());
 
-        assertNotSame(core.getWettkampf(), core.kopiereWettkampf().orElseThrow());
+        assertNotSame(core.getWettkampf(), core.copyWettkampf().orElseThrow());
 
-        assertTrue(aufEdt.join());
+        assertTrue(onEdt.join());
     }
 
     @Test
     void waehrendEinerAenderungGibtEsKeineKopieUndDerEdtBleibtFrei() {
-        try (var _ = core.beginneModellaenderung()) {
-            assertTrue(core.kopiereWettkampf().isEmpty());
-            assertTrue(EDTUtils.executeOnEDTwithReturn(() -> core.kopiereWettkampf().isEmpty()));
+        try (var _ = core.startModelChange()) {
+            assertTrue(core.copyWettkampf().isEmpty());
+            assertTrue(EDTUtils.executeOnEDTwithReturn(() -> core.copyWettkampf().isEmpty()));
         }
 
-        assertTrue(core.kopiereWettkampf().isPresent());
+        assertTrue(core.copyWettkampf().isPresent());
     }
 
     @Test
     void nachEinerAusnahmeInDerAenderungGibtEsWiederKopien() {
         assertThrows(IllegalStateException.class, () -> {
-            try (var _ = core.beginneModellaenderung()) {
-                assertTrue(core.kopiereWettkampf().isEmpty());
+            try (var _ = core.startModelChange()) {
+                assertTrue(core.copyWettkampf().isEmpty());
                 throw new IllegalStateException("Änderung schlägt fehl");
             }
         });
 
-        assertTrue(core.kopiereWettkampf().isPresent());
+        assertTrue(core.copyWettkampf().isPresent());
     }
 
     @Test
     void doppeltesSchliessenBeendetKeineAndereAenderung() {
-        Modellaenderung erste = core.beginneModellaenderung();
-        Modellaenderung zweite = core.beginneModellaenderung();
+        ModelChange first = core.startModelChange();
+        ModelChange second = core.startModelChange();
 
-        erste.close();
-        erste.close();
-        assertTrue(core.kopiereWettkampf().isEmpty());
+        first.close();
+        first.close();
+        assertTrue(core.copyWettkampf().isEmpty());
 
-        zweite.close();
-        assertTrue(core.kopiereWettkampf().isPresent());
+        second.close();
+        assertTrue(core.copyWettkampf().isPresent());
     }
 
     @Test
     void eineAenderungWartetAufDieLaufendeKopie() throws Exception {
-        CountDownLatch kopiert = new CountDownLatch(1);
-        CountDownLatch weiter = new CountDownLatch(1);
-        beimKopieren = () -> {
-            kopiert.countDown();
-            warte(weiter);
+        CountDownLatch copied = new CountDownLatch(1);
+        CountDownLatch proceed = new CountDownLatch(1);
+        onCopy = () -> {
+            copied.countDown();
+            awaitLatch(proceed);
         };
-        CompletableFuture<Boolean> kopie = CompletableFuture.supplyAsync(() -> core.kopiereWettkampf().isPresent());
-        warte(kopiert);
+        CompletableFuture<Boolean> copy = CompletableFuture.supplyAsync(() -> core.copyWettkampf().isPresent());
+        awaitLatch(copied);
 
-        CompletableFuture<Modellaenderung> aenderung = CompletableFuture.supplyAsync(core::beginneModellaenderung);
-        assertThrows(TimeoutException.class, () -> aenderung.get(300, TimeUnit.MILLISECONDS));
-        assertFalse(kopie.isDone());
+        CompletableFuture<ModelChange> change = CompletableFuture.supplyAsync(core::startModelChange);
+        assertThrows(TimeoutException.class, () -> change.get(300, TimeUnit.MILLISECONDS));
+        assertFalse(copy.isDone());
 
-        weiter.countDown();
-        aenderung.get().close();
-        assertTrue(kopie.get());
+        proceed.countDown();
+        change.get().close();
+        assertTrue(copy.get());
     }
 
     @Test
     void nachEinerFehlgeschlagenenKopieSindAenderungenMoeglich() {
-        beimKopieren = () -> {
+        onCopy = () -> {
             throw new IllegalStateException("Kopieren schlägt fehl");
         };
-        assertThrows(RuntimeException.class, () -> core.kopiereWettkampf());
-        beimKopieren = () -> {
+        assertThrows(RuntimeException.class, () -> core.copyWettkampf());
+        onCopy = () -> {
         };
 
-        core.beginneModellaenderung().close();
+        core.startModelChange().close();
 
-        assertEquals(new Beobachter(1), core.kopiereWettkampf().orElseThrow().getProperty("Beobachter"));
+        assertEquals(new Probe(1), core.copyWettkampf().orElseThrow().getProperty("Probe"));
     }
 
-    private static void warte(CountDownLatch latch) {
+    private static void awaitLatch(CountDownLatch latch) {
         try {
             latch.await();
         } catch (InterruptedException e) {

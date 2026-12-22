@@ -28,115 +28,115 @@ import de.df.jauswertung.io.OutputManager;
 import de.df.jauswertung.io.exception.FileLoadException;
 import de.df.jauswertung.util.ergebnis.FormelDLRG2007;
 
-class WettkampfSessionAenderungenTest {
+class WettkampfSessionChangeEventsTest {
 
-    private static final long GELADEN = REASON_LOAD_WK | REASON_FILENAME_CHANGED | REASON_FILTER_SELECTION
+    private static final long LOADED = REASON_LOAD_WK | REASON_FILENAME_CHANGED | REASON_FILTER_SELECTION
             | REASON_FILTERS_CHANGED;
 
-    record Meldung(String grund, long gruende) {
+    record Event(String reason, long reasonBits) {
     }
 
     @TempDir
-    Path verzeichnis;
+    Path directory;
 
-    private String bisherigesTmpdir;
-    private final List<Meldung> meldungen = new ArrayList<>();
+    private String previousTmpdir;
+    private final List<Event> events = new ArrayList<>();
     private WettkampfSession session;
 
     @BeforeEach
-    void vorbereiten() throws IOException {
-        bisherigesTmpdir = System.setProperty("java.io.tmpdir",
-                Files.createDirectory(verzeichnis.resolve("sperren")).toString());
-        session = new WettkampfSession(leer(), (grund, gruende) -> meldungen.add(new Meldung(grund, gruende)));
+    void setUp() throws IOException {
+        previousTmpdir = System.setProperty("java.io.tmpdir",
+                Files.createDirectory(directory.resolve("locks")).toString());
+        session = new WettkampfSession(emptyWettkampf(), (reason, reasonBits) -> events.add(new Event(reason, reasonBits)));
     }
 
     @AfterEach
-    void aufraeumen() {
-        session.schliesse();
-        System.setProperty("java.io.tmpdir", bisherigesTmpdir);
+    void tearDown() {
+        session.close();
+        System.setProperty("java.io.tmpdir", previousTmpdir);
     }
 
-    private static MannschaftWettkampf leer() {
+    private static MannschaftWettkampf emptyWettkampf() {
         return new MannschaftWettkampf(new Regelwerk(1, false, FormelDLRG2007.ID), new Strafen());
     }
 
-    private String gespeicherterWettkampf(String name) {
-        String datei = verzeichnis.resolve(name).toString();
-        assertTrue(OutputManager.speichereWettkampf(datei, leer()));
-        return datei;
+    private String savedWettkampf(String name) {
+        String file = directory.resolve(name).toString();
+        assertTrue(OutputManager.speichereWettkampf(file, emptyWettkampf()));
+        return file;
     }
 
     @Test
     void ladenMeldetDenGeladenenWettkampf() throws FileLoadException {
-        session.load(gespeicherterWettkampf("a.wk"));
+        session.load(savedWettkampf("a.wk"));
 
-        assertEquals(List.of(new Meldung("Load", GELADEN)), meldungen);
+        assertEquals(List.of(new Event("Load", LOADED)), events);
     }
 
     @Test
     void ladenDerOffenenDateiMeldetNichts() throws FileLoadException {
-        String datei = gespeicherterWettkampf("a.wk");
-        session.load(datei);
-        meldungen.clear();
+        String file = savedWettkampf("a.wk");
+        session.load(file);
+        events.clear();
 
-        assertFalse(session.load(datei));
+        assertFalse(session.load(file));
 
-        assertEquals(List.of(), meldungen);
+        assertEquals(List.of(), events);
     }
 
     @Test
     void fehlgeschlagenesLadenMeldetNichts() {
-        assertThrows(FileLoadException.class, () -> session.load(verzeichnis.resolve("fehlt.wk").toString()));
+        assertThrows(FileLoadException.class, () -> session.load(directory.resolve("fehlt.wk").toString()));
 
-        assertEquals(List.of(), meldungen);
+        assertEquals(List.of(), events);
     }
 
     @Test
     void einNeuerWettkampfMeldetNeuUndDateiname() {
-        session.setWettkampf(leer(), true, "NewCompetition");
+        session.setWettkampf(emptyWettkampf(), true, "NewCompetition");
 
-        assertEquals(List.of(new Meldung("NewCompetition",
+        assertEquals(List.of(new Event("NewCompetition",
                 REASON_NEW_WK | REASON_FILENAME_CHANGED | REASON_FILTER_SELECTION | REASON_FILTERS_CHANGED)),
-                meldungen);
+                events);
     }
 
     @Test
     void einErsetzterWettkampfMeldetGeladenOhneDateiname() {
-        session.setWettkampf(leer(), false, "Import");
+        session.setWettkampf(emptyWettkampf(), false, "Import");
 
-        assertEquals(List.of(new Meldung("Import", REASON_LOAD_WK | REASON_FILTER_SELECTION | REASON_FILTERS_CHANGED)),
-                meldungen);
+        assertEquals(List.of(new Event("Import", REASON_LOAD_WK | REASON_FILTER_SELECTION | REASON_FILTERS_CHANGED)),
+                events);
     }
 
     @Test
     void derselbeWettkampfMeldetNichts() {
         assertFalse(session.setWettkampf(session.getWettkampf(), true, "NewCompetition"));
 
-        assertEquals(List.of(), meldungen);
+        assertEquals(List.of(), events);
     }
 
     @Test
     void speichernUnterEinerNeuenDateiMeldetDenDateinamen() {
-        assertTrue(session.saveAs(verzeichnis.resolve("a.wk").toString()));
+        assertTrue(session.saveAs(directory.resolve("a.wk").toString()));
 
-        assertEquals(List.of(new Meldung("SaveAs", REASON_FILENAME_CHANGED)), meldungen);
+        assertEquals(List.of(new Event("SaveAs", REASON_FILENAME_CHANGED)), events);
     }
 
     @Test
     void speichernUnterDerOffenenDateiMeldetNichts() {
-        String datei = verzeichnis.resolve("a.wk").toString();
-        assertTrue(session.saveAs(datei));
-        meldungen.clear();
+        String file = directory.resolve("a.wk").toString();
+        assertTrue(session.saveAs(file));
+        events.clear();
 
-        assertTrue(session.saveAs(datei));
+        assertTrue(session.saveAs(file));
 
-        assertEquals(List.of(), meldungen);
+        assertEquals(List.of(), events);
     }
 
     @Test
     void fehlgeschlagenesSpeichernUnterMeldetNichts() {
-        assertFalse(session.saveAs(verzeichnis.resolve("fehlt").resolve("a.wk").toString()));
+        assertFalse(session.saveAs(directory.resolve("fehlt").resolve("a.wk").toString()));
 
-        assertEquals(List.of(), meldungen);
+        assertEquals(List.of(), events);
     }
 }

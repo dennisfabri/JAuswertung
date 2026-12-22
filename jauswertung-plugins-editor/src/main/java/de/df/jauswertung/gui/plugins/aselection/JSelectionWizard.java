@@ -158,7 +158,7 @@ class JSelectionWizard extends JWizardDialog implements FinishListener, CancelLi
     }
 
     boolean finishSelection() {
-        try (var _ = core.beginneModellaenderung()) {
+        try (var _ = core.startModelChange()) {
             selectSwimmers();
         }
 

@@ -4,7 +4,7 @@
 
 Each repository states its rules in its own `AGENTS.md`; sections such as *Coding Standards* and *Git Workflow* are
 copied and have drifted between JAuswertung and jutils-legacy, and builds enforce the dependency rules only for
-`jauswertung-data` (`ModulregelnTest`, Maven Enforcer). Old and new practices coexist: `printStackTrace` in main code
+`jauswertung-data` (`ModuleRulesTest`, Maven Enforcer). Old and new practices coexist: `printStackTrace` in main code
 138 (JAuswertung) and 47 (jutils) vs. 0 in AlphaTiming, which follows the stricter rules (no static mutable state,
 logic outside Swing classes, explicit migrations).
 

@@ -34,7 +34,7 @@ Listed bottom-up; the order of `<modules>` in the root `pom.xml` follows this la
 | `jauswertung-io` | Load/save (`InputManager`, `OutputManager`, `IOUtils`), CSV/Excel/HTML/PDF/XML/JSON import/export, portal model. Holds almost all tests. |
 | `jauswertung-times-extractor`, `-ares`, `-dp-extensions`, `-web` | Integrations: time extraction, Ares timing, display tool/splitter, result upload. |
 | `jauswertung-akeditor` | Rulebook/age-group editor (`JAKsEditor`). |
-| `jauswertung-core` | Application layer without UI (`de.df.jauswertung.core`): the session around the current competition and the use cases, being built up step by step (`docs/migration.md`). Domain rules stay in `jauswertung-data`. Its `ModulregelnTest` forbids Swing, AWT, printing, jutils GUI/print/plugin and plugin classes, and reading preferences, system properties or beta flags (only in calls made by core classes themselves, not inside the io and data classes they call); the plugin layer passes such values in. |
+| `jauswertung-core` | Application layer without UI (`de.df.jauswertung.core`): the session around the current competition and the use cases, being built up step by step (`docs/migration.md`). Domain rules stay in `jauswertung-data`. Its `ModuleRulesTest` forbids Swing, AWT, printing, jutils GUI/print/plugin and plugin classes, and reading preferences, system properties or beta flags (only in calls made by core classes themselves, not inside the io and data classes they call); the plugin layer passes such values in. |
 | `jauswertung-plugins-*` | GUI plugins. `-base` (`SessionPlugin`: connects the `WettkampfSession` of `jauswertung-core` to the plugins: title, update events, dirty flag) and `-editor` are the base most others build on; `-input` (time entry, electronic timing, referees, …), `-print` (all printers), `-heats`, `-checks`, `-importexport` (wizards, autosave), `-undoredo`, etc. |
 | `jauswertung-veranstaltungswertung` | Event-wide scoring app (`.vs` files, uses `plugins-veranstaltung/`). |
 | `jteams` | Team-member registration app (uses `plugins-mmm/`). |
@@ -52,7 +52,7 @@ Listed bottom-up; the order of `<modules>` in the root `pom.xml` follows this la
   Two deliberate exceptions: `I18n.getKeyStroke` may return a `javax.swing.KeyStroke` (`gui.util` is UI support, and
   the UI is Swing), and the model carries its own persistence mapping (XStream annotations, commons.xmt
   `VersionedDocument`/`migrateN`), because the file format and the model are tied.
-  `ModulregelnTest` (ArchUnit) and the Enforcer execution `enforce-no-ui-libraries` in `jauswertung-data` check this
+  `ModuleRulesTest` (ArchUnit) and the Enforcer execution `enforce-no-ui-libraries` in `jauswertung-data` check this
   in every build.
 - Avoid cyclic dependencies; when two modules need to share something, move it down to the lowest module that both
   already depend on.
@@ -97,10 +97,10 @@ The plugin framework is `jutils-plugin` in the sibling project `jutils-legacy` (
 - When background work reads or changes the model, prevent concurrent edits to the same data for its duration (e.g.
   keep the parent window disabled, as `PrintExecutor` does), and update the UI afterwards on the EDT.
 - Every change of the current competition on a background thread is marked with
-  `try (var _ = core.beginneModellaenderung())`; send the update event after the block. A missing mark is not detected
+  `try (var _ = core.startModelChange())`; send the update event after the block. A missing mark is not detected
   and lets autosave, backup, web server and upload pick up a half-changed competition.
 - Background work that only reads the current competition while the user can go on editing works on
-  `core.kopiereWettkampf()`, which is empty while a change is marked.
+  `core.copyWettkampf()`, which is empty while a change is marked.
 - Printing: call `PrintExecutor.print(...)` / `PrintExecutor.preview(...)` (jutils-print) on the EDT. It builds the
   `Printable` in the background. Read widget state on the EDT first and pass it into the creator; never read Swing
   components inside the lambda:
@@ -270,7 +270,7 @@ There is no server behind the UI, so the desktop application is the only line of
   `Laufliste`, `Altersklasse`, `Strafe`, `Zeiteingabe`); reuse those terms instead of introducing English synonyms
   for the same concept. Basic technical concepts are named in English (session, lock, change, copy, load/save, event,
   listener, file). Names combine both, e.g. `WettkampfSession` or `copyWettkampf()`. Existing code still mixes this up
-  (`kopiereWettkampf`, `Modellsperre`); new code follows the rule, and old names are not renamed for it alone.
+  (`InputManager.oeffneWettkampf`, `OutputManager.speichereWettkampf`); new code follows the rule, and old names are not renamed for it alone.
 
 ## Git Workflow
 

@@ -33,13 +33,13 @@ public class WettkampfSession {
     private AWettkampf wk;
     private String name;
     private Filemode mode = Filemode.Competition;
-    private final Modellsperre modellsperre = new Modellsperre();
-    private final Aenderungen aenderungen;
+    private final ModelLock modelLock = new ModelLock();
+    private final ChangeEvents changeEvents;
     private FileLock lock = null;
 
-    public WettkampfSession(AWettkampf<?> wk, Aenderungen aenderungen) {
+    public WettkampfSession(AWettkampf<?> wk, ChangeEvents changeEvents) {
         this.wk = wk;
-        this.aenderungen = aenderungen;
+        this.changeEvents = changeEvents;
     }
 
     public Filemode getMode() {
@@ -49,9 +49,9 @@ public class WettkampfSession {
     /**
      * Switches the kind of file and replaces the competition by an empty one of that kind.
      */
-    public void setMode(Filemode mode, AWettkampf<?> leer) {
+    public void setMode(Filemode mode, AWettkampf<?> empty) {
         this.mode = mode;
-        wk = leer;
+        wk = empty;
     }
 
     @SuppressWarnings("unchecked")
@@ -60,27 +60,27 @@ public class WettkampfSession {
     }
 
     /**
-     * @param neu   a new competition without a file; the lock of the previous file is released
-     * @param grund name of the change that is published
+     * @param isNew  a new competition without a file; the lock of the previous file is released
+     * @param reason name of the change that is published
      * @return false if the competition is already the current one
      */
-    public boolean setWettkampf(AWettkampf<?> w, boolean neu, String grund) {
+    public boolean setWettkampf(AWettkampf<?> w, boolean isNew, String reason) {
         if (w == null) {
             throw new NullPointerException();
         }
         if (wk == w) {
             return false;
         }
-        try (var _ = beginneModellaenderung()) {
+        try (var _ = startModelChange()) {
             wk = w;
         }
-        if (neu) {
+        if (isNew) {
             unlock();
             setFilename(null);
-            aenderungen.melde(grund,
+            changeEvents.publish(reason,
                     REASON_NEW_WK | REASON_FILENAME_CHANGED | REASON_FILTER_SELECTION | REASON_FILTERS_CHANGED);
         } else {
-            aenderungen.melde(grund, REASON_LOAD_WK | REASON_FILTER_SELECTION | REASON_FILTERS_CHANGED);
+            changeEvents.publish(reason, REASON_LOAD_WK | REASON_FILTER_SELECTION | REASON_FILTERS_CHANGED);
         }
         return true;
     }
@@ -88,15 +88,15 @@ public class WettkampfSession {
     /**
      * @return empty if a change is marked and no copy is possible now
      */
-    public <T extends ASchwimmer> Optional<AWettkampf<T>> kopiereWettkampf() {
-        return modellsperre.kopiere(() -> Utils.copy(this.<T>getWettkampf()));
+    public <T extends ASchwimmer> Optional<AWettkampf<T>> copyWettkampf() {
+        return modelLock.copy(() -> Utils.copy(this.<T>getWettkampf()));
     }
 
     /**
      * Marks a change of the competition on a background thread. The update event is sent after closing.
      */
-    public Modellaenderung beginneModellaenderung() {
-        return modellsperre.beginneAenderung();
+    public ModelChange startModelChange() {
+        return modelLock.startChange();
     }
 
     /**
@@ -114,7 +114,7 @@ public class WettkampfSession {
         try {
             AWettkampf w = switch (mode) {
             case Competition -> InputManager.oeffneWettkampf(filename);
-            case Teammembers -> oeffneMannschaftsmitglieder(filename);
+            case Teammembers -> loadMannschaftsmitglieder(filename);
             };
             setFilename(filename);
             setLock(f);
@@ -122,12 +122,12 @@ public class WettkampfSession {
         } finally {
             unlockUnlessKept(f);
         }
-        aenderungen.melde("Load",
+        changeEvents.publish("Load",
                 REASON_LOAD_WK | REASON_FILENAME_CHANGED | REASON_FILTER_SELECTION | REASON_FILTERS_CHANGED);
         return true;
     }
 
-    private static MannschaftWettkampf oeffneMannschaftsmitglieder(String filename) throws FileLoadException {
+    private static MannschaftWettkampf loadMannschaftsmitglieder(String filename) throws FileLoadException {
         MannschaftWettkampf w = InputManager.oeffne(filename, Mannschaftsmitgliedermeldung.class).getWettkampf();
         if (w == null) {
             throw FileLoadException.wrongContent(filename, Mannschaftsmitgliedermeldung.class);
@@ -150,16 +150,16 @@ public class WettkampfSession {
         return write(name, wk);
     }
 
-    public boolean saveCopyAs(String filename, AWettkampf<?> kopie) {
+    public boolean saveCopyAs(String filename, AWettkampf<?> copy) {
         if (isOpenFile(filename)) {
-            return write(filename, kopie);
+            return write(filename, copy);
         }
         FileLock f = getLock(filename);
         if (f == null) {
             return false;
         }
         try {
-            return write(filename, kopie);
+            return write(filename, copy);
         } finally {
             f.unlock();
         }
@@ -196,7 +196,7 @@ public class WettkampfSession {
         } finally {
             unlockUnlessKept(f);
         }
-        aenderungen.melde("SaveAs", REASON_FILENAME_CHANGED);
+        changeEvents.publish("SaveAs", REASON_FILENAME_CHANGED);
         return true;
     }
 
@@ -207,14 +207,14 @@ public class WettkampfSession {
     /**
      * The competition is no longer tied to its file; the lock stays until another file is opened or saved.
      */
-    public void vergissDateiname() {
+    public void forgetFilename() {
         setFilename(null);
     }
 
     /**
      * Releases the lock of the open file.
      */
-    public void schliesse() {
+    public void close() {
         unlock();
     }
 

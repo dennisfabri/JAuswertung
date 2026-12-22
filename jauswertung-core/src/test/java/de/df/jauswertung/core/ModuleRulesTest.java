@@ -18,20 +18,20 @@ import de.df.jauswertung.util.Utils;
  * dependencies bring Swing onto the class path, so only this rule keeps it out. Process-wide state (preferences,
  * system properties such as {@code user.dir}, beta flags) is passed in by the plugin layer, not read here.
  */
-class ModulregelnTest {
+class ModuleRulesTest {
 
-    private static JavaClasses klassen;
+    private static JavaClasses classes;
 
     @BeforeAll
-    static void importiere() {
-        klassen = new ClassFileImporter().importPath(Path.of("target", "classes"));
+    static void importClasses() {
+        classes = new ClassFileImporter().importPath(Path.of("target", "classes"));
     }
 
     @Test
     void keineKlasseHaengtVonOberflaecheDruckOderPluginsAb() {
         noClasses().should().dependOnClassesThat().resideInAnyPackage("javax.swing..", "java.awt..", "javax.print..",
                 "de.df.jutils.gui..", "de.df.jutils.print..", "de.df.jutils.plugin..", "de.df.jauswertung.gui.plugins..")
-                .check(klassen);
+                .check(classes);
     }
 
     @Test
@@ -41,6 +41,6 @@ class ModulregelnTest {
                 .orShould().dependOnClassesThat().belongToAnyOf(BetaFeature.class)
                 .orShould().callMethod(System.class, "getProperty", String.class)
                 .orShould().callMethod(System.class, "getProperty", String.class, String.class)
-                .check(klassen);
+                .check(classes);
     }
 }

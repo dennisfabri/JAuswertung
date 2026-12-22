@@ -95,7 +95,7 @@ public class MPointGuessingPlugin extends ANullPlugin {
                         }
                     }
                     boolean changed = false;
-                    try (var _ = core.beginneModellaenderung()) {
+                    try (var _ = core.startModelChange()) {
                         for (int x = 0; x < wk.getRegelwerk().size(); x++) {
                             for (int y = 0; y < 2; y++) {
                                 EDTUtils.executeOnEDT(dialog::increaseValue);

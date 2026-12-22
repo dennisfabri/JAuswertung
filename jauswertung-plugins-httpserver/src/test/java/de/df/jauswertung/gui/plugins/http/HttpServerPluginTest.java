@@ -168,7 +168,7 @@ class HttpServerPluginTest {
             }
             Optional<?> kopie = EDTUtils.executeOnEDTwithReturn(Optional::empty);
             return kopie == null ? Optional.empty() : kopie;
-        }).when(core).kopiereWettkampf();
+        }).when(core).copyWettkampf();
         IPluginManager controller = mock(IPluginManager.class);
         doReturn(core).when(controller).getFeature(eq("de.df.jauswertung.core"), any());
         doReturn(mock(MOptionenPlugin.class)).when(controller).getPlugin(eq("de.df.jauswertung.options"), any());

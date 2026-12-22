@@ -5,7 +5,7 @@ import java.util.Date;
 import java.util.Optional;
 
 import de.df.jauswertung.core.session.Filemode;
-import de.df.jauswertung.core.session.Modellaenderung;
+import de.df.jauswertung.core.session.ModelChange;
 import de.df.jauswertung.core.session.WettkampfSession;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
@@ -32,11 +32,11 @@ public class SessionPlugin extends AFeature implements FileCore {
     private final WettkampfSession session;
 
     public SessionPlugin() {
-        session = new WettkampfSession(neuerWettkampf(Filemode.Competition), this::melde);
+        session = new WettkampfSession(newWettkampf(Filemode.Competition), this::publish);
     }
 
     @SuppressWarnings("rawtypes")
-    private static AWettkampf neuerWettkampf(Filemode mode) {
+    private static AWettkampf newWettkampf(Filemode mode) {
         if (mode == Filemode.Competition && Utils.getPreferences().getBoolean("SingleCompetition", false)) {
             return new EinzelWettkampf(AgeGroupIOUtils.getDefaultAKs(true), InputManager.ladeStrafen(null, true));
         }
@@ -45,7 +45,7 @@ public class SessionPlugin extends AFeature implements FileCore {
 
     public void setMode(Filemode mode) {
         if (mode != session.getMode()) {
-            session.setMode(mode, neuerWettkampf(mode));
+            session.setMode(mode, newWettkampf(mode));
         }
     }
 
@@ -63,11 +63,11 @@ public class SessionPlugin extends AFeature implements FileCore {
         session.setWettkampf(w, neu, reason);
     }
 
-    private void melde(String grund, long gruende) {
-        if ((gruende & UpdateEventConstants.REASON_FILENAME_CHANGED) != 0) {
-            zeigeDateiname();
+    private void publish(String reason, long reasonBits) {
+        if ((reasonBits & UpdateEventConstants.REASON_FILENAME_CHANGED) != 0) {
+            showFilename();
         }
-        getController().sendDataUpdateEvent(grund, gruende, this);
+        getController().sendDataUpdateEvent(reason, reasonBits, this);
     }
 
     public <T extends ASchwimmer> AWettkampf<T> getWettkampf() {
@@ -79,16 +79,16 @@ public class SessionPlugin extends AFeature implements FileCore {
      *
      * @return empty if a change is marked and no copy is possible now
      */
-    public <T extends ASchwimmer> Optional<AWettkampf<T>> kopiereWettkampf() {
-        Optional<AWettkampf<T>> kopie = EDTUtils.executeOnEDTwithReturn(session::<T>kopiereWettkampf);
-        return kopie == null ? Optional.empty() : kopie;
+    public <T extends ASchwimmer> Optional<AWettkampf<T>> copyWettkampf() {
+        Optional<AWettkampf<T>> copy = EDTUtils.executeOnEDTwithReturn(session::<T>copyWettkampf);
+        return copy == null ? Optional.empty() : copy;
     }
 
     /**
      * Marks a change of the competition on a background thread. The update event is sent after closing.
      */
-    public Modellaenderung beginneModellaenderung() {
-        return session.beginneModellaenderung();
+    public ModelChange startModelChange() {
+        return session.startModelChange();
     }
 
     public <T extends ASchwimmer> AWettkampf<T> getFilteredWettkampf() {
@@ -295,8 +295,8 @@ public class SessionPlugin extends AFeature implements FileCore {
         return result;
     }
 
-    public boolean saveCopyAs(String filename, AWettkampf<?> kopie) {
-        return session.saveCopyAs(filename, kopie);
+    public boolean saveCopyAs(String filename, AWettkampf<?> copy) {
+        return session.saveCopyAs(filename, copy);
     }
 
     @Override
@@ -313,7 +313,7 @@ public class SessionPlugin extends AFeature implements FileCore {
         return session.getFilename();
     }
 
-    private void zeigeDateiname() {
+    private void showFilename() {
         String title = (session.getFilename() == null ? "" : session.getFilename());
         if (title.indexOf(File.separator) >= 0) {
             title = title.substring(title.lastIndexOf(File.separator) + 1);
@@ -325,8 +325,8 @@ public class SessionPlugin extends AFeature implements FileCore {
     public void dataUpdated(UpdateEvent due) {
         session.getWettkampf().changedNow();
         if ((due.getChangeReason() & UpdateEventConstants.REASON_NEW_WK) > 0) {
-            session.vergissDateiname();
-            zeigeDateiname();
+            session.forgetFilename();
+            showFilename();
             getController().setChanged(false);
         } else {
             getController().setChanged(true);
@@ -338,6 +338,6 @@ public class SessionPlugin extends AFeature implements FileCore {
 
     @Override
     public void shutDown() {
-        session.schliesse();
+        session.close();
     }
 }

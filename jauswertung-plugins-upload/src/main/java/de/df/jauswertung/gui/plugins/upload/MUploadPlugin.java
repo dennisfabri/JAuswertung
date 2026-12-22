@@ -83,7 +83,7 @@ public class MUploadPlugin extends ANullPlugin {
     void upload() throws InterruptedException {
         while (active) {
             int revision = iscResultUploader.getRevision();
-            Optional<AWettkampf<ASchwimmer>> copy = core.kopiereWettkampf();
+            Optional<AWettkampf<ASchwimmer>> copy = core.copyWettkampf();
             if (copy.isPresent()) {
                 upload(copy.get(), revision);
                 return;

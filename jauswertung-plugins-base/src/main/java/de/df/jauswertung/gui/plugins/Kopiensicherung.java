@@ -58,7 +58,7 @@ public final class Kopiensicherung {
     }
 
     private Auftrag erstelleAuftrag(String dateiname) {
-        return new Auftrag(dateiname, dateiname == null ? Optional.empty() : core.kopiereWettkampf());
+        return new Auftrag(dateiname, dateiname == null ? Optional.empty() : core.copyWettkampf());
     }
 
     private void schreibe(String dateiname, AWettkampf<ASchwimmer> kopie) {

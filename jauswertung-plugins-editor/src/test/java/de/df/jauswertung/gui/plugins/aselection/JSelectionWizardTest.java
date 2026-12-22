@@ -17,7 +17,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.InOrder;
 import org.mockito.MockedStatic;
 
-import de.df.jauswertung.core.session.Modellaenderung;
+import de.df.jauswertung.core.session.ModelChange;
 import de.df.jauswertung.daten.EinzelWettkampf;
 import de.df.jauswertung.daten.Teilnehmer;
 import de.df.jauswertung.daten.regelwerk.Altersklasse;
@@ -40,10 +40,10 @@ class JSelectionWizardTest {
         EinzelWettkampf wk = new EinzelWettkampf(regelwerk, new Strafen());
         Teilnehmer schwimmer = wk.createTeilnehmer("1", "Muster", "Max", 2010, true, "Musterstadt", 0, "");
         wk.addSchwimmer(schwimmer);
-        Modellaenderung aenderung = mock(Modellaenderung.class);
+        ModelChange change = mock(ModelChange.class);
         SessionPlugin core = mock(SessionPlugin.class);
         doReturn(wk).when(core).getWettkampf();
-        doReturn(aenderung).when(core).beginneModellaenderung();
+        doReturn(change).when(core).startModelChange();
         ISelection auswahl = mock(ISelection.class);
         AMSelectionPlugin plugin = mock(AMSelectionPlugin.class);
         doReturn(auswahl).when(plugin).getSelection();
@@ -60,10 +60,10 @@ class JSelectionWizardTest {
             fenster.dispose();
         });
 
-        InOrder reihenfolge = inOrder(core, auswahl, aenderung, controller);
-        reihenfolge.verify(core).beginneModellaenderung();
-        reihenfolge.verify(auswahl).setValue(schwimmer, false);
-        reihenfolge.verify(aenderung).close();
-        reihenfolge.verify(controller).sendDataUpdateEvent(any(), anyLong(), any());
+        InOrder order = inOrder(core, auswahl, change, controller);
+        order.verify(core).startModelChange();
+        order.verify(auswahl).setValue(schwimmer, false);
+        order.verify(change).close();
+        order.verify(controller).sendDataUpdateEvent(any(), anyLong(), any());
     }
 }

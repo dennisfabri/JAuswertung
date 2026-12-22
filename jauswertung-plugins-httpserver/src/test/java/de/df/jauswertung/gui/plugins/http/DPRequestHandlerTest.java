@@ -85,7 +85,7 @@ class DPRequestHandlerTest {
         wk = new EinzelWettkampf(regelwerk, new Strafen());
         wk.addSchwimmer(wk.createTeilnehmer("1", "Muster", "Max", 2010, true, "Musterstadt", 0, ""));
         core = mock(SessionPlugin.class);
-        doReturn(Optional.of(wk)).when(core).kopiereWettkampf();
+        doReturn(Optional.of(wk)).when(core).copyWettkampf();
         handler = createHandler(ExportMode.Everything);
         protokoll.start();
         logger.addAppender(protokoll);
@@ -223,7 +223,7 @@ class DPRequestHandlerTest {
 
     @Test
     void eineUnterbrocheneAnfrageIstKeinFehlerImProtokoll() {
-        doReturn(Optional.empty()).when(core).kopiereWettkampf();
+        doReturn(Optional.empty()).when(core).copyWettkampf();
         Thread.currentThread().interrupt();
         try {
             assertThrows(InterruptedIOException.class, () -> rufeAb("/index.html"));

@@ -22,7 +22,7 @@ import com.blogspot.rabbithole.JSmoothList;
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 
-import de.df.jauswertung.core.session.Modellaenderung;
+import de.df.jauswertung.core.session.ModelChange;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.PropertyConstants;
@@ -62,7 +62,7 @@ public final class JNewHeatsWizard<T extends ASchwimmer> extends JWizardDialog
 
     private final AWettkampf<T> wk;
     private final IFeature origin;
-    private final Supplier<Modellaenderung> modellaenderung;
+    private final Supplier<ModelChange> modelChange;
 
     private final NumberPage numbers;
     private final TypePage type;
@@ -75,7 +75,7 @@ public final class JNewHeatsWizard<T extends ASchwimmer> extends JWizardDialog
     private final JFrame parent;
 
     public JNewHeatsWizard(JFrame parent, IFeature origin, SessionPlugin core) {
-        this(parent, origin, core.getWettkampf(), false, core::beginneModellaenderung);
+        this(parent, origin, core.getWettkampf(), false, core::startModelChange);
     }
 
     /**
@@ -87,10 +87,10 @@ public final class JNewHeatsWizard<T extends ASchwimmer> extends JWizardDialog
     }
 
     private JNewHeatsWizard(JFrame parent, IFeature origin, AWettkampf<T> wk, boolean reducedMode,
-                            Supplier<Modellaenderung> modellaenderung) {
+                            Supplier<ModelChange> modelChange) {
         super(parent, I18n.get("GenerateNewHeats"), WizardUIElementsProvider.getInstance(), false);
         this.origin = origin;
-        this.modellaenderung = modellaenderung;
+        this.modelChange = modelChange;
         this.parent = parent;
         this.wk = wk;
 
@@ -1029,7 +1029,7 @@ public final class JNewHeatsWizard<T extends ASchwimmer> extends JWizardDialog
             protected Boolean doInBackground() {
                 try {
                     long eventtype = 0;
-                    try (var _ = modellaenderung.get()) {
+                    try (var _ = modelChange.get()) {
                         switch (aksort.getSelection()) {
                             case AKSortPage.BLOCKS: {
                                 boolean reordered = wk.getLaufliste().erzeugen(aksort.getBlocks());

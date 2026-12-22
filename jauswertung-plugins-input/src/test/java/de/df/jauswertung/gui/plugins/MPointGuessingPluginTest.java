@@ -20,7 +20,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.InOrder;
 import org.mockito.MockedConstruction;
 
-import de.df.jauswertung.core.session.Modellaenderung;
+import de.df.jauswertung.core.session.ModelChange;
 import de.df.jauswertung.daten.EinzelWettkampf;
 import de.df.jauswertung.daten.Teilnehmer;
 import de.df.jauswertung.daten.regelwerk.Altersklasse;
@@ -44,17 +44,17 @@ class MPointGuessingPluginTest {
 
         AtomicReference<Double> beimBeginn = new AtomicReference<>();
         AtomicReference<Double> beimEnde = new AtomicReference<>();
-        Modellaenderung aenderung = mock(Modellaenderung.class);
+        ModelChange change = mock(ModelChange.class);
         doAnswer(_ -> {
             beimEnde.set(schwimmer.getMeldepunkte(0));
             return null;
-        }).when(aenderung).close();
+        }).when(change).close();
         SessionPlugin core = mock(SessionPlugin.class);
         doReturn(wk).when(core).getWettkampf();
         doAnswer(_ -> {
             beimBeginn.set(schwimmer.getMeldepunkte(0));
-            return aenderung;
-        }).when(core).beginneModellaenderung();
+            return change;
+        }).when(core).startModelChange();
         IPluginManager controller = mock(IPluginManager.class);
         doReturn(core).when(controller).getFeature(eq("de.df.jauswertung.core"), any());
         MPointGuessingPlugin plugin = new MPointGuessingPlugin();
@@ -65,9 +65,9 @@ class MPointGuessingPluginTest {
             plugin.guessPoints();
         }
 
-        InOrder reihenfolge = inOrder(aenderung, controller);
-        reihenfolge.verify(aenderung, timeout(10000)).close();
-        reihenfolge.verify(controller, timeout(10000)).sendDataUpdateEvent(any(), anyLong(), any());
+        InOrder order = inOrder(change, controller);
+        order.verify(change, timeout(10000)).close();
+        order.verify(controller, timeout(10000)).sendDataUpdateEvent(any(), anyLong(), any());
         assertEquals(0, beimBeginn.get(), 0.001);
         assertTrue(beimEnde.get() > 0);
     }

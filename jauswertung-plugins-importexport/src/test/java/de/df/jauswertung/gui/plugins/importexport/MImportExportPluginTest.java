@@ -41,7 +41,7 @@ class MImportExportPluginTest {
         core = mock(SessionPlugin.class);
         doReturn("test/a.wk").when(core).getFilename();
         doReturn(kopie).when(core).getWettkampf();
-        doAnswer(_ -> EDTUtils.executeOnEDTwithReturn(() -> Optional.of(kopie))).when(core).kopiereWettkampf();
+        doAnswer(_ -> EDTUtils.executeOnEDTwithReturn(() -> Optional.of(kopie))).when(core).copyWettkampf();
         doReturn(true).when(core).saveCopyAs(any(), any());
     }
 
@@ -74,7 +74,7 @@ class MImportExportPluginTest {
     void ohneAutomatischesSpeichernEntstehtKeineKopie() {
         starte(false);
 
-        verify(core, after(500).never()).kopiereWettkampf();
+        verify(core, after(500).never()).copyWettkampf();
         verify(core, never()).saveCopyAs(any(), any());
     }
 }

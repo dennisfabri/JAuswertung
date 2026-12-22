@@ -103,7 +103,7 @@ public class FilterPlugin extends ANullPlugin {
                     new Thread() {
                         @Override
                         public void run() {
-                            try (var _ = core.beginneModellaenderung()) {
+                            try (var _ = core.startModelChange()) {
                                 core.getWettkampf().setCurrentFilterIndex(0);
                             }
                             getController().sendDataUpdateEvent("FiltersChanged",

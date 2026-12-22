@@ -41,7 +41,7 @@ class MUploadPluginTest {
     void ohneAktivenUploadWirdNichtKopiert() throws Exception {
         plugin.upload();
 
-        verify(core, never()).kopiereWettkampf();
+        verify(core, never()).copyWettkampf();
     }
 
     @Test
@@ -49,11 +49,11 @@ class MUploadPluginTest {
         SwingUtilities.invokeAndWait(() -> ((AbstractButton) plugin.getQuickButtons()[0].getButtons()[0]).doClick());
         AWettkampf<?> kopie = mock(AWettkampf.class);
         doReturn("").when(kopie).getStringProperty(any(), any());
-        doReturn(Optional.empty()).doReturn(Optional.of(kopie)).when(core).kopiereWettkampf();
+        doReturn(Optional.empty()).doReturn(Optional.of(kopie)).when(core).copyWettkampf();
 
         plugin.upload();
 
-        verify(core, times(2)).kopiereWettkampf();
+        verify(core, times(2)).copyWettkampf();
         verify(kopie).getStringProperty(any(), any());
         verify(core, never()).getWettkampf();
     }

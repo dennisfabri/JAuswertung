@@ -48,7 +48,7 @@ class OBackupPluginTest {
     void vorbereiten() {
         core = mock(SessionPlugin.class);
         doReturn(kopie).when(core).getWettkampf();
-        doAnswer(_ -> EDTUtils.executeOnEDTwithReturn(() -> Optional.of(kopie))).when(core).kopiereWettkampf();
+        doAnswer(_ -> EDTUtils.executeOnEDTwithReturn(() -> Optional.of(kopie))).when(core).copyWettkampf();
         doReturn(true).when(core).saveCopyAs(any(), any());
     }
 

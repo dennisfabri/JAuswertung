@@ -186,7 +186,7 @@ class JImportWizard extends JWizardFrame implements FinishListener, CancelListen
     private boolean finishImport(ImportExportTypes importType, Object importedData) {
         Object data = null;
         if (importedData != null) {
-            try (var _ = core.beginneModellaenderung()) {
+            try (var _ = core.startModelChange()) {
                 data = ImportManager.finishImport(importType, core.getWettkampf(), importedData,
                                                   new SystemOutFeedback());
             }
