@@ -30,7 +30,7 @@ class VollstaendigesModellSpeichernTest {
             .compile("\\s*<entry>\\s*<string>" + PropertyConstants.LAST_CHANGE + "</string>\\s*<date>[^<]*</date>\\s*</entry>");
 
     @TempDir
-    Path verzeichnis;
+    Path directory;
 
     static Stream<Arguments> wettkaempfe() {
         return Stream.of(Arguments.of("Einzel", (Supplier<AWettkampf<?>>) VollstaendigesModell::einzel),
@@ -42,12 +42,12 @@ class VollstaendigesModellSpeichernTest {
     void gespeichertesModellLaedtUnveraendert(String name, Supplier<AWettkampf<?>> wettkampf)
             throws FileLoadException, IOException {
         AWettkampf<?> wk = wettkampf.get();
-        String datei = verzeichnis.resolve(name + ".wk").toString();
+        String file = directory.resolve(name + ".wk").toString();
 
-        assertTrue(OutputManager.speichereWettkampf(datei, wk));
-        AWettkampf<?> geladen = InputManager.oeffneWettkampf(datei);
+        assertTrue(OutputManager.speichereWettkampf(file, wk));
+        AWettkampf<?> loaded = InputManager.oeffneWettkampf(file);
 
-        assertEquals(xml(wk), xml(geladen));
+        assertEquals(xml(wk), xml(loaded));
     }
 
     /**

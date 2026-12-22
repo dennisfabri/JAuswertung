@@ -16,14 +16,13 @@ import com.tngtech.archunit.core.importer.ImportOption;
 
 import de.df.jauswertung.i18n.I18n;
 
-
 /**
  * The model module stays free of UI and printing. Its only exception is {@link I18n#getKeyStroke}, see
  * <i>Dependency Rules</i> in {@code AGENTS.md}.
  */
 class ModuleRulesTest {
 
-    private static final String[] OBERFLAECHE = { "javax.swing..", "java.awt..", "javax.print..", "de.df.jutils.gui..",
+    private static final String[] UI_PACKAGES = { "javax.swing..", "java.awt..", "javax.print..", "de.df.jutils.gui..",
             "de.df.jutils.print..", "de.df.jutils.plugin.." };
 
     private static JavaClasses classes;
@@ -37,13 +36,13 @@ class ModuleRulesTest {
     @Test
     void keineKlasseHaengtVonOberflaecheOderDruckAb() {
         noClasses().that().doNotBelongToAnyOf(I18n.class).should().dependOnClassesThat()
-                .resideInAnyPackage(OBERFLAECHE).check(classes);
+                .resideInAnyPackage(UI_PACKAGES).check(classes);
     }
 
     @Test
     void i18nHaengtNurVonKeyStrokeAb() {
         noClasses().that().belongToAnyOf(I18n.class).should().dependOnClassesThat(
-                resideInAnyPackage(OBERFLAECHE).and(not(equivalentTo(KeyStroke.class))))
+                resideInAnyPackage(UI_PACKAGES).and(not(equivalentTo(KeyStroke.class))))
                 .check(classes);
     }
 }
