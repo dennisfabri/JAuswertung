@@ -25,6 +25,7 @@ import javax.swing.SwingConstants;
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 import de.df.jauswertung.core.events.UpdateEventConstants;
+import de.df.jauswertung.core.zeiteingabe.Zeiteingabe;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.Eingabe;
@@ -106,6 +107,7 @@ public class PHeatInputPlugin extends ANullPlugin {
     private IPluginManager controller = null;
     private SessionPlugin core = null;
     private FEditorPlugin editor = null;
+    private Zeiteingabe zeiteingabe = null;
     private MZielrichterentscheidPlugin zeplugin = null;
 
     public PHeatInputPlugin() {
@@ -243,6 +245,7 @@ public class PHeatInputPlugin extends ANullPlugin {
         core = (SessionPlugin) controller.getFeature("de.df.jauswertung.core", uid);
         editor = (FEditorPlugin) controller.getFeature("de.df.jauswertung.editor", uid);
         zeplugin = (MZielrichterentscheidPlugin) controller.getPlugin("de.df.jauswertung.zielrichterentscheid", uid);
+        zeiteingabe = core.createZeiteingabe(this);
     }
 
     @SuppressWarnings("rawtypes")
@@ -1001,14 +1004,11 @@ public class PHeatInputPlugin extends ANullPlugin {
 
         @Override
         public void changeTime(int index, int lane) {
+            int zeit = byTimes ? times[lane].getTimeAsInt() : inputs[lane].getInt();
+            zeiteingabe.setZeit(swimmers[lane], disciplines[lane], zeit);
             if (byTimes) {
-                swimmers[lane].setZeit(disciplines[lane], times[lane].getTimeAsInt());
                 icons[lane].setVisible(isTimeLimitBroken(index, lane));
-            } else {
-                swimmers[lane].setZeit(disciplines[lane], inputs[lane].getInt());
             }
-            controller.sendDataUpdateEvent("ChangeTime", UpdateEventConstants.REASON_POINTS_CHANGED, swimmers[lane],
-                                           disciplines[lane], PHeatInputPlugin.this);
         }
 
         @Override
@@ -1302,14 +1302,11 @@ public class PHeatInputPlugin extends ANullPlugin {
         public void changeTime(int index, int lane) {
             OWDisziplin<T> d = owlaeufe.get(index).Item2;
 
+            int zeit = byTimes ? times[lane].getTimeAsInt() : inputs[lane].getInt();
+            zeiteingabe.setZeit(swimmers[lane], d, zeit);
             if (byTimes) {
-                swimmers[lane].setZeit(d.getId(), times[lane].getTimeAsInt());
                 icons[lane].setVisible(isTimeLimitBroken(index, lane));
-            } else {
-                swimmers[lane].setZeit(d.getId(), inputs[lane].getInt());
             }
-            controller.sendDataUpdateEvent("ChangeTime", UpdateEventConstants.REASON_POINTS_CHANGED, swimmers[lane],
-                                           d.disziplin, PHeatInputPlugin.this);
         }
 
         @Override
