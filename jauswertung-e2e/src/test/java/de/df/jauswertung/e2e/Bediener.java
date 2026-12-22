@@ -149,12 +149,12 @@ final class Bediener {
      */
     static void awaitSteadyFocus() throws Exception {
         Component last = null;
-        int steady = 0;
+        int steady = -1;
         long end = System.currentTimeMillis() + TIMEOUT_MS;
         while (steady < 4) {
             settle();
             Component owner = Anwendung.call(Bediener::focusOwner);
-            steady = owner != null && owner == last ? steady + 1 : 0;
+            steady = steady >= 0 && owner == last ? steady + 1 : 0;
             last = owner;
             if (System.currentTimeMillis() > end) {
                 fail("Timed out waiting for the focus to settle, last owner " + last);
@@ -226,7 +226,7 @@ final class Bediener {
      */
     static void returnFocus(Window closed) throws Exception {
         Window owner = closed.getOwner();
-        if (owner != null && owner.isShowing()) {
+        if (owner != null && owner.isShowing() && owner.isEnabled()) {
             activate(owner);
         }
         awaitSteadyFocus();

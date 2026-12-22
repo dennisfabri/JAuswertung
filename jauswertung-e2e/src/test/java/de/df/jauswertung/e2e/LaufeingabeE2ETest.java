@@ -17,9 +17,13 @@ import javax.swing.JPanel;
 
 import org.junit.jupiter.api.Test;
 
+import de.df.jauswertung.daten.ASchwimmer;
+import de.df.jauswertung.daten.Zielrichterentscheid;
 import de.df.jauswertung.daten.regelwerk.Strafe;
 import de.df.jauswertung.i18n.I18n;
 import de.df.jutils.gui.JIntegerField;
+import de.df.jutils.gui.JTransparentButton;
+import de.df.jutils.i18n.util.JUtilsI18n;
 
 /**
  * The heat input ("Laufeingabe"): one heat at a time, one time per lane.
@@ -311,5 +315,92 @@ class LaufeingabeE2ETest extends E2ETest {
         assertEquals("Schwimmer2, Vorname", name(2));
         assertEquals(6002, schwimmer(2).getZeit(Testwettkaempfe.rundenId()));
         assertEquals(0, zeitVon(2, 0));
+    }
+
+    private Window zielrichterentscheide() throws Exception {
+        Set<Window> before = Bediener.windows();
+        Bediener.click(knopf(I18n.get("Zielrichterentscheid")));
+        return Bediener.awaitWindow(before);
+    }
+
+    private static JButton hinzufuegen(Window frame) throws Exception {
+        return Anwendung.call(() -> Anwendung.find(frame, JTransparentButton.class).getFirst());
+    }
+
+    private static void hinzufuegenUndWaehlen(Window frame) throws Exception {
+        Set<Window> before = Bediener.windows();
+        Bediener.click(hinzufuegen(frame));
+        java.awt.Dialog auswahl = Bediener.awaitDialog(before);
+        assertEquals(I18n.get("Add"), auswahl.getTitle());
+        Bediener.answer(auswahl, I18n.get("Ok"));
+    }
+
+    private List<List<Integer>> gespeicherteZielrichterentscheide() throws Exception {
+        List<? extends Zielrichterentscheid<?>> zes = app.wettkampf().getZielrichterentscheide();
+        return zes.stream().map(ze -> ze.getSchwimmer().stream().map(ASchwimmer::getStartnummer).sorted().toList())
+                .toList();
+    }
+
+    @Test
+    void einZielrichterentscheidFuerGleicheZeitenWirdGespeichert() throws Exception {
+        openPage();
+        zeit(1, "10001");
+        zeit(2, "10001");
+        zeit(3, "10003");
+
+        Window frame = zielrichterentscheide();
+        assertEquals(I18n.get("Zielrichterentscheid"), ((Frame) frame).getTitle());
+        hinzufuegenUndWaehlen(frame);
+        assertFalse(Anwendung.call(hinzufuegen(frame)::isEnabled));
+        Bediener.answer(frame, JUtilsI18n.get("Ok"));
+
+        assertEquals(List.of(List.of(1, 2)), gespeicherteZielrichterentscheide());
+        assertTrue(Anwendung.call(app.window()::isEnabled));
+    }
+
+    @Test
+    void einAbgebrochenerZielrichterentscheidWirdNichtGespeichert() throws Exception {
+        openPage();
+        zeit(1, "10001");
+        zeit(2, "10001");
+
+        Window frame = zielrichterentscheide();
+        hinzufuegenUndWaehlen(frame);
+        Bediener.answer(frame, JUtilsI18n.get("Cancel"));
+
+        assertEquals(List.of(), gespeicherteZielrichterentscheide());
+    }
+
+    @Test
+    void ohneGleicheZeitenGibtEsNichtsZuEntscheiden() throws Exception {
+        openPage();
+        zeit(1, "10001");
+        zeit(2, "10002");
+
+        Window frame = zielrichterentscheide();
+
+        assertFalse(Anwendung.call(hinzufuegen(frame)::isEnabled));
+        Bediener.answer(frame, JUtilsI18n.get("Close"));
+    }
+
+    @Test
+    void einUngueltigGewordenerZielrichterentscheidWirdVorDemOeffnenEntfernt() throws Exception {
+        openPage();
+        zeit(1, "10001");
+        zeit(2, "10001");
+        Window frame = zielrichterentscheide();
+        hinzufuegenUndWaehlen(frame);
+        Bediener.answer(frame, JUtilsI18n.get("Ok"));
+        zeit(2, "10002");
+        Set<Window> before = Bediener.windows();
+
+        Bediener.click(knopf(I18n.get("Zielrichterentscheid")));
+        java.awt.Dialog pruefung = Bediener.awaitDialog(before);
+        assertEquals(I18n.get("Zielrichterentscheid"), pruefung.getTitle());
+        Bediener.answer(pruefung, I18n.get("Ok"));
+        Window neu = Bediener.awaitWindow(before);
+
+        assertEquals(List.of(), gespeicherteZielrichterentscheide());
+        Bediener.answer(neu, JUtilsI18n.get("Close"));
     }
 }
