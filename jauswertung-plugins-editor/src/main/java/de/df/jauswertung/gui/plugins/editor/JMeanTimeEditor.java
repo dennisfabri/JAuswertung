@@ -18,7 +18,8 @@ import javax.swing.event.DocumentListener;
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 
-import de.df.jauswertung.core.events.UpdateEventConstants;
+import de.df.jauswertung.core.zeiteingabe.Zeiteingabe;
+import de.df.jauswertung.core.zeiteingabe.Zeitpruefung;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.gui.util.TimeWarnings;
@@ -100,13 +101,16 @@ class JMeanTimeEditor extends JDialog {
     private JButton ok = null;
     private IPluginManager controller = null;
     private BooleanConsumer cb = null;
+    private final Zeiteingabe zeiteingabe;
 
-    public JMeanTimeEditor(IPluginManager controller, ASchwimmer s, int disz, BooleanConsumer cb) {
+    public JMeanTimeEditor(IPluginManager controller, Zeiteingabe zeiteingabe, ASchwimmer s, int disz,
+            BooleanConsumer cb) {
         super(controller.getWindow(), I18n.get("TimeInput"), true);
         if (!s.isDisciplineChosen(disz)) {
             throw new IllegalArgumentException();
         }
         this.controller = controller;
+        this.zeiteingabe = zeiteingabe;
         this.cb = cb != null ? cb : EMPTY_CALLBACK;
 
         schwimmer = s;
@@ -179,16 +183,13 @@ class JMeanTimeEditor extends JDialog {
             }
         }
 
-        int zeit = schwimmer.getZeit(disziplin);
-        if (zeit != meantime) {
-            schwimmer.setZeit(disziplin, meantime);
-            if (TimeWarnings.checkTimeAndNotify(this, schwimmer, disziplin)) {
-                controller.sendDataUpdateEvent("ChangeTime", UpdateEventConstants.REASON_POINTS_CHANGED, schwimmer, disziplin, null);
-            } else {
-                schwimmer.setZeit(disziplin, zeit);
+        if (schwimmer.getZeit(disziplin) != meantime) {
+            if (zeiteingabe.pruefeZeit(schwimmer, disziplin, meantime) != Zeitpruefung.PLAUSIBEL
+                    && !TimeWarnings.confirmTime(this, schwimmer, meantime)) {
                 EDTUtils.requestFocus(integer[0]);
                 return;
             }
+            zeiteingabe.setZeit(schwimmer, disziplin, meantime);
         }
 
         setVisible(false);

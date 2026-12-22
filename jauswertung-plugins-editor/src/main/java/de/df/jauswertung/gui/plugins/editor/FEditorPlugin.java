@@ -70,7 +70,7 @@ public class FEditorPlugin extends AFeature {
     }
 
     public void runMeanTimeEditor(ASchwimmer s, int disz, BooleanConsumer cb) {
-        JMeanTimeEditor jte = new JMeanTimeEditor(getController(), s, disz, cb);
+        JMeanTimeEditor jte = new JMeanTimeEditor(getController(), zeiteingabe, s, disz, cb);
         SwingUtilities.invokeLater(new WindowLauncher(jte));
     }
 

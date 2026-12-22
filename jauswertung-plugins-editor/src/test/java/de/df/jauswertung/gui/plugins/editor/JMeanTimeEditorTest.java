@@ -28,6 +28,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockedStatic;
 
+import de.df.jauswertung.core.session.WettkampfSession;
+import de.df.jauswertung.core.zeiteingabe.Zeiteingabe;
 import de.df.jauswertung.daten.EinzelWettkampf;
 import de.df.jauswertung.daten.Teilnehmer;
 import de.df.jauswertung.daten.regelwerk.Altersklasse;
@@ -39,13 +41,14 @@ import de.df.jutils.functional.BooleanConsumer;
 import de.df.jutils.gui.JIntegerField;
 import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.gui.util.UIStateUtils;
+import de.df.jutils.plugin.IFeature;
 import de.df.jutils.plugin.IPlugin;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.JPFrame;
 import de.df.jutils.plugin.PluginManager;
 
 /**
- * Pins how the mean-time editor stores a time: one time is taken as it is, three give their median, a time faster
+ * One time is taken as it is, three give their median, a time faster
  * than the record needs the user's confirmation, and a rejected time leaves the stored one unchanged.
  */
 class JMeanTimeEditorTest {
@@ -54,6 +57,8 @@ class JMeanTimeEditorTest {
 
     private Teilnehmer schwimmer;
     private IPluginManager controller;
+    private final IFeature quelle = mock(IFeature.class);
+    private Zeiteingabe zeiteingabe;
     private JPFrame fenster;
 
     @BeforeEach
@@ -69,6 +74,9 @@ class JMeanTimeEditorTest {
         controller = mock(IPluginManager.class);
         SwingUtilities.invokeAndWait(() -> fenster = mainWindow());
         doReturn(fenster).when(controller).getWindow();
+        zeiteingabe = new Zeiteingabe(new WettkampfSession(wk, (_, _, _, _) -> {
+        }), (reason, reasonBits, data, additionalInformation) -> controller.sendDataUpdateEvent(reason, reasonBits,
+                data, additionalInformation, quelle));
     }
 
     @AfterEach
@@ -109,7 +117,7 @@ class JMeanTimeEditorTest {
                     MockedStatic<DialogUtils> dialogs = mockStatic(DialogUtils.class)) {
                 dialogs.when(() -> DialogUtils.askAndWarn(any(Window.class), anyString(), anyString(), anyString()))
                         .thenReturn(antwort);
-                JMeanTimeEditor editor = new JMeanTimeEditor(controller, schwimmer, 1, callback);
+                JMeanTimeEditor editor = new JMeanTimeEditor(controller, zeiteingabe, schwimmer, 1, callback);
                 List<JIntegerField> felder = fields(editor.getContentPane());
                 for (int i = 0; i < eingaben.length; i++) {
                     felder.get(i).setText(eingaben[i]);
@@ -130,7 +138,7 @@ class JMeanTimeEditorTest {
         enter(false, "10001");
 
         assertEquals(6001, schwimmer.getZeit(1));
-        verify(controller).sendDataUpdateEvent("ChangeTime", REASON_POINTS_CHANGED, schwimmer, 1, null);
+        verify(controller).sendDataUpdateEvent("ChangeTime", REASON_POINTS_CHANGED, schwimmer, 1, quelle);
         verify(callback).accept(true);
     }
 
@@ -146,7 +154,7 @@ class JMeanTimeEditorTest {
         enter(true, "5900");
 
         assertEquals(5900, schwimmer.getZeit(1));
-        verify(controller).sendDataUpdateEvent("ChangeTime", REASON_POINTS_CHANGED, schwimmer, 1, null);
+        verify(controller).sendDataUpdateEvent("ChangeTime", REASON_POINTS_CHANGED, schwimmer, 1, quelle);
         verify(callback).accept(true);
     }
 
