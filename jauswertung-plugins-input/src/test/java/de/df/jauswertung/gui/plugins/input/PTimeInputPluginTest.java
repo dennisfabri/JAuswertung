@@ -2,6 +2,8 @@ package de.df.jauswertung.gui.plugins.input;
 
 import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_POINTS_CHANGED;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doReturn;
@@ -31,6 +33,7 @@ import de.df.jauswertung.daten.regelwerk.Strafe;
 import de.df.jauswertung.daten.regelwerk.Strafen;
 import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.util.ergebnis.FormelILS;
+import de.df.jauswertung.util.ergebnis.FormelILSFinals;
 import de.df.jauswertung.util.ergebnis.FormelILSOutdoor;
 import de.df.jutils.gui.JIntegerField;
 import de.df.jutils.plugin.IPluginManager;
@@ -46,12 +49,18 @@ class PTimeInputPluginTest {
     private PTimeInputPlugin plugin;
     private List<JIntegerField> fields;
     private JComboBox<?> discipline;
+    private Container panel;
 
     private void open(String formel) throws Exception {
         open(formel, 0, 0, 0);
     }
 
     private void open(String formel, int row, int disz, int storedTime) throws Exception {
+        openPanel(formel, disz, storedTime);
+        type(startnumber(row), String.valueOf(schwimmer.getStartnummer()));
+    }
+
+    private void openPanel(String formel, int disz, int storedTime) throws Exception {
         Disziplin[] disziplinen = { new Disziplin("A", 6000, 50, 1), new Disziplin("B", 6000, 50, 1) };
         Regelwerk regelwerk = new Regelwerk(1, true, formel);
         regelwerk.setAk(0, new Altersklasse("AK", new Disziplin[][] { disziplinen, disziplinen }, false));
@@ -71,14 +80,29 @@ class PTimeInputPluginTest {
         onEdt(() -> {
             plugin = new PTimeInputPlugin();
             plugin.setController(controller, "test");
-            Container panel = plugin.getPanelInfos()[0].getPanel();
+            panel = plugin.getPanelInfos()[0].getPanel();
             fields = new ArrayList<>();
             List<JComboBox<?>> boxes = new ArrayList<>();
             collect(panel, fields, boxes);
             discipline = boxes.getFirst();
-            discipline.setSelectedIndex(disz);
+            if (disz > 0) {
+                discipline.setSelectedIndex(disz);
+            }
         });
-        type(startnumber(row), String.valueOf(schwimmer.getStartnummer()));
+    }
+
+    @Test
+    void beiWettkaempfenOhneLaeufeIstDieZeiteingabeBedienbar() throws Exception {
+        openPanel(FormelILS.ID, 0, 0);
+
+        assertTrue(panel.isEnabled());
+    }
+
+    @Test
+    void beiWettkaempfenMitLaeufenIstDieGanzeZeiteingabeGesperrt() throws Exception {
+        openPanel(FormelILSFinals.ID, 0, 0);
+
+        assertFalse(panel.isEnabled());
     }
 
     @Test
