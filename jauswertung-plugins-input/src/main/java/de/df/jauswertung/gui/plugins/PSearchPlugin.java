@@ -47,6 +47,7 @@ import de.df.jauswertung.daten.MannschaftWettkampf;
 import de.df.jauswertung.daten.Teilnehmer;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.gui.UpdateEventConstants;
+import de.df.jauswertung.gui.UpdateEvents;
 import de.df.jauswertung.gui.plugins.editor.FEditorPlugin;
 import de.df.jauswertung.gui.plugins.starter.StarterPlugin;
 import de.df.jauswertung.gui.util.I18n;
@@ -694,7 +695,7 @@ public class PSearchPlugin extends ANullPlugin {
                     public JPanel getPanelI() {
                         if (panel == null) {
                             initGUI();
-                            dataUpdated(UpdateEventConstants.EVERYTHING_CHANGED);
+                            dataUpdated(UpdateEvents.EVERYTHING_CHANGED);
                         }
                         return panel;
                     }

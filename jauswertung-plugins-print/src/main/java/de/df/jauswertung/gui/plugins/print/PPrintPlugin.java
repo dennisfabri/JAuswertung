@@ -19,7 +19,7 @@ import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.UpdateEventConstants;
+import de.df.jauswertung.gui.UpdateEvents;
 import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.plugins.PrintQueueStatus;
 import de.df.jauswertung.gui.plugins.WarningPlugin;
@@ -69,7 +69,7 @@ public class PPrintPlugin extends ANullPlugin {
             public JPanel getPanelI() {
                 if (panel == null) {
                     createPanel();
-                    dataUpdated(UpdateEventConstants.EVERYTHING_CHANGED);
+                    dataUpdated(UpdateEvents.EVERYTHING_CHANGED);
                 }
                 return panel;
             }
@@ -85,7 +85,7 @@ public class PPrintPlugin extends ANullPlugin {
 
         initPrinters();
         initGUI();
-        dataUpdated(UpdateEventConstants.EVERYTHING_CHANGED);
+        dataUpdated(UpdateEvents.EVERYTHING_CHANGED);
     }
 
     void createMenu() {

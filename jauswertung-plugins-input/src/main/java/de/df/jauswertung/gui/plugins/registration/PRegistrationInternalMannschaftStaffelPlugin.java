@@ -5,6 +5,7 @@ import com.jgoodies.forms.layout.FormLayout;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.gui.UpdateEventConstants;
+import de.df.jauswertung.gui.UpdateEvents;
 import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.util.DisciplinesPanel;
 import de.df.jauswertung.gui.util.I18n;
@@ -286,7 +287,7 @@ public class PRegistrationInternalMannschaftStaffelPlugin extends AFeature {
     public JPanel getPanel() {
         if (panel == null) {
             initialize();
-            dataUpdated(UpdateEventConstants.EVERYTHING_CHANGED);
+            dataUpdated(UpdateEvents.EVERYTHING_CHANGED);
         }
         return panel;
     }

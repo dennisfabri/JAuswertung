@@ -6,7 +6,7 @@ import javax.swing.JPanel;
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 
-import de.df.jauswertung.gui.UpdateEventConstants;
+import de.df.jauswertung.gui.UpdateEvents;
 import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
@@ -63,7 +63,7 @@ public class PZWInputPlugin extends ANullPlugin {
             public JPanel getPanelI() {
                 if (input1 == null) {
                     initPanel();
-                    dataUpdated(UpdateEventConstants.EVERYTHING_CHANGED);
+                    dataUpdated(UpdateEvents.EVERYTHING_CHANGED);
                 }
                 return input1;
             }

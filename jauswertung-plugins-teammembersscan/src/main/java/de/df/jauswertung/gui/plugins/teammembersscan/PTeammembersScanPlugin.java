@@ -8,7 +8,7 @@ import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.MannschaftWettkampf;
-import de.df.jauswertung.gui.UpdateEventConstants;
+import de.df.jauswertung.gui.UpdateEvents;
 import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
@@ -62,7 +62,7 @@ public class PTeammembersScanPlugin extends ANullPlugin {
             public JPanel getPanelI() {
                 if (input == null) {
                     initPanel();
-                    dataUpdated(UpdateEventConstants.EVERYTHING_CHANGED);
+                    dataUpdated(UpdateEvents.EVERYTHING_CHANGED);
                 }
                 return input;
             }

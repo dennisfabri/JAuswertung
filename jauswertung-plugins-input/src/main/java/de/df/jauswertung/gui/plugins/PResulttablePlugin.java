@@ -45,6 +45,7 @@ import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Strafarten;
 import de.df.jauswertung.daten.regelwerk.Strafe;
 import de.df.jauswertung.gui.UpdateEventConstants;
+import de.df.jauswertung.gui.UpdateEvents;
 import de.df.jauswertung.gui.plugins.editor.FEditorPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
@@ -592,7 +593,7 @@ public class PResulttablePlugin extends ANullPlugin {
                     public JPanel getPanelI() {
                         if (panel == null) {
                             initGUI();
-                            dataUpdated(UpdateEventConstants.EVERYTHING_CHANGED);
+                            dataUpdated(UpdateEvents.EVERYTHING_CHANGED);
                         }
                         return panel;
                     }

@@ -7,7 +7,7 @@ import static de.df.jauswertung.daten.PropertyConstants.SHORTNAME;
 
 
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.UpdateEventConstants;
+import de.df.jauswertung.gui.UpdateEvents;
 import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.plugins.PrintQueueStatus;
 import de.df.jauswertung.gui.plugins.WarningPlugin;
@@ -41,7 +41,7 @@ public class PPrintTeammembersPlugin extends ANullPlugin {
 
     private void createTeammemberPrinters(IPluginManager controller, CorePlugin plugin, WarningPlugin warn) {
         teammembersprinter = new RegisteredTeamnamesPrinter2(controller, plugin);
-        teammembersprinter.dataUpdated(UpdateEventConstants.EVERYTHING_CHANGED, plugin.getWettkampf(),
+        teammembersprinter.dataUpdated(UpdateEvents.EVERYTHING_CHANGED, plugin.getWettkampf(),
                 plugin.getFilteredWettkampf());
         if (selectOrganisation != null) {
             teammembersprinter.setOrganisation(selectOrganisation.getSelectedOrganisation());
@@ -72,7 +72,7 @@ public class PPrintTeammembersPlugin extends ANullPlugin {
         selectOrganisation.addSelectionListener(this::select);
 
         createTeammemberPrinters(getController(), core, warner);
-        dataUpdated(UpdateEventConstants.EVERYTHING_CHANGED);
+        dataUpdated(UpdateEvents.EVERYTHING_CHANGED);
     }
 
     @SuppressWarnings({ "rawtypes" })

@@ -1,10 +1,6 @@
 package de.df.jauswertung.gui;
 
-import de.df.jutils.plugin.UpdateEvent;
-
 public final class UpdateEventConstants {
-
-    public static final UpdateEvent EVERYTHING_CHANGED;
 
     public static final long NOTHING = 0;
 
@@ -40,7 +36,6 @@ public final class UpdateEventConstants {
     static {
         REASON_EVERYTHING_CHANGED = everythingChanged();
         REASON_NEW_LOAD_WK = UpdateEventConstants.REASON_NEW_WK | UpdateEventConstants.REASON_LOAD_WK;
-        EVERYTHING_CHANGED = new UpdateEvent("", REASON_EVERYTHING_CHANGED, null);
     }
 
     private static long everythingChanged() {
@@ -52,6 +47,5 @@ public final class UpdateEventConstants {
     }
 
     private UpdateEventConstants() {
-        // Hide
     }
 }

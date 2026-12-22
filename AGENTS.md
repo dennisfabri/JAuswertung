@@ -82,7 +82,7 @@ The plugin framework is `jutils-plugin` in the sibling project `jutils-legacy` (
   only at runtime.
 - Plugins look each other up in `setController`, e.g. `(CorePlugin) controller.getFeature("de.df.jauswertung.core", uid)`.
 - Model changes are propagated with `sendDataUpdateEvent(text, reasonBits)`; reason bits are defined in
-  `jauswertung-plugins-core/.../gui/UpdateEventConstants.java`. Send the narrowest correct reason bits — listeners use
+  `jauswertung-core/.../gui/UpdateEventConstants.java`. Send the narrowest correct reason bits — listeners use
   them to decide what to refresh.
 - Class-name prefixes follow the existing convention (`M…` menu, `P…` panel, `O…` options); match it for new plugins.
 
