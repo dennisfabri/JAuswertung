@@ -84,8 +84,9 @@ As of the architecture review of 2026-12-19 (`main` at 722b092d):
 - Test first (PTDD): pin today's behaviour with a test before moving logic.
 - One use case at a time, in the shape of `APrinter<S>`: capture the widgets on the EDT into a record, call the service,
   render the result.
-- Each step is a commit that passes `mvn verify`; a step that moves a UI caller also gets a short manual check of that
-  screen.
+- Each step is a commit that passes `mvn verify`; a step that moves a UI caller also passes `./run-e2e-tests.sh`,
+  which works the screens under change (time input, heat input, electronic timing) like a user. A screen it does not
+  cover yet gets end-to-end tests in `jauswertung-e2e` before its caller moves.
 
 ## Steps
 
