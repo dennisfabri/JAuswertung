@@ -43,7 +43,7 @@ grep -rnoP --include='*.java' 'I18n\.(get|getToolTip|getKeyStroke)\(\s*"(?:[^"\\
 missing=$(join -t $'\t' -v 1 "$used" "$defined" || true)
 
 computed=$(grep -rnP --include='*.java' 'I18n\.(get|getToolTip|getKeyStroke)\(\s*(?!"(?:[^"\\]|\\.)*"\s*[,)])[^\s)]' "$@" \
-  | grep -v 'jauswertung-data/src/main/java/de/df/jauswertung/gui/util/I18n.java' || true)
+  | grep -v 'jauswertung-data/src/main/java/de/df/jauswertung/i18n/I18n.java' || true)
 
 echo "Literal keys checked: $(cut -f1 "$used" | sort -u | wc -l)"
 if [ -n "$missing" ]; then
