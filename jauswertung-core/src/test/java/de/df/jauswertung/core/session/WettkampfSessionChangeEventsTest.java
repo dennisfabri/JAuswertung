@@ -47,7 +47,8 @@ class WettkampfSessionChangeEventsTest {
     void setUp() throws IOException {
         previousTmpdir = System.setProperty("java.io.tmpdir",
                 Files.createDirectory(directory.resolve("locks")).toString());
-        session = new WettkampfSession(emptyWettkampf(), (reason, reasonBits) -> events.add(new Event(reason, reasonBits)));
+        session = new WettkampfSession(emptyWettkampf(),
+                (reason, reasonBits, _, _) -> events.add(new Event(reason, reasonBits)));
     }
 
     @AfterEach

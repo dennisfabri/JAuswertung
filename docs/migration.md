@@ -73,7 +73,7 @@ As of the architecture review of 2026-12-19 (`main` at 722b092d):
 | Plugin id `de.df.jauswertung.core` stays | Plugin ids are kept (48 lookups, 54 descriptors, existing installations); typed ids come with the plugin API ([architecture/plugin-api.md](architecture/plugin-api.md)) |
 | One package per use case (`core.zeiteingabe`, …) | The use case is the unit of migration and of tests |
 | Plugins reach services through the session plugin | No new plugin lookups or dependencies until the plugin API exists |
-| Services publish through the port `ChangeEvents`, implemented by the plugin adapter with `sendDataUpdateEvent` | Same reason bits as before; typed events later replace the adapter, not the services |
+| Services publish through the port `ChangeEvents`, implemented by the plugin adapter with `sendDataUpdateEvent`; data and additional information (e.g. swimmer and discipline) are passed on, and the panel that made the change is the source (`SessionPlugin.createZeiteingabe(source)`) | Same reason bits as before; undo merges time changes per swimmer, checks read swimmer and discipline, and panels ignore their own events. Typed events later replace the adapter, not the services |
 | `UpdateEventConstants` lives in `core.events` of `jauswertung-core`; the prepared event `EVERYTHING_CHANGED` moved to `UpdateEvents` in `gui.plugins` of the plugin module | Services need the reason bits, but core must not see jutils-plugin. Keeping the old package `de.df.jauswertung.gui` was given up in step 1.7: every package belongs to one module |
 
 ## Rules for Every Step
@@ -115,7 +115,7 @@ Size as in [architecture/README.md](architecture/README.md): S < 1 day, M 1–3 
 | # | Step | Size | Needs | Entries | Status |
 | --- | --- | --- | --- | --- | --- |
 | 2.1 | Tests that pin today's time entry: which value is stored, which event is sent (`PTimeInputPlugin` around line 910) | S | 1.3 | — | done |
-| 2.2 | Service `core.zeiteingabe.Zeiteingabe`: mark, set time, publish `REASON_POINTS_CHANGED` | S | 2.1 | — | open |
+| 2.2 | Service `core.zeiteingabe.Zeiteingabe`: mark, set time, publish `REASON_POINTS_CHANGED` | S | 2.1 | — | done |
 | 2.3 | Move the 22 `setZeit` callers in 10 files, one file per commit (`PTimeInputPlugin`, `PHeatInputPlugin`, `JTimeEditor`, `JMeanTimeEditor`, `JTimesInputPanel`, …) | M | 2.2 | — | open |
 | 2.4 | Validation (time range, start number exists) into the service as a typed result; panels show the I18n text | M | 2.3 | — | open |
 

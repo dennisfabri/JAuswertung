@@ -5,9 +5,11 @@ import java.util.Date;
 import java.util.Optional;
 
 import de.df.jauswertung.core.events.UpdateEventConstants;
+import de.df.jauswertung.core.session.ChangeEvents;
 import de.df.jauswertung.core.session.Filemode;
 import de.df.jauswertung.core.session.ModelChange;
 import de.df.jauswertung.core.session.WettkampfSession;
+import de.df.jauswertung.core.zeiteingabe.Zeiteingabe;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.EinzelWettkampf;
@@ -25,6 +27,7 @@ import de.df.jauswertung.util.Utils;
 import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.plugin.AFeature;
+import de.df.jutils.plugin.IFeature;
 import de.df.jutils.plugin.UpdateEvent;
 
 public class SessionPlugin extends AFeature implements FileCore {
@@ -32,7 +35,7 @@ public class SessionPlugin extends AFeature implements FileCore {
     private final WettkampfSession session;
 
     public SessionPlugin() {
-        session = new WettkampfSession(newWettkampf(Filemode.Competition), this::publish);
+        session = new WettkampfSession(newWettkampf(Filemode.Competition), changeEvents(this));
     }
 
     @SuppressWarnings("rawtypes")
@@ -63,11 +66,31 @@ public class SessionPlugin extends AFeature implements FileCore {
         session.setWettkampf(w, neu, reason);
     }
 
-    private void publish(String reason, long reasonBits) {
+    /**
+     * The update events of the changes, sent with the given plugin as source, so that a panel can ignore its own
+     * changes.
+     */
+    private ChangeEvents changeEvents(IFeature source) {
+        return new ChangeEvents() {
+            @Override
+            public void publish(String reason, long reasonBits, Object data, Object additionalInformation) {
+                showFilenameIfChanged(reasonBits);
+                getController().sendDataUpdateEvent(reason, reasonBits, data, additionalInformation, source);
+            }
+        };
+    }
+
+    private void showFilenameIfChanged(long reasonBits) {
         if ((reasonBits & UpdateEventConstants.REASON_FILENAME_CHANGED) != 0) {
             showFilename();
         }
-        getController().sendDataUpdateEvent(reason, reasonBits, this);
+    }
+
+    /**
+     * @param source the panel that enters the times; it receives its own update events marked as such
+     */
+    public Zeiteingabe createZeiteingabe(IFeature source) {
+        return new Zeiteingabe(session, changeEvents(source));
     }
 
     public <T extends ASchwimmer> AWettkampf<T> getWettkampf() {
