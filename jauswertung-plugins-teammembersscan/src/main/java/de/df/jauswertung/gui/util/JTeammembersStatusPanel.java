@@ -9,8 +9,8 @@ import com.jgoodies.forms.layout.FormLayout;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.MannschaftWettkampf;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
+import de.df.jauswertung.gui.plugins.teammembersscan.TeamUtils;
 import de.df.jauswertung.util.SearchUtils;
-import de.df.jauswertung.util.TeamUtils;
 import de.df.jutils.gui.layout.FormLayoutUtils;
 
 public class JTeammembersStatusPanel extends JPanel {

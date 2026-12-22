@@ -11,10 +11,10 @@ import de.df.jauswertung.daten.regelwerk.Altersklasse;
 import de.df.jauswertung.daten.regelwerk.Disziplin;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Strafen;
+import de.df.jauswertung.gui.util.DataTableUtils;
+import de.df.jauswertung.gui.util.DataTableUtils.RegistrationDetails;
 import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.util.DataTableUtils;
-import de.df.jauswertung.util.DataTableUtils.RegistrationDetails;
-import de.df.jauswertung.util.SelectionConstructor;
+import de.df.jauswertung.gui.util.SelectionConstructor;
 import de.df.jutils.gui.jtable.ExtendedTableModel;
 
 final class RegistrationColumns {

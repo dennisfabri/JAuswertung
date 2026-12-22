@@ -19,13 +19,13 @@ import javax.imageio.ImageIO;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 
+import de.df.jauswertung.gui.util.DefaultInit;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
+import de.df.jauswertung.gui.util.StartupWatchdog;
 import de.df.jauswertung.gui.util.UIPreferences;
 import de.df.jauswertung.io.util.PrinterInit;
 import de.df.jauswertung.util.BetaFeature;
-import de.df.jauswertung.util.DefaultInit;
-import de.df.jauswertung.util.StartupWatchdog;
 import de.df.jauswertung.util.Utils;
 import de.df.jutils.gui.awt.ProgressSplashWindow;
 import de.df.jutils.gui.util.DialogUtils;

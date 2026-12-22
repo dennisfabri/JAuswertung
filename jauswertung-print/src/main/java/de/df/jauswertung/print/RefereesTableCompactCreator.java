@@ -8,7 +8,7 @@ import javax.swing.JTable;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.kampfrichter.KampfrichterEinheit;
 import de.df.jauswertung.daten.kampfrichter.KampfrichterVerwaltung;
-import de.df.jauswertung.util.PrintManager;
+import de.df.jauswertung.gui.util.PrintManager;
 import de.df.jutils.print.printables.TextTablePrintable;
 import lombok.extern.slf4j.Slf4j;
 

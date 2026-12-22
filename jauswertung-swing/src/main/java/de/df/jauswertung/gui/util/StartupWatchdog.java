@@ -1,4 +1,4 @@
-package de.df.jauswertung.util;
+package de.df.jauswertung.gui.util;
 
 import java.lang.management.ManagementFactory;
 import java.lang.management.ThreadInfo;

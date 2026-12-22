@@ -2,12 +2,12 @@ package de.df.jauswertung.gui;
 
 import de.df.jauswertung.gui.akeditor.JAKsEditor;
 import de.df.jauswertung.gui.penalties.PenaltyUIUtils;
+import de.df.jauswertung.gui.util.DefaultInit;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.UIPreferences;
 import de.df.jauswertung.gui.veranstaltung.VeranstaltungswertungLauncher;
 import de.df.jauswertung.io.InputManager;
 import de.df.jauswertung.io.util.PrinterInit;
-import de.df.jauswertung.util.DefaultInit;
 import de.df.jauswertung.util.Utils;
 import de.df.jutils.gui.util.DesignInit;
 import de.df.jutils.gui.util.DialogUtils;

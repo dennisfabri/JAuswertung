@@ -13,7 +13,7 @@ import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.Zielrichterentscheid;
 import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.util.PrintManager;
+import de.df.jauswertung.gui.util.PrintManager;
 import de.df.jauswertung.util.ZielrichterentscheidUtils;
 import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.plugin.IPluginManager;

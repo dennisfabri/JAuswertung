@@ -15,13 +15,13 @@ import javax.swing.border.EmptyBorder;
 
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
+import de.df.jauswertung.gui.util.PrintManager;
 import de.df.jutils.gui.fontchooser.JFontChooser;
 
 import de.df.jauswertung.gui.plugins.MOptionenPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.JResultTable;
 import de.df.jauswertung.print.PrintUtils;
-import de.df.jauswertung.util.PrintManager;
 import de.df.jauswertung.util.Utils;
 import de.df.jutils.gui.jtable.JPrintTable;
 import de.df.jutils.gui.layout.ListLayout;

@@ -1,6 +1,5 @@
-package de.df.jauswertung.util;
+package de.df.jauswertung.gui.util;
 
-import de.df.jauswertung.gui.util.I18n;
 import de.df.jutils.util.Feedback;
 import lombok.RequiredArgsConstructor;
 

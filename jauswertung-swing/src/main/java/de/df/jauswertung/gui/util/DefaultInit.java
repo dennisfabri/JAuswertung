@@ -1,6 +1,5 @@
-package de.df.jauswertung.util;
+package de.df.jauswertung.gui.util;
 
-import de.df.jauswertung.gui.util.I18n;
 import org.jdesktop.swinghelper.debug.CheckThreadViolationRepaintManager;
 import org.lisasp.swing.filechooser.platform.FileChooserUtils;
 import org.slf4j.Logger;
@@ -10,6 +9,8 @@ import skt.swing.scroll.ScrollGestureRecognizer;
 
 import javax.swing.*;
 import java.text.MessageFormat;
+
+import de.df.jauswertung.util.BetaFeature;
 
 /**
  * Muss von jedem Auswertungsprogramm beim Programmstart aufgerufen werden.

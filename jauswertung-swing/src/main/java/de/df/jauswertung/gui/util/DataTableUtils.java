@@ -1,4 +1,4 @@
-package de.df.jauswertung.util;
+package de.df.jauswertung.gui.util;
 
 import de.df.jauswertung.daten.*;
 import de.df.jauswertung.daten.kampfrichter.KampfrichterEinheit;
@@ -6,13 +6,17 @@ import de.df.jauswertung.daten.kampfrichter.KampfrichterStufe;
 import de.df.jauswertung.daten.kampfrichter.KampfrichterVerwaltung;
 import de.df.jauswertung.daten.laufliste.*;
 import de.df.jauswertung.daten.regelwerk.*;
-import de.df.jauswertung.gui.util.DurchgestrichenerText;
-import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.gui.util.JResultTable;
+import de.df.jauswertung.util.BestTimeUtils;
 import de.df.jauswertung.util.BestTimeUtils.BestTime;
+import de.df.jauswertung.util.CompetitionUtils;
 import de.df.jauswertung.util.data.Heattime;
 import de.df.jauswertung.util.ergebnis.*;
 import de.df.jauswertung.util.format.StartnumberFormatManager;
+import de.df.jauswertung.util.PenaltyUtils;
+import de.df.jauswertung.util.ResultUtils;
+import de.df.jauswertung.util.SearchUtils;
+import de.df.jauswertung.util.TimelimitUtils;
+import de.df.jauswertung.util.Utils;
 import de.df.jauswertung.util.vergleicher.SchwimmerAKVergleicher;
 import de.df.jauswertung.util.vergleicher.SchwimmerGeschlechtVergleicher;
 import de.df.jauswertung.util.vergleicher.SchwimmerNameVergleicher;

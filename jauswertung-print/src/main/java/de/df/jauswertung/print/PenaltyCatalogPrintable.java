@@ -17,8 +17,8 @@ import de.df.jauswertung.daten.regelwerk.Strafe;
 import de.df.jauswertung.daten.regelwerk.Strafen;
 import de.df.jauswertung.daten.regelwerk.StrafenKapitel;
 import de.df.jauswertung.daten.regelwerk.StrafenParagraph;
+import de.df.jauswertung.gui.util.PrintManager;
 import de.df.jauswertung.util.PenaltyUtils;
-import de.df.jauswertung.util.PrintManager;
 import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.print.printables.ComponentListPrintable2;
 

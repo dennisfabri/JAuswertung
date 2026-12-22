@@ -1,7 +1,7 @@
 package de.df.jauswertung.misc;
 
 import de.df.jauswertung.gui.plugins.bugreport.BugreportPlugin;
-import de.df.jauswertung.util.DefaultInit;
+import de.df.jauswertung.gui.util.DefaultInit;
 import de.df.jutils.gui.util.DesignInit;
 
 public class BugReportCreator {

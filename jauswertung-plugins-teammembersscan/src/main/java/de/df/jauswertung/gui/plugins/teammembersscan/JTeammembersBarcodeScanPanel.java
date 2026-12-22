@@ -29,7 +29,6 @@ import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.JTeammembersStatusPanel;
 import de.df.jauswertung.util.SearchUtils;
-import de.df.jauswertung.util.TeamUtils;
 import de.df.jauswertung.util.format.StartnumberFormatManager;
 import de.df.jauswertung.util.valueobjects.Team;
 import de.df.jauswertung.util.valueobjects.TeamCode;

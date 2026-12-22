@@ -4,8 +4,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
 
-import de.df.jauswertung.util.DataTableUtils;
-import de.df.jauswertung.util.SelectionConstructor;
+import de.df.jauswertung.gui.util.DataTableUtils;
+import de.df.jauswertung.gui.util.SelectionConstructor;
+
 
 class RegistrationPrinterTest {
 

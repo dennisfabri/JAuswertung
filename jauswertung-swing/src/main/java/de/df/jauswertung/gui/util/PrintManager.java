@@ -1,4 +1,4 @@
-package de.df.jauswertung.util;
+package de.df.jauswertung.gui.util;
 
 import de.df.jutils.gui.jtable.ExtendedTableModel;
 import de.df.jutils.print.PrintUtils;

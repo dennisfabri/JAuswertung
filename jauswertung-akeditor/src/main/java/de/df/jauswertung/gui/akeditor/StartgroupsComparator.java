@@ -1,4 +1,4 @@
-package de.df.jauswertung.util;
+package de.df.jauswertung.gui.akeditor;
 
 import java.util.Comparator;
 

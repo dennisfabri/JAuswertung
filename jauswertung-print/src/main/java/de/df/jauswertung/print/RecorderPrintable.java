@@ -23,7 +23,7 @@ import de.df.jauswertung.daten.laufliste.Lauf;
 import de.df.jauswertung.gui.util.DurchgestrichenerText;
 import de.df.jauswertung.gui.util.Durchstreichen;
 import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.util.PrintManager;
+import de.df.jauswertung.gui.util.PrintManager;
 import de.df.jauswertung.util.ergebnis.FormelManager;
 import de.df.jauswertung.util.format.StartnumberFormatManager;
 import de.df.jutils.gui.border.ExtendedLineBorder;
