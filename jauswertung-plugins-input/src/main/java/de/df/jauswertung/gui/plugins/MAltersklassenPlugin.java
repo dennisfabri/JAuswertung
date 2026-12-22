@@ -27,7 +27,7 @@ public class MAltersklassenPlugin extends ANullPlugin {
     private static final String EXTRAS_STRING = I18n.get("Prepare");
 
     IPluginManager controller;
-    CorePlugin core;
+    SessionPlugin core;
     WarningPlugin warner;
 
     private JMenuItem[] menu;
@@ -35,7 +35,7 @@ public class MAltersklassenPlugin extends ANullPlugin {
     @Override
     public void setController(IPluginManager c, String newUid) {
         controller = c;
-        core = (CorePlugin) controller.getFeature("de.df.jauswertung.core", newUid);
+        core = (SessionPlugin) controller.getFeature("de.df.jauswertung.core", newUid);
         warner = (WarningPlugin) controller.getFeature("de.df.jauswertung.warning", newUid);
 
         menu = new JMenuItem[1];

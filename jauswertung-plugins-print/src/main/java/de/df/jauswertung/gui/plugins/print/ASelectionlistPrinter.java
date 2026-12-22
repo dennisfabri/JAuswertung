@@ -18,8 +18,8 @@ import javax.swing.SwingConstants;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.EinzelWettkampf;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.plugins.aselection.ISelection;
-import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.gui.util.TableHeatUtils;
@@ -54,7 +54,7 @@ abstract class ASelectionlistPrinter extends APrinter<ASelectionlistPrinter.Opti
     private JSelectionDialog mannschaft = null;
     private JSelectionDialog selection = null;
 
-    public ASelectionlistPrinter(IPluginManager window, CorePlugin plugin, String title, ISelection selector) {
+    public ASelectionlistPrinter(IPluginManager window, SessionPlugin plugin, String title, ISelection selector) {
         super(window, plugin, title);
 
         this.title = title;

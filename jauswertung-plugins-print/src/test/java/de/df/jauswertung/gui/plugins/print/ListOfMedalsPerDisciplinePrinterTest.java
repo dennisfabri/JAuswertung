@@ -18,7 +18,7 @@ import de.df.jauswertung.daten.regelwerk.Altersklasse;
 import de.df.jauswertung.daten.regelwerk.Disziplin;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Strafen;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.util.ergebnis.FormelILS;
 import de.df.jutils.plugin.IPluginManager;
@@ -47,7 +47,7 @@ class ListOfMedalsPerDisciplinePrinterTest {
     @Test
     void unrelatedUpdateKeepsPrintingEnabled() {
         ListOfMedalsPerDisciplinePrinter printer = new ListOfMedalsPerDisciplinePrinter(mock(IPluginManager.class),
-                mock(CorePlugin.class));
+                mock(SessionPlugin.class));
         printer.checkMeldungen(wk, REASON_LOAD_WK);
 
         printer.checkMeldungen(wk, REASON_PENALTY);

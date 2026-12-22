@@ -16,7 +16,7 @@ import com.jgoodies.forms.layout.FormLayout;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.gui.UpdateEventConstants;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.util.SearchUtils;
@@ -33,12 +33,12 @@ class JOrganizationEditor extends JDialog {
     JButton ok = null;
 
     final IPluginManager controller;
-    final CorePlugin core;
+    final SessionPlugin core;
     final String gld;
 
     boolean changed = false;
 
-    public JOrganizationEditor(IPluginManager controller, CorePlugin core, String gld, JFrame parent) {
+    public JOrganizationEditor(IPluginManager controller, SessionPlugin core, String gld, JFrame parent) {
         super(parent, I18n.get("OrganizationInput"), true);
         this.controller = controller;
         this.core = core;

@@ -18,7 +18,7 @@ import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.print.PrintUtils;
 import de.df.jauswertung.print.PseudoTable;
@@ -43,7 +43,7 @@ class ListOfMedalsPrinter extends APrinter<Boolean> {
     private float fontscale = 1.8f;
     private int gapscale = 50;
 
-    public ListOfMedalsPrinter(IPluginManager window, CorePlugin plugin) {
+    public ListOfMedalsPrinter(IPluginManager window, SessionPlugin plugin) {
         super(window, plugin, I18n.get("ListOfMedals"));
         initGUI();
     }

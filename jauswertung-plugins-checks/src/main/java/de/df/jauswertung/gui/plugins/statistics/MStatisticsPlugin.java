@@ -2,7 +2,7 @@ package de.df.jauswertung.gui.plugins.statistics;
 
 import javax.swing.JMenuItem;
 
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jutils.gui.util.ModalFrameUtil;
 import de.df.jutils.plugin.ANullPlugin;
@@ -15,7 +15,7 @@ public class MStatisticsPlugin extends ANullPlugin {
     private JMenuItem[] menu;
     private MenuInfo[] minfo;
 
-    private CorePlugin core;
+    private SessionPlugin core;
 
     public MStatisticsPlugin() {
         menu = new JMenuItem[1];
@@ -43,7 +43,7 @@ public class MStatisticsPlugin extends ANullPlugin {
     @Override
     public void setController(IPluginManager plugincontroller, String pluginuid) {
         super.setController(plugincontroller, pluginuid);
-        core = (CorePlugin) plugincontroller.getFeature("de.df.jauswertung.core", pluginuid);
+        core = (SessionPlugin) plugincontroller.getFeature("de.df.jauswertung.core", pluginuid);
     }
 
     @Override

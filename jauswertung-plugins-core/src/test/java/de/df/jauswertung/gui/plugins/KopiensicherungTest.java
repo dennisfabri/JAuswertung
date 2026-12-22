@@ -30,12 +30,12 @@ import de.df.jutils.gui.util.EDTUtils;
 class KopiensicherungTest {
 
     private final AWettkampf<?> kopie = mock(AWettkampf.class);
-    private CorePlugin core;
+    private SessionPlugin core;
     private Kopiensicherung sicherung;
 
     @BeforeEach
     void vorbereiten() {
-        core = mock(CorePlugin.class);
+        core = mock(SessionPlugin.class);
         doAnswer(_ -> EDTUtils.executeOnEDTwithReturn(() -> Optional.of(kopie))).when(core).kopiereWettkampf();
         doReturn(true).when(core).saveCopyAs(any(), any());
         sicherung = new Kopiensicherung(core);

@@ -25,7 +25,7 @@ import de.df.jauswertung.daten.regelwerk.Disziplin;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Startunterlagen;
 import de.df.jauswertung.daten.regelwerk.Strafen;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.util.ergebnis.FormelILS;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.print.PrintExecutor;
@@ -35,7 +35,7 @@ class StartpassPrinterTest {
 
     private static final int ORDER_HEAT = 4;
 
-    private CorePlugin core;
+    private SessionPlugin core;
     private StartpassPrinter printer;
 
     @BeforeEach
@@ -48,7 +48,7 @@ class StartpassPrinterTest {
         t.setStartunterlagen(Startunterlagen.PRUEFEN);
         wk.addSchwimmer(t);
 
-        core = mock(CorePlugin.class);
+        core = mock(SessionPlugin.class);
         doReturn(wk).when(core).getWettkampf();
         doReturn(wk).when(core).getFilteredWettkampf();
         printer = new StartpassPrinter(mock(IPluginManager.class), core);

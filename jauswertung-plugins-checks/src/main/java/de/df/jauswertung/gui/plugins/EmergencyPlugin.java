@@ -11,12 +11,12 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public class EmergencyPlugin extends ANullPlugin {
 
-    CorePlugin core = null;
+    SessionPlugin core = null;
 
     @Override
     public void setController(IPluginManager plugincontroller, String pluginuid) {
         super.setController(plugincontroller, pluginuid);
-        core = (CorePlugin) plugincontroller.getFeature("de.df.jauswertung.core", pluginuid);
+        core = (SessionPlugin) plugincontroller.getFeature("de.df.jauswertung.core", pluginuid);
     }
 
     @Override

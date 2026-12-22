@@ -3,7 +3,7 @@ package de.df.jauswertung.gui.plugins.check;
 import javax.swing.JButton;
 import javax.swing.JMenuItem;
 
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.plugins.editor.FEditorPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
@@ -21,7 +21,7 @@ public class MMissingInputPlugin extends ANullPlugin {
 
     private JButton button;
 
-    private CorePlugin core;
+    private SessionPlugin core;
     private FEditorPlugin editor;
 
     private JMissingInputFrame frame = null;
@@ -64,7 +64,7 @@ public class MMissingInputPlugin extends ANullPlugin {
     @Override
     public void setController(IPluginManager plugincontroller, String pluginuid) {
         super.setController(plugincontroller, pluginuid);
-        core = (CorePlugin) plugincontroller.getFeature("de.df.jauswertung.core", pluginuid);
+        core = (SessionPlugin) plugincontroller.getFeature("de.df.jauswertung.core", pluginuid);
         editor = (FEditorPlugin) plugincontroller.getFeature("de.df.jauswertung.editor", pluginuid);
     }
 

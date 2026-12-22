@@ -23,7 +23,7 @@ import de.df.jauswertung.daten.Filter;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Strafen;
 import de.df.jauswertung.gui.UpdateEventConstants;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.util.ergebnis.FormelILSFinals;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
@@ -42,7 +42,7 @@ class FilterPluginTest {
             beimEnde.set(wk.getCurrentFilterIndex());
             return null;
         }).when(aenderung).close();
-        CorePlugin core = mock(CorePlugin.class);
+        SessionPlugin core = mock(SessionPlugin.class);
         doReturn(wk).when(core).getWettkampf();
         doAnswer(_ -> {
             beimBeginn.set(wk.getCurrentFilterIndex());

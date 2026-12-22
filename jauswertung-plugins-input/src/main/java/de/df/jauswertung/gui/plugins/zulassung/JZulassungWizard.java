@@ -22,7 +22,7 @@ import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.PropertyConstants;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.gui.UpdateEventConstants;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.WizardUIElementsProvider;
 import de.df.jauswertung.io.ExportManager;
@@ -53,7 +53,7 @@ class JZulassungWizard extends JWizardFrame implements FinishListener, CancelLis
             I18n.get("TeamCompetition") };
     static final String[] FORMATS = ExportManager.getSupportedFormats();
 
-    CorePlugin core = null;
+    SessionPlugin core = null;
     IPluginManager controller = null;
 
     JKeepQualifiedPanel keepqualified = null;
@@ -66,7 +66,7 @@ class JZulassungWizard extends JWizardFrame implements FinishListener, CancelLis
     Zulassung<ASchwimmer> zulassung;
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    public JZulassungWizard(JFrame parent, CorePlugin c, IPluginManager con) {
+    public JZulassungWizard(JFrame parent, SessionPlugin c, IPluginManager con) {
         super(parent, I18n.get("Zulassung"), WizardUIElementsProvider.getInstance(), false);
         if (c == null) {
             throw new NullPointerException("coreplugin must not be null");

@@ -4,7 +4,7 @@ import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
 import de.df.jutils.gui.util.ModalFrameUtil;
@@ -18,7 +18,7 @@ public class MKampfrichterPlugin extends ANullPlugin {
     private JMenuItem neu;
     private JMenuItem edit;
     private JMenu menu;
-    private CorePlugin core;
+    private SessionPlugin core;
 
     public MKampfrichterPlugin() {
         // Nothing to do
@@ -27,7 +27,7 @@ public class MKampfrichterPlugin extends ANullPlugin {
     @Override
     public void setController(IPluginManager plugincontroller, String pluginuid) {
         super.setController(plugincontroller, pluginuid);
-        core = (CorePlugin) plugincontroller.getFeature("de.df.jauswertung.core", pluginuid);
+        core = (SessionPlugin) plugincontroller.getFeature("de.df.jauswertung.core", pluginuid);
     }
 
     @Override

@@ -166,7 +166,7 @@ public class PTimeInputPlugin extends ANullPlugin {
     private static final String TITLE_INPUT = I18n.get("TimeInput");
 
     private IPluginManager controller = null;
-    private CorePlugin core = null;
+    private SessionPlugin core = null;
     private FEditorPlugin editor = null;
 
     private JGlassPanel<JPanel> main = null;
@@ -650,7 +650,7 @@ public class PTimeInputPlugin extends ANullPlugin {
     @Override
     public void setController(IPluginManager controller, String uid) {
         this.controller = controller;
-        core = (CorePlugin) controller.getFeature("de.df.jauswertung.core", uid);
+        core = (SessionPlugin) controller.getFeature("de.df.jauswertung.core", uid);
         editor = (FEditorPlugin) controller.getFeature("de.df.jauswertung.editor", uid);
     }
 

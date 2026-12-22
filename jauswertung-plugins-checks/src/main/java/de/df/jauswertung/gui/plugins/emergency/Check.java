@@ -11,8 +11,8 @@ import de.df.jauswertung.daten.regelwerk.Altersklasse;
 import de.df.jauswertung.daten.regelwerk.Disziplin;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.gui.UpdateEventConstants;
-import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.plugins.EmergencyPlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.io.AgeGroupIOUtils;
 import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.plugin.IPlugin;
@@ -24,12 +24,12 @@ public class Check {
 
     private final IPlugin parent;
     private final IPluginManager controller;
-    private final CorePlugin core;
+    private final SessionPlugin core;
 
     protected String jahr;
     private LinkedList<RecWert> recs = new LinkedList<>();
 
-    public Check(EmergencyPlugin emergencyPlugin, IPluginManager controller, CorePlugin core, String j) {
+    public Check(EmergencyPlugin emergencyPlugin, IPluginManager controller, SessionPlugin core, String j) {
         parent = emergencyPlugin;
         this.controller = controller;
         this.core = core;

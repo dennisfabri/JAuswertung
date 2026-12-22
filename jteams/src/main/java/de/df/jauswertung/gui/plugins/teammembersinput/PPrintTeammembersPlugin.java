@@ -8,8 +8,8 @@ import static de.df.jauswertung.daten.PropertyConstants.SHORTNAME;
 
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.gui.UpdateEvents;
-import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.plugins.PrintQueueStatus;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.plugins.WarningPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.io.IOUtils;
@@ -26,7 +26,7 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public class PPrintTeammembersPlugin extends ANullPlugin {
 
-    private CorePlugin core = null;
+    private SessionPlugin core = null;
     WarningPlugin warner;
     SelectOrganisationPlugin selectOrganisation;
 
@@ -39,7 +39,7 @@ public class PPrintTeammembersPlugin extends ANullPlugin {
         PrintQueue.getInstance().addPrintCallback(printcallback);
     }
 
-    private void createTeammemberPrinters(IPluginManager controller, CorePlugin plugin, WarningPlugin warn) {
+    private void createTeammemberPrinters(IPluginManager controller, SessionPlugin plugin, WarningPlugin warn) {
         teammembersprinter = new RegisteredTeamnamesPrinter2(controller, plugin);
         teammembersprinter.dataUpdated(UpdateEvents.EVERYTHING_CHANGED, plugin.getWettkampf(),
                 plugin.getFilteredWettkampf());
@@ -64,7 +64,7 @@ public class PPrintTeammembersPlugin extends ANullPlugin {
     public void setController(IPluginManager controller, String pluginuid) {
         super.setController(controller, pluginuid);
 
-        core = (CorePlugin) controller.getFeature("de.df.jauswertung.core", pluginuid);
+        core = (SessionPlugin) controller.getFeature("de.df.jauswertung.core", pluginuid);
         warner = (WarningPlugin) controller.getFeature("de.df.jauswertung.warning", pluginuid);
         selectOrganisation = (SelectOrganisationPlugin) controller.getFeature("de.df.jauswertung.selectorganisation",
                 pluginuid);

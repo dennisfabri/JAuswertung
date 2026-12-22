@@ -122,7 +122,7 @@ public class PSearchPlugin extends ANullPlugin {
 
     @SuppressWarnings("rawtypes")
     private LinkedList elements;
-    CorePlugin core = null;
+    SessionPlugin core = null;
     FEditorPlugin editor = null;
     StarterPlugin starter = null;
     boolean einzel = true;
@@ -681,7 +681,7 @@ public class PSearchPlugin extends ANullPlugin {
     @Override
     public void setController(IPluginManager controller, String uid) {
         super.setController(controller, uid);
-        core = (CorePlugin) controller.getFeature("de.df.jauswertung.core", uid);
+        core = (SessionPlugin) controller.getFeature("de.df.jauswertung.core", uid);
         editor = (FEditorPlugin) controller.getFeature("de.df.jauswertung.editor", uid);
         starter = (StarterPlugin) controller.getFeature("de.df.jauswertung.starter", uid);
     }

@@ -31,7 +31,7 @@ import de.df.jauswertung.daten.regelwerk.Disziplin;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Strafe;
 import de.df.jauswertung.gui.penalties.PenaltyUtils;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.print.PrintUtils;
 import de.df.jauswertung.util.PrintManager;
@@ -51,7 +51,7 @@ class BrokenRecordsPrinter extends APrinter<BrokenRecordsPrinter.Optionen> {
     private JComboBox<String> agegroup;
     private JComboBox<String> allRecords;
 
-    public BrokenRecordsPrinter(IPluginManager window, CorePlugin plugin) {
+    public BrokenRecordsPrinter(IPluginManager window, SessionPlugin plugin) {
         super(window, plugin, I18n.get("BrokenRecords"));
         initGUI();
     }

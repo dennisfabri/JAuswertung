@@ -2,7 +2,7 @@
 
 ## Finding
 
-JTeams reuses `CorePlugin` through `Filemode {Competition, Teammembers}`; the Veranstaltungswertung has a parallel
+JTeams reuses `SessionPlugin` (formerly `CorePlugin`) through `Filemode {Competition, Teammembers}`; the Veranstaltungswertung has a parallel
 `VeranstaltungCorePlugin` sharing only `FileCore` (4 methods); the `jauswertung` module is both the JAuswertung
 application and the dispatcher for all file types, so it depends on `jteams` and `jauswertung-veranstaltungswertung`.
 The core accumulates per-variant branches, and no application can ship alone.

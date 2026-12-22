@@ -13,7 +13,7 @@ import javax.swing.*;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.EinzelWettkampf;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.util.CompetitionUtils;
@@ -41,7 +41,7 @@ class RegistrationPrinter extends APrinter<RegistrationPrinter.Optionen> {
     private JSelectionDialog mannschaft = null;
     private JSelectionDialog selection = null;
 
-    public RegistrationPrinter(IPluginManager window, CorePlugin plugin) {
+    public RegistrationPrinter(IPluginManager window, SessionPlugin plugin) {
         super(window, plugin, I18n.get("Registrations"));
         initGUI();
     }

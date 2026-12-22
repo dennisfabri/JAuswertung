@@ -14,7 +14,7 @@ import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.EinzelWettkampf;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.util.DataTableUtils;
@@ -45,7 +45,7 @@ class WeitermeldungPrinter extends APrinter<WeitermeldungPrinter.Optionen> {
     private JSelectionDialog mannschaft = null;
     private JSelectionDialog selection = null;
 
-    public WeitermeldungPrinter(IPluginManager window, CorePlugin plugin) {
+    public WeitermeldungPrinter(IPluginManager window, SessionPlugin plugin) {
         super(window, plugin, I18n.get("Weitermeldung"));
         initGUI();
     }

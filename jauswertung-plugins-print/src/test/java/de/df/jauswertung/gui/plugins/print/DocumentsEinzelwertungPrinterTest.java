@@ -20,7 +20,7 @@ import de.df.jauswertung.daten.regelwerk.Altersklasse;
 import de.df.jauswertung.daten.regelwerk.Disziplin;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Strafen;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jutils.plugin.IPluginManager;
 
@@ -40,7 +40,7 @@ class DocumentsEinzelwertungPrinterTest {
         wk = new EinzelWettkampf(regelwerk, new Strafen());
         wk.addSchwimmer(wk.createTeilnehmer("1", "Muster", "Max", 2010, true, "DLRG Musterstadt", 0, ""));
 
-        printer = new DocumentsEinzelwertungPrinter(mock(IPluginManager.class), mock(CorePlugin.class));
+        printer = new DocumentsEinzelwertungPrinter(mock(IPluginManager.class), mock(SessionPlugin.class));
     }
 
     @Test

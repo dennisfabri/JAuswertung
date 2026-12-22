@@ -25,7 +25,7 @@ import de.df.jauswertung.daten.PropertyConstants;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.gui.UpdateEventConstants;
 import de.df.jauswertung.gui.UpdateEvents;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.DisciplinesPanel;
 import de.df.jauswertung.gui.util.DisciplinesPanel.DataChangeListener;
 import de.df.jauswertung.gui.util.I18n;
@@ -49,7 +49,7 @@ public class PRegistrationInternalEinzelPlugin extends AFeature {
     private static final String ADD = I18n.get("add");
     private static final String WRONG_INPUT = I18n.get("WrongInput");
 
-    private CorePlugin core = null;
+    private SessionPlugin core = null;
 
     private JPanel panel;
     private JIntegerField startnummer;
@@ -190,7 +190,7 @@ public class PRegistrationInternalEinzelPlugin extends AFeature {
         if (c == null) {
             throw new NullPointerException();
         }
-        core = (CorePlugin) c.getFeature("de.df.jauswertung.core", uid);
+        core = (SessionPlugin) c.getFeature("de.df.jauswertung.core", uid);
     }
 
     @Override

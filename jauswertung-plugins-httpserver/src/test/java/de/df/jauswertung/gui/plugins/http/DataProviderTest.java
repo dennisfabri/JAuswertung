@@ -41,7 +41,7 @@ import de.df.jauswertung.daten.regelwerk.Altersklasse;
 import de.df.jauswertung.daten.regelwerk.Disziplin;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Strafen;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.plugins.core.AgegroupResultSelection;
 import de.df.jauswertung.io.ExportManager;
 import de.df.jauswertung.util.Utils;
@@ -52,7 +52,7 @@ class DataProviderTest {
 
     private static final String MELDUNGEN = "/export/CSV/" + ExportManager.NAMES[0] + ".csv";
 
-    private CorePlugin core;
+    private SessionPlugin core;
     private EinzelWettkampf wk;
 
     @BeforeEach
@@ -62,7 +62,7 @@ class DataProviderTest {
         regelwerk.setAk(0, new Altersklasse("AK", new Disziplin[][] { disziplinen, disziplinen }, false));
         wk = new EinzelWettkampf(regelwerk, new Strafen());
         wk.addSchwimmer(wk.createTeilnehmer("1", "Muster", "Max", 2010, true, "Musterstadt", 0, ""));
-        core = mock(CorePlugin.class);
+        core = mock(SessionPlugin.class);
         doReturn(wk).when(core).getWettkampf();
         doAnswer(_ -> Optional.of(Utils.copy(wk))).when(core).kopiereWettkampf();
     }

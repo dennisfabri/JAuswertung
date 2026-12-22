@@ -9,7 +9,7 @@ import javax.swing.JTable;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.laufliste.OWSelection;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.*;
 import de.df.jauswertung.print.PrintUtils;
 import de.df.jauswertung.util.PrintManager;
@@ -20,7 +20,7 @@ import de.df.jutils.print.printables.MultiplePrintable;
 
 class LaufergebnissePrinter extends APrinter<OWSelection[]> {
 
-    public LaufergebnissePrinter(IPluginManager window, CorePlugin plugin) {
+    public LaufergebnissePrinter(IPluginManager window, SessionPlugin plugin) {
         super(window, plugin, I18n.get("Laufzeiten"));
         initGUI();
     }

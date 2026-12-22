@@ -24,7 +24,7 @@ import de.df.jauswertung.daten.laufliste.OWSelection;
 import de.df.jauswertung.daten.regelwerk.Altersklasse;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Wertungsgruppe;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.EditMode;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.OWUtils;
@@ -58,7 +58,7 @@ abstract class APerDisciplinePrinter extends APrinter<APerDisciplinePrinter.Opti
     private JSelectionDialog previewDialog = null;
     private JSelectionDialog printDialog = null;
 
-    public APerDisciplinePrinter(IPluginManager window, CorePlugin plugin, boolean hasHeader) {
+    public APerDisciplinePrinter(IPluginManager window, SessionPlugin plugin, boolean hasHeader) {
         super(window, plugin, I18n.get("Einzelwertung"));
         this.hasHeader = hasHeader;
         initGUI();

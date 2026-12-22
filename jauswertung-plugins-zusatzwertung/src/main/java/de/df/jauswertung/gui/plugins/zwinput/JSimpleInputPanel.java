@@ -32,7 +32,7 @@ import de.df.jauswertung.daten.Mannschaft;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Strafe;
 import de.df.jauswertung.gui.UpdateEventConstants;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.JZWStatusPanel;
 import de.df.jauswertung.gui.util.MessagePanel;
@@ -55,7 +55,7 @@ class JSimpleInputPanel extends JPanel {
     private static final String INPUT = I18n.get("ZWInput");
 
     private final IPluginManager controller;
-    private final CorePlugin core;
+    private final SessionPlugin core;
     private final PZWInputPlugin parent;
 
     private JPanel inputPanel = null;
@@ -92,7 +92,7 @@ class JSimpleInputPanel extends JPanel {
 
     private MoreInputListener moreInputListener = null;
 
-    JSimpleInputPanel(PZWInputPlugin parent, IPluginManager controller, CorePlugin core) {
+    JSimpleInputPanel(PZWInputPlugin parent, IPluginManager controller, SessionPlugin core) {
         this.controller = controller;
         this.core = core;
         this.parent = parent;

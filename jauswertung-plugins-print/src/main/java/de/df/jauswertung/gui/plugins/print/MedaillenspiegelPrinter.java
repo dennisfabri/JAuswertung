@@ -8,7 +8,7 @@ import javax.swing.JTable;
 import javax.swing.SwingConstants;
 
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.util.CompetitionUtils;
 import de.df.jauswertung.util.PrintManager;
@@ -20,7 +20,7 @@ import de.df.jutils.print.printables.JTablePrintable;
 
 class MedaillenspiegelPrinter extends APrinter<Void> {
 
-    public MedaillenspiegelPrinter(IPluginManager window, CorePlugin plugin) {
+    public MedaillenspiegelPrinter(IPluginManager window, SessionPlugin plugin) {
         super(window, plugin, I18n.get("OverviewOfMedals"));
         initGUI();
     }

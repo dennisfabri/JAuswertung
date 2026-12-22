@@ -14,7 +14,7 @@ import de.df.jutils.util.StringTools;
 
 public class HighTimesPlugin extends ANullPlugin {
 
-    private CorePlugin core = null;
+    private SessionPlugin core = null;
 
     public HighTimesPlugin() {
     }
@@ -22,7 +22,7 @@ public class HighTimesPlugin extends ANullPlugin {
     @Override
     public void setController(IPluginManager plugincontroller, String pluginuid) {
         super.setController(plugincontroller, pluginuid);
-        core = (CorePlugin) plugincontroller.getFeature("de.df.jauswertung.core", pluginuid);
+        core = (SessionPlugin) plugincontroller.getFeature("de.df.jauswertung.core", pluginuid);
     }
 
     public boolean isEnabled() {

@@ -4,7 +4,7 @@ import java.awt.print.Printable;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.print.RulebookSettingsPrintable;
 import de.df.jauswertung.util.PrintManager;
@@ -13,7 +13,7 @@ import de.df.jutils.plugin.UpdateEvent;
 
 public class RulebookPrinter extends APrinter<Void> {
 
-    public RulebookPrinter(IPluginManager window, CorePlugin plugin) {
+    public RulebookPrinter(IPluginManager window, SessionPlugin plugin) {
         super(window, plugin, I18n.get("RulebookSettings"));
     }
 

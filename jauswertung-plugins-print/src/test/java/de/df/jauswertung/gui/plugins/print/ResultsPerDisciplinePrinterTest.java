@@ -16,13 +16,13 @@ import de.df.jauswertung.daten.regelwerk.Altersklasse;
 import de.df.jauswertung.daten.regelwerk.Disziplin;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Strafen;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jutils.plugin.IPluginManager;
 
 class ResultsPerDisciplinePrinterTest {
 
     private final ResultsPerDisciplinePrinter printer = new ResultsPerDisciplinePrinter(mock(IPluginManager.class),
-            mock(CorePlugin.class));
+            mock(SessionPlugin.class));
 
     @Test
     void exportIstImLaufbasiertenWettkampfMitLaeufenMoeglich() {

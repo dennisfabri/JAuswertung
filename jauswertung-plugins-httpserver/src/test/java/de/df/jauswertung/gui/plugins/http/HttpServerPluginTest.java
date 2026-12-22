@@ -37,8 +37,8 @@ import ch.qos.logback.classic.Level;
 import ch.qos.logback.classic.Logger;
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.read.ListAppender;
-import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.plugins.MOptionenPlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.util.Utils;
 import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.gui.util.EDTUtils;
@@ -159,7 +159,7 @@ class HttpServerPluginTest {
     }
 
     private HttpServerPlugin plugin(int port) {
-        CorePlugin core = mock(CorePlugin.class);
+        SessionPlugin core = mock(SessionPlugin.class);
         doAnswer(_ -> {
             kopieAngefordert.countDown();
             if (unterbrechen) {

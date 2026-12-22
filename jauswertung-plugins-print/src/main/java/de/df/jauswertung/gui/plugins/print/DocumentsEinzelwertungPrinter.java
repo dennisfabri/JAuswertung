@@ -4,14 +4,14 @@ import java.awt.print.Printable;
 import java.util.LinkedList;
 
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.print.util.GraphUtils;
 import de.df.jutils.plugin.IPluginManager;
 
 class DocumentsEinzelwertungPrinter extends APerDisciplinePrinter {
 
-    public DocumentsEinzelwertungPrinter(IPluginManager window, CorePlugin plugin) {
+    public DocumentsEinzelwertungPrinter(IPluginManager window, SessionPlugin plugin) {
         super(window, plugin, false);
     }
 

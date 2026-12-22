@@ -20,7 +20,7 @@ import javax.swing.JMenuItem;
 import javax.swing.JSeparator;
 
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
 import de.df.jutils.gui.util.DialogUtils;
@@ -47,7 +47,7 @@ public final class MLauflistePlugin extends ANullPlugin {
         LAUF_LIST_LOST_NOTE = I18n.get("LaufListWillBeLostContinue.Note");
     }
 
-    CorePlugin core = null;
+    SessionPlugin core = null;
     private JMenuItem[] menu = null;
     JButton[] buttons = null;
 
@@ -59,7 +59,7 @@ public final class MLauflistePlugin extends ANullPlugin {
     @Override
     public void setController(IPluginManager c, String uid) {
         super.setController(c, uid);
-        core = (CorePlugin) c.getFeature("de.df.jauswertung.core", uid);
+        core = (SessionPlugin) c.getFeature("de.df.jauswertung.core", uid);
 
         initMenues();
         initButtons();

@@ -35,7 +35,7 @@ public class OViewOptionsPlugin extends ANullPlugin implements MOptionenPlugin.O
     @Override
     public void setController(IPluginManager plugincontroller, String pluginuid) {
         super.setController(plugincontroller, pluginuid);
-        CorePlugin core = (CorePlugin) plugincontroller.getFeature("de.df.jauswertung.core", pluginuid);
+        SessionPlugin core = (SessionPlugin) plugincontroller.getFeature("de.df.jauswertung.core", pluginuid);
         if (core == null) {
             throw new IllegalStateException();
         }

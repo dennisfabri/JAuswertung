@@ -29,7 +29,7 @@ import de.df.jauswertung.daten.laufliste.Laufliste;
 import de.df.jauswertung.daten.laufliste.OWDisziplin;
 import de.df.jauswertung.daten.laufliste.OWSelection;
 import de.df.jauswertung.gui.UpdateEventConstants;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.plugins.heats.EditHeatlistUtils;
 import de.df.jauswertung.gui.plugins.heats.JNewHeatsWizard;
 import de.df.jauswertung.gui.plugins.heatsow.define.JOWHeatsEditWindow;
@@ -65,7 +65,7 @@ public class JOWHeatsPlugin extends ANullPlugin {
     private static final String ITEM_MENU = I18n.get("Laufliste");
     private static final String MENU = I18n.get("Execute");
 
-    CorePlugin core = null;
+    SessionPlugin core = null;
     private JMenuItem[] menu = null;
     JButton[] buttons = null;
 
@@ -77,7 +77,7 @@ public class JOWHeatsPlugin extends ANullPlugin {
     @Override
     public void setController(IPluginManager c, String uid) {
         super.setController(c, uid);
-        core = (CorePlugin) c.getFeature("de.df.jauswertung.core", uid);
+        core = (SessionPlugin) c.getFeature("de.df.jauswertung.core", uid);
 
         initMenues();
         initButtons();

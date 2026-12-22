@@ -6,7 +6,7 @@ import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.gui.UpdateEventConstants;
 import de.df.jauswertung.gui.UpdateEvents;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.DisciplinesPanel;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
@@ -42,7 +42,7 @@ public class PRegistrationInternalMannschaftStaffelPlugin extends AFeature {
 
     static final String WRONG_INPUT = I18n.get("WrongInput");
 
-    CorePlugin core = null;
+    SessionPlugin core = null;
 
     JPanel panel;
 
@@ -168,7 +168,7 @@ public class PRegistrationInternalMannschaftStaffelPlugin extends AFeature {
         if (c == null) {
             throw new NullPointerException();
         }
-        core = (CorePlugin) c.getFeature("de.df.jauswertung.core", uid);
+        core = (SessionPlugin) c.getFeature("de.df.jauswertung.core", uid);
     }
 
     @Override

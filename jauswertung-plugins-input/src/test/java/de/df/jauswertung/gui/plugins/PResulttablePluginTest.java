@@ -60,7 +60,7 @@ class PResulttablePluginTest {
     }
 
     private void open(EinzelWettkampf wk) {
-        CorePlugin core = mock(CorePlugin.class);
+        SessionPlugin core = mock(SessionPlugin.class);
         doReturn(wk).when(core).getWettkampf();
         doReturn(wk).when(core).getFilteredWettkampf();
         IPluginManager controller = mock(IPluginManager.class);

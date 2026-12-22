@@ -26,7 +26,7 @@ import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.MannschaftWettkampf;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.Timelimits;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.print.PrintUtils;
 import de.df.jauswertung.util.DataTableUtils;
@@ -44,7 +44,7 @@ class BrokenLimitsPrinter extends APrinter<Integer> {
 
     private JComboBox<String> agegroup;
 
-    public BrokenLimitsPrinter(IPluginManager window, CorePlugin plugin) {
+    public BrokenLimitsPrinter(IPluginManager window, SessionPlugin plugin) {
         super(window, plugin, I18n.get("Timelimits"));
         initGUI();
     }

@@ -11,7 +11,7 @@ import javax.swing.*;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.print.PrintUtils;
 import de.df.jauswertung.util.DataTableUtils;
@@ -42,7 +42,7 @@ class ZWResultsPrinter extends APrinter<ZWResultsPrinter.Optionen> {
         }
     }
 
-    public ZWResultsPrinter(IPluginManager window, CorePlugin plugin) {
+    public ZWResultsPrinter(IPluginManager window, SessionPlugin plugin) {
         super(window, plugin, I18n.get("ZWResults"));
         initGUI();
     }

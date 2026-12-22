@@ -18,13 +18,13 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
 
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jutils.plugin.IPluginManager;
 
 @Timeout(value = 30, threadMode = Timeout.ThreadMode.SEPARATE_THREAD)
 class MUploadPluginTest {
 
-    private final CorePlugin core = mock(CorePlugin.class);
+    private final SessionPlugin core = mock(SessionPlugin.class);
     private MUploadPlugin plugin;
 
     @BeforeEach

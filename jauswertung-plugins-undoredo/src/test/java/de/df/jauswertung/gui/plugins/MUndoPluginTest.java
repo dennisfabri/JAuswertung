@@ -53,7 +53,7 @@ class MUndoPluginTest {
 
     @BeforeEach
     void setUp() throws Exception {
-        CorePlugin core = mock(CorePlugin.class);
+        SessionPlugin core = mock(SessionPlugin.class);
         when(core.getWettkampf()).thenAnswer(i -> aktuell);
         doAnswer(i -> {
             aktuell = i.getArgument(0);

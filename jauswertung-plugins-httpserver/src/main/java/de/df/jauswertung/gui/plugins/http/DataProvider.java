@@ -17,7 +17,7 @@ import org.w3c.dom.Document;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.plugins.core.AgegroupResultSelection;
 import de.df.jauswertung.gui.plugins.core.ResultSelectionUtils;
 import de.df.jauswertung.io.ExportManager;
@@ -38,7 +38,7 @@ class DataProvider {
      */
     private final Object exportSperre = new Object();
 
-    private CorePlugin core = null;
+    private SessionPlugin core = null;
     private ExportMode mode;
     private AgegroupResultSelection[] selection = new AgegroupResultSelection[0];
 
@@ -59,7 +59,7 @@ class DataProvider {
         Utils.getPreferences().putInt("HttpServerExportMode", e.value);
     }
 
-    public DataProvider(CorePlugin c) {
+    public DataProvider(SessionPlugin c) {
         if (c == null) {
             throw new NullPointerException();
         }

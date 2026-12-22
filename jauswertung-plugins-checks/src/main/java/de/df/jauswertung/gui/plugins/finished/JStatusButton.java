@@ -13,7 +13,7 @@ import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.util.SearchUtils;
@@ -25,11 +25,11 @@ public class JStatusButton extends JToggleButton {
 
     final JPopupMenu dialog;
 
-    final CorePlugin core;
+    final SessionPlugin core;
 
     private JLabel[][] text = new JLabel[0][3];
 
-    public JStatusButton(CorePlugin c) {
+    public JStatusButton(SessionPlugin c) {
         super(new DropDownIcon(IconManager.getSmallIcon("finishedinput")));
         core = c;
 

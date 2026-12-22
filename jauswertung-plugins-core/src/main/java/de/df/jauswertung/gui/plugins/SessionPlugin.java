@@ -27,11 +27,11 @@ import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.plugin.AFeature;
 import de.df.jutils.plugin.UpdateEvent;
 
-public class CorePlugin extends AFeature implements FileCore {
+public class SessionPlugin extends AFeature implements FileCore {
 
     private final WettkampfSession session;
 
-    public CorePlugin() {
+    public SessionPlugin() {
         session = new WettkampfSession(neuerWettkampf(Filemode.Competition), this::melde);
     }
 

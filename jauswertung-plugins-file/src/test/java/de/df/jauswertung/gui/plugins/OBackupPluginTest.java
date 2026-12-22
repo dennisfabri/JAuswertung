@@ -41,12 +41,12 @@ class OBackupPluginTest {
     Path verzeichnis;
 
     private final AWettkampf<?> kopie = mock(AWettkampf.class);
-    private CorePlugin core;
+    private SessionPlugin core;
     private OBackupPlugin plugin;
 
     @BeforeEach
     void vorbereiten() {
-        core = mock(CorePlugin.class);
+        core = mock(SessionPlugin.class);
         doReturn(kopie).when(core).getWettkampf();
         doAnswer(_ -> EDTUtils.executeOnEDTwithReturn(() -> Optional.of(kopie))).when(core).kopiereWettkampf();
         doReturn(true).when(core).saveCopyAs(any(), any());

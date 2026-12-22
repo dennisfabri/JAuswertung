@@ -4,7 +4,7 @@ import java.awt.print.Printable;
 import java.util.Date;
 
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.print.PenaltyCatalogPrintable;
 import de.df.jauswertung.util.PrintManager;
@@ -13,7 +13,7 @@ import de.df.jutils.plugin.UpdateEvent;
 
 class PenaltykatalogPrinter extends APrinter<Void> {
 
-    public PenaltykatalogPrinter(IPluginManager window, CorePlugin plugin) {
+    public PenaltykatalogPrinter(IPluginManager window, SessionPlugin plugin) {
         super(window, plugin, I18n.get("PenaltyCatalog"));
     }
 

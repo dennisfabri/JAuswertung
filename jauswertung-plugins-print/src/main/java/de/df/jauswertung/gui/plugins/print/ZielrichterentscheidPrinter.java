@@ -11,7 +11,7 @@ import javax.swing.JFrame;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.Zielrichterentscheid;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.util.PrintManager;
 import de.df.jauswertung.util.ZielrichterentscheidUtils;
@@ -21,7 +21,7 @@ import de.df.jutils.plugin.UpdateEvent;
 
 public class ZielrichterentscheidPrinter extends APrinter<Void> {
 
-    public ZielrichterentscheidPrinter(IPluginManager window, CorePlugin plugin) {
+    public ZielrichterentscheidPrinter(IPluginManager window, SessionPlugin plugin) {
         super(window, plugin, I18n.get("Zielrichterentscheide"));
     }
 

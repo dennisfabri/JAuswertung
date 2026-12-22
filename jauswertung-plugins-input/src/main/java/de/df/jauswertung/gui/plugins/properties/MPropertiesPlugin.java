@@ -8,7 +8,7 @@ import javax.swing.JMenuItem;
 
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.laufliste.Laufliste;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.plugins.WarningPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
@@ -25,7 +25,7 @@ public class MPropertiesPlugin extends ANullPlugin {
     static final long BITMASK = REASON_LAUF_LIST_CHANGED | REASON_ZW_LIST_CHANGED | REASON_PROPERTIES_CHANGED;
     private JMenuItem menu;
     JPropertiesDialog dialog;
-    CorePlugin core;
+    SessionPlugin core;
     WarningPlugin warn;
 
     public MPropertiesPlugin() {
@@ -39,7 +39,7 @@ public class MPropertiesPlugin extends ANullPlugin {
     @Override
     public void setController(IPluginManager plugincontroller, String pluginuid) {
         super.setController(plugincontroller, pluginuid);
-        core = (CorePlugin) plugincontroller.getFeature("de.df.jauswertung.core", pluginuid);
+        core = (SessionPlugin) plugincontroller.getFeature("de.df.jauswertung.core", pluginuid);
         if (core == null) {
             throw new NullPointerException("Core not available");
         }

@@ -17,8 +17,8 @@ import javax.swing.JComponent;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.plugins.core.ResultSelectionUtils;
-import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.plugins.WarningPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.WertungsgruppenPruefung;
@@ -51,7 +51,7 @@ class ResultsPrinter extends APrinter<ResultsPrinter.Optionen> {
         }
     }
 
-    public ResultsPrinter(IPluginManager window, CorePlugin plugin, WarningPlugin warn) {
+    public ResultsPrinter(IPluginManager window, SessionPlugin plugin, WarningPlugin warn) {
         super(window, plugin, I18n.get("Results"));
         this.warn = warn;
         initGUI();

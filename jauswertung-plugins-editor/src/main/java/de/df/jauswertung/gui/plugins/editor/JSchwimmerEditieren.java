@@ -5,7 +5,7 @@ import com.jgoodies.forms.layout.FormLayout;
 import de.df.jauswertung.daten.*;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Startunterlagen;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.plugins.teammembersinput.Length50Validator;
 import de.df.jauswertung.gui.util.DisciplinesPanel;
 import de.df.jauswertung.gui.util.I18n;
@@ -76,17 +76,17 @@ class JSchwimmerEditieren<T extends ASchwimmer> extends JDialog {
     private T schwimmer = null;
 
     private Window parent = null;
-    private CorePlugin core = null;
+    private SessionPlugin core = null;
 
     private boolean changed = false;
 
-    public JSchwimmerEditieren(T swimmer, AWettkampf<T> wettkampf, JFrame parent, boolean delete, CorePlugin core) {
+    public JSchwimmerEditieren(T swimmer, AWettkampf<T> wettkampf, JFrame parent, boolean delete, SessionPlugin core) {
         super(parent, true);
         this.parent = parent;
         init(swimmer, wettkampf, delete, core);
     }
 
-    private void init(T swimmer, AWettkampf<T> wettkampf, boolean delete, CorePlugin coreplugin) {
+    private void init(T swimmer, AWettkampf<T> wettkampf, boolean delete, SessionPlugin coreplugin) {
         if (swimmer == null) {
             throw new NullPointerException();
         }

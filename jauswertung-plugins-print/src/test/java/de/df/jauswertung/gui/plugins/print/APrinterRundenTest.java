@@ -26,7 +26,7 @@ import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.laufliste.OWSelection;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.EditMode;
 import de.df.jauswertung.gui.util.OWUtils;
 import de.df.jutils.plugin.IPluginManager;
@@ -40,7 +40,7 @@ class APrinterRundenTest {
 
         final List<String> erzeugt = new CopyOnWriteArrayList<>();
 
-        Rundendrucker(CorePlugin core) {
+        Rundendrucker(SessionPlugin core) {
             super(mock(IPluginManager.class), core, "Rundenjob");
         }
 
@@ -71,7 +71,7 @@ class APrinterRundenTest {
     }
 
     private final AWettkampf<?> wettkampf = mock(AWettkampf.class);
-    private final CorePlugin core = mock(CorePlugin.class);
+    private final SessionPlugin core = mock(SessionPlugin.class);
 
     APrinterRundenTest() {
         doReturn(wettkampf).when(core).getWettkampf();

@@ -3,7 +3,7 @@ package de.df.jauswertung.gui.plugins.print;
 import java.awt.print.Printable;
 
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.print.PrintUtils;
 import de.df.jauswertung.util.PrintManager;
@@ -12,7 +12,7 @@ import de.df.jutils.plugin.UpdateEvent;
 
 class LaufuebersichtPrinter extends APrinter<Void> {
 
-    public LaufuebersichtPrinter(IPluginManager window, CorePlugin plugin) {
+    public LaufuebersichtPrinter(IPluginManager window, SessionPlugin plugin) {
         super(window, plugin, I18n.get("Heatoverview"));
         initGUI();
     }

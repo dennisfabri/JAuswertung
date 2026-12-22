@@ -29,7 +29,7 @@ import de.df.jutils.gui.util.EDTUtils;
 import de.df.jutils.plugin.IPluginManager;
 
 @Timeout(value = 30, threadMode = Timeout.ThreadMode.SEPARATE_THREAD)
-class CorePluginModellaenderungTest {
+class SessionPluginModellaenderungTest {
 
     private static volatile Runnable beimKopieren;
 
@@ -39,7 +39,7 @@ class CorePluginModellaenderungTest {
         }
     }
 
-    private CorePlugin core;
+    private SessionPlugin core;
 
     @BeforeEach
     void vorbereiten() {
@@ -48,7 +48,7 @@ class CorePluginModellaenderungTest {
         String userDir = System.setProperty("user.dir",
                 Path.of("..", "jauswertung-files", "src", "main", "resources").toAbsolutePath().toString());
         try {
-            core = new CorePlugin();
+            core = new SessionPlugin();
         } finally {
             System.setProperty("user.dir", userDir);
         }

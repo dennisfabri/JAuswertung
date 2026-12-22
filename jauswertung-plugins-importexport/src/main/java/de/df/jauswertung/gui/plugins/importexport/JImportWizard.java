@@ -6,7 +6,7 @@ import com.xduke.xswing.DataTipManager;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.gui.UpdateEventConstants;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.WizardUIElementsProvider;
 import de.df.jauswertung.io.*;
@@ -46,7 +46,7 @@ import static java.util.Arrays.stream;
 @Slf4j
 class JImportWizard extends JWizardFrame implements FinishListener, CancelListener {
 
-    private final CorePlugin core;
+    private final SessionPlugin core;
     private final IPluginManager controller;
 
     private final JTypeChooser type;
@@ -56,7 +56,7 @@ class JImportWizard extends JWizardFrame implements FinishListener, CancelListen
     private Object results = null;
     private volatile int aktuellerLauf = 0;
 
-    public JImportWizard(JFrame parent, CorePlugin c, IPluginManager con, ImportExportMode mode) {
+    public JImportWizard(JFrame parent, SessionPlugin c, IPluginManager con, ImportExportMode mode) {
         super(parent, I18n.get("Import"), WizardUIElementsProvider.getInstance(), false);
         if (c == null) {
             throw new NullPointerException("coreplugin must not be null");

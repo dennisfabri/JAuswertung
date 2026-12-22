@@ -46,6 +46,7 @@ import org.mockito.MockedStatic;
 
 import de.df.jauswertung.core.session.Modellaenderung;
 import de.df.jauswertung.daten.ASchwimmer;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.io.IImporter;
 import de.df.jauswertung.io.ImportManager;
 import de.df.jutils.plugin.IPluginManager;
@@ -56,7 +57,6 @@ import de.df.jauswertung.daten.regelwerk.Altersklasse;
 import de.df.jauswertung.daten.regelwerk.Disziplin;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Strafen;
-import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.util.ergebnis.FormelILS;
 import de.df.jutils.gui.util.UIStateUtils;
 
@@ -75,7 +75,7 @@ class JImportWizardAblaufTest {
 
     private final BlockingQueue<Lesevorgang> lesevorgaenge = new LinkedBlockingQueue<>();
     private EinzelWettkampf wk;
-    private CorePlugin core;
+    private SessionPlugin core;
     private Modellaenderung aenderung;
     private IPluginManager controller;
     private JFrame fenster;
@@ -88,7 +88,7 @@ class JImportWizardAblaufTest {
         Regelwerk regelwerk = new Regelwerk(1, true, FormelILS.ID);
         regelwerk.setAk(0, new Altersklasse("AK", new Disziplin[][] { disziplinen, disziplinen }, false));
         wk = new EinzelWettkampf(regelwerk, new Strafen());
-        core = mock(CorePlugin.class);
+        core = mock(SessionPlugin.class);
         doReturn(wk).when(core).getWettkampf();
         aenderung = mock(Modellaenderung.class);
         doReturn(aenderung).when(core).beginneModellaenderung();

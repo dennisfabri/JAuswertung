@@ -8,7 +8,7 @@ import javax.swing.JButton;
 
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.MannschaftWettkampf;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.print.TeamnamesRegistrationPrintable;
@@ -20,7 +20,7 @@ import de.df.jutils.print.api.PrintableCreator;
 
 class RegisteredTeamnamesPrinter2 {
 
-    private CorePlugin core;
+    private SessionPlugin core;
     private IPluginManager controller;
 
     private JButton print;
@@ -28,7 +28,7 @@ class RegisteredTeamnamesPrinter2 {
 
     private String gliederung = null;
 
-    public RegisteredTeamnamesPrinter2(IPluginManager window, CorePlugin plugin) {
+    public RegisteredTeamnamesPrinter2(IPluginManager window, SessionPlugin plugin) {
         core = plugin;
         controller = window;
         initGUI();

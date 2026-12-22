@@ -13,7 +13,7 @@ import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.print.util.StatisticsUtils;
 import de.df.jutils.gui.JGlassPanel;
@@ -29,7 +29,7 @@ public class JOrganizationDetailPanel extends JGlassPanel<JPanel> {
     @SuppressWarnings("rawtypes")
     private AWettkampf wk;
 
-    public JOrganizationDetailPanel(CorePlugin core) {
+    public JOrganizationDetailPanel(SessionPlugin core) {
         super(new JPanel());
         wk = core.getWettkampf();
         init();

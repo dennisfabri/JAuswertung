@@ -7,7 +7,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.print.util.StatisticsUtils;
 import de.df.jutils.gui.JGlassPanel;
@@ -16,9 +16,9 @@ import de.df.jutils.gui.util.UIUtils;
 
 public class JOverviewPanel extends JGlassPanel<JPanel> {
 
-    private CorePlugin core;
+    private SessionPlugin core;
 
-    public JOverviewPanel(CorePlugin core) {
+    public JOverviewPanel(SessionPlugin core) {
         super(new JPanel());
         this.core = core;
         init();

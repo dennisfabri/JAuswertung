@@ -24,7 +24,7 @@ import de.df.jauswertung.daten.kampfrichter.KampfrichterPosition;
 import de.df.jauswertung.daten.kampfrichter.KampfrichterVerwaltung;
 import de.df.jauswertung.daten.laufliste.Lauf;
 import de.df.jauswertung.daten.regelwerk.Startunterlagen;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.plugins.editor.FEditorPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
@@ -37,7 +37,7 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public class JInfoPanel extends JGlassPanel<JPanel> {
 
-    private CorePlugin core;
+    private SessionPlugin core;
 
     private JPanel panel;
 
@@ -76,7 +76,7 @@ public class JInfoPanel extends JGlassPanel<JPanel> {
             "ChecksStartunterlagen", "ChecksRefereesComplete", "ChecksRefereesAmount", "ChecksRefereesLevel",
             "ChecksZielrichterentscheide" };
 
-    public JInfoPanel(JMissingInputFrame parent, CorePlugin core, FEditorPlugin editor) {
+    public JInfoPanel(JMissingInputFrame parent, SessionPlugin core, FEditorPlugin editor) {
         super(new JPanel());
         panel = getComponent();
         this.core = core;

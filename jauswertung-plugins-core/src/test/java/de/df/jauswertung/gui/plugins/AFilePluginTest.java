@@ -35,7 +35,7 @@ import de.df.jutils.plugin.RemoteAction;
 
 class AFilePluginTest {
 
-    private static final class Dateimenue extends AFilePlugin<CorePlugin> {
+    private static final class Dateimenue extends AFilePlugin<SessionPlugin> {
 
         private Dateimenue() {
             super("core", new SimpleFileFilter("Wettkampf", "wk"), "Competition", "AFilePluginTest", null);
@@ -51,7 +51,7 @@ class AFilePluginTest {
     @ParameterizedTest
     @MethodSource("fehler")
     void einFehlgeschlagenesOeffnenNenntDenGrundUndProtokolliertIhnEinmal(FileLoadException fehler) throws Exception {
-        CorePlugin core = mock(CorePlugin.class);
+        SessionPlugin core = mock(SessionPlugin.class);
         doThrow(fehler).when(core).load("a.wk");
         IPluginManager controller = mock(IPluginManager.class);
         when(controller.getFeature("core", "uid")).thenReturn(core);

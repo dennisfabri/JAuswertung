@@ -24,7 +24,7 @@ import de.df.jauswertung.daten.regelwerk.Altersklasse;
 import de.df.jauswertung.daten.regelwerk.Disziplin;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Strafen;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.util.ergebnis.FormelILS;
 import de.df.jutils.gui.util.UIStateUtils;
 import de.df.jutils.plugin.IPluginManager;
@@ -41,7 +41,7 @@ class JSelectionWizardTest {
         Teilnehmer schwimmer = wk.createTeilnehmer("1", "Muster", "Max", 2010, true, "Musterstadt", 0, "");
         wk.addSchwimmer(schwimmer);
         Modellaenderung aenderung = mock(Modellaenderung.class);
-        CorePlugin core = mock(CorePlugin.class);
+        SessionPlugin core = mock(SessionPlugin.class);
         doReturn(wk).when(core).getWettkampf();
         doReturn(aenderung).when(core).beginneModellaenderung();
         ISelection auswahl = mock(ISelection.class);

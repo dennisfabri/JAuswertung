@@ -11,7 +11,7 @@ import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.print.util.StatisticsUtils;
 import de.df.jutils.gui.JGlassPanel;
@@ -22,9 +22,9 @@ public class JPenaltyOverviewPanel extends JGlassPanel<JPanel> {
     private static final String HORIZONTAL = "0px:grow,fill:default,0px:grow";
     private static final String VERTICAL = "0px,fill:default,0px";
 
-    private CorePlugin core;
+    private SessionPlugin core;
 
-    public JPenaltyOverviewPanel(CorePlugin core) {
+    public JPenaltyOverviewPanel(SessionPlugin core) {
         super(new JPanel());
         this.core = core;
         init();

@@ -23,7 +23,7 @@ import org.junit.jupiter.api.Timeout;
 import org.mockito.MockedStatic;
 
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.plugins.bugreport.BugreportPlugin;
 import de.df.jauswertung.util.Utils;
 import de.df.jutils.gui.util.EDTUtils;
@@ -33,12 +33,12 @@ import de.df.jutils.plugin.IPluginManager;
 class MImportExportPluginTest {
 
     private final AWettkampf<?> kopie = mock(AWettkampf.class);
-    private CorePlugin core;
+    private SessionPlugin core;
     private MImportExportPlugin plugin;
 
     @BeforeEach
     void vorbereiten() {
-        core = mock(CorePlugin.class);
+        core = mock(SessionPlugin.class);
         doReturn("test/a.wk").when(core).getFilename();
         doReturn(kopie).when(core).getWettkampf();
         doAnswer(_ -> EDTUtils.executeOnEDTwithReturn(() -> Optional.of(kopie))).when(core).kopiereWettkampf();

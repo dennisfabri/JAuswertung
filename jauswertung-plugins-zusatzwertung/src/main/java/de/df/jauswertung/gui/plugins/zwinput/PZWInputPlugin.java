@@ -7,7 +7,7 @@ import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.gui.UpdateEvents;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
 import de.df.jutils.gui.JGlassPanel;
@@ -22,7 +22,7 @@ public class PZWInputPlugin extends ANullPlugin {
     private static final String INPUT1 = I18n.get("ZWInput");
 
     private IPluginManager controller = null;
-    private CorePlugin core = null;
+    private SessionPlugin core = null;
     private JGlassPanel<JPanel> input1 = null;
     private JSimpleInputPanel simple = null;
 
@@ -74,7 +74,7 @@ public class PZWInputPlugin extends ANullPlugin {
     public void setController(IPluginManager controller, String uid) {
         super.setController(controller, uid);
         this.controller = controller;
-        core = (CorePlugin) controller.getFeature("de.df.jauswertung.core", uid);
+        core = (SessionPlugin) controller.getFeature("de.df.jauswertung.core", uid);
     }
 
     @Override

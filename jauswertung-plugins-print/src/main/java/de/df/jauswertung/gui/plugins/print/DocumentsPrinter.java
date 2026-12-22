@@ -7,7 +7,7 @@ import java.util.Set;
 
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.PropertyConstants;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.print.util.GraphUtils;
 import de.df.jutils.plugin.IPluginManager;
@@ -15,7 +15,7 @@ import de.df.jutils.plugin.UpdateEvent;
 
 class DocumentsPrinter extends APrinter<boolean[][]> {
 
-    public DocumentsPrinter(IPluginManager window, CorePlugin plugin) {
+    public DocumentsPrinter(IPluginManager window, SessionPlugin plugin) {
         super(window, plugin, I18n.get("Documents"));
         initGUI();
     }

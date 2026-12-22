@@ -13,7 +13,7 @@ public class MStrafenkatalogPlugin extends ANullPlugin {
     private static final String ITEM = I18n.get("PenaltyCatalog");
     private static final String MENU = I18n.get("Information");
 
-    CorePlugin core;
+    SessionPlugin core;
     IPluginManager controller;
 
     private JMenuItem[] menu;
@@ -24,7 +24,7 @@ public class MStrafenkatalogPlugin extends ANullPlugin {
 
         controller = c;
 
-        core = (CorePlugin) getController().getFeature("de.df.jauswertung.core", uid);
+        core = (SessionPlugin) getController().getFeature("de.df.jauswertung.core", uid);
 
         menu = new JMenuItem[1];
         menu[0] = new JMenuItem(ITEM);

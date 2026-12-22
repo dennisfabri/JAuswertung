@@ -9,7 +9,7 @@ import javax.swing.table.DefaultTableModel;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.TimelimitsContainer;
 import de.df.jauswertung.gui.UpdateEventConstants;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.util.DataTableUtils;
 import de.df.jutils.gui.util.DialogUtils;
@@ -22,7 +22,7 @@ import de.df.jutils.plugin.UpdateEvent;
 public class TimeLimitsPlugin extends ANullPlugin {
 
     private MenuInfo[] menues;
-    private CorePlugin core;
+    private SessionPlugin core;
 
     private JMenuItem edit;
     private JMenuItem check;
@@ -53,7 +53,7 @@ public class TimeLimitsPlugin extends ANullPlugin {
     @Override
     public void setController(IPluginManager controller, String pluginuid) {
         super.setController(controller, pluginuid);
-        core = (CorePlugin) controller.getFeature("de.df.jauswertung.core", pluginuid);
+        core = (SessionPlugin) controller.getFeature("de.df.jauswertung.core", pluginuid);
     }
 
     @Override

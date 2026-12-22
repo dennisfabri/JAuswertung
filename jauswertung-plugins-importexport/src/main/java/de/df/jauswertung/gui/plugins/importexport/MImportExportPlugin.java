@@ -4,8 +4,8 @@ import javax.swing.JCheckBoxMenuItem;
 import javax.swing.JMenuItem;
 
 import de.df.jauswertung.gui.UpdateEventConstants;
-import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.plugins.Kopiensicherung;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.plugins.bugreport.BugreportPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.util.Utils;
@@ -24,7 +24,7 @@ public class MImportExportPlugin extends ANullPlugin {
     private JImportWizard importWizard = null;
     private JExportWizard exportWizard = null;
 
-    CorePlugin core = null;
+    SessionPlugin core = null;
     BugreportPlugin bugreport = null;
     long click = System.currentTimeMillis();
     private Kopiensicherung sicherung;
@@ -44,9 +44,9 @@ public class MImportExportPlugin extends ANullPlugin {
     @Override
     public void setController(IPluginManager c, String uid) {
         super.setController(c, uid);
-        core = (CorePlugin) c.getFeature("de.df.jauswertung.core", uid);
+        core = (SessionPlugin) c.getFeature("de.df.jauswertung.core", uid);
         if (core == null) {
-            throw new NullPointerException("CorePlugin must not be null!");
+            throw new NullPointerException("SessionPlugin must not be null!");
         }
         bugreport = (BugreportPlugin) c.getFeature("de.df.jauswertung.bugreport", uid);
         if (bugreport == null) {

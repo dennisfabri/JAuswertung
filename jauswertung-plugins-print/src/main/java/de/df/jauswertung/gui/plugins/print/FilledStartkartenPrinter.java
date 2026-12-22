@@ -3,7 +3,7 @@ package de.df.jauswertung.gui.plugins.print;
 import java.awt.print.Printable;
 
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.print.StartkartenPrintable;
 import de.df.jutils.plugin.IPluginManager;
@@ -11,7 +11,7 @@ import de.df.jutils.print.PageMode;
 
 class FilledStartkartenPrinter extends AFilledKartenPrinter {
 
-    public FilledStartkartenPrinter(IPluginManager window, CorePlugin plugin) {
+    public FilledStartkartenPrinter(IPluginManager window, SessionPlugin plugin) {
         super(window, plugin, I18n.get("Startkarten"), true);
     }
 

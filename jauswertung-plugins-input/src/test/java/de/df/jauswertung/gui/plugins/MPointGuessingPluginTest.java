@@ -49,7 +49,7 @@ class MPointGuessingPluginTest {
             beimEnde.set(schwimmer.getMeldepunkte(0));
             return null;
         }).when(aenderung).close();
-        CorePlugin core = mock(CorePlugin.class);
+        SessionPlugin core = mock(SessionPlugin.class);
         doReturn(wk).when(core).getWettkampf();
         doAnswer(_ -> {
             beimBeginn.set(schwimmer.getMeldepunkte(0));

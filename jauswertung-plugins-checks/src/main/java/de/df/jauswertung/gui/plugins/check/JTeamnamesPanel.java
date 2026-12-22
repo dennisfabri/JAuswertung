@@ -20,7 +20,7 @@ import com.jgoodies.forms.layout.FormLayout;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.Mannschaft;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.plugins.editor.FEditorPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
@@ -36,7 +36,7 @@ import de.df.jutils.util.StringTools;
 
 public class JTeamnamesPanel extends JGlassPanel<JPanel> {
 
-    private transient CorePlugin core;
+    private transient SessionPlugin core;
     private transient FEditorPlugin editor;
     private transient JMissingInputFrame parent;
 
@@ -44,7 +44,7 @@ public class JTeamnamesPanel extends JGlassPanel<JPanel> {
 
     private JPanel panel;
 
-    public JTeamnamesPanel(JMissingInputFrame parent, CorePlugin core, FEditorPlugin editor) {
+    public JTeamnamesPanel(JMissingInputFrame parent, SessionPlugin core, FEditorPlugin editor) {
         super(new JPanel());
         panel = getComponent();
         this.core = core;

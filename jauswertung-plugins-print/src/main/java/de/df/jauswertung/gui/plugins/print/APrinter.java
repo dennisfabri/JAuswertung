@@ -22,7 +22,7 @@ import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.laufliste.OWSelection;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.EditMode;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
@@ -54,7 +54,7 @@ abstract class APrinter<S> implements Printer {
     }
 
     protected final IPluginManager controller;
-    protected final CorePlugin core;
+    protected final SessionPlugin core;
     private final String jobname;
     private final JButton printButton;
     private final JButton previewButton;
@@ -62,7 +62,7 @@ abstract class APrinter<S> implements Printer {
     private final JLabel unvollstaendigSymbol;
     private JPanel panel;
 
-    protected APrinter(IPluginManager controller, CorePlugin core, String jobname) {
+    protected APrinter(IPluginManager controller, SessionPlugin core, String jobname) {
         this.controller = controller;
         this.core = core;
         this.jobname = jobname;
@@ -84,7 +84,7 @@ abstract class APrinter<S> implements Printer {
     /**
      * Uses {@link #getName()} as the name of the print job.
      */
-    protected APrinter(IPluginManager controller, CorePlugin core) {
+    protected APrinter(IPluginManager controller, SessionPlugin core) {
         this(controller, core, null);
     }
 

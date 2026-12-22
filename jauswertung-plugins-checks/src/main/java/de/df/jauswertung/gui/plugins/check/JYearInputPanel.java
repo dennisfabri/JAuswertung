@@ -23,7 +23,7 @@ import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.EinzelWettkampf;
 import de.df.jauswertung.daten.Teilnehmer;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.plugins.editor.FEditorPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
@@ -38,7 +38,7 @@ import de.df.jutils.gui.util.EDTUtils;
 
 public class JYearInputPanel extends JGlassPanel<JPanel> {
 
-    private CorePlugin core;
+    private SessionPlugin core;
     private FEditorPlugin editor;
     private JMissingInputFrame parent;
 
@@ -51,7 +51,7 @@ public class JYearInputPanel extends JGlassPanel<JPanel> {
 
     private boolean changed = false;
 
-    public JYearInputPanel(JMissingInputFrame parent, CorePlugin core, FEditorPlugin editor) {
+    public JYearInputPanel(JMissingInputFrame parent, SessionPlugin core, FEditorPlugin editor) {
         super(new JPanel());
         panel = getComponent();
         this.core = core;

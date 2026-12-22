@@ -37,7 +37,7 @@ public class OBackupPlugin extends AFeature implements MOptionenPlugin.OptionsPl
     private JButton dots;
 
     MOptionenPlugin optionen;
-    CorePlugin core;
+    SessionPlugin core;
     private Kopiensicherung sicherung;
 
     @Override
@@ -45,7 +45,7 @@ public class OBackupPlugin extends AFeature implements MOptionenPlugin.OptionsPl
         super.setController(plugincontroller, pluginuid);
 
         optionen = (MOptionenPlugin) plugincontroller.getFeature("de.df.jauswertung.options", pluginuid);
-        core = (CorePlugin) plugincontroller.getFeature("de.df.jauswertung.core", pluginuid);
+        core = (SessionPlugin) plugincontroller.getFeature("de.df.jauswertung.core", pluginuid);
 
         enabled = Utils.getPreferences().getBoolean("BackupEnabled", false);
         directory = Utils.getPreferences().get("BackupDirectory", "");

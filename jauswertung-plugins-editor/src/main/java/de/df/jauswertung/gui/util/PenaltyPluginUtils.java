@@ -9,14 +9,14 @@ import javax.swing.JPanel;
 
 import de.df.jauswertung.gui.penalties.PenaltyUIUtils;
 import de.df.jauswertung.gui.penalties.PenaltyUIUtils.PenaltyListener;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 
 public class PenaltyPluginUtils {
-    public static JPanel[] getPenalties(CorePlugin core, PenaltyListener pl, boolean ignoreNA, boolean kurz) {
+    public static JPanel[] getPenalties(SessionPlugin core, PenaltyListener pl, boolean ignoreNA, boolean kurz) {
         return getPenalties(core, -1, null, pl != null, pl, ignoreNA, kurz);
     }
 
-    private static JPanel[] getPenalties(CorePlugin core, int index, boolean[][] selected, boolean border,
+    private static JPanel[] getPenalties(SessionPlugin core, int index, boolean[][] selected, boolean border,
             PenaltyListener pl, boolean ignoreNA, boolean kurz) {
         Hashtable<String, JPanel> panels = new Hashtable<>();
         PenaltyUIUtils.add(panels, core.getWettkampf(), index, selected, border, pl, ignoreNA, kurz);

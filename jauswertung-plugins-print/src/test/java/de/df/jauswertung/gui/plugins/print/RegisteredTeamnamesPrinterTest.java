@@ -20,7 +20,7 @@ import de.df.jauswertung.daten.regelwerk.Altersklasse;
 import de.df.jauswertung.daten.regelwerk.Disziplin;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Strafen;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.util.ergebnis.FormelILS;
 import de.df.jutils.plugin.IPluginManager;
@@ -42,7 +42,7 @@ class RegisteredTeamnamesPrinterTest {
         wk.addSchwimmer(teamA);
         wk.addSchwimmer(wk.createMannschaft("Team B", true, "DLRG B", 0, ""));
 
-        printer = new RegisteredTeamnamesPrinter(mock(IPluginManager.class), mock(CorePlugin.class));
+        printer = new RegisteredTeamnamesPrinter(mock(IPluginManager.class), mock(SessionPlugin.class));
         update(REASON_LOAD_WK);
     }
 

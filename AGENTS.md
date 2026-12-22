@@ -35,7 +35,7 @@ Listed bottom-up; the order of `<modules>` in the root `pom.xml` follows this la
 | `jauswertung-times-extractor`, `-ares`, `-dp-extensions`, `-web` | Integrations: time extraction, Ares timing, display tool/splitter, result upload. |
 | `jauswertung-akeditor` | Rulebook/age-group editor (`JAKsEditor`). |
 | `jauswertung-core` | Application layer without UI (`de.df.jauswertung.core`): the session around the current competition and the use cases, being built up step by step (`docs/migration.md`). Domain rules stay in `jauswertung-data`. Its `ModulregelnTest` forbids Swing, AWT, printing, jutils GUI/print/plugin and plugin classes, and reading preferences, system properties or beta flags (only in calls made by core classes themselves, not inside the io and data classes they call); the plugin layer passes such values in. |
-| `jauswertung-plugins-*` | GUI plugins. `-core` (`CorePlugin`: holds the current competition, load/save) and `-editor` are the base most others build on; `-input` (time entry, electronic timing, referees, …), `-print` (all printers), `-heats`, `-checks`, `-importexport` (wizards, autosave), `-undoredo`, etc. |
+| `jauswertung-plugins-*` | GUI plugins. `-core` (`SessionPlugin`: connects the `WettkampfSession` of `jauswertung-core` to the plugins: title, update events, dirty flag) and `-editor` are the base most others build on; `-input` (time entry, electronic timing, referees, …), `-print` (all printers), `-heats`, `-checks`, `-importexport` (wizards, autosave), `-undoredo`, etc. |
 | `jauswertung-veranstaltungswertung` | Event-wide scoring app (`.vs` files, uses `plugins-veranstaltung/`). |
 | `jteams` | Team-member registration app (uses `plugins-mmm/`). |
 | `jauswertung` | Aggregator: entry points (`gui.JAuswertungLauncher`, `gui.Launcher` file-association dispatcher, `AresLauncher`, …) and the German user manual (`src/site/de/markdown`). |
@@ -80,7 +80,7 @@ The plugin framework is `jutils-plugin` in the sibling project `jutils-legacy` (
 - Adding a plugin means: the class, its descriptor, a `<dependency>` element for every plugin it looks up, and a Maven
   dependency on its module in `jauswertung/pom.xml` (and `jteams/pom.xml` if applicable). Missing any of these fails
   only at runtime.
-- Plugins look each other up in `setController`, e.g. `(CorePlugin) controller.getFeature("de.df.jauswertung.core", uid)`.
+- Plugins look each other up in `setController`, e.g. `(SessionPlugin) controller.getFeature("de.df.jauswertung.core", uid)`.
 - Model changes are propagated with `sendDataUpdateEvent(text, reasonBits)`; reason bits are defined in
   `jauswertung-core/.../gui/UpdateEventConstants.java`. Send the narrowest correct reason bits — listeners use
   them to decide what to refresh.

@@ -4,14 +4,14 @@ import java.awt.print.Printable;
 import java.util.LinkedList;
 
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.print.PrintUtils;
 import de.df.jutils.plugin.IPluginManager;
 
 class ResultsPerDisciplinePrinter extends APerDisciplinePrinter {
 
-    public ResultsPerDisciplinePrinter(IPluginManager window, CorePlugin plugin) {
+    public ResultsPerDisciplinePrinter(IPluginManager window, SessionPlugin plugin) {
         super(window, plugin, true);
     }
 

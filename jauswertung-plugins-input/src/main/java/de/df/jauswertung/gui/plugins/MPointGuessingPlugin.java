@@ -44,13 +44,13 @@ public class MPointGuessingPlugin extends ANullPlugin {
     private JMenuItem guess = new JMenuItem(ITEM_STRING);
 
     IPluginManager controller;
-    CorePlugin core = null;
+    SessionPlugin core = null;
 
     @Override
     public void setController(IPluginManager plugincontroller, String pluginuid) {
         super.setController(plugincontroller, pluginuid);
         controller = plugincontroller;
-        core = (CorePlugin) plugincontroller.getFeature("de.df.jauswertung.core", pluginuid);
+        core = (SessionPlugin) plugincontroller.getFeature("de.df.jauswertung.core", pluginuid);
     }
 
     public MPointGuessingPlugin() {

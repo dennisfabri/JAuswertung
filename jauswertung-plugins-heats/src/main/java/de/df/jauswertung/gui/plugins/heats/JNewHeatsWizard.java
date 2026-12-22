@@ -32,7 +32,7 @@ import de.df.jauswertung.daten.regelwerk.Altersklasse;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Startgruppe;
 import de.df.jauswertung.gui.UpdateEventConstants;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.gui.util.WizardUIElementsProvider;
@@ -74,7 +74,7 @@ public final class JNewHeatsWizard<T extends ASchwimmer> extends JWizardDialog
     private final JSwitchAgegroupPanel moving;
     private final JFrame parent;
 
-    public JNewHeatsWizard(JFrame parent, IFeature origin, CorePlugin core) {
+    public JNewHeatsWizard(JFrame parent, IFeature origin, SessionPlugin core) {
         this(parent, origin, core.getWettkampf(), false, core::beginneModellaenderung);
     }
 

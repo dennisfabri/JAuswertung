@@ -43,7 +43,7 @@ public class MPenaltylistPlugin extends ANullPlugin {
             | REASON_SWIMMER_DELETED;
 
     JPenaltyList penalties;
-    CorePlugin core;
+    SessionPlugin core;
     FEditorPlugin edit;
     private JMenuItem item;
 
@@ -58,7 +58,7 @@ public class MPenaltylistPlugin extends ANullPlugin {
     @Override
     public void setController(IPluginManager plugincontroller, String pluginuid) {
         super.setController(plugincontroller, pluginuid);
-        core = (CorePlugin) plugincontroller.getFeature("de.df.jauswertung.core", pluginuid);
+        core = (SessionPlugin) plugincontroller.getFeature("de.df.jauswertung.core", pluginuid);
         if (core == null) {
             throw new NullPointerException();
         }

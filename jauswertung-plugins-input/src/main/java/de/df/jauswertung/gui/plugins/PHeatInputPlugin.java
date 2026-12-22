@@ -104,7 +104,7 @@ public class PHeatInputPlugin extends ANullPlugin {
     private AWettkampf wk = null;
 
     private IPluginManager controller = null;
-    private CorePlugin core = null;
+    private SessionPlugin core = null;
     private FEditorPlugin editor = null;
     private MZielrichterentscheidPlugin zeplugin = null;
 
@@ -240,7 +240,7 @@ public class PHeatInputPlugin extends ANullPlugin {
     @Override
     public void setController(IPluginManager c, String uid) {
         controller = c;
-        core = (CorePlugin) controller.getFeature("de.df.jauswertung.core", uid);
+        core = (SessionPlugin) controller.getFeature("de.df.jauswertung.core", uid);
         editor = (FEditorPlugin) controller.getFeature("de.df.jauswertung.editor", uid);
         zeplugin = (MZielrichterentscheidPlugin) controller.getPlugin("de.df.jauswertung.zielrichterentscheid", uid);
     }

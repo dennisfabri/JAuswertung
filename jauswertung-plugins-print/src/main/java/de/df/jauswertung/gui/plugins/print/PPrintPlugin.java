@@ -20,8 +20,8 @@ import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.gui.UpdateEvents;
-import de.df.jauswertung.gui.plugins.CorePlugin;
 import de.df.jauswertung.gui.plugins.PrintQueueStatus;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.plugins.WarningPlugin;
 import de.df.jauswertung.gui.plugins.print.JSelectionDialog.PrintCallBack;
 import de.df.jauswertung.gui.util.I18n;
@@ -56,7 +56,7 @@ public class PPrintPlugin extends ANullPlugin {
     private JComponent[] panels;
     private MenuInfo[] menu;
 
-    private CorePlugin core = null;
+    private SessionPlugin core = null;
     WarningPlugin warner;
 
     PanelInfo panelInfo = null;
@@ -143,7 +143,7 @@ public class PPrintPlugin extends ANullPlugin {
     public void setController(IPluginManager controller, String pluginuid) {
         super.setController(controller, pluginuid);
 
-        core = (CorePlugin) controller.getFeature("de.df.jauswertung.core", pluginuid);
+        core = (SessionPlugin) controller.getFeature("de.df.jauswertung.core", pluginuid);
         warner = (WarningPlugin) controller.getFeature("de.df.jauswertung.warning", pluginuid);
     }
 

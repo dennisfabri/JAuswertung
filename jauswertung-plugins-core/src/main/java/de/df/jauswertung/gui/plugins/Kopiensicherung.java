@@ -19,11 +19,11 @@ public final class Kopiensicherung {
     private record Auftrag(String dateiname, Optional<AWettkampf<ASchwimmer>> kopie) {
     }
 
-    private final CorePlugin core;
+    private final SessionPlugin core;
     private boolean beendet = false;
     private boolean schreibt = false;
 
-    public Kopiensicherung(CorePlugin core) {
+    public Kopiensicherung(SessionPlugin core) {
         this.core = core;
     }
 

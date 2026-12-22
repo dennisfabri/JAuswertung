@@ -12,7 +12,7 @@ import lombok.extern.slf4j.Slf4j;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.util.BetaFeature;
@@ -38,7 +38,7 @@ public class MUploadPlugin extends ANullPlugin {
 
     private final ButtonInfo[] buttons;
 
-    private CorePlugin core;
+    private SessionPlugin core;
 
     private final JToggleButton uploadButton;
     private volatile boolean active = false;
@@ -142,7 +142,7 @@ public class MUploadPlugin extends ANullPlugin {
     @Override
     public void setController(IPluginManager controller, String pluginuid) {
         super.setController(controller, pluginuid);
-        core = (CorePlugin) controller.getFeature("de.df.jauswertung.core", pluginuid);
+        core = (SessionPlugin) controller.getFeature("de.df.jauswertung.core", pluginuid);
     }
 
     @Override

@@ -16,7 +16,7 @@ import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.print.util.StatisticsUtils;
 import de.df.jauswertung.util.Utils;
@@ -32,7 +32,7 @@ public class JQualiOrganizationDetailPanel extends JGlassPanel<JPanel> {
 
     private AWettkampf<ASchwimmer> wk;
 
-    public JQualiOrganizationDetailPanel(CorePlugin core) {
+    public JQualiOrganizationDetailPanel(SessionPlugin core) {
         super(new JPanel());
 
         wk = Utils.copy(core.getWettkampf());

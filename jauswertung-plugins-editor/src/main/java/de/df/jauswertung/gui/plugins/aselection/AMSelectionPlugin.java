@@ -11,7 +11,7 @@ import java.awt.event.ActionListener;
 import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.plugins.editor.FEditorPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jutils.gui.util.ModalFrameUtil;
@@ -25,7 +25,7 @@ public abstract class AMSelectionPlugin extends ANullPlugin {
     private static final String MENU = I18n.get("Execute");
 
     // private String uid = null;
-    CorePlugin core = null;
+    SessionPlugin core = null;
     FEditorPlugin editor = null;
 
     private JMenuItem[] menu = null;
@@ -46,7 +46,7 @@ public abstract class AMSelectionPlugin extends ANullPlugin {
     @Override
     public void setController(IPluginManager c, String uid) {
         super.setController(c, uid);
-        core = (CorePlugin) c.getFeature("de.df.jauswertung.core", uid);
+        core = (SessionPlugin) c.getFeature("de.df.jauswertung.core", uid);
         editor = (FEditorPlugin) c.getFeature("de.df.jauswertung.editor", uid);
     }
 

@@ -44,7 +44,7 @@ public class MUndoPlugin extends ANullPlugin {
     @SuppressWarnings("rawtypes")
     private AWettkampf tempWK = null;
 
-    private CorePlugin core = null;
+    private SessionPlugin core = null;
 
     public MUndoPlugin() {
         EDTUtils.executeOnEDT(this::initGUI);
@@ -205,7 +205,7 @@ public class MUndoPlugin extends ANullPlugin {
     @Override
     public void setController(IPluginManager plugincontroller, String pluginuid) {
         super.setController(plugincontroller, pluginuid);
-        core = (CorePlugin) plugincontroller.getFeature("de.df.jauswertung.core", pluginuid);
+        core = (SessionPlugin) plugincontroller.getFeature("de.df.jauswertung.core", pluginuid);
     }
 
     @SuppressWarnings("rawtypes")

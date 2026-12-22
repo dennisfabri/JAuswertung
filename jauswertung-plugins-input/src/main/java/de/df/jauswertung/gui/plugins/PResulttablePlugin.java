@@ -94,7 +94,7 @@ public class PResulttablePlugin extends ANullPlugin {
     private InternalMouseListener mouseListener;
 
     IPluginManager controller = null;
-    CorePlugin core = null;
+    SessionPlugin core = null;
     FEditorPlugin editor = null;
     @SuppressWarnings("rawtypes")
     AWettkampf wk = null;
@@ -581,7 +581,7 @@ public class PResulttablePlugin extends ANullPlugin {
     public void setController(IPluginManager c, String uid) {
         super.setController(c, uid);
         controller = c;
-        core = (CorePlugin) controller.getFeature("de.df.jauswertung.core", uid);
+        core = (SessionPlugin) controller.getFeature("de.df.jauswertung.core", uid);
         editor = (FEditorPlugin) controller.getFeature("de.df.jauswertung.editor", uid);
     }
 

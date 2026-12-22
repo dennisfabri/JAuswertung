@@ -13,7 +13,7 @@ import javax.swing.JMenuItem;
 
 import de.df.jauswertung.daten.Filter;
 import de.df.jauswertung.gui.UpdateEventConstants;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.plugins.WarningPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jutils.gui.util.ModalFrameUtil;
@@ -32,13 +32,13 @@ public class FilterPlugin extends ANullPlugin {
     private JMenuItem menu = null;
     private MenuInfo[] mi = null;
 
-    private CorePlugin core = null;
+    private SessionPlugin core = null;
     private WarningPlugin warn = null;
 
     @Override
     public void setController(IPluginManager plugincontroller, String pluginuid) {
         super.setController(plugincontroller, pluginuid);
-        core = (CorePlugin) plugincontroller.getFeature("de.df.jauswertung.core", pluginuid);
+        core = (SessionPlugin) plugincontroller.getFeature("de.df.jauswertung.core", pluginuid);
         warn = (WarningPlugin) plugincontroller.getFeature("de.df.jauswertung.warning", pluginuid);
     }
 

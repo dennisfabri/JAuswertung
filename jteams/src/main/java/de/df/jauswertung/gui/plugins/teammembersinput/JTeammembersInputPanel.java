@@ -23,7 +23,7 @@ import de.df.jauswertung.daten.Mannschaft;
 import de.df.jauswertung.daten.MannschaftWettkampf;
 import de.df.jauswertung.daten.Mannschaftsmitglied;
 import de.df.jauswertung.gui.UpdateEventConstants;
-import de.df.jauswertung.gui.plugins.CorePlugin;
+import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.JTeammembersStatusPanel;
 import de.df.jauswertung.util.SearchUtils;
@@ -49,7 +49,7 @@ class JTeammembersInputPanel extends JPanel {
     private static final String INPUT = I18n.get("Teammembers");
 
     final IPluginManager controller;
-    private final CorePlugin core;
+    private final SessionPlugin core;
     final PTeammembersInputPlugin parent;
 
     private String selectedOrganisation = null;
@@ -80,7 +80,7 @@ class JTeammembersInputPanel extends JPanel {
             | UpdateEventConstants.REASON_SWIMMER_CHANGED
             | UpdateEventConstants.REASON_SWIMMER_DELETED;
 
-    public JTeammembersInputPanel(PTeammembersInputPlugin parent, IPluginManager controller, CorePlugin core) {
+    public JTeammembersInputPanel(PTeammembersInputPlugin parent, IPluginManager controller, SessionPlugin core) {
         this.controller = controller;
         this.core = core;
         this.parent = parent;
