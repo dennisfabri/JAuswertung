@@ -37,6 +37,7 @@ import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.core.events.UpdateEventConstants;
 import de.df.jauswertung.core.zeiteingabe.Zeiteingabe;
+import de.df.jauswertung.core.zeiteingabe.Zeitpruefung;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
@@ -96,8 +97,7 @@ public class PTimeInputPlugin extends ANullPlugin {
             if (swimmers[index] == null) {
                 return true;
             }
-            if (!TimeWarnings.checkTimeAndNotify(controller.getWindow(), swimmers[index],
-                                                   disciplineNumber)) {
+            if (!confirmStoredTime(swimmers[index])) {
                 EDTUtils.requestFocus(inputs[index]);
                 return false;
             }
@@ -492,7 +492,7 @@ public class PTimeInputPlugin extends ANullPlugin {
                 return;
             }
             data = inputs[index].getText();
-            if (!TimeWarnings.checkTimeAndNotify(controller.getWindow(), swimmers[index], disciplineNumber)) {
+            if (!confirmStoredTime(swimmers[index])) {
                 EDTUtils.requestFocus(inputs[index]);
             }
         }
@@ -903,6 +903,12 @@ public class PTimeInputPlugin extends ANullPlugin {
         } else {
             Toolkit.getDefaultToolkit().beep();
         }
+    }
+
+    private boolean confirmStoredTime(ASchwimmer s) {
+        int zeit = s.getZeit(disciplineNumber);
+        return zeiteingabe.pruefeZeit(s, disciplineNumber, zeit) == Zeitpruefung.PLAUSIBEL
+                || TimeWarnings.confirmTime(controller.getWindow(), s, zeit);
     }
 
     void changeTime(int index) {
