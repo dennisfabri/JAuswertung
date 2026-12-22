@@ -6,7 +6,6 @@ import de.df.jauswertung.daten.*;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Startunterlagen;
 import de.df.jauswertung.gui.plugins.SessionPlugin;
-import de.df.jauswertung.gui.plugins.teammembersinput.Length50Validator;
 import de.df.jauswertung.gui.util.DisciplinesPanel;
 import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;

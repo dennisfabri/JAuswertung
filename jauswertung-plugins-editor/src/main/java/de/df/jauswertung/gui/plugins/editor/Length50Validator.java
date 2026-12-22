@@ -1,4 +1,4 @@
-package de.df.jauswertung.gui.plugins.teammembersinput;
+package de.df.jauswertung.gui.plugins.editor;
 
 import de.df.jutils.gui.JWarningTextField;
 import lombok.extern.slf4j.Slf4j;
