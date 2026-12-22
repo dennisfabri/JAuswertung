@@ -41,7 +41,8 @@ class VollstaendigesModellSpeichernTest {
     @MethodSource("wettkaempfe")
     void gespeichertesModellLaedtUnveraendert(String name, Supplier<AWettkampf<?>> wettkampf)
             throws FileLoadException, IOException {
-        AWettkampf<?> wk = wettkampf.get();        String datei = verzeichnis.resolve(name + ".wk").toString();
+        AWettkampf<?> wk = wettkampf.get();
+        String datei = verzeichnis.resolve(name + ".wk").toString();
 
         assertTrue(OutputManager.speichereWettkampf(datei, wk));
         AWettkampf<?> geladen = InputManager.oeffneWettkampf(datei);
