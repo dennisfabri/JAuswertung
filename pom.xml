@@ -181,6 +181,13 @@
             </dependency>
             <dependency>
                 <groupId>de.dennisfabri.jauswertung</groupId>
+                <artifactId>jauswertung-data</artifactId>
+                <version>${project.version}</version>
+                <type>test-jar</type>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>de.dennisfabri.jauswertung</groupId>
                 <artifactId>jauswertung-swing</artifactId>
                 <version>${project.version}</version>
             </dependency>

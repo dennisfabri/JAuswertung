@@ -149,7 +149,8 @@ The plugin framework is `jutils-plugin` in the sibling project `jutils-legacy` (
   rebuilt through their canonical constructor, and a cycle that runs through a record fails with
   `RecordCycleException`.
 - `VollstaendigesModell` (`jauswertung-data` tests) builds competitions with every model class; update it with every
-  change to the model. `VollstaendigesModellKopieTest` fails for a model class that is missing there.
+  change to the model. `VollstaendigesModellKopieTest` fails for a model class that is missing there;
+  `VollstaendigesModellSpeichernTest` (`jauswertung-io`, through the test-jar of `jauswertung-data`) saves and loads it.
 
 ## Validation
 
