@@ -14,9 +14,10 @@ project are tracked there (see *Findings in other projects*).
  apps        jauswertung (launcher/dispatcher, depends on jteams + veranstaltungswertung)   jteams   veranstaltungswertung
                  composition = descriptor directory under user.dir + Maven classpath
  plugins     input (81 files) print heats importexport file httpserver upload zusatzwertung ...   akeditor
-                 114 imports of concrete CorePlugin, string lookups + casts
-             plugins-editor        plugins-core (CorePlugin: current AWettkampf, load/save)
+                 imports of the concrete SessionPlugin, string lookups + casts
+             plugins-editor        plugins-base (SessionPlugin: plugin adapter of the session)
                  global bus: 90 send sites -> 96 listeners, 23 reason bits
+ core        WettkampfSession (current AWettkampf, file, locks, load/save, change marking)
  integr.     ares   web   dp-extensions   times-extractor
  io          InputManager/OutputManager (XStream), 9 exporters, 4 importers, portal
  print       printables, PrintUtils, StatisticsUtils
