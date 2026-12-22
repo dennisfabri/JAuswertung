@@ -110,7 +110,7 @@ application variant one composition.
 | Step | What | Size | Needs | Entries |
 | --- | --- | --- | --- | --- |
 | 1 | Safety net: golden-XML snapshot (the full-model round trip exists) | S | — | [contain-persisted-model](contain-persisted-model.md) |
-| 2 | Enforce what already holds: layer order (plugin descriptors are checked by the build already) | M | — | [enforce-module-rules](../chores/enforce-module-rules.md) |
+| 2 | Enforce what already holds: layer order between modules (plugin descriptors and `jauswertung-data` are checked by the build already) | M | — | — |
 | 3 | Contract catalogue; shared AGENTS rules; workspace BOM | S–M | — | [contract-catalogue](contract-catalogue.md), [shared-agents-rules](shared-agents-rules.md), [shared-bom](shared-bom.md) |
 | 4 | `Wettkampfformat`: route all format flags through it | M | 1 | [competition-format-concept](competition-format-concept.md) |
 | 5 | Timing adapter with a neutral heat-times model | M | — | [timing-adapter](timing-adapter.md) |

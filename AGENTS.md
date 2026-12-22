@@ -51,6 +51,8 @@ Listed bottom-up; the order of `<modules>` in the root `pom.xml` follows this la
   Two deliberate exceptions: `I18n.getKeyStroke` may return a `javax.swing.KeyStroke` (`gui.util` is UI support, and
   the UI is Swing), and the model carries its own persistence mapping (XStream annotations, commons.xmt
   `VersionedDocument`/`migrateN`), because the file format and the model are tied.
+  `ModulregelnTest` (ArchUnit) and the Enforcer execution `enforce-no-ui-libraries` in `jauswertung-data` check this
+  in every build.
 - Avoid cyclic dependencies; when two modules need to share something, move it down to the lowest module that both
   already depend on.
 

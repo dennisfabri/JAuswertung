@@ -95,7 +95,7 @@ Size as in [architecture/README.md](architecture/README.md): S < 1 day, M 1–3 
 | # | Step | Size | Needs | Entries | Status |
 | --- | --- | --- | --- | --- | --- |
 | 0.1 | Save and load the complete model (`VollstaendigesModell`) through `OutputManager`/`InputManager` | S | — | `VollstaendigesModellSpeichernTest`, [last-change-stamped-by-logo](issues/last-change-stamped-by-logo.md) | done |
-| 0.2 | ArchUnit and Maven Enforcer rules for `jauswertung-data` | M | — | [enforce-module-rules](chores/enforce-module-rules.md) | open |
+| 0.2 | ArchUnit and Maven Enforcer rules for `jauswertung-data` | M | — | `ModulregelnTest`, `enforce-no-ui-libraries` in `jauswertung-data/pom.xml` | done |
 
 ### Phase 1: The layer, without moving logic
 

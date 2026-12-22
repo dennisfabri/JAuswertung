@@ -12,7 +12,7 @@
 - 8 split packages (`gui.plugins` in 10 modules, `gui.util` in 8) make a class's module unguessable.
 
 Module-level reasoning ("what can this change affect?") is weak, and build rules
-([enforce-module-rules.md](../chores/enforce-module-rules.md)) can only enforce the layer order.
+(such as `ModulregelnTest` in `jauswertung-data`) can only enforce the layer order.
 
 Found by the overall architecture review of 2026-12-19; listed in [README.md](README.md) (A9).
 
