@@ -30,7 +30,8 @@ class ModuleRulesTest {
     @Test
     void keineKlasseHaengtVonOberflaecheDruckOderPluginsAb() {
         noClasses().should().dependOnClassesThat().resideInAnyPackage("javax.swing..", "java.awt..", "javax.print..",
-                "de.df.jutils.gui..", "de.df.jutils.print..", "de.df.jutils.plugin..", "de.df.jauswertung.gui.plugins..")
+                "de.df.jutils.gui..", "de.df.jutils.print..", "de.df.jutils.plugin..", "de.df.jauswertung.gui..",
+                "de.df.jauswertung.print..")
                 .check(classes);
     }
 
