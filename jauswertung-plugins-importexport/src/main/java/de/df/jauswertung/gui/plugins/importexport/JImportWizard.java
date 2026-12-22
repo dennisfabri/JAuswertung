@@ -37,9 +37,7 @@ import java.awt.*;
 import java.awt.event.*;
 import java.io.File;
 import java.io.IOException;
-import java.lang.reflect.UndeclaredThrowableException;
 import java.util.*;
-import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutionException;
 import java.util.function.BooleanSupplier;
 
@@ -729,7 +727,12 @@ class JImportWizard extends JWizardFrame implements FinishListener, CancelListen
         setVisible(false);
     }
 
-    static Object importiere(Window parent, Callable<Object> importCall, BooleanSupplier display) {
+    @FunctionalInterface
+    interface ImportCall {
+        Object call() throws TableEntryException, TableFormatException, TableException, IOException;
+    }
+
+    static Object importiere(Window parent, ImportCall importCall, BooleanSupplier display) {
         try {
             return importCall.call();
         } catch (TableEntryException tee) {
@@ -763,10 +766,6 @@ class JImportWizard extends JWizardFrame implements FinishListener, CancelListen
                 DialogUtils.warn(parent, I18n.get("Error"), I18n.get("ReadErrorOccured"),
                                  I18n.get("OldFileExcelFormat"));
             }
-        } catch (RuntimeException e) {
-            throw e;
-        } catch (Exception e) {
-            throw new UndeclaredThrowableException(e);
         }
         return null;
     }
