@@ -11,8 +11,8 @@ import javax.swing.JPanel;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.PrintManager;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.util.SchwimmerUtils;
 import de.df.jauswertung.util.valueobjects.Zieleinlaufkarte;
 import de.df.jutils.gui.JMiddleline;

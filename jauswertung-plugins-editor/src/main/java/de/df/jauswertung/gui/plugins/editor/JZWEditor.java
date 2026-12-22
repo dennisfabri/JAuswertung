@@ -24,7 +24,7 @@ import de.df.jauswertung.core.events.UpdateEventConstants;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.HLWStates;
 import de.df.jauswertung.daten.regelwerk.Strafe;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.io.util.ZWUtils;
 import de.df.jutils.gui.JDoubleField;
 import de.df.jutils.gui.border.BorderUtils;

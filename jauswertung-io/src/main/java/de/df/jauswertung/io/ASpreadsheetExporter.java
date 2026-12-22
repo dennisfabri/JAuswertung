@@ -21,7 +21,7 @@ import de.df.jauswertung.daten.regelwerk.Disziplin;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.gui.util.DataTableUtils;
 import de.df.jauswertung.gui.util.DataTableUtils.RegistrationDetails;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.print.PrintUtils;
 import de.df.jauswertung.util.CompetitionUtils;
 import de.df.jauswertung.util.ResultUtils;

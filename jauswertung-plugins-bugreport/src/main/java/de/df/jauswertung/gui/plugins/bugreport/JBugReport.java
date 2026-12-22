@@ -24,8 +24,8 @@ import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.daten.misc.BugReport;
-import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.WrappingText;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.io.OutputManager;
 import de.df.jutils.gui.border.BorderUtils;
 import de.df.jutils.gui.util.DialogUtils;

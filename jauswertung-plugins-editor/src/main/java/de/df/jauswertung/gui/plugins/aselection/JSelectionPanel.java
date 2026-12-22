@@ -17,7 +17,7 @@ import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.gui.plugins.editor.FEditorPlugin;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.util.format.StartnumberFormatManager;
 import de.df.jauswertung.util.PenaltyUtils;
 import de.df.jauswertung.util.vergleicher.SchwimmerGeschlechtVergleicher;

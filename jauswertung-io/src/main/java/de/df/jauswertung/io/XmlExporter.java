@@ -35,7 +35,7 @@ import de.df.jauswertung.daten.regelwerk.Strafe;
 import de.df.jauswertung.daten.regelwerk.Strafen;
 import de.df.jauswertung.daten.regelwerk.StrafenKapitel;
 import de.df.jauswertung.daten.regelwerk.StrafenParagraph;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.util.GesamtwertungSchwimmer;
 import de.df.jauswertung.util.GesamtwertungWettkampf;
 import de.df.jauswertung.util.PenaltyUtils;

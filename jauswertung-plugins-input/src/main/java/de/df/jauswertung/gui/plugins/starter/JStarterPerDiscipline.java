@@ -10,7 +10,7 @@ import javax.swing.JPanel;
 
 import de.df.jauswertung.daten.*;
 import de.df.jauswertung.daten.laufliste.OWDisziplin;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jutils.gui.layout.SimpleFormBuilder;
 
 public class JStarterPerDiscipline extends JPanel {

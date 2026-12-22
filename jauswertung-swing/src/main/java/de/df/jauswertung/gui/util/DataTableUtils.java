@@ -6,6 +6,7 @@ import de.df.jauswertung.daten.kampfrichter.KampfrichterStufe;
 import de.df.jauswertung.daten.kampfrichter.KampfrichterVerwaltung;
 import de.df.jauswertung.daten.laufliste.*;
 import de.df.jauswertung.daten.regelwerk.*;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.util.BestTimeUtils;
 import de.df.jauswertung.util.BestTimeUtils.BestTime;
 import de.df.jauswertung.util.CompetitionUtils;

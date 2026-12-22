@@ -15,7 +15,7 @@ import org.lisasp.swing.filechooser.platform.FileChooserUtils;
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.util.Utils;
 import de.df.jutils.gui.JIntSpinner;
 import de.df.jutils.gui.JWarningTextField;

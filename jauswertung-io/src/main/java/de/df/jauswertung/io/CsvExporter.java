@@ -13,7 +13,7 @@ import de.df.jauswertung.daten.*;
 import de.df.jauswertung.daten.laufliste.OWSelection;
 import de.df.jauswertung.gui.util.DataTableUtils;
 import de.df.jauswertung.gui.util.DataTableUtils.RegistrationDetails;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.print.PrintUtils;
 import de.df.jauswertung.util.CompetitionUtils;
 import de.df.jauswertung.util.Utils;

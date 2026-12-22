@@ -10,6 +10,7 @@ import skt.swing.scroll.ScrollGestureRecognizer;
 import javax.swing.*;
 import java.text.MessageFormat;
 
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.util.BetaFeature;
 
 /**

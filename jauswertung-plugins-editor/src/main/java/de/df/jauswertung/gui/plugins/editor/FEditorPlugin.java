@@ -14,7 +14,7 @@ import de.df.jauswertung.daten.Teilnehmer;
 import de.df.jauswertung.daten.regelwerk.Strafen;
 import de.df.jauswertung.gui.plugins.OGeneralOptionsPlugin;
 import de.df.jauswertung.gui.plugins.SessionPlugin;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.util.SearchUtils;
 import de.df.jutils.functional.BooleanConsumer;
 import de.df.jutils.gui.util.DialogUtils;

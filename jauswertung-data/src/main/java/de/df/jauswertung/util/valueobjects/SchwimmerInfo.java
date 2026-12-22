@@ -1,4 +1,4 @@
-package de.df.jauswertung.gui.util;
+package de.df.jauswertung.util.valueobjects;
 
 import de.df.jauswertung.daten.ASchwimmer;
 

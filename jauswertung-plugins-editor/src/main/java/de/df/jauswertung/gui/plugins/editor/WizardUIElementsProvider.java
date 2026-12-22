@@ -1,7 +1,9 @@
-package de.df.jauswertung.gui.util;
+package de.df.jauswertung.gui.plugins.editor;
 
 import javax.swing.Icon;
 
+import de.df.jauswertung.gui.util.IconManager;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jutils.i18n.UIElementsProvider;
 import de.df.jutils.util.StringTools;
 

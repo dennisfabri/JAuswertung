@@ -14,6 +14,7 @@ import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
 import de.df.jauswertung.core.events.UpdateEventConstants;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jutils.gui.JCollapsiblePanel;
 import de.df.jutils.gui.util.EDTUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -26,8 +27,6 @@ import de.df.jauswertung.daten.MannschaftWettkampf;
 import de.df.jauswertung.daten.Mannschaftsmitglied;
 import de.df.jauswertung.daten.PropertyConstants;
 import de.df.jauswertung.gui.plugins.SessionPlugin;
-import de.df.jauswertung.gui.util.I18n;
-import de.df.jauswertung.gui.util.JTeammembersStatusPanel;
 import de.df.jauswertung.util.SearchUtils;
 import de.df.jauswertung.util.format.StartnumberFormatManager;
 import de.df.jauswertung.util.valueobjects.Team;

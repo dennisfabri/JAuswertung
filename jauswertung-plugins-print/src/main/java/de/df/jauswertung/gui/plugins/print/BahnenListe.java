@@ -1,4 +1,4 @@
-package de.df.jauswertung.gui.util;
+package de.df.jauswertung.gui.plugins.print;
 
 import static de.df.jauswertung.daten.PropertyConstants.HEATS_LANES;
 
@@ -16,6 +16,9 @@ import de.df.jauswertung.daten.laufliste.HeatsNumberingScheme;
 import de.df.jauswertung.daten.laufliste.Lauf;
 import de.df.jauswertung.daten.laufliste.Laufliste;
 import de.df.jauswertung.daten.regelwerk.Altersklasse;
+import de.df.jauswertung.gui.util.DurchgestrichenerText;
+import de.df.jauswertung.gui.util.Durchstreichen;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.print.PrintUtils;
 import de.df.jutils.gui.jtable.JTableUtils;
 import de.df.jutils.gui.jtable.SimpleTableModel;

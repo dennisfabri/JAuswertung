@@ -5,6 +5,7 @@ import de.df.jauswertung.daten.*;
 import de.df.jauswertung.daten.regelwerk.Altersklasse;
 import de.df.jauswertung.daten.regelwerk.Strafarten;
 import de.df.jauswertung.daten.regelwerk.Strafe;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.util.ergebnis.*;
 import de.df.jauswertung.util.PenaltyUtils;
 import de.df.jutils.gui.jtable.*;

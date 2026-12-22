@@ -1,6 +1,6 @@
 package de.df.jauswertung.misc.recupdater;
 
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.io.*;
 import de.df.jutils.gui.jtable.ExtendedTableModel;
 import de.df.jutils.io.FileUtils;

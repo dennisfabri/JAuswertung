@@ -1,4 +1,4 @@
-package de.df.jauswertung.gui.util;
+package de.df.jauswertung.gui.plugins.input;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -17,6 +17,8 @@ import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.laufliste.Lauf;
 import de.df.jauswertung.daten.laufliste.OWLauf;
 import de.df.jauswertung.daten.regelwerk.Strafarten;
+import de.df.jauswertung.gui.util.IconManager;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.util.format.StartnumberFormatManager;
 import de.df.jutils.functional.BooleanConsumer;
 import de.df.jutils.gui.layout.FormLayoutUtils;

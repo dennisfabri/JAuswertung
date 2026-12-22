@@ -1,6 +1,7 @@
 package de.df.jauswertung.util.vergleicher;
 
-import de.df.jauswertung.gui.util.SchwimmerInfo;
+import de.df.jauswertung.util.valueobjects.SchwimmerInfo;
+
 
 public class SchwimmerInfoStartnummernVergleicher implements java.util.Comparator<SchwimmerInfo> {
 

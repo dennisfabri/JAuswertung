@@ -29,7 +29,7 @@ import com.jgoodies.forms.layout.FormLayout;
 import de.df.jauswertung.daten.Timelimit;
 import de.df.jauswertung.daten.Timelimitchecktype;
 import de.df.jauswertung.daten.Timelimits;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.io.Excel2007Utils;
 import de.df.jauswertung.io.ExcelReader;
 import de.df.jauswertung.io.ImportUtils;

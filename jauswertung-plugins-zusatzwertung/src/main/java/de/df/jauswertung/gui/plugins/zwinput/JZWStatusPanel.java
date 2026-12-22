@@ -1,4 +1,4 @@
-package de.df.jauswertung.gui.util;
+package de.df.jauswertung.gui.plugins.zwinput;
 
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -8,6 +8,7 @@ import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.io.util.ZWUtils;
 import de.df.jutils.gui.layout.FormLayoutUtils;
 

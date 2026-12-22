@@ -16,8 +16,8 @@ import org.junit.jupiter.params.provider.MethodSource;
 import de.df.jauswertung.gui.util.DataTableUtils;
 import de.df.jauswertung.gui.util.DataTableUtils.Meldespalte;
 import de.df.jauswertung.gui.util.DataTableUtils.RegistrationDetails;
-import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.SelectionConstructor;
+import de.df.jauswertung.i18n.I18n;
 
 class RegistrationColumnSelectionTest {
 

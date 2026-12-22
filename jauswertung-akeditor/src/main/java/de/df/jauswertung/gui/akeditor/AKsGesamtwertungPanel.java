@@ -10,7 +10,7 @@ import javax.swing.JRadioButton;
 import de.df.jauswertung.daten.regelwerk.GroupEvaluationMode;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Skalierungsmodus;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jutils.gui.JLabelSeparator;
 import de.df.jutils.gui.layout.SimpleFormBuilder;
 

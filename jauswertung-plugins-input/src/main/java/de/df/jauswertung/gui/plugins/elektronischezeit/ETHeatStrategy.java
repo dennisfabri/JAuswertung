@@ -27,7 +27,7 @@ import de.df.jauswertung.daten.regelwerk.Strafarten;
 import de.df.jauswertung.daten.regelwerk.Strafe;
 import de.df.jauswertung.gui.plugins.elektronischezeit.layer.HeatInfo;
 import de.df.jauswertung.gui.plugins.elektronischezeit.layer.LaneInfo;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.util.PenaltyUtils;
 import de.df.jutils.plugin.IPlugin;
 import de.df.jutils.plugin.IPluginManager;

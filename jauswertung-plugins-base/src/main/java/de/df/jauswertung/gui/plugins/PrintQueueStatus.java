@@ -7,7 +7,7 @@ import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 import javax.swing.Timer;
 
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.plugin.JPFrame;
 import de.df.jutils.print.PrintQueue;

@@ -1,4 +1,4 @@
-package de.df.jauswertung.gui.util;
+package de.df.jauswertung.gui.plugins.editor;
 
 import java.util.Collections;
 import java.util.Hashtable;

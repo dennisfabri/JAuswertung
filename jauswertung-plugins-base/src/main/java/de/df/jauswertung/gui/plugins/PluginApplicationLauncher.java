@@ -21,10 +21,10 @@ import javax.swing.UIManager;
 
 import de.df.jauswertung.core.events.UpdateEventConstants;
 import de.df.jauswertung.gui.util.DefaultInit;
-import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.gui.util.StartupWatchdog;
 import de.df.jauswertung.gui.util.UIPreferences;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.io.util.PrinterInit;
 import de.df.jauswertung.util.BetaFeature;
 import de.df.jauswertung.util.Utils;

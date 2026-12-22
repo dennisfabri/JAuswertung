@@ -2,7 +2,7 @@ package de.df.jauswertung.gui.plugins.importexport;
 
 import de.df.jauswertung.daten.Mannschaft;
 import de.df.jauswertung.daten.MannschaftWettkampf;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.io.ImportExportTypes;
 import de.df.jauswertung.io.ImportUtils;
 import de.df.jauswertung.io.model.AgegroupGenderDisciplineRound;

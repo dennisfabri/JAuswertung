@@ -15,7 +15,7 @@ import com.opencsv.exceptions.CsvRequiredFieldEmptyException;
 
 import de.df.jauswertung.daten.Mannschaft;
 import de.df.jauswertung.daten.MannschaftWettkampf;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.io.InputManager;
 import de.df.jauswertung.util.format.StartnumberFormatManager;
 import lombok.Value;

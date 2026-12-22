@@ -1,4 +1,4 @@
-package de.df.jauswertung.gui.util;
+package de.df.jauswertung.gui.plugins.editor;
 
 import java.awt.CardLayout;
 import java.util.LinkedList;

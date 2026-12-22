@@ -12,8 +12,8 @@ import org.junit.jupiter.api.Test;
 import de.df.jauswertung.daten.regelwerk.Altersklasse;
 import de.df.jauswertung.daten.regelwerk.Disziplin;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.util.ergebnis.FormelDLRG2007;
-import de.df.jauswertung.gui.util.I18n;
 import de.df.jutils.print.blocks.PlacedText;
 import de.df.jutils.util.StringTools;
 

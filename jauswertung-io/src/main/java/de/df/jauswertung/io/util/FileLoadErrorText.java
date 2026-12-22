@@ -1,10 +1,11 @@
-package de.df.jauswertung.gui.util;
+package de.df.jauswertung.io.util;
 
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.Mannschaftsmitgliedermeldung;
 import de.df.jauswertung.daten.kampfrichter.KampfrichterVerwaltung;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.veranstaltung.Veranstaltung;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.io.exception.FileLoadException;
 
 /** The sentence that names the reason of a failed load in a dialog. */

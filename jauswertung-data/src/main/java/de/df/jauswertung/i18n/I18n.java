@@ -1,4 +1,4 @@
-package de.df.jauswertung.gui.util;
+package de.df.jauswertung.i18n;
 
 import java.io.PrintWriter;
 import java.io.StringWriter;

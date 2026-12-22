@@ -13,10 +13,10 @@ import org.lisasp.swing.filechooser.platform.FileChooserUtils;
 import org.lisasp.swing.filechooser.filefilter.SimpleFileFilter;
 
 import de.df.jauswertung.core.events.UpdateEventConstants;
-import de.df.jauswertung.gui.util.FileLoadErrorText;
-import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.IconManager;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.io.exception.FileLoadException;
+import de.df.jauswertung.io.util.FileLoadErrorText;
 import de.df.jauswertung.util.Utils;
 import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.plugin.ANullPlugin;

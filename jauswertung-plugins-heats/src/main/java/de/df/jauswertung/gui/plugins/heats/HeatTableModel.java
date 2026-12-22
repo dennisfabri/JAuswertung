@@ -14,8 +14,8 @@ import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.laufliste.HeatsNumberingScheme;
 import de.df.jauswertung.daten.laufliste.Lauf;
 import de.df.jauswertung.daten.laufliste.Laufliste;
-import de.df.jauswertung.gui.util.I18n;
 import de.df.jauswertung.gui.util.SchwimmerDisziplin;
+import de.df.jauswertung.i18n.I18n;
 
 public class HeatTableModel<T extends ASchwimmer> implements TableModel {
 

@@ -3,7 +3,7 @@ package de.df.jauswertung.gui.plugins.check;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.util.SchwimmerUtils;
-import de.df.jauswertung.gui.util.TimeStatus;
+import de.df.jauswertung.util.valueobjects.TimeStatus;
 
 enum Zeitart {
     ZEIT {

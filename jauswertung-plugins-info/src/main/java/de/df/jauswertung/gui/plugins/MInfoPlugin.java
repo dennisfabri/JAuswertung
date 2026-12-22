@@ -2,9 +2,9 @@ package de.df.jauswertung.gui.plugins;
 
 import javax.swing.JMenuItem;
 
-import de.df.jauswertung.gui.util.AboutDialogCreator;
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.gui.plugins.info.AboutDialogCreator;
 import de.df.jauswertung.gui.util.IconManager;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jutils.gui.window.JAboutDialog;
 import de.df.jutils.plugin.ANullPlugin;
 import de.df.jutils.plugin.MenuInfo;

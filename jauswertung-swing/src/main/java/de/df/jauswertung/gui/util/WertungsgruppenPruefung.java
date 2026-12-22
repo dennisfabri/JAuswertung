@@ -4,6 +4,7 @@ import java.awt.Window;
 
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.regelwerk.WertungsgruppeException;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.util.CompetitionUtils;
 import de.df.jutils.gui.util.DialogUtils;
 

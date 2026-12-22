@@ -2,7 +2,7 @@ package de.df.jauswertung.io.util;
 
 import java.awt.print.PageFormat;
 
-import de.df.jauswertung.gui.util.I18n;
+import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.io.IOUtils;
 import de.df.jutils.print.PageSetting;
 import de.df.jutils.print.PageSetup;
