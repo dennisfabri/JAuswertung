@@ -9,7 +9,6 @@
   exchange formats, the portal and HTTP helpers.
 - A capability such as "heats" spans data, swing (`TableHeatUtils`), print, io, `plugins-heats`, `plugins-input`
   and `plugins-print`.
-- 8 split packages (`gui.plugins` in 10 modules, `gui.util` in 8) make a class's module unguessable.
 
 Module-level reasoning ("what can this change affect?") is weak, and build rules
 (such as `ModuleRulesTest` in `jauswertung-data`) can only enforce the layer order.
@@ -25,4 +24,5 @@ each module a unique package root. Pure moves, no file-format impact outside `da
 
 ## Done when
 
-No module has fewer than a handful of classes or more than one capability, and no package is split across modules.
+No module has fewer than a handful of classes or more than one capability. (Packages are no longer split
+across modules; `PackageOwnershipTest` keeps it that way.)

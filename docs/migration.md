@@ -74,7 +74,7 @@ As of the architecture review of 2026-12-19 (`main` at 722b092d):
 | One package per use case (`core.zeiteingabe`, …) | The use case is the unit of migration and of tests |
 | Plugins reach services through the session plugin | No new plugin lookups or dependencies until the plugin API exists |
 | Services publish through the port `ChangeEvents`, implemented by the plugin adapter with `sendDataUpdateEvent` | Same reason bits as before; typed events later replace the adapter, not the services |
-| `UpdateEventConstants` lives in `jauswertung-core` and keeps its package `de.df.jauswertung.gui`; the prepared event `EVERYTHING_CHANGED` moved to `UpdateEvents` in the plugin module | Services need the reason bits, but core must not see jutils-plugin; keeping the package avoids touching 80 files before the bits are replaced by typed events (phase 4) |
+| `UpdateEventConstants` lives in `core.events` of `jauswertung-core`; the prepared event `EVERYTHING_CHANGED` moved to `UpdateEvents` in `gui.plugins` of the plugin module | Services need the reason bits, but core must not see jutils-plugin. Keeping the old package `de.df.jauswertung.gui` was given up in step 1.7: every package belongs to one module |
 
 ## Rules for Every Step
 
@@ -108,6 +108,7 @@ Size as in [architecture/README.md](architecture/README.md): S < 1 day, M 1–3 
 | 1.4 | Preferences and clock that the session and the first services need are passed in, not read statically; `ModuleRulesTest` forbids preferences, system properties and beta flags in core, in calls made by core classes themselves (no clock needed yet) | S | 1.2 | [application-context](architecture/application-context.md) (part) | done |
 | 1.5 | Rename `CorePlugin` → `SessionPlugin` (plugin id unchanged) | S | 1.2 | — | done |
 | 1.6 | Rename module `jauswertung-plugins-core` → `jauswertung-plugins-base` | M | 1.2 | — | done |
+| 1.7 | Every package of the main sources belongs to exactly one module: the 8 split packages are resolved, visibility unchanged | M | 1.6 | `PackageOwnershipTest`, [module-boundaries](architecture/module-boundaries.md) (part) | done |
 
 ### Phase 2: Pilot `Zeiteingabe`
 

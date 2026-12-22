@@ -11,7 +11,7 @@ moved to its own chore or done here) and remove it once settled.
 | --- | --- | --- |
 | `ASchwimmer` | `util.SearchUtils` | |
 | `ASchwimmer` | `jutils.util.StringTools` | |
-| `AWettkampf` | `gui.util.I18n` | |
+| `AWettkampf` | `i18n.I18n` | |
 | `AWettkampf` | `util.SchwimmerUtils` | |
 | `AWettkampf` | `util.ergebnis.DataType` | |
 | `AWettkampf` | `util.ergebnis.FormelManager` | |
@@ -22,7 +22,7 @@ moved to its own chore or done here) and remove it once settled.
 | `MannschaftWettkampf` | `util.RandomUtils` | returns `new Random()`; could be inlined |
 | `Teilnehmer` | `util.SchwimmerUtils` | |
 | `Zielrichterentscheid` | `util.SearchUtils` | |
-| `laufliste/Lauf` | `gui.util.I18n` | |
+| `laufliste/Lauf` | `i18n.I18n` | |
 | `laufliste/Lauf` | `jutils.util.StringTools` | |
 | `laufliste/Laufliste` | `util.BetaFeature` | feature flag inside the model |
 | `laufliste/Laufliste` | `util.CompetitionUtils` | |
@@ -34,10 +34,10 @@ moved to its own chore or done here) and remove it once settled.
 | `regelwerk/Regelwerk` | `util.ergebnis.FormelManager` | |
 | `regelwerk/Regelwerk` | `jutils.util.StringTools` | |
 | `regelwerk/Regelwerk` | `java.io.ByteArrayOutputStream`, `java.io.PrintStream` | |
-| `regelwerk/Strafen` | `gui.penalties.PenaltyUtils` | `PenaltyUtils` does not fit `gui` (`data-gui-print-packages.md`) |
+| `regelwerk/Strafen` | `util.PenaltyUtils` | |
 | `veranstaltung/CompetitionContainer` | `java.io.File` | |
 | `veranstaltung/Veranstaltung` | `java.nio.file.Path` | |
-| `misc/BugReport` | `gui.util.I18n` | `BugReport` may leave `daten` (`daten-only-model.md`) |
+| `misc/BugReport` | `i18n.I18n` | `BugReport` may leave `daten` (`daten-only-model.md`) |
 
 Found from the `import` statements; fully qualified uses in code are not covered — check with a grep for
 `de.df.` / `java.` outside import lines when working through the list.

@@ -2,8 +2,9 @@
 
 JAuswertung is a Swing desktop application for running lifesaving competitions (primarily DLRG): registrations,
 heats, time entry, scoring, checks, printing, import/export. It is a Maven multi-module project (Java 25, root
-`pom.xml`, groupId `de.dennisfabri.jauswertung`); all code lives under `de.df.jauswertung.*`. Packages are split across
-modules (e.g. `de.df.jauswertung.gui.plugins` spans every plugin module); there is no JPMS.
+`pom.xml`, groupId `de.dennisfabri.jauswertung`); all code lives under `de.df.jauswertung.*`. Every package of the main sources belongs to exactly one
+module (`PackageOwnershipTest` in `jauswertung`); a plugin module puts its classes into `de.df.jauswertung.gui.plugins.<topic>`,
+while `de.df.jauswertung.gui.plugins` itself belongs to `jauswertung-plugins-base`. There is no JPMS.
 
 ## Desktop, Not a Backend
 
@@ -28,8 +29,8 @@ Listed bottom-up; the order of `<modules>` in the root `pom.xml` follows this la
 | Module | Purpose |
 | --- | --- |
 | `jauswertung-files` | No Java. Runtime resource tree: `plugins/`, `plugins-mmm/` and `plugins-veranstaltung/` (plugin descriptors), `aks/` (`.rwe`/`.rwm` rulebooks), `penalties/`, icons, images, `logback.xml`, `development/`. **This is the runtime working directory.** |
-| `jauswertung-data` | Domain model `de.df.jauswertung.daten` (`AWettkampf`, `EinzelWettkampf`/`MannschaftWettkampf`, `ASchwimmer`, `Laufliste`, `regelwerk.*`), `util.Utils`, `gui.util.I18n`. Lowest level. |
-| `jauswertung-swing` | Shared Swing utilities, `util.DefaultInit` (application init). |
+| `jauswertung-data` | Domain model `de.df.jauswertung.daten` (`AWettkampf`, `EinzelWettkampf`/`MannschaftWettkampf`, `ASchwimmer`, `Laufliste`, `regelwerk.*`), `util.Utils`, `i18n.I18n`. Lowest level. |
+| `jauswertung-swing` | Shared Swing utilities (`gui.util`), `gui.util.DefaultInit` (application init). |
 | `jauswertung-print` | Printing infrastructure (flying-saucer, certificate page `UrkundenSeite`). |
 | `jauswertung-io` | Load/save (`InputManager`, `OutputManager`, `IOUtils`), CSV/Excel/HTML/PDF/XML/JSON import/export, portal model. Holds almost all tests. |
 | `jauswertung-times-extractor`, `-ares`, `-dp-extensions`, `-web` | Integrations: time extraction, Ares timing, display tool/splitter, result upload. |
@@ -49,7 +50,7 @@ Listed bottom-up; the order of `<modules>` in the root `pom.xml` follows this la
   `jauswertung` → `misc` / `setup`.
 - Lower modules never depend on plugin or GUI-aggregator modules. The domain model in `jauswertung-data` must not depend
   on Swing panels, plugins, or I/O formats.
-  Two deliberate exceptions: `I18n.getKeyStroke` may return a `javax.swing.KeyStroke` (`gui.util` is UI support, and
+  Two deliberate exceptions: `I18n.getKeyStroke` may return a `javax.swing.KeyStroke` (`I18n` is UI support, and
   the UI is Swing), and the model carries its own persistence mapping (XStream annotations, commons.xmt
   `VersionedDocument`/`migrateN`), because the file format and the model are tied.
   `ModuleRulesTest` (ArchUnit) and the Enforcer execution `enforce-no-ui-libraries` in `jauswertung-data` check this
@@ -63,8 +64,7 @@ Listed bottom-up; the order of `<modules>` in the root `pom.xml` follows this la
   (`allowTypesByWildcard("de.df.jauswertung.daten.**")` in `IOUtils`), which is one more reason to keep anything else
   out. Every reference from `daten` to another package is examined individually; the open ones are tracked in
   `docs/chores/daten-outgoing-references.md`.
-- `de.df.jauswertung.gui` and `de.df.jauswertung.print` in this module hold only data classes for scoped subdomains
-  (DTOs, temporary models) — no utilities, no logic beyond the data they carry.
+- `de.df.jauswertung.i18n` holds `I18n`, the text lookup for all modules.
 - `de.df.jauswertung.util` is not classified yet; see `docs/chores/examine-data-util.md`.
 
 ## Plugin Architecture
@@ -82,7 +82,7 @@ The plugin framework is `jutils-plugin` in the sibling project `jutils-legacy` (
   only at runtime.
 - Plugins look each other up in `setController`, e.g. `(SessionPlugin) controller.getFeature("de.df.jauswertung.core", uid)`.
 - Model changes are propagated with `sendDataUpdateEvent(text, reasonBits)`; reason bits are defined in
-  `jauswertung-core/.../gui/UpdateEventConstants.java`. Send the narrowest correct reason bits — listeners use
+  `jauswertung-core/.../core/events/UpdateEventConstants.java`. Send the narrowest correct reason bits — listeners use
   them to decide what to refresh.
 - Class-name prefixes follow the existing convention (`M…` menu, `P…` panel, `O…` options); match it for new plugins.
 
