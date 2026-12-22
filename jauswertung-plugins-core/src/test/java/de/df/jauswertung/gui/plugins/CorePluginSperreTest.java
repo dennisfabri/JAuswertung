@@ -21,7 +21,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.Mannschaftsmitgliedermeldung;
-import de.df.jauswertung.gui.plugins.CorePlugin.Filemode;
+import de.df.jauswertung.core.session.Filemode;
 import de.df.jauswertung.io.OutputManager;
 import de.df.jauswertung.io.exception.FileLoadException;
 import de.df.jauswertung.io.exception.FileLoadException.Reason;

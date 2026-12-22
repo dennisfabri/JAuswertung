@@ -102,7 +102,7 @@ Size as in [architecture/README.md](architecture/README.md): S < 1 day, M 1–3 
 | # | Step | Size | Needs | Entries | Status |
 | --- | --- | --- | --- | --- | --- |
 | 1.1 | Module `jauswertung-core` between io/integrations and `plugins-core`, with an ArchUnit rule for its classes; `Modellaenderung` and `Modellsperre` moved there | S | 0.2 | `jauswertung-core/.../ModulregelnTest` | done |
-| 1.2 | `WettkampfSession` with competition, file name, `Modellaenderung`, `Modellsperre`, `kopiereWettkampf`; `CorePlugin` delegates and keeps its API | M | 1.1 | — | open |
+| 1.2 | `WettkampfSession` with competition, file name, `Modellaenderung`, `Modellsperre`, `kopiereWettkampf`; `CorePlugin` delegates and keeps its API | M | 1.1 | — | done |
 | 1.3 | Port `Aenderungen`; plugin adapter sends the unchanged reason bits | S | 1.2 | — | open |
 | 1.4 | Preferences and clock that the session and the first services need are passed in, not read statically | S | 1.2 | [application-context](architecture/application-context.md) (part) | open |
 | 1.5 | Rename `CorePlugin` → `SessionPlugin` (plugin id unchanged) | S | 1.2 | — | open |

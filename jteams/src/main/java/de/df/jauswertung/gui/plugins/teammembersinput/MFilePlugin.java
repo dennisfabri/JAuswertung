@@ -2,7 +2,7 @@ package de.df.jauswertung.gui.plugins.teammembersinput;
 
 import de.df.jauswertung.gui.plugins.AFilePlugin;
 import de.df.jauswertung.gui.plugins.CorePlugin;
-import de.df.jauswertung.gui.plugins.CorePlugin.Filemode;
+import de.df.jauswertung.core.session.Filemode;
 import de.df.jauswertung.io.FileFilters;
 
 public class MFilePlugin extends AFilePlugin<CorePlugin> {
