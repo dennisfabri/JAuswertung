@@ -177,6 +177,7 @@ class ZeiteingabeComparisonTest {
             doReturn(wk).when(core).getWettkampf();
             controller = mock(IPluginManager.class);
             doReturn(core).when(controller).getFeature(eq("de.df.jauswertung.core"), anyString());
+            Zeiteingaben.provide(core, wk, controller);
             doReturn(mock(MZielrichterentscheidPlugin.class)).when(controller)
                     .getPlugin(eq("de.df.jauswertung.zielrichterentscheid"), anyString());
         }

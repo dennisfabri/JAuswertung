@@ -36,6 +36,7 @@ import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.core.events.UpdateEventConstants;
+import de.df.jauswertung.core.zeiteingabe.Zeiteingabe;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
@@ -169,6 +170,7 @@ public class PTimeInputPlugin extends ANullPlugin {
     private IPluginManager controller = null;
     private SessionPlugin core = null;
     private FEditorPlugin editor = null;
+    private Zeiteingabe zeiteingabe = null;
 
     private JGlassPanel<JPanel> main = null;
     private JPanel inputPanel = null;
@@ -653,6 +655,7 @@ public class PTimeInputPlugin extends ANullPlugin {
         this.controller = controller;
         core = (SessionPlugin) controller.getFeature("de.df.jauswertung.core", uid);
         editor = (FEditorPlugin) controller.getFeature("de.df.jauswertung.editor", uid);
+        zeiteingabe = core.createZeiteingabe(this);
     }
 
     @Override
@@ -908,15 +911,9 @@ public class PTimeInputPlugin extends ANullPlugin {
             ASchwimmer s = swimmers[index];
             if (s != null) {
                 if (s.getAK().getDiszAnzahl() > discipline.getSelectedIndex()) {
-                    if (byTimes) {
-                        s.setZeit(disciplineNumber, times[index].getTimeAsInt());
-                    } else {
-                        s.setZeit(disciplineNumber, inputs[index].getInt());
-                    }
+                    int zeit = byTimes ? times[index].getTimeAsInt() : inputs[index].getInt();
+                    zeiteingabe.setZeit(s, disciplineNumber, zeit);
                     updateRow(index, false);
-                    controller.sendDataUpdateEvent("ChangeTime", UpdateEventConstants.REASON_POINTS_CHANGED,
-                                                   swimmers[index], disciplineNumber,
-                                                   PTimeInputPlugin.this);
                 }
             }
         }
