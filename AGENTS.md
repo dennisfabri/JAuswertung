@@ -146,7 +146,7 @@ The plugin framework is `jutils-plugin` in the sibling project `jutils-legacy` (
   groups of all `Einzel`/`Mannschaft` files; those groups were reduced to the valid "Senioren" (AK 15/16, AK 17/18,
   AK Offen) inside the files and `RESULTS.csv` was updated, because the merged age group now requires matching
   disciplines and settings.
-- Autosave and backup (`Kopiensicherung`) reuse the same serialization — changes to it affect them too.
+- Autosave and backup (`BackupWriter`) reuse the same serialization — changes to it affect them too.
 - Undo/redo keeps deep copies of the whole competition (`Utils.copy`), not serialized snapshots; saving a competition
   with a logo copies it the same way. Every class reachable from `AWettkampf` must be copyable by it: records are
   rebuilt through their canonical constructor, and a cycle that runs through a record fails with

@@ -38,7 +38,7 @@ public class OBackupPlugin extends AFeature implements MOptionenPlugin.OptionsPl
 
     MOptionenPlugin optionen;
     SessionPlugin core;
-    private Kopiensicherung sicherung;
+    private BackupWriter backupWriter;
 
     @Override
     public void setController(IPluginManager plugincontroller, String pluginuid) {
@@ -60,7 +60,7 @@ public class OBackupPlugin extends AFeature implements MOptionenPlugin.OptionsPl
 
         optionen.addOptionsPlugin(this);
 
-        sicherung = new Kopiensicherung(core);
+        backupWriter = new BackupWriter(core);
         new TimedBackup().start();
     }
 
@@ -196,7 +196,7 @@ public class OBackupPlugin extends AFeature implements MOptionenPlugin.OptionsPl
 
     @Override
     public void shutDown() {
-        sicherung.beende();
+        backupWriter.finish();
     }
 
     private String getBackupFilename() {
@@ -219,10 +219,10 @@ public class OBackupPlugin extends AFeature implements MOptionenPlugin.OptionsPl
 
         @Override
         public void run() {
-            while (!sicherung.istBeendet()) {
-                sicherung.sichere(OBackupPlugin.this::getBackupFilename);
+            while (!backupWriter.isFinished()) {
+                backupWriter.save(OBackupPlugin.this::getBackupFilename);
                 long current = System.currentTimeMillis();
-                while ((current < last + DELAY * intervall) && !sicherung.istBeendet()) {
+                while ((current < last + DELAY * intervall) && !backupWriter.isFinished()) {
                     try {
                         Thread.sleep(500);
                     } catch (InterruptedException e) {

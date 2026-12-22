@@ -4,7 +4,7 @@ import javax.swing.JCheckBoxMenuItem;
 import javax.swing.JMenuItem;
 
 import de.df.jauswertung.gui.UpdateEventConstants;
-import de.df.jauswertung.gui.plugins.Kopiensicherung;
+import de.df.jauswertung.gui.plugins.BackupWriter;
 import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.plugins.bugreport.BugreportPlugin;
 import de.df.jauswertung.gui.util.I18n;
@@ -27,7 +27,7 @@ public class MImportExportPlugin extends ANullPlugin {
     SessionPlugin core = null;
     BugreportPlugin bugreport = null;
     long click = System.currentTimeMillis();
-    private Kopiensicherung sicherung;
+    private BackupWriter backupWriter;
 
     JMenuItem[] menu = null;
 
@@ -66,7 +66,7 @@ public class MImportExportPlugin extends ANullPlugin {
             menu[2].setVisible(false);
         }
 
-        sicherung = new Kopiensicherung(core);
+        backupWriter = new BackupWriter(core);
         new AutomaticSave().start();
     }
 
@@ -147,10 +147,10 @@ public class MImportExportPlugin extends ANullPlugin {
 
         @Override
         public void run() {
-            while (!sicherung.istBeendet()) {
-                sicherung.sichere(MImportExportPlugin.this::getAutosaveFilename);
+            while (!backupWriter.isFinished()) {
+                backupWriter.save(MImportExportPlugin.this::getAutosaveFilename);
                 long time = System.currentTimeMillis();
-                while ((time < click + delay) && !sicherung.istBeendet()) {
+                while ((time < click + delay) && !backupWriter.isFinished()) {
                     long wait = Math.min(click + delay - time, 100);
                     try {
                         Thread.sleep(wait);
@@ -167,6 +167,6 @@ public class MImportExportPlugin extends ANullPlugin {
 
     @Override
     public void shutDown() {
-        sicherung.beende();
+        backupWriter.finish();
     }
 }

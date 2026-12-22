@@ -27,30 +27,30 @@ import de.df.jauswertung.daten.AWettkampf;
 import de.df.jutils.gui.util.EDTUtils;
 
 @Timeout(value = 30, threadMode = Timeout.ThreadMode.SEPARATE_THREAD)
-class KopiensicherungTest {
+class BackupWriterTest {
 
-    private final AWettkampf<?> kopie = mock(AWettkampf.class);
+    private final AWettkampf<?> copy = mock(AWettkampf.class);
     private SessionPlugin core;
-    private Kopiensicherung sicherung;
+    private BackupWriter backupWriter;
 
     @BeforeEach
-    void vorbereiten() {
+    void setUp() {
         core = mock(SessionPlugin.class);
-        doAnswer(_ -> EDTUtils.executeOnEDTwithReturn(() -> Optional.of(kopie))).when(core).copyWettkampf();
+        doAnswer(_ -> EDTUtils.executeOnEDTwithReturn(() -> Optional.of(copy))).when(core).copyWettkampf();
         doReturn(true).when(core).saveCopyAs(any(), any());
-        sicherung = new Kopiensicherung(core);
+        backupWriter = new BackupWriter(core);
     }
 
     @Test
     void schreibtDieKopieUnterDemAufDemEdtBestimmtenNamen() {
-        sicherung.sichere(() -> SwingUtilities.isEventDispatchThread() ? "edt.wk" : "hintergrund.wk");
+        backupWriter.save(() -> SwingUtilities.isEventDispatchThread() ? "edt.wk" : "hintergrund.wk");
 
-        verify(core).saveCopyAs("edt.wk", kopie);
+        verify(core).saveCopyAs("edt.wk", copy);
     }
 
     @Test
     void ohneDateinamenWirdNichtKopiert() {
-        sicherung.sichere(() -> null);
+        backupWriter.save(() -> null);
 
         verify(core, never()).copyWettkampf();
         verify(core, never()).saveCopyAs(any(), any());
@@ -58,11 +58,11 @@ class KopiensicherungTest {
 
     @Test
     void versuchtEsErneutWennGeradeKeineKopieMoeglichIst() {
-        doReturn(Optional.empty()).doReturn(Optional.of(kopie)).when(core).copyWettkampf();
+        doReturn(Optional.empty()).doReturn(Optional.of(copy)).when(core).copyWettkampf();
 
-        sicherung.sichere(() -> "a.wk");
+        backupWriter.save(() -> "a.wk");
 
-        verify(core).saveCopyAs("a.wk", kopie);
+        verify(core).saveCopyAs("a.wk", copy);
     }
 
     @Test
@@ -71,48 +71,48 @@ class KopiensicherungTest {
             throw new IllegalStateException("Kopieren schlägt fehl");
         }).when(core).copyWettkampf();
 
-        sicherung.sichere(() -> "a.wk");
+        backupWriter.save(() -> "a.wk");
 
         verify(core, never()).saveCopyAs(any(), any());
     }
 
     @Test
     void beendenAufDemEdtWartetNichtAufEineAusstehendeKopie() throws Exception {
-        CompletableFuture<?>[] lauf = new CompletableFuture<?>[1];
+        CompletableFuture<?>[] run = new CompletableFuture<?>[1];
         SwingUtilities.invokeAndWait(() -> {
-            CompletableFuture<Thread> gestartet = new CompletableFuture<>();
-            lauf[0] = CompletableFuture.runAsync(() -> {
-                gestartet.complete(Thread.currentThread());
-                sicherung.sichere(() -> "a.wk");
+            CompletableFuture<Thread> started = new CompletableFuture<>();
+            run[0] = CompletableFuture.runAsync(() -> {
+                started.complete(Thread.currentThread());
+                backupWriter.save(() -> "a.wk");
             });
-            while (gestartet.join().getState() != Thread.State.WAITING) {
+            while (started.join().getState() != Thread.State.WAITING) {
                 Thread.onSpinWait();
             }
 
-            sicherung.beende();
+            backupWriter.finish();
         });
 
-        lauf[0].join();
-        assertTrue(sicherung.istBeendet());
+        run[0].join();
+        assertTrue(backupWriter.isFinished());
         verify(core, never()).saveCopyAs(any(), any());
     }
 
     @Test
     void beendenWartetAufEineDateiDieGeradeGeschriebenWird() {
-        CountDownLatch weiter = new CountDownLatch(1);
+        CountDownLatch proceed = new CountDownLatch(1);
         doAnswer(_ -> {
-            weiter.await();
+            proceed.await();
             return true;
         }).when(core).saveCopyAs(any(), any());
-        CompletableFuture<Void> lauf = CompletableFuture.runAsync(() -> sicherung.sichere(() -> "a.wk"));
-        verify(core, timeout(5000)).saveCopyAs("a.wk", kopie);
+        CompletableFuture<Void> run = CompletableFuture.runAsync(() -> backupWriter.save(() -> "a.wk"));
+        verify(core, timeout(5000)).saveCopyAs("a.wk", copy);
 
-        CompletableFuture<Void> ende = CompletableFuture.runAsync(sicherung::beende);
-        assertThrows(TimeoutException.class, () -> ende.get(300, TimeUnit.MILLISECONDS));
-        assertFalse(lauf.isDone());
+        CompletableFuture<Void> end = CompletableFuture.runAsync(backupWriter::finish);
+        assertThrows(TimeoutException.class, () -> end.get(300, TimeUnit.MILLISECONDS));
+        assertFalse(run.isDone());
 
-        weiter.countDown();
-        ende.join();
-        lauf.join();
+        proceed.countDown();
+        end.join();
+        run.join();
     }
 }
