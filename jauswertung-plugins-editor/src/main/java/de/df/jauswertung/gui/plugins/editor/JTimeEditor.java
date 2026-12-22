@@ -13,7 +13,8 @@ import javax.swing.event.DocumentListener;
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 
-import de.df.jauswertung.core.events.UpdateEventConstants;
+import de.df.jauswertung.core.zeiteingabe.Zeiteingabe;
+import de.df.jauswertung.core.zeiteingabe.Zeitpruefung;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.gui.util.TimeWarnings;
@@ -35,13 +36,15 @@ class JTimeEditor extends JDialog {
     JTimeField time = null;
     JButton ok = null;
     IPluginManager controller = null;
+    private final Zeiteingabe zeiteingabe;
 
-    public JTimeEditor(IPluginManager controller, ASchwimmer s, int disz) {
+    public JTimeEditor(IPluginManager controller, Zeiteingabe zeiteingabe, ASchwimmer s, int disz) {
         super(controller.getWindow(), I18n.get("TimeInput"), true);
         if (!s.isDisciplineChosen(disz)) {
             throw new IllegalArgumentException();
         }
         this.controller = controller;
+        this.zeiteingabe = zeiteingabe;
 
         schwimmer = s;
         disziplin = disz;
@@ -66,15 +69,13 @@ class JTimeEditor extends JDialog {
             Toolkit.getDefaultToolkit().beep();
             EDTUtils.requestFocus(integer);
         } else {
-            int zeit = schwimmer.getZeit(disziplin);
-            if (zeit != time.getTimeAsInt()) {
-                schwimmer.setZeit(disziplin, time.getTimeAsInt());
-                if (TimeWarnings.checkTimeAndNotify(this, schwimmer, disziplin)) {
-                    controller.sendDataUpdateEvent("ChangeTime", UpdateEventConstants.REASON_POINTS_CHANGED, schwimmer,
-                            disziplin, null);
+            int zeit = time.getTimeAsInt();
+            if (schwimmer.getZeit(disziplin) != zeit) {
+                if (zeiteingabe.pruefeZeit(schwimmer, disziplin, zeit) == Zeitpruefung.PLAUSIBEL
+                        || TimeWarnings.confirmTime(this, schwimmer, zeit)) {
+                    zeiteingabe.setZeit(schwimmer, disziplin, zeit);
                     setVisible(false);
                 } else {
-                    schwimmer.setZeit(disziplin, zeit);
                     EDTUtils.requestFocus(integer);
                 }
             }

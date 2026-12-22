@@ -24,6 +24,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockedStatic;
 
+import de.df.jauswertung.core.session.WettkampfSession;
+import de.df.jauswertung.core.zeiteingabe.Zeiteingabe;
 import de.df.jauswertung.daten.EinzelWettkampf;
 import de.df.jauswertung.daten.Teilnehmer;
 import de.df.jauswertung.daten.regelwerk.Altersklasse;
@@ -33,14 +35,14 @@ import de.df.jauswertung.daten.regelwerk.Strafen;
 import de.df.jauswertung.util.ergebnis.FormelDLRG2007;
 import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.gui.util.UIStateUtils;
+import de.df.jutils.plugin.IFeature;
 import de.df.jutils.plugin.IPlugin;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.JPFrame;
 import de.df.jutils.plugin.PluginManager;
 
 /**
- * Pins how the time editor stores a time: a time faster than the record needs the user's confirmation, and a rejected
- * time leaves the stored one unchanged.
+ * A time faster than the record needs the user's confirmation; a rejected time leaves the stored one unchanged.
  */
 class JTimeEditorTest {
 
@@ -48,6 +50,8 @@ class JTimeEditorTest {
 
     private Teilnehmer schwimmer;
     private IPluginManager controller;
+    private final IFeature quelle = mock(IFeature.class);
+    private Zeiteingabe zeiteingabe;
     private JPFrame fenster;
 
     @BeforeEach
@@ -63,6 +67,9 @@ class JTimeEditorTest {
         controller = mock(IPluginManager.class);
         SwingUtilities.invokeAndWait(() -> fenster = mainWindow());
         doReturn(fenster).when(controller).getWindow();
+        zeiteingabe = new Zeiteingabe(new WettkampfSession(wk, (_, _, _, _) -> {
+        }), (reason, reasonBits, data, additionalInformation) -> controller.sendDataUpdateEvent(reason, reasonBits,
+                data, additionalInformation, quelle));
     }
 
     @AfterEach
@@ -89,7 +96,7 @@ class JTimeEditorTest {
                     MockedStatic<DialogUtils> dialogs = mockStatic(DialogUtils.class)) {
                 dialogs.when(() -> DialogUtils.askAndWarn(any(Window.class), anyString(), anyString(), anyString()))
                         .thenReturn(antwort);
-                JTimeEditor editor = new JTimeEditor(controller, schwimmer, 1);
+                JTimeEditor editor = new JTimeEditor(controller, zeiteingabe, schwimmer, 1);
                 editor.integer.setText(eingabe);
                 editor.doOk();
                 editor.dispose();
@@ -107,7 +114,7 @@ class JTimeEditorTest {
         enter("10001", false);
 
         assertEquals(6001, schwimmer.getZeit(1));
-        verify(controller).sendDataUpdateEvent("ChangeTime", REASON_POINTS_CHANGED, schwimmer, 1, null);
+        verify(controller).sendDataUpdateEvent("ChangeTime", REASON_POINTS_CHANGED, schwimmer, 1, quelle);
     }
 
     @Test
@@ -115,7 +122,7 @@ class JTimeEditorTest {
         enter("5900", true);
 
         assertEquals(5900, schwimmer.getZeit(1));
-        verify(controller).sendDataUpdateEvent("ChangeTime", REASON_POINTS_CHANGED, schwimmer, 1, null);
+        verify(controller).sendDataUpdateEvent("ChangeTime", REASON_POINTS_CHANGED, schwimmer, 1, quelle);
     }
 
     @Test
