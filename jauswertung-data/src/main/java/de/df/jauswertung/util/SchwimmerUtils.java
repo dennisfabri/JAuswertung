@@ -344,10 +344,16 @@ public final class SchwimmerUtils {
     }
 
     public static boolean checkTime(ASchwimmer s, int disz) {
+        return checkTime(s, disz, s.getZeit(disz));
+    }
+
+    /**
+     * @return false if the time is faster than the record of the discipline; then the user has to confirm it
+     */
+    public static boolean checkTime(ASchwimmer s, int disz, int zeit) {
         if (!s.getWettkampf().isDLRGBased()) {
             return true;
         }
-        int zeit = s.getZeit(disz);
         int rec = s.getAK().getDisziplin(disz, s.isMaennlich()).getRec();
 
         if (zeit <= 0) {
