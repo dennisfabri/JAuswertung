@@ -1,6 +1,7 @@
-package de.df.jauswertung.gui.plugins.importexport;
+package de.df.jauswertung.gui.plugins.teammembersinput;
 
-import de.df.jauswertung.gui.plugins.teammembersinput.SelectOrganisationPlugin;
+import de.df.jauswertung.gui.plugins.importexport.ImportExportMode;
+import de.df.jauswertung.gui.plugins.importexport.MImportExportPlugin;
 import de.df.jutils.plugin.IPluginManager;
 
 public class MImportExportMMPlugin extends MImportExportPlugin {
