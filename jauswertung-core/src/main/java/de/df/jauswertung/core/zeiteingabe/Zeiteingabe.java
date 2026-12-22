@@ -6,6 +6,7 @@ import de.df.jauswertung.core.session.ChangeEvents;
 import de.df.jauswertung.core.session.WettkampfSession;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.laufliste.OWDisziplin;
+import de.df.jauswertung.util.SchwimmerUtils;
 
 /**
  * Entering the time (or place) of a swimmer in a discipline of the current competition.
@@ -40,5 +41,17 @@ public class Zeiteingabe {
             schwimmer.setZeit(runde.getId(), zeit);
         }
         changeEvents.publish("ChangeTime", REASON_POINTS_CHANGED, schwimmer, runde.disziplin);
+    }
+
+    /**
+     * Checks a time before or after it is stored; stores nothing.
+     */
+    public Zeitpruefung pruefeZeit(ASchwimmer schwimmer, int disziplin, int zeit) {
+        return SchwimmerUtils.checkTime(schwimmer, disziplin, zeit) ? Zeitpruefung.PLAUSIBEL
+                : Zeitpruefung.SCHNELLER_ALS_REKORD;
+    }
+
+    public Zeitpruefung pruefeZeit(ASchwimmer schwimmer, OWDisziplin<?> runde, int zeit) {
+        return pruefeZeit(schwimmer, runde.disziplin, zeit);
     }
 }

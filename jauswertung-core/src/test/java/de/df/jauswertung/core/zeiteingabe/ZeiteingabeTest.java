@@ -26,6 +26,7 @@ import de.df.jauswertung.daten.regelwerk.Altersklasse;
 import de.df.jauswertung.daten.regelwerk.Disziplin;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Strafen;
+import de.df.jauswertung.util.ergebnis.FormelDLRG2007;
 import de.df.jauswertung.util.ergebnis.FormelILS;
 
 class ZeiteingabeTest {
@@ -132,5 +133,42 @@ class ZeiteingabeTest {
 
         assertTrue(session.copyWettkampf().isPresent());
         assertEquals(List.of(), events);
+    }
+
+    private static Teilnehmer schwimmerMitRekorden(int rekordA, int rekordB) {
+        Disziplin[] disziplinen = { new Disziplin("A", rekordA, 50, 1), new Disziplin("B", rekordB, 50, 1) };
+        Regelwerk regelwerk = new Regelwerk(1, true, FormelDLRG2007.ID);
+        regelwerk.setAk(0, new Altersklasse("AK", new Disziplin[][] { disziplinen, disziplinen }, false));
+        EinzelWettkampf wk = new EinzelWettkampf(regelwerk, new Strafen());
+        Teilnehmer s = wk.createTeilnehmer("1", "Muster", "Max", 2010, true, "Musterstadt", 0, "");
+        wk.addSchwimmer(s);
+        return s;
+    }
+
+    @Test
+    void eineZeitSchnellerAlsDerRekordMussBestaetigtWerden() {
+        Teilnehmer s = schwimmerMitRekorden(3000, 6000);
+
+        assertEquals(Zeitpruefung.SCHNELLER_ALS_REKORD, zeiteingabe.pruefeZeit(s, 1, 5999));
+        assertEquals(Zeitpruefung.PLAUSIBEL, zeiteingabe.pruefeZeit(s, 1, 6000));
+    }
+
+    @Test
+    void diePruefungSpeichertNichtsUndMeldetNichts() {
+        Teilnehmer s = schwimmerMitRekorden(3000, 6000);
+
+        zeiteingabe.pruefeZeit(s, 1, 5999);
+
+        assertEquals(0, s.getZeit(1));
+        assertEquals(List.of(), events);
+    }
+
+    @Test
+    void eineZeitEinerRundeWirdAmRekordIhrerDisziplinGeprueft() {
+        Teilnehmer s = schwimmerMitRekorden(3000, 6000);
+        OWDisziplin<Teilnehmer> runde = new OWDisziplin<>(0, true, 1, 0);
+
+        assertEquals(Zeitpruefung.SCHNELLER_ALS_REKORD, zeiteingabe.pruefeZeit(s, runde, 5999));
+        assertEquals(Zeitpruefung.PLAUSIBEL, zeiteingabe.pruefeZeit(s, runde, 6000));
     }
 }
