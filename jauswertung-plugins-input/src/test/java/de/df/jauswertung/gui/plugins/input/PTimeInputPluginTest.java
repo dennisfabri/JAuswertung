@@ -4,10 +4,12 @@ import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_POINTS_C
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.mockStatic;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoMoreInteractions;
@@ -17,12 +19,15 @@ import java.awt.Container;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import javax.swing.JComboBox;
 import javax.swing.SwingUtilities;
 import javax.swing.text.BadLocationException;
 
 import org.junit.jupiter.api.Test;
+import org.mockito.MockedStatic;
 
 import de.df.jauswertung.daten.EinzelWettkampf;
 import de.df.jauswertung.daten.Teilnehmer;
@@ -32,10 +37,12 @@ import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Strafe;
 import de.df.jauswertung.daten.regelwerk.Strafen;
 import de.df.jauswertung.gui.plugins.SessionPlugin;
+import de.df.jauswertung.util.ergebnis.FormelDLRG2007;
 import de.df.jauswertung.util.ergebnis.FormelILS;
 import de.df.jauswertung.util.ergebnis.FormelILSFinals;
 import de.df.jauswertung.util.ergebnis.FormelILSOutdoor;
 import de.df.jutils.gui.JIntegerField;
+import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.plugin.IPluginManager;
 
 /**
@@ -197,6 +204,48 @@ class PTimeInputPluginTest {
         append(input(0), "n");
 
         assertEquals(List.of(), schwimmer.getStrafen(0));
+    }
+
+    private boolean checkHighPoints(boolean antwort, AtomicInteger gefragt) throws Exception {
+        AtomicBoolean result = new AtomicBoolean();
+        onEdt(() -> {
+            try (MockedStatic<DialogUtils> dialogs = mockStatic(DialogUtils.class)) {
+                dialogs.when(() -> DialogUtils.askAndWarn(any(), anyString(), anyString(), anyString())).then(_ -> {
+                    gefragt.incrementAndGet();
+                    return antwort;
+                });
+                result.set(plugin.new DirectTimeInputAdapter(0).checkHighPoints());
+            }
+        });
+        return result.get();
+    }
+
+    @Test
+    void eineAbgelehnteZeitSchnellerAlsDerRekordHaeltDieEingabeAuf() throws Exception {
+        open(FormelDLRG2007.ID);
+        type(input(0), "5900");
+        AtomicInteger gefragt = new AtomicInteger();
+
+        assertFalse(checkHighPoints(false, gefragt));
+        assertEquals(1, gefragt.get());
+    }
+
+    @Test
+    void eineBestaetigteZeitSchnellerAlsDerRekordGiltAlsPlausibel() throws Exception {
+        open(FormelDLRG2007.ID);
+        type(input(0), "5900");
+
+        assertTrue(checkHighPoints(true, new AtomicInteger()));
+    }
+
+    @Test
+    void nachEinerZeitLangsamerAlsDerRekordWirdNichtGefragt() throws Exception {
+        open(FormelDLRG2007.ID);
+        type(input(0), "10001");
+        AtomicInteger gefragt = new AtomicInteger();
+
+        assertTrue(checkHighPoints(false, gefragt));
+        assertEquals(0, gefragt.get());
     }
 
     private static void append(JIntegerField field, String text) throws Exception {
