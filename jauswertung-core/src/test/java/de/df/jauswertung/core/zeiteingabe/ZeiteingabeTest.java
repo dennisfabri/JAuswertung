@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.mock;
 
@@ -20,6 +21,7 @@ import de.df.jauswertung.core.session.WettkampfSession;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.EinzelWettkampf;
 import de.df.jauswertung.daten.Teilnehmer;
+import de.df.jauswertung.daten.laufliste.OWDisziplin;
 import de.df.jauswertung.daten.regelwerk.Altersklasse;
 import de.df.jauswertung.daten.regelwerk.Disziplin;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
@@ -66,6 +68,32 @@ class ZeiteingabeTest {
         zeiteingabe.setZeit(schwimmer, 1, 6000);
 
         assertEquals(List.of(new Event("ChangeTime", REASON_POINTS_CHANGED, schwimmer, 1)), events);
+    }
+
+    @Test
+    void dieZeitEinerRundeWirdInDerRundeGespeichertUndMitDerDisziplinGemeldet() {
+        OWDisziplin<Teilnehmer> runde = new OWDisziplin<>(0, true, 1, 0);
+
+        zeiteingabe.setZeit(schwimmer, runde, 6000);
+
+        assertEquals(6000, schwimmer.getZeit(runde.getId()));
+        assertEquals(0, schwimmer.getZeit(1));
+        assertEquals(List.of(new Event("ChangeTime", REASON_POINTS_CHANGED, schwimmer, 1)), events);
+        assertEquals(List.of(true), copyPossibleWhenPublished);
+    }
+
+    @Test
+    void dieZeitEinerRundeWirdInnerhalbEinerMarkiertenAenderungGesetzt() {
+        AtomicBoolean copyPossibleWhileSetting = new AtomicBoolean(true);
+        ASchwimmer mocked = mock(ASchwimmer.class);
+        doAnswer(_ -> {
+            copyPossibleWhileSetting.set(session.copyWettkampf().isPresent());
+            return null;
+        }).when(mocked).setZeit(anyString(), anyInt());
+
+        zeiteingabe.setZeit(mocked, new OWDisziplin<>(0, true, 1, 0), 6000);
+
+        assertFalse(copyPossibleWhileSetting.get());
     }
 
     @Test
