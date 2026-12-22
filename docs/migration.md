@@ -114,7 +114,7 @@ Size as in [architecture/README.md](architecture/README.md): S < 1 day, M 1–3 
 
 | # | Step | Size | Needs | Entries | Status |
 | --- | --- | --- | --- | --- | --- |
-| 2.1 | Tests that pin today's time entry: which value is stored, which event is sent (`PTimeInputPlugin` around line 910) | S | 1.3 | — | open |
+| 2.1 | Tests that pin today's time entry: which value is stored, which event is sent (`PTimeInputPlugin` around line 910) | S | 1.3 | — | done |
 | 2.2 | Service `core.zeiteingabe.Zeiteingabe`: mark, set time, publish `REASON_POINTS_CHANGED` | S | 2.1 | — | open |
 | 2.3 | Move the 22 `setZeit` callers in 10 files, one file per commit (`PTimeInputPlugin`, `PHeatInputPlugin`, `JTimeEditor`, `JMeanTimeEditor`, `JTimesInputPanel`, …) | M | 2.2 | — | open |
 | 2.4 | Validation (time range, start number exists) into the service as a typed result; panels show the I18n text | M | 2.3 | — | open |
