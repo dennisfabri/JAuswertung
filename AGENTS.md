@@ -172,7 +172,7 @@ There is no server behind the UI, so the desktop application is the only line of
 
 ## Documentation and Issues
 
-- `docs/` holds user-facing documents (pptx/docx); the user manual is in `jauswertung/src/site/de/markdown`. The site
+- `docs/` holds user-facing documents (pptx/docx), apart from the developer documents listed below; the user manual is in `jauswertung/src/site/de/markdown`. The site
   plugin renders the locale `de` only from `src/site/de/` (into `target/site/de/`), which `assembly-site.xml` packs as
   the installer's `handbuch/`. Its logo and favicon are copied from `jauswertung-files` at build time.
 - `docs/issues/` tracks open findings from code work. Each open issue is a self-contained file listed in
@@ -187,6 +187,9 @@ There is no server behind the UI, so the desktop application is the only line of
 - `docs/architecture/` tracks structural findings with the same rules as `docs/issues/`: one file per finding, listed in
   `docs/architecture/README.md`, deleted once resolved. The README also holds the current state, the target picture and
   the roadmap; update the roadmap when a finding is resolved.
+- `docs/migration.md` is the step-by-step plan for separating domain logic from the UI (`jauswertung-core`,
+  typed change events, report models). Work on it follows its step tables: a step sets its status in the commit that
+  completes it, and the file is deleted when every step is done.
 - `docs/reviews/README.md` logs the latest structured review per module/folder and review type (skill
   `.agents/skills/structured-review/`); its findings go to `docs/issues/`, `docs/chores/` or `docs/duplication/`.
 - Every row in both tables has a severity (High/Medium/Low) and a size (S/M/L) as defined in the respective

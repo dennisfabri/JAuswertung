@@ -25,7 +25,7 @@ Found by the overall architecture review of 2026-12-19; listed in [README.md](RE
   generated or checked.
 - Decide whether dynamic discovery from `user.dir` is still needed; static composition removes a failure class.
 
-Prerequisite: [application-layer.md](application-layer.md) (the session is the main interface).
+Prerequisite: the session of [../migration.md](../migration.md) (the main interface).
 
 ## Done when
 

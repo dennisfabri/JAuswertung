@@ -11,7 +11,7 @@ Found by the overall architecture review of 2026-12-19; listed in [README.md](RE
 
 ## Suggested approach
 
-After [application-layer.md](application-layer.md): a generic document session (file, dirty flag, load/save, change
+After the session of [../migration.md](../migration.md) exists: a generic document session (file, dirty flag, load/save, change
 publication) serves all three; a separate launcher/distribution module holds the dispatcher.
 
 ## Done when

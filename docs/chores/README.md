@@ -18,7 +18,6 @@ Every row has a severity and a size; keep the table ordered by severity (High, M
 | [Missing internationalization keys only show up as raw keys](check-i18n-keys.md) | Medium | M | `I18n` silently falls back to the key; check all ~1,190 literal and 43 computed keys, remove unused ones, consider a test |
 | [The release build is not reproducible](reproducible-release-build.md) | Medium | M | SNAPSHOT libraries from `~/.m2`, overwritten release versions, missing tags, stale or no CI in all repositories |
 | [Print and export options are static mutable fields](static-output-options.md) | Medium | M | `PrintUtils` and others mirror machine preferences in public statics; output differs per machine, tests depend on order |
-| [Live-competition workflows have almost no tests](test-distribution.md) | Medium | L | 95 % of the tests are in `jauswertung-io`; time input, heats and electronic timing have almost none |
 | [Model typing is erased](typed-model-access.md) | Medium | L | 457 raw/unchecked suppressions, caller-chosen `getWettkampf()` type, `Hashtable<String,Object>` properties |
 | [Review which penalties are printed and how](penalty-list-review.md) | Low | M | Penalty list: which penalties it contains, what a card shows, and a more compact table layout |
 | [Replace commons.xmt](replace-commons-xmt.md) | Low | M | Hand-maintained fork of a dead library, pinned to a SNAPSHOT; needs a design decision |
