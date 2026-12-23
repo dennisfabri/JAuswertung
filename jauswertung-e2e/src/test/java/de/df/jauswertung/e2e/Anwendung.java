@@ -71,6 +71,19 @@ final class Anwendung {
         flush();
     }
 
+    /** Set by every update event except loading a competition, and shown in the title of the main window. */
+    boolean changed() throws Exception {
+        java.lang.reflect.Field field = manager.getClass().getDeclaredField("changed");
+        field.setAccessible(true);
+        return call(() -> {
+            try {
+                return field.getBoolean(manager);
+            } catch (IllegalAccessException e) {
+                throw new IllegalStateException(e);
+            }
+        });
+    }
+
     void showPanel(String name) throws Exception {
         onEdt(() -> manager.showPanel(name));
         flush();
