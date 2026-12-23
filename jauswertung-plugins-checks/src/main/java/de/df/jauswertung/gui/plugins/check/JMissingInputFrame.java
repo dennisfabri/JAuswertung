@@ -118,8 +118,8 @@ class JMissingInputFrame extends JInfiniteProgressFrame {
         registrationpanel = new JRegistrationPanel(this, core, editor);
         general = new JInfoPanel(this, core, editor);
         hlwpanel = new JZWInputPanel(this, core, editor);
-        timespanel = new JTimesInputPanel(this, core, editor, Zeitart.ZEIT);
-        registrationtimespanel = new JTimesInputPanel(this, core, editor, Zeitart.MELDEZEIT);
+        timespanel = new JTimesInputPanel(this, core, editor, new Ergebniszeiten());
+        registrationtimespanel = new JTimesInputPanel(this, core, editor, new Meldezeiten());
         similaritypanel = new JOrganizationSimilarityPanel(this, core, editor);
 
         if (((AWettkampf<?>) core.getWettkampf()) instanceof EinzelWettkampf) {
