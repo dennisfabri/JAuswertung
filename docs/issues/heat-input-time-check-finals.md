@@ -3,11 +3,11 @@
 ## Problem
 
 When the user leaves a time field of the heat input ("Laufeingabe", `PHeatInputPlugin`, `jauswertung-plugins-input`),
-`confirmStoredTime` checks whether the stored time is faster than the record and then asks. It reads the time with
-`s.getZeit(strategy.getDiscipline(index))`. In competitions with heats (`HeatInputStrategyByHeat`), `getDiscipline`
+`LaufeingabePresenter.bestaetigeZeit` checks whether the stored time is faster than the record and then asks. It reads
+the time with `s.getZeit(laeufe.getDisziplin(bahn))`. In competitions with heats (`RundenLaeufe`), `getDisziplin`
 returns the discipline number of the round, but the time typed there is stored in the `Eingabe` of the round
-(`setZeit(runde.getId(), …)`). So the check looks at the discipline's time, which is usually 0, not at the time
-that was just typed.
+(`setZeit(runde.getId(), …)`). So the check looks at the discipline's time, which is usually 0, not at the time that was
+just typed.
 
 Today this has no effect: only DLRG scoring checks against the record (`AWettkampf.isDLRGBased`, the
 `FormelDLRG2007` family), and no heat-based scoring belongs to it (`FormelManager.isHeatBased`, the
@@ -18,8 +18,8 @@ Found by reading the code while moving the check into the service `Zeiteingabe` 
 
 ## Proposal
 
-Let the strategy decide what is checked: `HeatInputStrategyByHeat` calls
-`zeiteingabe.pruefeZeit(s, runde, s.getZeit(runde.getId()))`, `HeatInputStrategyByTime` keeps the discipline.
+Let `Laeufe` decide what is checked: `RundenLaeufe` calls `zeiteingabe.pruefeZeit(s, runde, s.getZeit(runde.getId()))`,
+`DisziplinLaeufe` keeps the discipline.
 The service already checks a round against the record of its discipline.
 
 ## Acceptance criteria

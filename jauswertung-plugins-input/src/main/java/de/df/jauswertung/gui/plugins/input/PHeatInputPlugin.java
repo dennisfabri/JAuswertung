@@ -1,19 +1,11 @@
 package de.df.jauswertung.gui.plugins.input;
 
-import static de.df.jauswertung.daten.PropertyConstants.HEATS_LANES;
-import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_LAUF_LIST_CHANGED;
-
 import java.awt.Toolkit;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
-import java.util.Arrays;
-import java.util.Comparator;
-import java.util.LinkedList;
 import java.util.List;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JButton;
@@ -25,15 +17,10 @@ import javax.swing.SwingConstants;
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 import de.df.jauswertung.core.events.UpdateEventConstants;
-import de.df.jauswertung.core.zeiteingabe.Zeiteingabe;
-import de.df.jauswertung.core.zeiteingabe.Zeitpruefung;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.daten.Eingabe;
-import de.df.jauswertung.daten.PropertyConstants;
-import de.df.jauswertung.daten.TimelimitsContainer;
-import de.df.jauswertung.daten.laufliste.*;
-import de.df.jauswertung.daten.regelwerk.Altersklasse;
+import de.df.jauswertung.daten.laufliste.Lauf;
+import de.df.jauswertung.daten.laufliste.OWLauf;
 import de.df.jauswertung.daten.regelwerk.Strafe;
 import de.df.jauswertung.gui.plugins.editor.FEditorPlugin;
 import de.df.jauswertung.gui.plugins.SessionPlugin;
@@ -41,12 +28,6 @@ import de.df.jauswertung.gui.plugins.zielrichterentscheid.MZielrichterentscheidP
 import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.gui.util.TimeWarnings;
 import de.df.jauswertung.i18n.I18n;
-import de.df.jauswertung.util.ergebnis.DataType;
-import de.df.jauswertung.util.ergebnis.FormelManager;
-import de.df.jauswertung.util.format.StartnumberFormatManager;
-import de.df.jauswertung.util.PenaltyUtils;
-import de.df.jauswertung.util.vergleicher.SchwimmerStartnummernVergleicher;
-import de.df.jutils.functional.BooleanConsumer;
 import de.df.jutils.gui.JGlassPanel;
 import de.df.jutils.gui.JIcon;
 import de.df.jutils.gui.JIntegerField;
@@ -61,17 +42,13 @@ import de.df.jutils.plugin.ANullPlugin;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.PanelInfo;
 import de.df.jutils.plugin.UpdateEvent;
-import de.df.jutils.util.StringTools;
 import lombok.extern.slf4j.Slf4j;
 import net.miginfocom.swing.MigLayout;
 
-@SuppressWarnings("unused")
 @Slf4j
 public class PHeatInputPlugin extends ANullPlugin {
 
     private static final String INPUT = I18n.get("HeatResultInput");
-
-    private int bahnen = -1;
 
     private JGlassPanel<JPanel> main = null;
 
@@ -81,8 +58,6 @@ public class PHeatInputPlugin extends ANullPlugin {
     private JComboBox<String> heat = null;
     private JLabel discipline = null;
     private JLabel agegroup = null;
-
-    private IHeatInputStrategy strategy = null;
 
     private JLabel[] names = null;
     private JLabel[] organisations = null;
@@ -101,19 +76,13 @@ public class PHeatInputPlugin extends ANullPlugin {
 
     private NextHeatListener nextHeatListener = null;
 
-    private ASchwimmer[] swimmers = null;
-    @SuppressWarnings("rawtypes")
-    private AWettkampf wk = null;
+    private boolean byTimes = true;
 
     private IPluginManager controller = null;
     private SessionPlugin core = null;
     private FEditorPlugin editor = null;
-    private Zeiteingabe zeiteingabe = null;
     private MZielrichterentscheidPlugin zeplugin = null;
-
-    public PHeatInputPlugin() {
-        // Nothing to do
-    }
+    private LaufeingabePresenter presenter = null;
 
     private void createPanel() {
         nextHeatListener = new NextHeatListener();
@@ -246,199 +215,20 @@ public class PHeatInputPlugin extends ANullPlugin {
         core = (SessionPlugin) controller.getFeature("de.df.jauswertung.core", uid);
         editor = (FEditorPlugin) controller.getFeature("de.df.jauswertung.editor", uid);
         zeplugin = (MZielrichterentscheidPlugin) controller.getPlugin("de.df.jauswertung.zielrichterentscheid", uid);
-        zeiteingabe = core.createZeiteingabe(this);
+        presenter = new LaufeingabePresenter(core::getWettkampf, core.createZeiteingabe(this),
+                () -> zeplugin.isZielrichterentscheidEnabled());
+        presenter.setView(new Ansicht());
     }
 
-    @SuppressWarnings("rawtypes")
     @Override
     public void dataUpdated(UpdateEvent due) {
         if (main == null) {
             return;
         }
-
         if (due.isSource(this)) {
             return;
         }
-
-        wk = core.getWettkampf();
-        if (wk.isHeatBased()) {
-            OWLaufliste<?> laufliste = wk.getLauflisteOW();
-            if (laufliste.isEmpty()) {
-                main.setEnabled(false);
-                return;
-            }
-        } else {
-            Laufliste laufliste = wk.getLaufliste();
-            if ((laufliste.getLaufliste() == null) || (laufliste.getLaufliste().isEmpty())) {
-                main.setEnabled(false);
-            }
-        }
-        updatePanel(due);
-    }
-
-    private boolean byTimes = true;
-
-    void updatePanel(UpdateEvent due) {
-        if (wk.isHeatBased()) {
-            strategy = new HeatInputStrategyByHeat<>();
-        } else {
-            strategy = new HeatInputStrategyByTime<>();
-        }
-        strategy.init();
-
-        // Updating Panel
-        EDTUtils.setEnabled(main, !strategy.isEmpty());
-        if (strategy.isEmpty()) {
-            return;
-        }
-
-        boolean byTimesNew = FormelManager.getInstance().get(wk.getRegelwerk().getFormelID()).getDataType()
-                .equals(DataType.TIME);
-
-        int b = strategy.getBahnen();
-
-        if (bahnen != b || byTimesNew != byTimes) {
-            bahnen = b;
-            byTimes = byTimesNew;
-
-            // Updating datastructures
-            swimmers = new ASchwimmer[bahnen];
-
-            // Updating heatPanel
-            heatPanel.removeAll();
-            FormLayout layout;
-            if (byTimes) {
-                layout = new FormLayout(
-                        "4dlu,fill:default,4dlu,fill:default:grow,4dlu,fill:default:grow,4dlu,fill:default:grow,4dlu,fill:default,4dlu,fill:default,"
-                                + "4dlu,fill:default,4dlu,center:default,4dlu,fill:default,4dlu,fill:default,4dlu,fill:default,4dlu",
-                        FormLayoutUtils.createLayoutString(bahnen + 1));
-                layout.setColumnGroups(new int[][]{{14, 16, 18, 20}});
-            } else {
-                layout = new FormLayout(
-                        "4dlu,fill:default,4dlu,fill:default:grow,4dlu,fill:default:grow,4dlu,fill:default:grow,4dlu,fill:default,4dlu,fill:default,"
-                                + "0dlu,0dlu,4dlu,center:default,4dlu,fill:default,4dlu,fill:default,4dlu,fill:default,4dlu",
-                        FormLayoutUtils.createLayoutString(bahnen + 1));
-                layout.setColumnGroups(new int[][]{{14, 18, 20}});
-            }
-            FormLayoutUtils.setRowGroups(layout, bahnen + 1);
-            heatPanel.setLayout(layout);
-
-            heatPanel.add(new JLabel(strategy.getSortingLabel()), CC.xy(2, 2, "center,center"));
-            heatPanel.add(new JLabel(I18n.get("Name")), CC.xy(4, 2, "center,center"));
-            heatPanel.add(new JLabel(I18n.get("Organisation")), CC.xy(6, 2, "center,center"));
-            heatPanel.add(new JLabel(I18n.get("AgeGroup")), CC.xy(8, 2, "center,center"));
-            heatPanel.add(new JLabel(I18n.get("StartnumberShort")), CC.xy(12, 2, "center,center"));
-            heatPanel.add(new JLabel(I18n.get("Input")), CC.xy(14, 2, "center,center"));
-            if (byTimes) {
-                heatPanel.add(new JLabel(I18n.get("Time")), CC.xy(16, 2, "center,center"));
-            }
-            heatPanel.add(new JLabel(I18n.get("Penalty")), CC.xy(18, 2, "center,center"));
-            heatPanel.add(new JLabel(strategy.getSortingLabel()), CC.xy(22, 2, "center,center"));
-
-            names = new JLabel[bahnen];
-            organisations = new JLabel[bahnen];
-            agegroups = new JLabel[bahnen];
-            startnumbers = new JLabel[bahnen];
-            inputs = new JIntegerField[bahnen];
-            if (byTimes) {
-                times = new JTimeField[bahnen];
-            }
-            dl = new SessionedDocumentListener[bahnen];
-            fl = new HighPointsListener[bahnen];
-            swimmers = new ASchwimmer[bahnen];
-            penalties = new JButton[bahnen];
-            penaltiestext = new JLabel[bahnen];
-            icons = new JIcon[bahnen];
-
-            for (int x = 0; x < bahnen; x++) {
-                names[x] = new JLabel();
-                organisations[x] = new JLabel();
-                agegroups[x] = new JLabel();
-                startnumbers[x] = new JLabel();
-                dl[x] = new SessionedDocumentListener(
-                        new TimeInputListener(new HeatInputConsumer(x), this, controller));
-                fl[x] = new HighPointsListener(x);
-                if (byTimes) {
-                    inputs[x] = new JIntegerField(JIntegerField.EMPTY_FIELD, JTimeField.MAX_TIME, false, true);
-                    inputs[x].setToolTipText(I18n.getToolTip("TimeInputField"));
-                    inputs[x].setValidator((Validator) value -> {
-                        value = value / 100;
-                        if ((value % 100) >= 60) {
-                            return false;
-                        }
-                        value = value / 100;
-                        return value < 1000;
-                    });
-                } else {
-                    inputs[x] = new JIntegerField(JIntegerField.EMPTY_FIELD, Integer.MAX_VALUE, false, true);
-                    inputs[x].setToolTipText(I18n.getToolTip("RankInputField"));
-                }
-                inputs[x].addKeyListener(nextHeatListener);
-                inputs[x].getDocument().addDocumentListener(dl[x]);
-                inputs[x].addFocusListener(fl[x]);
-                inputs[x].setAutoSelectAll(true);
-                inputs[x].setHorizontalAlignment(SwingConstants.RIGHT);
-                if (byTimes) {
-                    times[x] = new JTimeField(inputs[x]);
-                }
-                penaltiestext[x] = new JLabel();
-                penalties[x] = new JButton(I18n.get("Penalty"));
-                penalties[x].setToolTipText(I18n.getToolTip("PenaltyButton"));
-                penalties[x].addActionListener(new PenaltyListener(x));
-
-                icons[x] = new JIcon(IconManager.getSmallIcon("warn").getImage());
-                icons[x].setVisible(false);
-
-                heatPanel.add(new JLabel("" + (x + 1)), CC.xy(2, 4 + 2 * x, "center,center"));
-                heatPanel.add(names[x], CC.xy(4, 4 + 2 * x));
-                heatPanel.add(organisations[x], CC.xy(6, 4 + 2 * x));
-                heatPanel.add(agegroups[x], CC.xy(8, 4 + 2 * x, "center,center"));
-                heatPanel.add(icons[x], CC.xy(10, 4 + 2 * x, "center,center"));
-                heatPanel.add(startnumbers[x], CC.xy(12, 4 + 2 * x, "center,center"));
-                heatPanel.add(inputs[x], CC.xy(14, 4 + 2 * x));
-                if (byTimes) {
-                    heatPanel.add(times[x], CC.xy(16, 4 + 2 * x));
-                }
-                heatPanel.add(penaltiestext[x], CC.xy(18, 4 + 2 * x));
-                heatPanel.add(penalties[x], CC.xy(20, 4 + 2 * x));
-                heatPanel.add(new JLabel("" + (x + 1)), CC.xy(22, 4 + 2 * x, "center,center"));
-            }
-        }
-
-        if (due != null && (due.getChangeReason() & REASON_LAUF_LIST_CHANGED) > 0) {
-            strategy.heatlistChanged();
-        }
-        updateInputFields();
-    }
-
-    private volatile boolean update = false;
-
-    synchronized void updateInputFields() {
-        int index = heat.getSelectedIndex();
-        if (index < 0) {
-            index = 0;
-        }
-
-        if (update) {
-            return;
-        }
-        try {
-            if (update) {
-                return;
-            }
-            update = true;
-            strategy.updateInputFields(index);
-        } finally {
-            update = false;
-        }
-    }
-
-    void updatePenalty(int x) {
-        int index = heat.getSelectedIndex();
-        if (index < 0) {
-            index = 0;
-        }
-        strategy.updatePenalty(index, x);
+        presenter.aktualisiere(due.getChangeReason());
     }
 
     @Override
@@ -544,39 +334,292 @@ public class PHeatInputPlugin extends ANullPlugin {
         }
     }
 
-    private class PenaltyListener implements ActionListener {
+    private final class Ansicht implements LaufeingabeView {
+
+        @Override
+        public int getLauf() {
+            return heat.getSelectedIndex();
+        }
+
+        @Override
+        public int getLaufanzahl() {
+            return heat.getItemCount();
+        }
+
+        @Override
+        public int getZeit(int bahn) {
+            return byTimes ? times[bahn].getTimeAsInt() : inputs[bahn].getInt();
+        }
+
+        @Override
+        public void setAktiv(boolean aktiv) {
+            EDTUtils.setEnabled(main, aktiv);
+        }
+
+        @Override
+        public void zeigeBahnen(int anzahl, boolean nachZeiten, String sortierung) {
+            byTimes = nachZeiten;
+            heatPanel.removeAll();
+            FormLayout layout;
+            if (byTimes) {
+                layout = new FormLayout(
+                        "4dlu,fill:default,4dlu,fill:default:grow,4dlu,fill:default:grow,4dlu,fill:default:grow,4dlu,fill:default,4dlu,fill:default,"
+                                + "4dlu,fill:default,4dlu,center:default,4dlu,fill:default,4dlu,fill:default,4dlu,fill:default,4dlu",
+                        FormLayoutUtils.createLayoutString(anzahl + 1));
+                layout.setColumnGroups(new int[][]{{14, 16, 18, 20}});
+            } else {
+                layout = new FormLayout(
+                        "4dlu,fill:default,4dlu,fill:default:grow,4dlu,fill:default:grow,4dlu,fill:default:grow,4dlu,fill:default,4dlu,fill:default,"
+                                + "0dlu,0dlu,4dlu,center:default,4dlu,fill:default,4dlu,fill:default,4dlu,fill:default,4dlu",
+                        FormLayoutUtils.createLayoutString(anzahl + 1));
+                layout.setColumnGroups(new int[][]{{14, 18, 20}});
+            }
+            FormLayoutUtils.setRowGroups(layout, anzahl + 1);
+            heatPanel.setLayout(layout);
+
+            heatPanel.add(new JLabel(sortierung), CC.xy(2, 2, "center,center"));
+            heatPanel.add(new JLabel(I18n.get("Name")), CC.xy(4, 2, "center,center"));
+            heatPanel.add(new JLabel(I18n.get("Organisation")), CC.xy(6, 2, "center,center"));
+            heatPanel.add(new JLabel(I18n.get("AgeGroup")), CC.xy(8, 2, "center,center"));
+            heatPanel.add(new JLabel(I18n.get("StartnumberShort")), CC.xy(12, 2, "center,center"));
+            heatPanel.add(new JLabel(I18n.get("Input")), CC.xy(14, 2, "center,center"));
+            if (byTimes) {
+                heatPanel.add(new JLabel(I18n.get("Time")), CC.xy(16, 2, "center,center"));
+            }
+            heatPanel.add(new JLabel(I18n.get("Penalty")), CC.xy(18, 2, "center,center"));
+            heatPanel.add(new JLabel(sortierung), CC.xy(22, 2, "center,center"));
+
+            names = new JLabel[anzahl];
+            organisations = new JLabel[anzahl];
+            agegroups = new JLabel[anzahl];
+            startnumbers = new JLabel[anzahl];
+            inputs = new JIntegerField[anzahl];
+            if (byTimes) {
+                times = new JTimeField[anzahl];
+            }
+            dl = new SessionedDocumentListener[anzahl];
+            fl = new HighPointsListener[anzahl];
+            penalties = new JButton[anzahl];
+            penaltiestext = new JLabel[anzahl];
+            icons = new JIcon[anzahl];
+
+            for (int x = 0; x < anzahl; x++) {
+                names[x] = new JLabel();
+                organisations[x] = new JLabel();
+                agegroups[x] = new JLabel();
+                startnumbers[x] = new JLabel();
+                dl[x] = new SessionedDocumentListener(
+                        new TimeInputListener(new HeatInputConsumer(x), PHeatInputPlugin.this, controller));
+                fl[x] = new HighPointsListener(x);
+                if (byTimes) {
+                    inputs[x] = new JIntegerField(JIntegerField.EMPTY_FIELD, JTimeField.MAX_TIME, false, true);
+                    inputs[x].setToolTipText(I18n.getToolTip("TimeInputField"));
+                    inputs[x].setValidator((Validator) value -> {
+                        value = value / 100;
+                        if ((value % 100) >= 60) {
+                            return false;
+                        }
+                        value = value / 100;
+                        return value < 1000;
+                    });
+                } else {
+                    inputs[x] = new JIntegerField(JIntegerField.EMPTY_FIELD, Integer.MAX_VALUE, false, true);
+                    inputs[x].setToolTipText(I18n.getToolTip("RankInputField"));
+                }
+                inputs[x].addKeyListener(nextHeatListener);
+                inputs[x].getDocument().addDocumentListener(dl[x]);
+                inputs[x].addFocusListener(fl[x]);
+                inputs[x].setAutoSelectAll(true);
+                inputs[x].setHorizontalAlignment(SwingConstants.RIGHT);
+                if (byTimes) {
+                    times[x] = new JTimeField(inputs[x]);
+                }
+                penaltiestext[x] = new JLabel();
+                penalties[x] = new JButton(I18n.get("Penalty"));
+                penalties[x].setToolTipText(I18n.getToolTip("PenaltyButton"));
+                penalties[x].addActionListener(new PenaltyListener(x));
+
+                icons[x] = new JIcon(IconManager.getSmallIcon("warn").getImage());
+                icons[x].setVisible(false);
+
+                heatPanel.add(new JLabel("" + (x + 1)), CC.xy(2, 4 + 2 * x, "center,center"));
+                heatPanel.add(names[x], CC.xy(4, 4 + 2 * x));
+                heatPanel.add(organisations[x], CC.xy(6, 4 + 2 * x));
+                heatPanel.add(agegroups[x], CC.xy(8, 4 + 2 * x, "center,center"));
+                heatPanel.add(icons[x], CC.xy(10, 4 + 2 * x, "center,center"));
+                heatPanel.add(startnumbers[x], CC.xy(12, 4 + 2 * x, "center,center"));
+                heatPanel.add(inputs[x], CC.xy(14, 4 + 2 * x));
+                if (byTimes) {
+                    heatPanel.add(times[x], CC.xy(16, 4 + 2 * x));
+                }
+                heatPanel.add(penaltiestext[x], CC.xy(18, 4 + 2 * x));
+                heatPanel.add(penalties[x], CC.xy(20, 4 + 2 * x));
+                heatPanel.add(new JLabel("" + (x + 1)), CC.xy(22, 4 + 2 * x, "center,center"));
+            }
+        }
+
+        @Override
+        public void zeigeLaeufe(List<String> namen, int gewaehlt) {
+            heat.removeAllItems();
+            heat.setModel(new DefaultComboBoxModel<>(namen.toArray(String[]::new)));
+            if (gewaehlt >= 0) {
+                heat.setSelectedIndex(gewaehlt);
+            }
+        }
+
+        @Override
+        public void zeigeLauf(String disziplin, String altersklasse) {
+            discipline.setText(disziplin);
+            agegroup.setText(altersklasse);
+        }
+
+        @Override
+        public void zeigeBlaettern(boolean zurueck, boolean weiter) {
+            previous.setEnabled(zurueck);
+            next.setEnabled(weiter);
+        }
+
+        @Override
+        public void zeigeBahn(int bahn, Bahnzeile inhalt) {
+            inputs[bahn].setEnabled(inhalt.aktiv());
+            penalties[bahn].setEnabled(inhalt.aktiv());
+            if (inhalt.zeit() == 0) {
+                clearInput(bahn);
+            } else {
+                setTime(bahn, inhalt.zeit());
+            }
+            names[bahn].setText(inhalt.name());
+            organisations[bahn].setText(inhalt.gliederung());
+            agegroups[bahn].setText(inhalt.altersklasse());
+            startnumbers[bahn].setText(inhalt.startnummer());
+            penaltiestext[bahn].setText(inhalt.strafe());
+            if (inhalt.zeitlimit() != null) {
+                icons[bahn].setVisible(inhalt.zeitlimit());
+            }
+        }
+
+        @Override
+        public void zeigeStrafe(int bahn, String strafe) {
+            penaltiestext[bahn].setText(strafe);
+        }
+
+        @Override
+        public void zeigeZeitlimit(int bahn, boolean ueberschritten) {
+            icons[bahn].setVisible(ueberschritten);
+        }
+
+        @Override
+        public void zeigeAktionen(boolean zieleinlaufMoeglich, boolean zielrichterentscheidMoeglich) {
+            zieleinlauf.setEnabled(zieleinlaufMoeglich);
+            zielrichterentscheid.setEnabled(zielrichterentscheidMoeglich);
+        }
+
+        @Override
+        public boolean bestaetigeZeit(ASchwimmer s, int zeit) {
+            return TimeWarnings.confirmTime(controller.getWindow(), s, zeit);
+        }
+
+        @Override
+        public void markiereZeit(int bahn) {
+            EDTUtils.requestFocus(controller.getWindow(), inputs[bahn]);
+        }
+
+        @Override
+        public void fokussiere(int bahn) {
+            if (bahn >= 0 && bahn < inputs.length) {
+                EDTUtils.waitOnEDT();
+                EDTUtils.executeOnEDTAsync(() -> EDTUtils.requestFocus(controller.getWindow(), inputs[bahn]));
+            }
+        }
+
+        @Override
+        public void meldeFehlendeZeiten() {
+            Toolkit.getDefaultToolkit().beep();
+        }
+
+        @SuppressWarnings({"rawtypes", "unchecked"})
+        @Override
+        public void oeffneZieleinlauf(Lauf<?> lauf) {
+            new JZieleinlaufDialog(controller.getWindow(), (Lauf) lauf, PHeatInputPlugin.this::nachZieleinlauf)
+                    .setVisible(true);
+        }
+
+        @SuppressWarnings({"rawtypes", "unchecked"})
+        @Override
+        public void oeffneZieleinlauf(OWLauf<?> lauf) {
+            new JZieleinlaufDialog(controller.getWindow(), (OWLauf) lauf, PHeatInputPlugin.this::nachZieleinlauf)
+                    .setVisible(true);
+        }
+
+        @SuppressWarnings({"rawtypes", "unchecked"})
+        private AWettkampf wettkampf() {
+            return core.getWettkampf();
+        }
+
+        @SuppressWarnings("unchecked")
+        @Override
+        public void oeffneStrafen(ASchwimmer s, int disziplin) {
+            editor.runPenaltyEditor(wettkampf(), s, disziplin);
+        }
+
+        @SuppressWarnings("unchecked")
+        @Override
+        public void oeffneStrafen(ASchwimmer s, String runde) {
+            editor.runPenaltyEditor(wettkampf(), s, runde);
+        }
+
+        @SuppressWarnings("unchecked")
+        @Override
+        public void oeffneStrafpunkte(ASchwimmer s, int disziplin) {
+            editor.runPenaltyPoints(wettkampf(), s, disziplin);
+        }
+
+        @SuppressWarnings("unchecked")
+        @Override
+        public void oeffneStrafpunkte(ASchwimmer s, String runde) {
+            editor.runPenaltyPoints(wettkampf(), s, runde);
+        }
+
+        @SuppressWarnings("unchecked")
+        @Override
+        public void oeffneStrafcode(ASchwimmer s, int disziplin) {
+            editor.runPenaltyCode(wettkampf(), s, disziplin, core.getWettkampf().getStrafen());
+        }
+
+        @SuppressWarnings("unchecked")
+        @Override
+        public void oeffneStrafcode(ASchwimmer s, String runde) {
+            editor.runPenaltyCode(wettkampf(), s, runde, core.getWettkampf().getStrafen());
+        }
+
+        @Override
+        public void oeffneMittelzeit(ASchwimmer s, int disziplin, int bahn) {
+            editor.runMeanTimeEditor(s, disziplin, finishedSuccessfully -> {
+                if (finishedSuccessfully && !hasNextLane(bahn, false)) {
+                    zeigeZieleinlauf();
+                }
+            });
+        }
+    }
+
+    private void nachZieleinlauf(boolean weiter) {
+        if (weiter) {
+            nextHeat();
+        }
+    }
+
+    private class PenaltyListener implements java.awt.event.ActionListener {
 
         private final int index;
 
-        public PenaltyListener(int x) {
-            if ((x < 0) || (x >= bahnen)) {
-                throw new IllegalArgumentException("Index to large! Should be 0 <=" + x + "<" + bahnen + ".");
-            }
+        PenaltyListener(int x) {
             index = x;
         }
 
         @Override
-        public void actionPerformed(ActionEvent arg0) {
-            strategy.runPenaltyEditor(heat.getSelectedIndex(), index);
+        public void actionPerformed(java.awt.event.ActionEvent arg0) {
+            presenter.oeffneStrafen(index);
         }
-    }
-
-    private boolean confirmStoredTime(ASchwimmer s, int disziplin) {
-        int zeit = s.getZeit(disziplin);
-        return zeiteingabe.pruefeZeit(s, disziplin, zeit) == Zeitpruefung.PLAUSIBEL
-                || TimeWarnings.confirmTime(controller.getWindow(), s, zeit);
-    }
-
-    private boolean hasHighPoints(int index) {
-        if (swimmers[index] == null) {
-            return true;
-        }
-        if (!confirmStoredTime(swimmers[index], strategy.getDiscipline(index))) {
-            JIntegerField input = inputs[index];
-            EDTUtils.requestFocus(controller.getWindow(), input);
-            return false;
-        }
-        return true;
     }
 
     private final class HighPointsListener extends FocusAdapter {
@@ -603,38 +646,26 @@ public class PHeatInputPlugin extends ANullPlugin {
             if (data2.equals(data)) {
                 return true;
             }
-            return hasHighPoints(index);
+            return presenter.bestaetigeZeit(index);
         }
     }
 
     private class HeatInputConsumer implements TimeInputAdapter {
         private final int index;
 
-        public HeatInputConsumer(int index) {
-            if ((index < 0) || (index >= bahnen)) {
-                throw new IllegalArgumentException("Index to large! Should be 0 <=" + index + "<" + bahnen + ".");
-            }
+        HeatInputConsumer(int index) {
             this.index = index;
         }
 
+        @Override
         public void updateTime() {
-            changeTime();
-            updatePenalty();
-
-        }
-
-        private void changeTime() {
-            synchronized (controller) {
-                if (update) {
-                    return;
-                }
-                strategy.changeTime(heat.getSelectedIndex(), index);
-            }
+            presenter.zeitGeaendert(index);
+            presenter.strafeGeaendert(index);
         }
 
         @Override
         public ASchwimmer getSchwimmer() {
-            return swimmers[index];
+            return presenter.getSchwimmer(index);
         }
 
         @Override
@@ -644,85 +675,67 @@ public class PHeatInputPlugin extends ANullPlugin {
 
         @Override
         public boolean checkHighPoints() {
-            return PHeatInputPlugin.this.hasHighPoints(index);
-        }
-
-        public int getIndex() {
-            return index;
+            return presenter.bestaetigeZeit(index);
         }
 
         @Override
         public int getDiscipline() {
-            return strategy.getDiscipline(index);
+            return presenter.getDisziplin(index);
         }
 
         @Override
         public void zeigeZieleinlauf() {
-            PHeatInputPlugin.this.zeigeZieleinlauf();
-
+            presenter.zeigeZieleinlauf();
         }
 
         @Override
         public boolean setStrafen(List<Strafe> strafen) {
-            return strategy.setStrafen(heat.getSelectedIndex(), index, strafen);
-
+            return presenter.setStrafen(index, strafen);
         }
 
         @Override
         public void updatePenalty() {
-            PHeatInputPlugin.this.updatePenalty(index);
-
+            presenter.strafeGeaendert(index);
         }
 
         @Override
         public void addStrafe(Strafe strafe) {
-            strategy.addStrafe(heat.getSelectedIndex(), index, strafe);
-
+            presenter.addStrafe(index, strafe);
         }
 
         @Override
         public void runMeanTimeEditor() {
-            strategy.runMeanTimeEditor(getIndex(), finishedSuccessfully -> {
-                if (!finishedSuccessfully) {
-                    return;
-                }
-                if (!hasNextLane(getIndex(), false)) {
-                    zeigeZieleinlauf();
-                }
-            });
+            presenter.oeffneMittelzeit(index);
         }
 
         @Override
         public boolean isByTimes() {
-            return byTimes;
+            return presenter.isNachZeiten();
         }
 
         @Override
         public void runPenaltyPoints() {
-            strategy.runPenaltyPoints(heat.getSelectedIndex(), getIndex());
-
+            presenter.oeffneStrafpunkte(index);
         }
 
         @Override
         public void runPenaltyCode() {
-            strategy.runPenaltyCode(heat.getSelectedIndex(), getIndex());
-
+            presenter.oeffneStrafcode(index);
         }
 
         @SuppressWarnings("rawtypes")
         @Override
         public AWettkampf getCompetition() {
-            return wk;
+            return core.getWettkampf();
         }
     }
 
-    class HeatActionListener implements ActionListener {
+    class HeatActionListener implements java.awt.event.ActionListener {
 
         @Override
-        public void actionPerformed(ActionEvent arg0) {
+        public void actionPerformed(java.awt.event.ActionEvent arg0) {
             try {
-                int index = heat.getSelectedIndex();
-                strategy.heatChanged(index);
+                presenter.laufGewaehlt(heat.getSelectedIndex());
             } catch (NullPointerException npe) {
                 log.warn("Problem during HeatActionListener", npe);
             }
@@ -838,599 +851,6 @@ public class PHeatInputPlugin extends ANullPlugin {
     }
 
     void zeigeZieleinlauf() {
-        strategy.zeigeZieleinlauf();
+        presenter.zeigeZieleinlauf();
     }
-
-    interface IHeatInputStrategy {
-        public int getBahnen();
-
-        public void runMeanTimeEditor(int index, BooleanConsumer iSimpleCallback);
-
-        public String getSortingLabel();
-
-        public void zeigeZieleinlauf();
-
-        public void addStrafe(int index, int lane, Strafe disqualifikation);
-
-        public boolean setStrafen(int index, int lane, List<Strafe> linkedList);
-
-        public void runPenaltyCode(int index, int lane);
-
-        public void runPenaltyPoints(int index, int lane);
-
-        public int getDiscipline(int index);
-
-        public void runPenaltyEditor(int index, int lane);
-
-        public void changeTime(int index, int lane);
-
-        public void updatePenalty(int index, int lane);
-
-        public void heatChanged(int index);
-
-        public void updateInputFields(int index);
-
-        public boolean isEmpty();
-
-        public void heatlistChanged();
-
-        public void init();
-
-        public boolean isTimeLimitBroken(int index, int lane);
-    }
-
-    class HeatInputStrategyByTime<T extends ASchwimmer> implements IHeatInputStrategy {
-
-        int[] disciplines = new int[0];
-
-        @Override
-        public void init() {
-        }
-
-        @Override
-        public int getBahnen() {
-            return wk.getIntegerProperty(HEATS_LANES);
-        }
-
-        @SuppressWarnings("unchecked")
-        @Override
-        public void heatlistChanged() {
-            wk = core.getWettkampf();
-
-            disciplines = Arrays.copyOf(disciplines, getBahnen());
-
-            HeatsNumberingScheme scheme = wk.getHeatsNumberingScheme();
-
-            Laufliste<T> ll = wk.getLaufliste();
-            int index = heat.getSelectedIndex();
-            heat.removeAllItems();
-            String[] items = ll.getLaufliste().stream().map(tLauf -> tLauf.getName(scheme)).toArray(String[]::new);
-            heat.setModel(new DefaultComboBoxModel<>(items));
-            if (index != -1) {
-                heat.setSelectedIndex(index);
-            } else {
-                heat.setSelectedIndex(heat.getItemCount() > 0 ? 0 : -1);
-            }
-        }
-
-        @Override
-        @SuppressWarnings("unchecked")
-        public boolean isEmpty() {
-            wk = core.getWettkampf();
-            Laufliste<T> ll = wk.getLaufliste();
-            return ll.isEmpty();
-        }
-
-        @Override
-        @SuppressWarnings("unchecked")
-        public void updateInputFields(int index) {
-            if (index < 0) {
-                return;
-            }
-
-            if (disciplines.length != getBahnen()) {
-                disciplines = Arrays.copyOf(disciplines, getBahnen());
-            }
-
-            Lauf<T> current = (Lauf<T>) wk.getLaufliste().getLaufliste().get(index);
-            updateZieleinlauf(current);
-            for (int x = 0; x < current.getBahnen(); x++) {
-                swimmers[x] = current.getSchwimmer(x);
-                disciplines[x] = current.getDisznummer(x);
-                if (swimmers[x] == null) {
-                    inputs[x].setEnabled(false);
-                    penalties[x].setEnabled(false);
-                    clearInput(x);
-                    names[x].setText("");
-                    organisations[x].setText("");
-                    agegroups[x].setText("");
-                    startnumbers[x].setText("");
-                    penaltiestext[x].setText("");
-                    icons[x].setVisible(false);
-                } else {
-                    inputs[x].setEnabled(true);
-                    penalties[x].setEnabled(true);
-
-                    ASchwimmer s = swimmers[x];
-
-                    if (s.getZeit(disciplines[x]) == 0) {
-                        clearInput(x);
-                    } else {
-                        setTime(x, s.getZeit(disciplines[x]));
-                    }
-                    names[x].setText(s.getName());
-                    String q = s.getQualifikationsebene();
-                    if (!q.isEmpty()) {
-                        q = " (" + q + ")";
-                    }
-                    organisations[x].setText(s.getGliederung() + q);
-                    agegroups[x].setText(s.getAK().toString() + " " + I18n.geschlechtToString(s));
-                    startnumbers[x].setText(StartnumberFormatManager.format(s));
-                    penaltiestext[x].setText(
-                            PenaltyUtils.getPenaltyShortText(s.getAkkumulierteStrafe(disciplines[x]), s.getAK()));
-                    icons[x].setVisible(strategy.isTimeLimitBroken(index, x));
-                }
-            }
-        }
-
-        @Override
-        @SuppressWarnings("unchecked")
-        public void heatChanged(int index) {
-            if (index >= 0) {
-                Lauf<T> lauf = (Lauf<T>) wk.getLaufliste().getLaufliste().get(index);
-                discipline.setText(lauf.getDisziplin());
-                agegroup.setText(lauf.getAltersklasse(false));
-            }
-            previous.setEnabled(index > 0);
-            next.setEnabled(index + 1 < heat.getItemCount());
-            updateInputFields(index);
-        }
-
-        @SuppressWarnings("rawtypes")
-        private void updateZieleinlauf(Lauf l) {
-            zieleinlauf.setEnabled(l.alleZeitenEingegeben());
-            zielrichterentscheid.setEnabled(zeplugin.isZielrichterentscheidEnabled());
-        }
-
-        @Override
-        @SuppressWarnings("unchecked")
-        public void updatePenalty(int index, int lane) {
-            Lauf<T> current = (Lauf<T>) wk.getLaufliste().getLaufliste().get(index);
-            swimmers[lane] = current.getSchwimmer(lane);
-            disciplines[lane] = current.getDisznummer(lane);
-            if (swimmers[lane] == null) {
-                penaltiestext[lane].setText("");
-            } else {
-                ASchwimmer s = swimmers[lane];
-                penaltiestext[lane].setText(
-                        PenaltyUtils.getPenaltyShortText(s.getAkkumulierteStrafe(disciplines[lane]), s.getAK()));
-            }
-            updateZieleinlauf(current);
-        }
-
-        @Override
-        public void changeTime(int index, int lane) {
-            int zeit = byTimes ? times[lane].getTimeAsInt() : inputs[lane].getInt();
-            zeiteingabe.setZeit(swimmers[lane], disciplines[lane], zeit);
-            if (byTimes) {
-                icons[lane].setVisible(isTimeLimitBroken(index, lane));
-            }
-        }
-
-        @Override
-        public boolean isTimeLimitBroken(int index, int lane) {
-            ASchwimmer s = swimmers[lane];
-            if (s == null) {
-                return false;
-            }
-
-            int disciplineIndex = getDiscipline(lane);
-            String disziplin = s.getAK().getDisziplin(disciplineIndex, s.isMaennlich()).getName();
-            int time = s.getZeit(disciplineIndex);
-            Strafe penalty = s.getAkkumulierteStrafe(disciplineIndex);
-
-            if (time <= 0) {
-                return false;
-            }
-
-            TimelimitsContainer tlc = s.getWettkampf().getTimelimits();
-            return tlc.isBrokenBy(time, penalty, disziplin, s,
-                                  wk.getIntegerProperty(PropertyConstants.YEAR_OF_COMPETITION), 0);
-        }
-
-        @Override
-        public int getDiscipline(int index) {
-            return disciplines[index];
-        }
-
-        @Override
-        @SuppressWarnings("unchecked")
-        public void runPenaltyEditor(int index, int lane) {
-            editor.runPenaltyEditor(wk, swimmers[lane], disciplines[lane]);
-        }
-
-        @SuppressWarnings("unchecked")
-        @Override
-        public void runPenaltyPoints(int index, int lane) {
-            editor.runPenaltyPoints(wk, swimmers[lane], disciplines[lane]);
-        }
-
-        @SuppressWarnings("unchecked")
-        @Override
-        public void runPenaltyCode(int index, int lane) {
-            editor.runPenaltyCode(wk, swimmers[lane], disciplines[lane], wk.getStrafen());
-        }
-
-        @Override
-        public boolean setStrafen(int index, int lane, List<Strafe> strafen) {
-            if (swimmers[lane].getStrafen(disciplines[lane]).isEmpty() && strafen.isEmpty()) {
-                return false;
-            }
-            swimmers[lane].setStrafen(disciplines[lane], strafen);
-            return true;
-        }
-
-        @Override
-        public void addStrafe(int index, int lane, Strafe strafe) {
-            swimmers[lane].addStrafe(disciplines[lane], strafe);
-        }
-
-        @SuppressWarnings({"rawtypes", "unchecked"})
-        @Override
-        public void zeigeZieleinlauf() {
-            Lauf lauf = (Lauf) wk.getLaufliste().getLaufliste().get(heat.getSelectedIndex());
-            if (!lauf.alleZeitenEingegeben()) {
-                Toolkit.getDefaultToolkit().beep();
-                return;
-            }
-            new JZieleinlaufDialog(controller.getWindow(), lauf, result -> {
-                if (result) {
-                    nextHeat();
-                }
-            }).setVisible(true);
-        }
-
-        @Override
-        public String getSortingLabel() {
-            return I18n.get("Lane");
-        }
-
-        @Override
-        public void runMeanTimeEditor(int index, BooleanConsumer iSimpleCallback) {
-            editor.runMeanTimeEditor(swimmers[index], getDiscipline(index), iSimpleCallback);
-        }
-    }
-
-    class HeatInputStrategyByHeat<T extends ASchwimmer> implements IHeatInputStrategy {
-
-        private class HeatInfo {
-
-            public final String Item1;
-            public final OWDisziplin<T> Item2;
-            public final OWLauf<T> Item3;
-
-            public HeatInfo(String a, OWDisziplin<T> b, OWLauf<T> c) {
-                Item1 = a;
-                Item2 = b;
-                Item3 = c;
-            }
-        }
-
-        private LinkedList<HeatInfo> owlaeufe = null;
-
-        @Override
-        public void init() {
-            heatlistChanged();
-        }
-
-        @Override
-        public int getBahnen() {
-            int index = heat.getSelectedIndex();
-            if (index < 0) {
-                return 0;
-            }
-            if (index >= owlaeufe.size()) {
-                return 0;
-            }
-            HeatInfo info = owlaeufe.get(index);
-            OWDisziplin<T> d = info.Item2;
-            if (d == null) {
-                return 0;
-            }
-            return d.getBahnen();
-        }
-
-        @SuppressWarnings({"rawtypes", "unchecked"})
-        @Override
-        public void heatlistChanged() {
-            wk = core.getWettkampf();
-            owlaeufe = new LinkedList<>();
-            OWLaufliste ll = wk.getLauflisteOW();
-
-            OWDisziplin<T>[] dx = ll.getDisziplinen();
-            Arrays.sort(dx, new Comparator<OWDisziplin<T>>() {
-
-                @Override
-                public int compare(OWDisziplin<T> o1, OWDisziplin<T> o2) {
-                    int roundId1 = wk.getRegelwerk().getRundenId(o1);
-                    int roundId2 = wk.getRegelwerk().getRundenId(o2);
-                    int diff = roundId1 - roundId2;
-                    if (diff != 0) {
-                        return diff;
-                    }
-                    diff = o1.akNummer - o2.akNummer;
-                    if (diff != 0) {
-                        return diff;
-                    }
-                    diff = (o1.maennlich ? 1 : 0) - (o2.maennlich ? 1 : 0);
-                    if (diff != 0) {
-                        return diff;
-                    }
-                    diff = o1.disziplin - o2.disziplin;
-                    if (diff != 0) {
-                        return diff;
-                    }
-                    diff = o1.round - o2.round;
-                    return diff;
-                }
-            });
-
-            for (OWDisziplin d : dx) {
-                for (OWLauf l : (LinkedList<OWLauf>) d.getLaeufe()) {
-                    int rid = wk.getRegelwerk().getRundenId(d);
-                    String heattext = String.format("%03d-%02d%s", rid, l.getLaufnummer(),
-                                                    StringTools.characterString(l.getLaufbuchstabe()));
-                    String name = String.format("%s - %s", heattext,
-                                                I18n.getDisciplineFullName(wk, l.getDisciplineId()));
-                    owlaeufe.add(new HeatInfo(name, d, l));
-                }
-            }
-
-            int index = heat.getSelectedIndex();
-            heat.removeAllItems();
-            Object[] items = owlaeufe.stream().map(l -> l.Item1).toArray();
-            heat.setModel(new DefaultComboBoxModel(items));
-            if (heat.getItemCount() > 0) {
-                index = Math.min(index, heat.getItemCount() - 1);
-                if (index != -1) {
-                    heat.setSelectedIndex(index);
-                } else {
-                    heat.setSelectedIndex(0);
-                }
-            }
-        }
-
-        @Override
-        public boolean isEmpty() {
-            return core.getWettkampf().getLauflisteOW().isEmpty();
-        }
-
-        @Override
-        @SuppressWarnings({"unchecked", "rawtypes"})
-        public void updateInputFields(int index) {
-            if (index < 0) {
-                return;
-            }
-            OWLauf current = owlaeufe.get(index).Item3;
-            OWDisziplin d = owlaeufe.get(index).Item2;
-
-            ASchwimmer[] values;
-
-            if (wk.isOpenWater()) {
-                LinkedList<T> schwimmer = current.getAllSchwimmer();
-                schwimmer.sort(new SchwimmerStartnummernVergleicher<>());
-
-                values = schwimmer.toArray(new ASchwimmer[0]);
-            } else {
-                values = new ASchwimmer[current.getBahnen()];
-                for (int x = 0; x < values.length; x++) {
-                    values[x] = current.getSchwimmer(x);
-                }
-            }
-
-            updateZieleinlauf(current);
-            for (int x = 0; x < current.getBahnen(); x++) {
-                swimmers[x] = x < values.length ? values[x] : null;
-                if (swimmers[x] == null) {
-                    inputs[x].setEnabled(false);
-                    penalties[x].setEnabled(false);
-                    clearInput(x);
-                    names[x].setText("");
-                    organisations[x].setText("");
-                    agegroups[x].setText("");
-                    startnumbers[x].setText("");
-                    penaltiestext[x].setText("");
-                } else {
-                    inputs[x].setEnabled(true);
-                    penalties[x].setEnabled(true);
-
-                    ASchwimmer s = swimmers[x];
-
-                    if (s.getZeit(d.getId()) == 0) {
-                        clearInput(x);
-                    } else {
-                        setTime(x, s.getZeit(d.getId()));
-                    }
-                    names[x].setText(s.getName());
-                    String q = s.getQualifikationsebene();
-                    if (!q.isEmpty()) {
-                        q = " (" + q + ")";
-                    }
-                    organisations[x].setText(s.getGliederung() + q);
-                    agegroups[x].setText(I18n.getAgeGroupAsString(s));
-                    startnumbers[x].setText(StartnumberFormatManager.format(s));
-                    penaltiestext[x]
-                            .setText(PenaltyUtils.getPenaltyShortText(s.getAkkumulierteStrafe(d.getId()), s.getAK()));
-                    icons[x].setVisible(isTimeLimitBroken(index, x));
-                }
-            }
-        }
-
-        @Override
-        public void heatChanged(int index) {
-            if (index >= 0) {
-                OWDisziplin<T> d = owlaeufe.get(index).Item2;
-
-                Altersklasse ak = wk.getRegelwerk().getAk(d.akNummer);
-                String disziplin = ak.getDisziplin(d.disziplin, d.maennlich).getName();
-
-                discipline.setText(disziplin);
-                agegroup.setText(I18n.getAgeGroupAsString(wk.getRegelwerk(), ak, d.maennlich));
-            }
-            previous.setEnabled(index > 0);
-            next.setEnabled(index + 1 < heat.getItemCount());
-            updatePanel(null);
-            updateInputFields(index);
-        }
-
-        @SuppressWarnings("rawtypes")
-        private void updateZieleinlauf(OWLauf l) {
-            zieleinlauf.setEnabled(l.alleZeitenEingegeben());
-            zielrichterentscheid.setEnabled(false);
-        }
-
-        @Override
-        public void updatePenalty(int index, int lane) {
-            HeatInfo info = owlaeufe.get(index);
-            OWLauf<T> current = info.Item3;
-            OWDisziplin<T> d = info.Item2;
-
-            if (swimmers[lane] == null) {
-                penaltiestext[lane].setText("");
-            } else {
-                ASchwimmer s = swimmers[lane];
-                penaltiestext[lane].setText(PenaltyUtils.getPenaltyShortText(s.getAkkumulierteStrafe(d.getId()), s.getAK()));
-            }
-            updateZieleinlauf(current);
-        }
-
-        @Override
-        public void changeTime(int index, int lane) {
-            OWDisziplin<T> d = owlaeufe.get(index).Item2;
-
-            int zeit = byTimes ? times[lane].getTimeAsInt() : inputs[lane].getInt();
-            zeiteingabe.setZeit(swimmers[lane], d, zeit);
-            if (byTimes) {
-                icons[lane].setVisible(isTimeLimitBroken(index, lane));
-            }
-        }
-
-        @Override
-        public boolean isTimeLimitBroken(int index, int lane) {
-            HeatInfo info = owlaeufe.get(index);
-            OWDisziplin<T> d = info.Item2;
-
-            ASchwimmer s = swimmers[lane];
-            if (s == null) {
-                return false;
-            }
-
-            String disziplin = s.getAK().getDisziplin(d.disziplin, s.isMaennlich()).getName();
-            int time = s.getZeit(d.getId());
-            Strafe penalty = s.getAkkumulierteStrafe(d.getId());
-
-            if (time <= 0) {
-                return false;
-            }
-
-            TimelimitsContainer tlc = s.getWettkampf().getTimelimits();
-            return tlc.isBrokenBy(time, penalty, disziplin, s,
-                                  wk.getIntegerProperty(PropertyConstants.YEAR_OF_COMPETITION), d.round);
-        }
-
-        @Override
-        public void addStrafe(int index, int lane, Strafe strafe) {
-            HeatInfo info = owlaeufe.get(index);
-            OWDisziplin<T> d = info.Item2;
-
-            ASchwimmer t = swimmers[lane];
-            Eingabe e = t.getEingabe(d.getId(), true);
-            e.addStrafe(strafe);
-        }
-
-        @Override
-        public boolean setStrafen(int index, int lane, List<Strafe> strafen) {
-            HeatInfo info = owlaeufe.get(index);
-            OWDisziplin<T> d = info.Item2;
-            ASchwimmer t = swimmers[lane];
-            Eingabe e = t.getEingabe(d.getId(), true);
-
-            if (e.getStrafen().isEmpty() && strafen.isEmpty()) {
-                return false;
-            }
-            e.setStrafen(strafen);
-            return true;
-        }
-
-        @SuppressWarnings("unchecked")
-        @Override
-        public void runPenaltyEditor(int index, int lane) {
-            HeatInfo info = owlaeufe.get(index);
-            OWDisziplin<T> d = info.Item2;
-            editor.runPenaltyEditor(wk, swimmers[lane], d.getId());
-            focus(lane);
-        }
-
-        @SuppressWarnings("unchecked")
-        @Override
-        public void runPenaltyPoints(int index, int lane) {
-            HeatInfo info = owlaeufe.get(index);
-            OWDisziplin<T> d = info.Item2;
-            editor.runPenaltyPoints(wk, swimmers[lane], d.getId());
-            focus(lane);
-        }
-
-        @SuppressWarnings("unchecked")
-        @Override
-        public void runPenaltyCode(int index, int lane) {
-            HeatInfo info = owlaeufe.get(index);
-            OWDisziplin<T> d = info.Item2;
-            editor.runPenaltyCode(wk, swimmers[lane], d.getId(), wk.getStrafen());
-            focus(lane);
-        }
-
-        @Override
-        public int getDiscipline(int index) {
-            HeatInfo info = owlaeufe.get(heat.getSelectedIndex());
-            OWDisziplin<T> d = info.Item2;
-            return d.disziplin;
-        }
-
-        @Override
-        public void zeigeZieleinlauf() {
-            HeatInfo info = owlaeufe.get(heat.getSelectedIndex());
-            OWLauf<T> lauf = info.Item3;
-            if (!lauf.alleZeitenEingegeben()) {
-                Toolkit.getDefaultToolkit().beep();
-                return;
-            }
-            new JZieleinlaufDialog<T>(controller.getWindow(), lauf, result -> {
-                if (result) {
-                    nextHeat();
-                }
-            }).setVisible(true);
-        }
-
-        @Override
-        public String getSortingLabel() {
-            return wk.isOpenWater() ? I18n.get("NumberShort") : I18n.get("Lane");
-        }
-
-        @Override
-        public void runMeanTimeEditor(int index, BooleanConsumer iSimpleCallback) {
-            // editor.runMeanTimeEditor(swimmers[index], strategy.getDiscipline(index),
-            // iSimpleCallback);
-        }
-    }
-
-    private void focus(int lane) {
-        if (lane >= 0 && lane < inputs.length) {
-            EDTUtils.waitOnEDT();
-            EDTUtils.executeOnEDTAsync(() -> {
-                JIntegerField input = inputs[lane];
-                EDTUtils.requestFocus(controller.getWindow(), input);
-            });
-        }
-    }
-
 }
