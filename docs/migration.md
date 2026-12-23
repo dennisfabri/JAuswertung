@@ -135,7 +135,7 @@ are done. Each is a pure refactoring covered by its e2e tests.
 
 | # | Step | Size | Needs | Entries | Status |
 | --- | --- | --- | --- | --- | --- |
-| 2.6 | Check list (`JTimesInputPanel`): presenter with the entries, the strategy `Zeitart` and the record check; the panel only shows rows and reports edits. Pilot of the pattern; adjust the rules above if it shows gaps | M | 2.5 | `PrueflisteE2ETest` | open |
+| 2.6 | Check list (`JTimesInputPanel`): `ZeitenPrueflistePresenter` holds the entries, builds the rows (`Zeile`) and decides with the strategy `Zeitart` how a time is taken and when it is asked about; `Zeitart` no longer shows dialogs. The panel implements `ZeitenPrueflisteView`. Learned for the next screens: the view reports a time only when its field is left with a changed text (a detail of the field, not a decision), and coordination with the surrounding frame (check the other tabs after editing a swimmer) is passed to the presenter as a callback | M | 2.5 | `ZeitenPrueflistePresenterTest`, `PrueflisteE2ETest` | done |
 | 2.7 | Time input (`PTimeInputPlugin`): presenter with start number lookup, row display, time, penalties and record check; the table and its key handling stay in the view | M | 2.6 | `ZeiteingabeE2ETest` | open |
 | 2.8 | Heat input (`PHeatInputPlugin`): presenter with heat selection, lanes, times per round, Zielrichterentscheid and record check; electronic timing hands its times to the presenter | L | 2.6 | `LaufeingabeE2ETest`, `ElektronischeZeitE2ETest` | open |
 

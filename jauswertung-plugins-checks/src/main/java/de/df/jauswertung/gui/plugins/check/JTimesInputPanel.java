@@ -3,14 +3,11 @@ package de.df.jauswertung.gui.plugins.check;
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 import de.df.jauswertung.daten.ASchwimmer;
-import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.daten.regelwerk.Disziplin;
 import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.plugins.editor.FEditorPlugin;
 import de.df.jauswertung.gui.util.IconManager;
+import de.df.jauswertung.gui.util.TimeWarnings;
 import de.df.jauswertung.i18n.I18n;
-import de.df.jauswertung.util.format.StartnumberFormatManager;
-import de.df.jauswertung.util.PenaltyUtils;
 import de.df.jauswertung.util.valueobjects.TimeStatus;
 import de.df.jutils.gui.JGlassPanel;
 import de.df.jutils.gui.JIntegerField;
@@ -21,35 +18,25 @@ import de.df.jutils.gui.border.BorderUtils;
 import de.df.jutils.gui.layout.CenterLayout;
 import de.df.jutils.gui.layout.FormLayoutUtils;
 import de.df.jutils.gui.util.EDTUtils;
-import de.df.jutils.util.StringTools;
 
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import java.awt.*;
 import java.awt.event.*;
-import java.util.Arrays;
 import java.util.LinkedList;
+import java.util.List;
 
-public class JTimesInputPanel extends JGlassPanel<JPanel> {
+public class JTimesInputPanel extends JGlassPanel<JPanel> implements ZeitenPrueflisteView {
 
     private final SessionPlugin core;
     private final FEditorPlugin editor;
     private final JMissingInputFrame parent;
 
-    private final ZeitenPruefliste pruefliste;
+    private final ZeitenPrueflistePresenter presenter;
 
-    private ASchwimmer[][] swimmers = new ASchwimmer[0][0];
-    private StatusDetail[][] stati = new StatusDetail[0][0];
-
-    private JIntegerField[][] input;
-    private JTimeField[][] time;
-    private JButton[][] penalty;
-    private JLabel[][] penaltytext;
-    private JLabel[][] recs;
-    private JButton[][] edit;
-    private JLabel[][] signal;
-    private JLabel[][] discipline;
+    private JIntegerField[][] input = new JIntegerField[0][0];
+    private JLabel[][] penaltytext = new JLabel[0][0];
 
     private JList<String> disciplines;
     private JPanel container;
@@ -64,17 +51,21 @@ public class JTimesInputPanel extends JGlassPanel<JPanel> {
         this.core = core;
         this.editor = editor;
         this.parent = parent;
-        this.pruefliste = new ZeitenPruefliste(art);
+        this.presenter = new ZeitenPrueflistePresenter(art, core::getWettkampf, s -> {
+            parent.check(s);
+            parent.updateGUI();
+        });
+        presenter.setView(this);
 
         init();
     }
 
     public boolean hasChanged() {
-        return pruefliste.getArt().hasChanged();
+        return presenter.hasChanged();
     }
 
     public void unsetChanged() {
-        pruefliste.getArt().unsetChanged();
+        presenter.unsetChanged();
     }
 
     private void init() {
@@ -104,41 +95,33 @@ public class JTimesInputPanel extends JGlassPanel<JPanel> {
     }
 
     void updateData() {
-        pruefliste.baue(core.getWettkampf());
-        uebernehmeEintraege();
+        presenter.aktualisiereDaten();
     }
 
-    private void uebernehmeEintraege() {
-        int anzahl = pruefliste.getDisziplinen();
-        swimmers = new ASchwimmer[anzahl][];
-        stati = new StatusDetail[anzahl][];
-        for (int x = 0; x < anzahl; x++) {
-            stati[x] = pruefliste.getEintraege(x).toArray(new StatusDetail[0]);
-            swimmers[x] = Arrays.stream(stati[x]).map(StatusDetail::schwimmer).toArray(ASchwimmer[]::new);
-        }
+    void check(ASchwimmer s) {
+        presenter.pruefe(s);
     }
 
-    @SuppressWarnings({"unchecked"})
     void updateGUI() {
-        setEnabled(swimmers.length > 0);
+        presenter.zeige();
+    }
+
+    public void updatePenalties() {
+        presenter.zeigeStrafen();
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public void zeige(int dcount, List<List<Zeile>> zeilen, boolean mitStrafen) {
+        setEnabled(!zeilen.isEmpty());
         container.removeAll();
-        if (swimmers.length == 0) {
+        if (zeilen.isEmpty()) {
             return;
         }
 
-        @SuppressWarnings("rawtypes")
-        AWettkampf wk = core.getWettkampf();
-
-        int dcount = wk.getRegelwerk().getMaxDisciplineCount();
         JGlassPanel<JPanel>[] panels = new JGlassPanel[dcount];
         input = new JIntegerField[dcount][0];
-        time = new JTimeField[dcount][0];
-        penalty = new JButton[dcount][0];
-        recs = new JLabel[dcount][0];
         penaltytext = new JLabel[dcount][0];
-        edit = new JButton[dcount][0];
-        signal = new JLabel[dcount][0];
-        discipline = new JLabel[dcount][0];
 
         LinkedList<String> discs = new LinkedList<>();
         for (int x = 0; x < dcount; x++) {
@@ -151,25 +134,20 @@ public class JTimesInputPanel extends JGlassPanel<JPanel> {
             container.add(scroller, "" + x);
         }
 
-        for (int x = 0; x < swimmers.length; x++) {
-            input[x] = new JIntegerField[swimmers[x].length];
-            time[x] = new JTimeField[swimmers[x].length];
-            recs[x] = new JLabel[swimmers[x].length];
-            penalty[x] = new JButton[swimmers[x].length];
-            penaltytext[x] = new JLabel[swimmers[x].length];
-            edit[x] = new JButton[swimmers[x].length];
-            signal[x] = new JLabel[swimmers[x].length];
-            discipline[x] = new JLabel[swimmers[x].length];
+        for (int x = 0; x < zeilen.size(); x++) {
+            List<Zeile> disziplin = zeilen.get(x);
+            input[x] = new JIntegerField[disziplin.size()];
+            penaltytext[x] = new JLabel[disziplin.size()];
 
             JPanel p = panels[x].getComponent();
             FormLayout formlayout = new FormLayout(
                     "4dlu,right:default,4dlu,fill:default:grow," + "4dlu,fill:default:grow,4dlu,fill:default:grow,"
                             + "4dlu,fill:default:grow,4dlu,fill:default,"
                             + "4dlu,fill:default:grow,4dlu,fill:default:grow,"
-                            + (pruefliste.getArt().hatStrafen() ? "4dlu,fill:default:grow,4dlu,fill:default," : "")
+                            + (mitStrafen ? "4dlu,fill:default:grow,4dlu,fill:default," : "")
                             + "4dlu,fill:default,4dlu,fill:default,4dlu",
-                    FormLayoutUtils.createLayoutString(swimmers[x].length + 1));
-            int editSpalte = pruefliste.getArt().hatStrafen() ? 22 : 18;
+                    FormLayoutUtils.createLayoutString(disziplin.size() + 1));
+            int editSpalte = mitStrafen ? 22 : 18;
             p.setLayout(formlayout);
             p.add(new JLabel(I18n.get("StartnumberShort")), CC.xy(2, 2, "center,center"));
             p.add(new JLabel(I18n.get("Name")), CC.xy(4, 2, "center,center"));
@@ -178,11 +156,12 @@ public class JTimesInputPanel extends JGlassPanel<JPanel> {
             p.add(new JLabel(I18n.get("Discipline")), CC.xy(10, 2, "center,center"));
             p.add(new JLabel(I18n.get("TimeInput")), CC.xy(14, 2, "center,center"));
             p.add(new JLabel(I18n.get("Time")), CC.xy(16, 2, "center,center"));
-            if (pruefliste.getArt().hatStrafen()) {
+            if (mitStrafen) {
                 p.add(new JLabel(I18n.get("Penalty")), CC.xy(18, 2, "center,center"));
             }
             p.add(new JLabel(I18n.get("Rec-Value")), CC.xy(editSpalte + 2, 2, "center,center"));
-            for (int y = 0; y < swimmers[x].length; y++) {
+            for (int y = 0; y < disziplin.size(); y++) {
+                Zeile zeile = disziplin.get(y);
                 input[x][y] = new JIntegerField(JTimeField.MAX_TIME, false, true);
                 input[x][y].setValidator((Validator) value -> {
                     value = value / 100;
@@ -195,51 +174,44 @@ public class JTimesInputPanel extends JGlassPanel<JPanel> {
                 input[x][y].addKeyListener(new CursorListener(x, y));
                 input[x][y].setHorizontalAlignment(SwingConstants.RIGHT);
                 input[x][y].setAutoSelectAll(true);
-                time[x][y] = new JTimeField(input[x][y]);
-                recs[x][y] = new JLabel();
-                penalty[x][y] = new JButton(I18n.get("Penalty"));
-                penaltytext[x][y] = new JLabel();
-                edit[x][y] = new JTransparentButton(IconManager.getSmallIcon("edit"));
-                signal[x][y] = new JLabel();
-                discipline[x][y] = new JLabel();
+                JTimeField time = new JTimeField(input[x][y]);
+                JButton penalty = new JButton(I18n.get("Penalty"));
+                penaltytext[x][y] = new JLabel(zeile.strafe());
+                JButton edit = new JTransparentButton(IconManager.getSmallIcon("edit"));
+                JLabel signal = new JLabel();
 
-                if (swimmers[x][y].getAK().getDiszAnzahl() > x) {
-                    int zeit = pruefliste.getArt().getZeit(swimmers[x][y], x);
-                    if (zeit > 0) {
-                        time[x][y].setTimeAsInt(zeit);
+                if (zeile.bearbeitbar()) {
+                    if (zeile.zeit() > 0) {
+                        time.setTimeAsInt(zeile.zeit());
                     }
-                    penaltytext[x][y].setText(PenaltyUtils.getPenaltyShortText(swimmers[x][y].getAkkumulierteStrafe(x),
-                                                                               swimmers[x][y].getAK()));
-                    Disziplin disziplin = swimmers[x][y].getAK().getDisziplin(x, swimmers[x][y].isMaennlich());
-                    recs[x][y].setText(StringTools.zeitString(disziplin.getRec()));
-                    discipline[x][y].setText(disziplin.getName());
-                    updateStatus(signal[x][y], stati[x][y].status());
+                    updateStatus(signal, zeile.status());
                     input[x][y].addFocusListener(new HighPointsListener(x, y));
-                    input[x][y].getDocument().addDocumentListener(new InputListener(x, y));
-                    penalty[x][y].addActionListener(new PenaltyListener(x, y));
-                    edit[x][y].addActionListener(new Editor(x, y));
+                    input[x][y].getDocument().addDocumentListener(new InputListener(x, y, time));
+                    int d = x;
+                    int i = y;
+                    penalty.addActionListener(e -> presenter.vergebeStrafe(d, i));
+                    edit.addActionListener(e -> presenter.bearbeite(d, i));
                 } else {
-                    time[x][y].setEnabled(false);
-                    time[x][y].setEnabled(false);
-                    penalty[x][y].setEnabled(false);
+                    time.setEnabled(false);
+                    penalty.setEnabled(false);
                     penaltytext[x][y].setEnabled(false);
-                    edit[x][y].setEnabled(false);
+                    edit.setEnabled(false);
                 }
 
-                p.add(new JLabel(StartnumberFormatManager.format(swimmers[x][y])), CC.xy(2, y * 2 + 4));
-                p.add(new JLabel(swimmers[x][y].getName()), CC.xy(4, y * 2 + 4));
-                p.add(new JLabel(swimmers[x][y].getGliederung()), CC.xy(6, y * 2 + 4));
-                p.add(new JLabel(I18n.getAgeGroupAsString(swimmers[x][y])), CC.xy(8, y * 2 + 4));
-                p.add(discipline[x][y], CC.xy(10, y * 2 + 4));
-                p.add(signal[x][y], CC.xy(12, y * 2 + 4));
+                p.add(new JLabel(zeile.startnummer()), CC.xy(2, y * 2 + 4));
+                p.add(new JLabel(zeile.name()), CC.xy(4, y * 2 + 4));
+                p.add(new JLabel(zeile.gliederung()), CC.xy(6, y * 2 + 4));
+                p.add(new JLabel(zeile.altersklasse()), CC.xy(8, y * 2 + 4));
+                p.add(new JLabel(zeile.disziplin()), CC.xy(10, y * 2 + 4));
+                p.add(signal, CC.xy(12, y * 2 + 4));
                 p.add(input[x][y], CC.xy(14, y * 2 + 4));
-                p.add(time[x][y], CC.xy(16, y * 2 + 4));
-                if (pruefliste.getArt().hatStrafen()) {
+                p.add(time, CC.xy(16, y * 2 + 4));
+                if (mitStrafen) {
                     p.add(penaltytext[x][y], CC.xy(18, y * 2 + 4));
-                    p.add(penalty[x][y], CC.xy(20, y * 2 + 4));
+                    p.add(penalty, CC.xy(20, y * 2 + 4));
                 }
-                p.add(edit[x][y], CC.xy(editSpalte, y * 2 + 4));
-                p.add(recs[x][y], CC.xy(editSpalte + 2, y * 2 + 4, "right,fill"));
+                p.add(edit, CC.xy(editSpalte, y * 2 + 4));
+                p.add(new JLabel(zeile.rekord()), CC.xy(editSpalte + 2, y * 2 + 4, "right,fill"));
             }
         }
 
@@ -267,45 +239,41 @@ public class JTimesInputPanel extends JGlassPanel<JPanel> {
         }
     }
 
-    void setPenalty(int x, int y) {
-        editor.runPenaltyEditor(parent, core.getWettkampf(), swimmers[x][y], x);
+    @Override
+    public void zeigeStrafe(int disziplin, int index, String strafe) {
+        penaltytext[disziplin][index].setText(strafe);
     }
 
-    public void updatePenalties() {
-        if (!pruefliste.getArt().hatStrafen()) {
-            return;
-        }
-        for (int x = 0; x < swimmers.length; x++) {
-            for (int y = 0; y < swimmers[x].length; y++) {
-                penaltytext[x][y].setText(PenaltyUtils.getPenaltyShortText(swimmers[x][y].getAkkumulierteStrafe(x),
-                                                                           swimmers[x][y].getAK()));
-            }
-        }
+    @Override
+    public boolean bestaetigeZeit(ASchwimmer s, int zeit) {
+        return TimeWarnings.confirmTime(SwingUtilities.getWindowAncestor(this), s, zeit);
     }
 
-    void setTime(int x, int y) {
-        pruefliste.getArt().setZeit(swimmers[x][y], x, time[x][y].getTimeAsInt());
+    @Override
+    public void markiereZeit(int disziplin, int index) {
+        EDTUtils.requestFocus(input[disziplin][index]);
     }
 
-    void check(ASchwimmer s) {
-        pruefliste.pruefe(core.getWettkampf(), s);
-        uebernehmeEintraege();
+    @Override
+    public void bearbeite(ASchwimmer s) {
+        editor.editSchwimmer(parent, s, false);
     }
 
-    void edit(int x, int y) {
-        editor.editSchwimmer(parent, swimmers[x][y], false);
-        parent.check(swimmers[x][y]);
-        parent.updateGUI();
+    @Override
+    public void vergebeStrafe(ASchwimmer s, int disziplin) {
+        editor.runPenaltyEditor(parent, core.getWettkampf(), s, disziplin);
     }
 
     private class InputListener implements DocumentListener {
 
         private final int x;
         private final int y;
+        private final JTimeField time;
 
-        public InputListener(int x, int y) {
+        InputListener(int x, int y, JTimeField time) {
             this.x = x;
             this.y = y;
+            this.time = time;
         }
 
         @Override
@@ -320,26 +288,11 @@ public class JTimesInputPanel extends JGlassPanel<JPanel> {
 
         @Override
         public void changedUpdate(DocumentEvent arg0) {
-            setTime(x, y);
+            presenter.zeitEingegeben(x, y, time.getTimeAsInt());
         }
     }
 
-    private class PenaltyListener implements ActionListener {
-
-        private final int x;
-        private final int y;
-
-        public PenaltyListener(int x, int y) {
-            this.x = x;
-            this.y = y;
-        }
-
-        @Override
-        public void actionPerformed(ActionEvent arg0) {
-            setPenalty(x, y);
-        }
-    }
-
+    /** Reports a time when its field is left after its text has changed. */
     private final class HighPointsListener extends FocusAdapter {
 
         private final int index;
@@ -347,40 +300,18 @@ public class JTimesInputPanel extends JGlassPanel<JPanel> {
 
         private String data = "";
 
-        public HighPointsListener(int x, int y) {
+        HighPointsListener(int x, int y) {
             this.disz = x;
             this.index = y;
         }
 
         @Override
-        public synchronized void focusLost(FocusEvent e) {
-            if (swimmers[disz][index] == null) {
-                return;
-            }
+        public void focusLost(FocusEvent e) {
             if (input[disz][index].getText().equals(data)) {
                 return;
             }
             data = input[disz][index].getText();
-            if (!pruefliste.getArt().bestaetige(SwingUtilities.getWindowAncestor(JTimesInputPanel.this),
-                                                swimmers[disz][index], disz)) {
-                EDTUtils.requestFocus(input[disz][index]);
-            }
-        }
-    }
-
-    private class Editor implements ActionListener {
-
-        private final int x;
-        private final int y;
-
-        public Editor(int x, int y) {
-            this.x = x;
-            this.y = y;
-        }
-
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            edit(x, y);
+            presenter.zeitVerlassen(disz, index);
         }
     }
 

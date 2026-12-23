@@ -26,10 +26,6 @@ final class ZeitenPruefliste {
         this.art = art;
     }
 
-    Zeitart getArt() {
-        return art;
-    }
-
     <T extends ASchwimmer> void baue(AWettkampf<T> wk) {
         eintraege.clear();
         if (!art.isGeprueft(wk) || !wk.hasSchwimmer()) {

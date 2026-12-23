@@ -1,7 +1,5 @@
 package de.df.jauswertung.gui.plugins.check;
 
-import java.awt.Window;
-
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.util.valueobjects.TimeStatus;
@@ -16,12 +14,8 @@ interface Zeitart {
 
     void setZeit(ASchwimmer s, int disziplin, int zeit);
 
-    /**
-     * Asks about an implausible time after it has been entered.
-     *
-     * @return false if the user wants to correct it
-     */
-    boolean bestaetige(Window parent, ASchwimmer s, int disziplin);
+    /** Whether the stored time of the swimmer needs no confirmation. */
+    boolean istPlausibel(ASchwimmer s, int disziplin);
 
     <T extends ASchwimmer> TimeStatus getStatus(AWettkampf<T> wk, T s, int disziplin);
 
@@ -29,9 +23,4 @@ interface Zeitart {
     boolean isGeprueft(AWettkampf<?> wk);
 
     boolean hatStrafen();
-
-    /** Changes that {@link JMissingInputFrame} still has to report when it closes. */
-    boolean hasChanged();
-
-    void unsetChanged();
 }
