@@ -112,6 +112,30 @@ class ZeiteingabeTest {
     }
 
     @Test
+    void eineZeitOhneEreignisWirdGespeichertUndNichtGemeldet() {
+        zeiteingabe.setZeitWithoutEvent(schwimmer, 1, 6000);
+
+        assertEquals(0, schwimmer.getZeit(0));
+        assertEquals(6000, schwimmer.getZeit(1));
+        assertEquals(List.of(), events);
+    }
+
+    @Test
+    void eineZeitOhneEreignisWirdInnerhalbEinerMarkiertenAenderungGesetzt() {
+        AtomicBoolean copyPossibleWhileSetting = new AtomicBoolean(true);
+        ASchwimmer mocked = mock(ASchwimmer.class);
+        doAnswer(_ -> {
+            copyPossibleWhileSetting.set(session.copyWettkampf().isPresent());
+            return null;
+        }).when(mocked).setZeit(anyInt(), anyInt());
+
+        zeiteingabe.setZeitWithoutEvent(mocked, 0, 6000);
+
+        assertFalse(copyPossibleWhileSetting.get());
+        assertTrue(session.copyWettkampf().isPresent());
+    }
+
+    @Test
     void gemeldetWirdErstNachDemEndeDerMarkierung() {
         zeiteingabe.setZeit(schwimmer, 0, 6000);
 
