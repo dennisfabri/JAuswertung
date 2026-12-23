@@ -3,10 +3,12 @@ package de.df.jauswertung.gui.plugins.check;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.List;
+import java.util.stream.Stream;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Named;
 import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.EnumSource;
+import org.junit.jupiter.params.provider.MethodSource;
 
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.EinzelWettkampf;
@@ -26,6 +28,10 @@ class ZeitenPrueflisteTest {
     private static final int LANGSAM = 20000;
 
     private EinzelWettkampf wk;
+
+    static Stream<Named<Zeitart>> arten() {
+        return Stream.of(Named.of("Zeiten", new Ergebniszeiten()), Named.of("Meldezeiten", new Meldezeiten()));
+    }
 
     @BeforeEach
     void wettkampf() {
@@ -63,7 +69,7 @@ class ZeitenPrueflisteTest {
     }
 
     @ParameterizedTest
-    @EnumSource(Zeitart.class)
+    @MethodSource("arten")
     void listetFehlendeUndUnplausibleZeitenSortiertNachName(Zeitart art) {
         schwimmer(wk, art, "Delta", NORMAL, NORMAL);
         schwimmer(wk, art, "Charlie", LANGSAM, NORMAL);
@@ -78,7 +84,7 @@ class ZeitenPrueflisteTest {
     }
 
     @ParameterizedTest
-    @EnumSource(Zeitart.class)
+    @MethodSource("arten")
     void ohneAuffaelligeZeitenIstDieListeLeer(Zeitart art) {
         schwimmer(wk, art, "Alpha", NORMAL, NORMAL);
 
@@ -86,7 +92,7 @@ class ZeitenPrueflisteTest {
     }
 
     @ParameterizedTest
-    @EnumSource(Zeitart.class)
+    @MethodSource("arten")
     void nichtGewaehlteDisziplinWirdNichtGelistet(Zeitart art) {
         Teilnehmer t = schwimmer(wk, art, "Alpha", NORMAL, 0);
         t.setDisciplineChoice(1, false);
@@ -95,7 +101,7 @@ class ZeitenPrueflisteTest {
     }
 
     @ParameterizedTest
-    @EnumSource(Zeitart.class)
+    @MethodSource("arten")
     void nachBearbeitungUnplausibleZeitWirdAufgenommen(Zeitart art) {
         schwimmer(wk, art, "Alpha", 0, NORMAL);
         Teilnehmer t = schwimmer(wk, art, "Bravo", NORMAL, NORMAL);
@@ -108,7 +114,7 @@ class ZeitenPrueflisteTest {
     }
 
     @ParameterizedTest
-    @EnumSource(Zeitart.class)
+    @MethodSource("arten")
     void nachBearbeitungFehlendeZeitWirdAufgenommen(Zeitart art) {
         schwimmer(wk, art, "Alpha", 0, NORMAL);
         Teilnehmer t = schwimmer(wk, art, "Bravo", NORMAL, NORMAL);
@@ -121,7 +127,7 @@ class ZeitenPrueflisteTest {
     }
 
     @ParameterizedTest
-    @EnumSource(Zeitart.class)
+    @MethodSource("arten")
     void nachBearbeitungPlausibleZeitBleibtMitNeuemStatus(Zeitart art) {
         Teilnehmer t = schwimmer(wk, art, "Alpha", 0, NORMAL);
         ZeitenPruefliste liste = gebaut(art, wk);
@@ -133,7 +139,7 @@ class ZeitenPrueflisteTest {
     }
 
     @ParameterizedTest
-    @EnumSource(Zeitart.class)
+    @MethodSource("arten")
     void nachBearbeitungGeaenderterStatusWirdUebernommen(Zeitart art) {
         Teilnehmer t = schwimmer(wk, art, "Alpha", 0, NORMAL);
         ZeitenPruefliste liste = gebaut(art, wk);
@@ -145,7 +151,7 @@ class ZeitenPrueflisteTest {
     }
 
     @ParameterizedTest
-    @EnumSource(Zeitart.class)
+    @MethodSource("arten")
     void nachAbwahlDerDisziplinWirdEntfernt(Zeitart art) {
         schwimmer(wk, art, "Alpha", 0, NORMAL);
         Teilnehmer t = schwimmer(wk, art, "Bravo", 0, NORMAL);
@@ -158,13 +164,13 @@ class ZeitenPrueflisteTest {
     }
 
     @ParameterizedTest
-    @EnumSource(Zeitart.class)
+    @MethodSource("arten")
     void zeitenBeiWettkaempfenMitLaeufenProRundeWerdenNichtGeprueft(Zeitart art) {
         EinzelWettkampf runden = wettkampf(FormelILSFinals.ID);
         schwimmer(runden, art, "Alpha", 0, NORMAL);
 
         ZeitenPruefliste liste = gebaut(art, runden);
 
-        assertEquals(art == Zeitart.ZEIT, liste.getDisziplinen() == 0);
+        assertEquals(art instanceof Ergebniszeiten, liste.getDisziplinen() == 0);
     }
 }

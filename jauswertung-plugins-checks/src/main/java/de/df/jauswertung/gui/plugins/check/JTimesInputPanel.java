@@ -8,7 +8,6 @@ import de.df.jauswertung.daten.regelwerk.Disziplin;
 import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.plugins.editor.FEditorPlugin;
 import de.df.jauswertung.gui.util.IconManager;
-import de.df.jauswertung.gui.util.TimeWarnings;
 import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.util.format.StartnumberFormatManager;
 import de.df.jauswertung.util.PenaltyUtils;
@@ -39,7 +38,6 @@ public class JTimesInputPanel extends JGlassPanel<JPanel> {
     private final JMissingInputFrame parent;
 
     private final ZeitenPruefliste pruefliste;
-    private final boolean mitStrafen;
 
     private ASchwimmer[][] swimmers = new ASchwimmer[0][0];
     private StatusDetail[][] stati = new StatusDetail[0][0];
@@ -69,7 +67,6 @@ public class JTimesInputPanel extends JGlassPanel<JPanel> {
         this.editor = editor;
         this.parent = parent;
         this.pruefliste = new ZeitenPruefliste(art);
-        this.mitStrafen = art == Zeitart.ZEIT;
 
         init();
     }
@@ -171,10 +168,10 @@ public class JTimesInputPanel extends JGlassPanel<JPanel> {
                     "4dlu,right:default,4dlu,fill:default:grow," + "4dlu,fill:default:grow,4dlu,fill:default:grow,"
                             + "4dlu,fill:default:grow,4dlu,fill:default,"
                             + "4dlu,fill:default:grow,4dlu,fill:default:grow,"
-                            + (mitStrafen ? "4dlu,fill:default:grow,4dlu,fill:default," : "")
+                            + (pruefliste.getArt().hatStrafen() ? "4dlu,fill:default:grow,4dlu,fill:default," : "")
                             + "4dlu,fill:default,4dlu,fill:default,4dlu",
                     FormLayoutUtils.createLayoutString(swimmers[x].length + 1));
-            int editSpalte = mitStrafen ? 22 : 18;
+            int editSpalte = pruefliste.getArt().hatStrafen() ? 22 : 18;
             p.setLayout(formlayout);
             p.add(new JLabel(I18n.get("StartnumberShort")), CC.xy(2, 2, "center,center"));
             p.add(new JLabel(I18n.get("Name")), CC.xy(4, 2, "center,center"));
@@ -183,7 +180,7 @@ public class JTimesInputPanel extends JGlassPanel<JPanel> {
             p.add(new JLabel(I18n.get("Discipline")), CC.xy(10, 2, "center,center"));
             p.add(new JLabel(I18n.get("TimeInput")), CC.xy(14, 2, "center,center"));
             p.add(new JLabel(I18n.get("Time")), CC.xy(16, 2, "center,center"));
-            if (mitStrafen) {
+            if (pruefliste.getArt().hatStrafen()) {
                 p.add(new JLabel(I18n.get("Penalty")), CC.xy(18, 2, "center,center"));
             }
             p.add(new JLabel(I18n.get("Rec-Value")), CC.xy(editSpalte + 2, 2, "center,center"));
@@ -239,7 +236,7 @@ public class JTimesInputPanel extends JGlassPanel<JPanel> {
                 p.add(signal[x][y], CC.xy(12, y * 2 + 4));
                 p.add(input[x][y], CC.xy(14, y * 2 + 4));
                 p.add(time[x][y], CC.xy(16, y * 2 + 4));
-                if (mitStrafen) {
+                if (pruefliste.getArt().hatStrafen()) {
                     p.add(penaltytext[x][y], CC.xy(18, y * 2 + 4));
                     p.add(penalty[x][y], CC.xy(20, y * 2 + 4));
                 }
@@ -277,7 +274,7 @@ public class JTimesInputPanel extends JGlassPanel<JPanel> {
     }
 
     public void updatePenalties() {
-        if (!mitStrafen) {
+        if (!pruefliste.getArt().hatStrafen()) {
             return;
         }
         changed = true;
@@ -368,8 +365,8 @@ public class JTimesInputPanel extends JGlassPanel<JPanel> {
                 return;
             }
             data = input[disz][index].getText();
-            if (!TimeWarnings.checkTimeAndNotify(SwingUtilities.getWindowAncestor(JTimesInputPanel.this),
-                                                   swimmers[disz][index], disz)) {
+            if (!pruefliste.getArt().bestaetige(SwingUtilities.getWindowAncestor(JTimesInputPanel.this),
+                                                swimmers[disz][index], disz)) {
                 EDTUtils.requestFocus(input[disz][index]);
             }
         }
