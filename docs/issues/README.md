@@ -15,6 +15,7 @@ Every row has a severity and a size; keep the table ordered by severity (High, M
 | --- | --- | --- | --- |
 | [The web server answers with an error when the filter matches nobody](http-server-empty-filter-error.md) | Medium | S | Links on the start page lead to status 500 instead of not being offered |
 | [Saving and opening a competition with a logo changes its "last changed" date](last-change-stamped-by-logo.md) | Medium | S | Printouts show the time of saving or opening as "Stand" |
+| [The heat input fails when the heat list gets shorter than the selected heat](heat-input-shorter-heat-list.md) | Medium | S | Exception in the log; the lanes keep showing the heat selected before |
 | [The mean time cannot be entered in the heat input of competitions with heats](heat-input-mean-time-finals.md) | Medium | M | "m" does nothing in finals; the mean time editor only knows disciplines, not rounds |
 | [The heat input checks a round's time against the time of the discipline](heat-input-time-check-finals.md) | Low | S | No effect today, because no heat-based scoring is checked against the record |
 | [OK in the time editor does nothing when the time is unchanged](time-editor-ok-unchanged-stays-open.md) | Low | S | The dialog stays open without feedback; the mean-time editor closes |
