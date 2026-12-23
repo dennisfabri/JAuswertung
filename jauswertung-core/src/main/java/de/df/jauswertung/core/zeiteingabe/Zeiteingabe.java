@@ -25,20 +25,10 @@ public class Zeiteingabe {
      * @param zeit time in hundredths of a second, or the place if the scoring uses places; 0 deletes the time
      */
     public void setZeit(ASchwimmer schwimmer, int disziplin, int zeit) {
-        setZeitWithoutEvent(schwimmer, disziplin, zeit);
-        changeEvents.publish("ChangeTime", REASON_POINTS_CHANGED, schwimmer, disziplin);
-    }
-
-    /**
-     * For entries that collect several changes and publish them together (the check list sends one event when it
-     * closes); the caller publishes the change.
-     *
-     * @param zeit time in hundredths of a second, or the place if the scoring uses places; 0 deletes the time
-     */
-    public void setZeitWithoutEvent(ASchwimmer schwimmer, int disziplin, int zeit) {
         try (var _ = session.startModelChange()) {
             schwimmer.setZeit(disziplin, zeit);
         }
+        changeEvents.publish("ChangeTime", REASON_POINTS_CHANGED, schwimmer, disziplin);
     }
 
     /**
