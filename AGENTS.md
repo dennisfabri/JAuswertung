@@ -276,6 +276,10 @@ There is no server behind the UI, so the desktop application is the only line of
   for the same concept. Basic technical concepts are named in English (session, lock, change, copy, load/save, event,
   listener, file). Names combine both, e.g. `WettkampfSession` or `copyWettkampf()`. Existing code still mixes this up
   (`InputManager.oeffneWettkampf`, `OutputManager.speichereWettkampf`); new code follows the rule, and old names are not renamed for it alone.
+- **View naming**: the interface of a Passive View is named `<Use case>View` (e.g. `LaufeingabeView`). The class that
+  implements it is named after where it appears: `<Use case>Panel` when it is part of a window, `<Use case>Window`
+  when it is a window of its own (dialog or frame). The concrete Swing type does not appear in the name. Names like
+  `View`, `Ansicht`, `SwingView` or `…Impl` are not used.
 
 ## Git Workflow
 
