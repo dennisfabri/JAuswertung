@@ -25,7 +25,7 @@ final class Ergebniszeiten implements Zeitart {
 
     @Override
     public void setZeit(ASchwimmer s, int disziplin, int zeit) {
-        zeiteingabe.setZeitWithoutEvent(s, disziplin, zeit);
+        zeiteingabe.setZeit(s, disziplin, zeit);
     }
 
     @Override
@@ -48,5 +48,14 @@ final class Ergebniszeiten implements Zeitart {
     @Override
     public boolean hatStrafen() {
         return true;
+    }
+
+    @Override
+    public boolean hasChanged() {
+        return false;
+    }
+
+    @Override
+    public void unsetChanged() {
     }
 }

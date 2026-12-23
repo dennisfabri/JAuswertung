@@ -57,8 +57,6 @@ public class JTimesInputPanel extends JGlassPanel<JPanel> {
 
     private final JPanel panel;
 
-    private boolean changed = false;
-
     JTimesInputPanel(JMissingInputFrame parent, SessionPlugin core, FEditorPlugin editor, Zeitart art) {
         super(new JPanel());
         panel = getComponent();
@@ -72,11 +70,11 @@ public class JTimesInputPanel extends JGlassPanel<JPanel> {
     }
 
     public boolean hasChanged() {
-        return changed;
+        return pruefliste.getArt().hasChanged();
     }
 
     public void unsetChanged() {
-        changed = false;
+        pruefliste.getArt().unsetChanged();
     }
 
     private void init() {
@@ -277,7 +275,6 @@ public class JTimesInputPanel extends JGlassPanel<JPanel> {
         if (!pruefliste.getArt().hatStrafen()) {
             return;
         }
-        changed = true;
         for (int x = 0; x < swimmers.length; x++) {
             for (int y = 0; y < swimmers[x].length; y++) {
                 penaltytext[x][y].setText(PenaltyUtils.getPenaltyShortText(swimmers[x][y].getAkkumulierteStrafe(x),
@@ -287,7 +284,6 @@ public class JTimesInputPanel extends JGlassPanel<JPanel> {
     }
 
     void setTime(int x, int y) {
-        changed = true;
         pruefliste.getArt().setZeit(swimmers[x][y], x, time[x][y].getTimeAsInt());
     }
 

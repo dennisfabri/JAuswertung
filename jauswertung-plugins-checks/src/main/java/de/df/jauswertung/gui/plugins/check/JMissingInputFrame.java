@@ -79,7 +79,6 @@ class JMissingInputFrame extends JInfiniteProgressFrame {
             }
             registrationtimespanel.unsetChanged();
             hlwpanel.unsetChanged();
-            timespanel.unsetChanged();
             if (yearpanel != null) {
                 yearpanel.unsetChanged();
             } else {
@@ -287,27 +286,10 @@ class JMissingInputFrame extends JInfiniteProgressFrame {
 
     public UpdateEvent getUpdateEvent(IFeature f) {
         boolean h = hlwpanel.hasChanged();
-        boolean t = timespanel.hasChanged();
         boolean y = (yearpanel != null && yearpanel.hasChanged());
         boolean m = (memberspanel != null && memberspanel.hasChanged());
         boolean r = registrationtimespanel.hasChanged();
         boolean ymrs = y || m || r;
-        if (h && t && ymrs) {
-            return new UpdateEvent("ChangeTimeAndZWAndSwimmer",
-                    UpdateEventConstants.REASON_PENALTY | UpdateEventConstants.REASON_POINTS_CHANGED
-                            | UpdateEventConstants.REASON_SWIMMER_CHANGED,
-                    f);
-        }
-        if (h && t) {
-            return new UpdateEvent("ChangeTimeAndZW",
-                    UpdateEventConstants.REASON_PENALTY | UpdateEventConstants.REASON_POINTS_CHANGED, f);
-        }
-        if (t && ymrs) {
-            return new UpdateEvent("ChangeTimeAndSwimmer",
-                    UpdateEventConstants.REASON_PENALTY | UpdateEventConstants.REASON_POINTS_CHANGED
-                            | UpdateEventConstants.REASON_SWIMMER_CHANGED,
-                    f);
-        }
         if (h && ymrs) {
             return new UpdateEvent("ChangeZWAndSwimmer",
                     UpdateEventConstants.REASON_PENALTY | UpdateEventConstants.REASON_POINTS_CHANGED
@@ -319,10 +301,6 @@ class JMissingInputFrame extends JInfiniteProgressFrame {
         }
         if (h) {
             return new UpdateEvent("ChangeZW", UpdateEventConstants.REASON_POINTS_CHANGED, f);
-        }
-        if (t) {
-            return new UpdateEvent("ChangeTime",
-                    UpdateEventConstants.REASON_PENALTY | UpdateEventConstants.REASON_POINTS_CHANGED, f);
         }
         return null;
     }

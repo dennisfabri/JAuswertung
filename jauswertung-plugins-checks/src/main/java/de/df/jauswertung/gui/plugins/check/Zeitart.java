@@ -29,4 +29,9 @@ interface Zeitart {
     boolean isGeprueft(AWettkampf<?> wk);
 
     boolean hatStrafen();
+
+    /** Changes that {@link JMissingInputFrame} still has to report when it closes. */
+    boolean hasChanged();
+
+    void unsetChanged();
 }

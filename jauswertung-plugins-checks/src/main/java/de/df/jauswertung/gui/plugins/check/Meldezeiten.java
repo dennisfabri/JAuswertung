@@ -10,6 +10,8 @@ import de.df.jauswertung.util.valueobjects.TimeStatus;
 
 final class Meldezeiten implements Zeitart {
 
+    private boolean changed = false;
+
     @Override
     public int getZeit(ASchwimmer s, int disziplin) {
         return s.getMeldezeit(disziplin);
@@ -18,6 +20,7 @@ final class Meldezeiten implements Zeitart {
     @Override
     public void setZeit(ASchwimmer s, int disziplin, int zeit) {
         s.setMeldezeit(disziplin, zeit);
+        changed = true;
     }
 
     @Override
@@ -39,5 +42,15 @@ final class Meldezeiten implements Zeitart {
     @Override
     public boolean hatStrafen() {
         return false;
+    }
+
+    @Override
+    public boolean hasChanged() {
+        return changed;
+    }
+
+    @Override
+    public void unsetChanged() {
+        changed = false;
     }
 }

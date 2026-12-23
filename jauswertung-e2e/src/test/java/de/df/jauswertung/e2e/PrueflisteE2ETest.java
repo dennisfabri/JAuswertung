@@ -19,7 +19,8 @@ import de.df.jutils.gui.JIntegerField;
 
 /**
  * The check list of times in "Eingabe prüfen": the tabs "Zeiten" and "Meldezeiten" list the swimmers whose time is
- * missing or implausible, per discipline, and take times directly.
+ * missing or implausible, per discipline, and take times directly. Times are reported at once, registration times
+ * when the window closes.
  */
 class PrueflisteE2ETest extends E2ETest {
 
@@ -84,18 +85,50 @@ class PrueflisteE2ETest extends E2ETest {
     }
 
     @Test
-    void dieZeitenDerPrueflisteWerdenErstBeimSchliessenGemeldet() throws Exception {
+    void eineZeitDerPrueflisteWirdSofortGemeldet() throws Exception {
         openPruefung();
         zeigeTab(I18n.get("Times"));
         assertFalse(app.changed());
 
         zeit(1, 1, "10001");
+
+        assertTrue(app.changed());
+    }
+
+    @Test
+    void jedeZeitDerPrueflisteIstEinSchrittZumRueckgaengigMachen() throws Exception {
+        openPruefung();
+        zeigeTab(I18n.get("Times"));
+        zeit(1, 1, "10001");
         zeit(1, 2, "10002");
+        schliessen();
+
+        Bediener.menu(app.window(), I18n.get("Undo"));
+        awaitZeiten(List.of(6001, 0));
+        Bediener.menu(app.window(), I18n.get("Undo"));
+        awaitZeiten(List.of(0, 0));
+    }
+
+    private void awaitZeiten(List<Integer> erwartet) throws Exception {
+        Bediener.waitUntil("the times " + erwartet, () -> {
+            try {
+                return zeiten().equals(erwartet);
+            } catch (Exception e) {
+                throw new IllegalStateException(e);
+            }
+        });
+    }
+
+    @Test
+    void meldezeitenWerdenBeimSchliessenGemeldet() throws Exception {
+        openPruefung();
+        zeigeTab(I18n.get("Meldezeiten"));
+
+        zeit(0, 1, "10001");
         assertFalse(app.changed());
         schliessen();
 
         assertTrue(app.changed());
-        assertEquals(List.of(6001, 6002), zeiten());
     }
 
     @Test
