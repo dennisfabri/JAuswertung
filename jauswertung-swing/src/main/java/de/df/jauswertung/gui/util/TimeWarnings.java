@@ -19,14 +19,6 @@ public final class TimeWarnings {
     public static boolean EnableHighTimesWarning = false;
 
     private TimeWarnings() {
-        // Not used
-    }
-
-    public static boolean checkTimeAndNotify(Window parent, ASchwimmer s, int disz) {
-        if (!EnableHighPointWarning) {
-            return true;
-        }
-        return SchwimmerUtils.checkTime(s, disz) || confirmTime(parent, s, s.getZeit(disz));
     }
 
     /**

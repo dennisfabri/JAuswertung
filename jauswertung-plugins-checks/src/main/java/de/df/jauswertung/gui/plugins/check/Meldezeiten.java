@@ -22,7 +22,8 @@ final class Meldezeiten implements Zeitart {
 
     @Override
     public boolean bestaetige(Window parent, ASchwimmer s, int disziplin) {
-        return TimeWarnings.checkTimeAndNotify(parent, s, disziplin);
+        int zeit = s.getZeit(disziplin);
+        return SchwimmerUtils.checkTime(s, disziplin, zeit) || TimeWarnings.confirmTime(parent, s, zeit);
     }
 
     @Override

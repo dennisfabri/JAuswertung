@@ -343,10 +343,6 @@ public final class SchwimmerUtils {
         return ergebnis;
     }
 
-    public static boolean checkTime(ASchwimmer s, int disz) {
-        return checkTime(s, disz, s.getZeit(disz));
-    }
-
     /**
      * @return false if the time is faster than the record of the discipline; then the user has to confirm it
      */

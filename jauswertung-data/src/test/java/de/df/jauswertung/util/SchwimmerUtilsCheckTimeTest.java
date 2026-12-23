@@ -65,14 +65,4 @@ class SchwimmerUtilsCheckTimeTest {
         SchwimmerUtils.checkTime(s, 1, REKORD - 1);
 
         assertEquals(0, s.getZeit(1));
-    }
-
-    @Test
-    void ohneZeitangabePrueftSieDieGespeicherteZeit() {
-        Teilnehmer s = schwimmer(FormelDLRG2007.ID);
-        s.setZeit(1, REKORD - 1);
-
-        assertFalse(SchwimmerUtils.checkTime(s, 1));
-        assertTrue(SchwimmerUtils.checkTime(s, 0));
-    }
-}
+    }}
