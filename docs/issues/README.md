@@ -19,5 +19,6 @@ Every row has a severity and a size; keep the table ordered by severity (High, M
 | [The mean time cannot be entered in the heat input of competitions with heats](heat-input-mean-time-finals.md) | Medium | M | "m" does nothing in finals; the mean time editor only knows disciplines, not rounds |
 | [The heat input checks a round's time against the time of the discipline](heat-input-time-check-finals.md) | Low | S | No effect today, because no heat-based scoring is checked against the record |
 | [OK in the time editor does nothing when the time is unchanged](time-editor-ok-unchanged-stays-open.md) | Low | S | The dialog stays open without feedback; the mean-time editor closes |
+| [The check list of registration times checks the result time against the record](registration-times-check-uses-result-time.md) | Low | S | A fast registration time is not asked about; a fast result time is asked about again |
 | [A long backup path pushes the "…" button out of the options dialog](backup-options-long-path.md) | Low | S | The directory can then only be typed |
 | [Headings of columns without values are cut off in the printed results](results-print-cut-headings.md) | Low | M | "100m R…" and "Z…" although the page has room |
