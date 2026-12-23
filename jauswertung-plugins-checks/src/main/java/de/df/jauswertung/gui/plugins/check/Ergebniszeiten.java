@@ -2,6 +2,8 @@ package de.df.jauswertung.gui.plugins.check;
 
 import java.awt.Window;
 
+import de.df.jauswertung.core.zeiteingabe.Zeiteingabe;
+import de.df.jauswertung.core.zeiteingabe.Zeitpruefung;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.gui.util.TimeWarnings;
@@ -10,6 +12,12 @@ import de.df.jauswertung.util.valueobjects.TimeStatus;
 
 final class Ergebniszeiten implements Zeitart {
 
+    private final Zeiteingabe zeiteingabe;
+
+    Ergebniszeiten(Zeiteingabe zeiteingabe) {
+        this.zeiteingabe = zeiteingabe;
+    }
+
     @Override
     public int getZeit(ASchwimmer s, int disziplin) {
         return s.getZeit(disziplin);
@@ -17,12 +25,14 @@ final class Ergebniszeiten implements Zeitart {
 
     @Override
     public void setZeit(ASchwimmer s, int disziplin, int zeit) {
-        s.setZeit(disziplin, zeit);
+        zeiteingabe.setZeitWithoutEvent(s, disziplin, zeit);
     }
 
     @Override
     public boolean bestaetige(Window parent, ASchwimmer s, int disziplin) {
-        return TimeWarnings.checkTimeAndNotify(parent, s, disziplin);
+        int zeit = s.getZeit(disziplin);
+        return zeiteingabe.pruefeZeit(s, disziplin, zeit) == Zeitpruefung.PLAUSIBEL
+                || TimeWarnings.confirmTime(parent, s, zeit);
     }
 
     @Override

@@ -1,6 +1,7 @@
 package de.df.jauswertung.gui.plugins.check;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.mock;
 
 import java.util.List;
 import java.util.stream.Stream;
@@ -10,6 +11,7 @@ import org.junit.jupiter.api.Named;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
+import de.df.jauswertung.core.zeiteingabe.Zeiteingabe;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.EinzelWettkampf;
 import de.df.jauswertung.daten.Teilnehmer;
@@ -30,7 +32,7 @@ class ZeitenPrueflisteTest {
     private EinzelWettkampf wk;
 
     static Stream<Named<Zeitart>> arten() {
-        return Stream.of(Named.of("Zeiten", new Ergebniszeiten()), Named.of("Meldezeiten", new Meldezeiten()));
+        return Stream.of(Named.of("Zeiten", new Ergebniszeiten(mock(Zeiteingabe.class))), Named.of("Meldezeiten", new Meldezeiten()));
     }
 
     @BeforeEach
@@ -51,10 +53,18 @@ class ZeitenPrueflisteTest {
         Teilnehmer t = wk.createTeilnehmer("", name, "Vorname", 2000, false, "Gliederung", 0, "");
         t.setDisciplineChoice(0, true);
         t.setDisciplineChoice(1, true);
-        art.setZeit(t, 0, zeitA);
-        art.setZeit(t, 1, zeitB);
+        setze(art, t, 0, zeitA);
+        setze(art, t, 1, zeitB);
         wk.addSchwimmer(t);
         return t;
+    }
+
+    private static void setze(Zeitart art, Teilnehmer t, int disziplin, int zeit) {
+        if (art instanceof Ergebniszeiten) {
+            t.setZeit(disziplin, zeit);
+        } else {
+            t.setMeldezeit(disziplin, zeit);
+        }
     }
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
@@ -107,7 +117,7 @@ class ZeitenPrueflisteTest {
         Teilnehmer t = schwimmer(wk, art, "Bravo", NORMAL, NORMAL);
         ZeitenPruefliste liste = gebaut(art, wk);
 
-        art.setZeit(t, 0, SCHNELL);
+        setze(art, t, 0, SCHNELL);
         liste.pruefe(wk, t);
 
         assertEquals(List.of("Alpha:NONE", "Bravo:FAST"), eintraege(liste, 0));
@@ -120,7 +130,7 @@ class ZeitenPrueflisteTest {
         Teilnehmer t = schwimmer(wk, art, "Bravo", NORMAL, NORMAL);
         ZeitenPruefliste liste = gebaut(art, wk);
 
-        art.setZeit(t, 0, 0);
+        setze(art, t, 0, 0);
         liste.pruefe(wk, t);
 
         assertEquals(List.of("Alpha:NONE", "Bravo:NONE"), eintraege(liste, 0));
@@ -132,7 +142,7 @@ class ZeitenPrueflisteTest {
         Teilnehmer t = schwimmer(wk, art, "Alpha", 0, NORMAL);
         ZeitenPruefliste liste = gebaut(art, wk);
 
-        art.setZeit(t, 0, NORMAL);
+        setze(art, t, 0, NORMAL);
         liste.pruefe(wk, t);
 
         assertEquals(List.of("Alpha:NORMAL"), eintraege(liste, 0));
@@ -144,7 +154,7 @@ class ZeitenPrueflisteTest {
         Teilnehmer t = schwimmer(wk, art, "Alpha", 0, NORMAL);
         ZeitenPruefliste liste = gebaut(art, wk);
 
-        art.setZeit(t, 0, LANGSAM);
+        setze(art, t, 0, LANGSAM);
         liste.pruefe(wk, t);
 
         assertEquals(List.of("Alpha:SLOW"), eintraege(liste, 0));

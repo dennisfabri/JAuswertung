@@ -11,6 +11,7 @@ import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.core.events.UpdateEventConstants;
+import de.df.jauswertung.core.zeiteingabe.Zeiteingabe;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.EinzelWettkampf;
@@ -32,6 +33,7 @@ class JMissingInputFrame extends JInfiniteProgressFrame {
 
     private final SessionPlugin core;
     private final FEditorPlugin editor;
+    private final Zeiteingabe zeiteingabe;
     private final JFrame parent;
 
     private JInfoPanel general;
@@ -50,12 +52,13 @@ class JMissingInputFrame extends JInfiniteProgressFrame {
 
     private Consumer<JMissingInputFrame> callback;
 
-    public JMissingInputFrame(JFrame parent, SessionPlugin core, FEditorPlugin editor,
+    public JMissingInputFrame(JFrame parent, SessionPlugin core, FEditorPlugin editor, Zeiteingabe zeiteingabe,
             Consumer<JMissingInputFrame> cb) {
         super(I18n.get("CheckInput"));
         setIconImages(IconManager.getTitleImages());
         this.core = core;
         this.editor = editor;
+        this.zeiteingabe = zeiteingabe;
         this.parent = parent;
         callback = cb;
         init();
@@ -118,7 +121,7 @@ class JMissingInputFrame extends JInfiniteProgressFrame {
         registrationpanel = new JRegistrationPanel(this, core, editor);
         general = new JInfoPanel(this, core, editor);
         hlwpanel = new JZWInputPanel(this, core, editor);
-        timespanel = new JTimesInputPanel(this, core, editor, new Ergebniszeiten());
+        timespanel = new JTimesInputPanel(this, core, editor, new Ergebniszeiten(zeiteingabe));
         registrationtimespanel = new JTimesInputPanel(this, core, editor, new Meldezeiten());
         similaritypanel = new JOrganizationSimilarityPanel(this, core, editor);
 
