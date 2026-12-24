@@ -18,6 +18,7 @@ Every row has a severity and a size; keep the table ordered by severity (High, M
 | [The release build is not reproducible](reproducible-release-build.md) | Medium | M | SNAPSHOT libraries from `~/.m2`, overwritten release versions, missing tags, stale or no CI in all repositories |
 | [Print and export options are static mutable fields](static-output-options.md) | Medium | M | `PrintUtils` and others mirror machine preferences in public statics; output differs per machine, tests depend on order |
 | [Model typing is erased](typed-model-access.md) | Medium | L | 457 raw/unchecked suppressions, caller-chosen `getWettkampf()` type, `Hashtable<String,Object>` properties |
+| [Code formatting and import order are not checked](automatic-code-formatting.md) | Low | M | No committed formatter profile or build check; formatting depends on the IDE, code written outside one stays unformatted |
 | [Review which penalties are printed and how](penalty-list-review.md) | Low | M | Penalty list: which penalties it contains, what a card shows, and a more compact table layout |
 | [Replace commons.xmt](replace-commons-xmt.md) | Low | M | Hand-maintained fork of a dead library, pinned to a SNAPSHOT; needs a design decision |
 | [Check nrjavaserial](check-nrjavaserial.md) | Low | M | Slowly maintained RXTX fork; evaluate jSerialComm with real hardware |
