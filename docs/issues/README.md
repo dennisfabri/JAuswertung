@@ -21,4 +21,5 @@ Every row has a severity and a size; keep the table ordered by severity (High, M
 | [The check list of registration times checks the result time against the record](registration-times-check-uses-result-time.md) | Low | S | A fast registration time is not asked about; a fast result time is asked about again |
 | [A long backup path pushes the "…" button out of the options dialog](backup-options-long-path.md) | Low | S | The directory can then only be typed |
 | [SessionPluginAdapterTest depends on the user preferences and changes process-wide properties](session-plugin-adapter-test-environment.md) | Low | S | Reads the real preferences of the machine; safe only while tests run one at a time |
+| [A time input test pins unrelated feature lookups](time-input-test-pins-feature-lookups.md) | Low | S | The test fails when the plugins look up features differently, not when an invalid time is reported |
 | [Headings of columns without values are cut off in the printed results](results-print-cut-headings.md) | Low | M | "100m R…" and "Z…" although the page has room |
