@@ -25,3 +25,4 @@ Every row has a severity and a size; keep the table ordered by severity (High, M
 | [Time input tests wait for a fixed number of EDT turns](tests-count-edt-turns.md) | Low | S | One more invokeLater in the input chain makes them fail without a clear reason |
 | [Headings of columns without values are cut off in the printed results](results-print-cut-headings.md) | Low | M | "100m R…" and "Z…" although the page has room |
 | [WettkampfSession accepts any competition for a mode, loads without marking a change and is not thread-safe](wettkampf-session-unchecked-state.md) | Low | M | No effect today; the first services that use the session from other threads can trip over it |
+| [The package gui.plugins.core has the same name as the module jauswertung-core](plugins-core-package-name.md) | Low | M | Two different "core"s after the renames that were meant to avoid this |
