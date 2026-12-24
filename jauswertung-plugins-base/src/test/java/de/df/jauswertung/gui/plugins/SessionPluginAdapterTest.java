@@ -28,11 +28,13 @@ import org.junit.jupiter.api.io.TempDir;
 import org.mockito.InOrder;
 
 import de.df.jauswertung.daten.EinzelWettkampf;
+import de.df.jauswertung.daten.Teilnehmer;
 import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Strafen;
 import de.df.jauswertung.io.OutputManager;
 import de.df.jauswertung.io.exception.FileLoadException;
 import de.df.jauswertung.util.ergebnis.FormelDLRG2007;
+import de.df.jutils.plugin.IFeature;
 import de.df.jutils.plugin.IPluginManager;
 import de.df.jutils.plugin.UpdateEvent;
 
@@ -84,7 +86,8 @@ class SessionPluginAdapterTest {
         InOrder order = inOrder(controller);
         order.verify(controller).setTitle("a.wk");
         order.verify(controller).sendDataUpdateEvent("Load",
-                REASON_LOAD_WK | REASON_FILENAME_CHANGED | REASON_FILTER_SELECTION | REASON_FILTERS_CHANGED, core);
+                REASON_LOAD_WK | REASON_FILENAME_CHANGED | REASON_FILTER_SELECTION | REASON_FILTERS_CHANGED,
+                null, null, core);
     }
 
     @Test
@@ -93,7 +96,7 @@ class SessionPluginAdapterTest {
 
         InOrder order = inOrder(controller);
         order.verify(controller).setTitle("a.wk");
-        order.verify(controller).sendDataUpdateEvent("SaveAs", REASON_FILENAME_CHANGED, core);
+        order.verify(controller).sendDataUpdateEvent("SaveAs", REASON_FILENAME_CHANGED, null, null, core);
         order.verify(controller).setChanged(false);
     }
 
@@ -121,7 +124,8 @@ class SessionPluginAdapterTest {
         InOrder order = inOrder(controller);
         order.verify(controller).setTitle("");
         order.verify(controller).sendDataUpdateEvent("NewCompetition",
-                REASON_NEW_WK | REASON_FILENAME_CHANGED | REASON_FILTER_SELECTION | REASON_FILTERS_CHANGED, core);
+                REASON_NEW_WK | REASON_FILENAME_CHANGED | REASON_FILTER_SELECTION | REASON_FILTERS_CHANGED,
+                null, null, core);
     }
 
     @Test
@@ -130,7 +134,7 @@ class SessionPluginAdapterTest {
 
         verify(controller, never()).setTitle(any());
         verify(controller).sendDataUpdateEvent("Import",
-                REASON_LOAD_WK | REASON_FILTER_SELECTION | REASON_FILTERS_CHANGED, core);
+                REASON_LOAD_WK | REASON_FILTER_SELECTION | REASON_FILTERS_CHANGED, null, null, core);
     }
 
     @Test
@@ -162,5 +166,17 @@ class SessionPluginAdapterTest {
         InOrder order = inOrder(controller);
         order.verify(controller).setChanged(true);
         order.verify(controller).setChanged(false);
+    }
+
+    @Test
+    void dieZeiteingabeSendetSchwimmerUndDisziplinMitDemEingebendenPanelAlsQuelle() {
+        EinzelWettkampf wk = emptyWettkampf();
+        Teilnehmer schwimmer = wk.createTeilnehmer("1", "Muster", "Max", 2010, true, "Musterstadt", 0, "");
+        wk.addSchwimmer(schwimmer);
+        IFeature panel = mock(IFeature.class);
+
+        core.createZeiteingabeService(panel).setZeit(schwimmer, 0, 6000);
+
+        verify(controller).sendDataUpdateEvent("ChangeTime", REASON_POINTS_CHANGED, schwimmer, 0, panel);
     }
 }

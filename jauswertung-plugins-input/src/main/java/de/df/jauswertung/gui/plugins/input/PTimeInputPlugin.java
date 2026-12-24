@@ -16,7 +16,6 @@ import java.awt.event.FocusListener;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
-import java.util.LinkedList;
 import java.util.List;
 
 import javax.swing.JButton;
@@ -28,17 +27,14 @@ import javax.swing.JScrollPane;
 import javax.swing.ScrollPaneConstants;
 import javax.swing.Scrollable;
 import javax.swing.SwingConstants;
-import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 
-import de.df.jauswertung.core.events.UpdateEventConstants;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
-import de.df.jauswertung.daten.regelwerk.Regelwerk;
 import de.df.jauswertung.daten.regelwerk.Strafe;
 import de.df.jauswertung.gui.plugins.editor.FEditorPlugin;
 import de.df.jauswertung.gui.plugins.SessionPlugin;
@@ -47,10 +43,6 @@ import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.gui.util.MessagePanel;
 import de.df.jauswertung.gui.util.TimeWarnings;
 import de.df.jauswertung.i18n.I18n;
-import de.df.jauswertung.util.PenaltyUtils;
-import de.df.jauswertung.util.SearchUtils;
-import de.df.jauswertung.util.ergebnis.DataType;
-import de.df.jauswertung.util.ergebnis.FormelManager;
 import de.df.jutils.gui.JGlassPanel;
 import de.df.jutils.gui.JIntegerField;
 import de.df.jutils.gui.JIntegerField.Validator;
@@ -75,7 +67,7 @@ public class PTimeInputPlugin extends ANullPlugin {
 
         @Override
         public ASchwimmer getSchwimmer() {
-            return swimmers[index];
+            return presenter.getSchwimmer(index);
         }
 
         @Override
@@ -85,59 +77,41 @@ public class PTimeInputPlugin extends ANullPlugin {
 
         @Override
         public void updateTime() {
-            changeTime(index);
-            // updateRow(index, false);
-
+            presenter.zeitGeaendert(index);
         }
 
         @Override
         public boolean checkHighPoints() {
-            if (swimmers[index] == null) {
-                return true;
-            }
-            if (!TimeWarnings.checkTimeAndNotify(controller.getWindow(), swimmers[index],
-                                                   disciplineNumber)) {
-                EDTUtils.requestFocus(inputs[index]);
-                return false;
-            }
-            return true;
+            return presenter.bestaetigeZeit(index);
         }
 
         @Override
         public int getDiscipline() {
-            return disciplineNumber;
+            return presenter.getDisziplin();
         }
 
         @Override
         public void zeigeZieleinlauf() {
-            // Nothing to do
-
         }
 
         @Override
         public boolean setStrafen(List<Strafe> penalties) {
-            if (swimmers[index].getStrafen(disciplineNumber).isEmpty() && penalties.isEmpty()) {
-                return false;
-            }
-            swimmers[index].setStrafen(disciplineNumber, penalties);
-            return true;
+            return presenter.setStrafen(index, penalties);
         }
 
         @Override
         public void updatePenalty() {
-            updateRow(index, false);
+            presenter.strafeGeaendert(index);
         }
 
         @Override
         public void addStrafe(Strafe penalty) {
-            swimmers[index].addStrafe(disciplineNumber, penalty);
-
+            presenter.addStrafe(index, penalty);
         }
 
         @Override
         public void runMeanTimeEditor() {
-            editor.runMeanTimeEditor(getSchwimmer(), disciplineNumber);
-
+            presenter.oeffneMittelzeit(index);
         }
 
         @Override
@@ -147,13 +121,12 @@ public class PTimeInputPlugin extends ANullPlugin {
 
         @Override
         public void runPenaltyPoints() {
-            editor.runPenaltyPoints(core.getWettkampf(), swimmers[index], disciplineNumber);
+            presenter.oeffneStrafpunkte(index);
         }
 
         @Override
         public void runPenaltyCode() {
-            editor.runPenaltyCode(core.getWettkampf(), swimmers[index], disciplineNumber,
-                                  core.getWettkampf().getStrafen());
+            presenter.oeffneStrafcode(index);
         }
 
         @SuppressWarnings("rawtypes")
@@ -169,6 +142,7 @@ public class PTimeInputPlugin extends ANullPlugin {
     private IPluginManager controller = null;
     private SessionPlugin core = null;
     private FEditorPlugin editor = null;
+    private ZeiteingabePresenter presenter = null;
 
     private JGlassPanel<JPanel> main = null;
     private JPanel inputPanel = null;
@@ -202,33 +176,16 @@ public class PTimeInputPlugin extends ANullPlugin {
     private JLabel[] disciplines = new JLabel[0];
     private JButton[] penalties = new JButton[0];
 
-    private ASchwimmer[] swimmers = new ASchwimmer[0];
-
-    private boolean[] statusParticipate = new boolean[0];
-    private boolean[] statusSN = new boolean[0];
-    private boolean[] statusDN = new boolean[0];
-    private boolean[] statusTime = new boolean[0];
     private ActionListener disciplineListener = null;
     private MoreInputListener moreInputListener = null;
 
-    private int disciplineNumber = 0;
     private boolean byTimes = true;
 
     public PTimeInputPlugin() {
         super();
     }
 
-    void updateInputPanel() {
-        int length = 0;
-        if (amount.getSelectedIndex() > -1) {
-            length += (Integer) amount.getSelectedItem();
-        }
-        boolean byTimesNew = FormelManager.getInstance().get(core.getWettkampf().getRegelwerk().getFormelID())
-                .getDataType().equals(DataType.TIME);
-        if (length == names.length && byTimesNew == byTimes) {
-            return;
-        }
-
+    private void zeigeZeilen(int length, boolean byTimesNew) {
         byTimes = byTimesNew;
 
         FormLayout layout;
@@ -272,11 +229,6 @@ public class PTimeInputPlugin extends ANullPlugin {
         JTimeField[] timesNew = new JTimeField[length];
         JLabel[] penaltiesTextNew = new JLabel[length];
         JButton[] penaltiesNew = new JButton[length];
-        ASchwimmer[] swimmersNew = new ASchwimmer[length];
-        boolean[] statusSNNew = new boolean[length];
-        boolean[] statusDNNew = new boolean[length];
-        boolean[] statusTimeNew = new boolean[length];
-        boolean[] statusParticipateNew = new boolean[length];
 
         for (int x = 0; x < length; x++) {
             if (names.length > x) {
@@ -290,11 +242,6 @@ public class PTimeInputPlugin extends ANullPlugin {
                 dlNew[x] = dl[x];
                 flNew[x] = fl[x];
                 timesNew[x] = times[x];
-                swimmersNew[x] = swimmers[x];
-                statusSNNew[x] = statusSN[x];
-                statusDNNew[x] = statusDN[x];
-                statusParticipateNew[x] = statusParticipate[x];
-                statusTimeNew[x] = statusTime[x];
                 penaltiesNew[x] = penalties[x];
                 penaltiesTextNew[x] = penaltiestext[x];
 
@@ -354,11 +301,6 @@ public class PTimeInputPlugin extends ANullPlugin {
                 penaltiesNew[x].setToolTipText(I18n.getToolTip("PenaltyButton"));
                 penaltiesNew[x].addActionListener(new PenaltyListener(x));
                 penaltiesNew[x].addKeyListener(new PenaltyKeyListener(x));
-                swimmersNew[x] = null;
-                statusSNNew[x] = true;
-                statusDNNew[x] = true;
-                statusParticipateNew[x] = true;
-                statusTimeNew[x] = true;
 
                 inputsNew[x].addFocusListener(flx);
                 startnumbersNew[x].addFocusListener(flx);
@@ -376,8 +318,6 @@ public class PTimeInputPlugin extends ANullPlugin {
             inputPanel.add(penaltiesNew[x], CC.xy(18, 4 + (2 * x)));
         }
 
-        int old = names.length;
-
         startnumbers = startnumbersNew;
         names = namesNew;
         gliederungen = gliederungenNew;
@@ -390,15 +330,6 @@ public class PTimeInputPlugin extends ANullPlugin {
         times = timesNew;
         penaltiestext = penaltiesTextNew;
         penalties = penaltiesNew;
-        swimmers = swimmersNew;
-        statusTime = statusTimeNew;
-        statusSN = statusSNNew;
-        statusDN = statusDNNew;
-        statusParticipate = statusParticipateNew;
-
-        for (int x = old; x < names.length; x++) {
-            updateRow(x);
-        }
     }
 
     private void initVariables() {
@@ -482,17 +413,15 @@ public class PTimeInputPlugin extends ANullPlugin {
         }
 
         @Override
-        public synchronized void focusLost(FocusEvent e) {
-            if (swimmers[index] == null) {
+        public void focusLost(FocusEvent e) {
+            if (presenter.getSchwimmer(index) == null) {
                 return;
             }
             if (inputs[index].getText().equals(data)) {
                 return;
             }
             data = inputs[index].getText();
-            if (!TimeWarnings.checkTimeAndNotify(controller.getWindow(), swimmers[index], disciplineNumber)) {
-                EDTUtils.requestFocus(inputs[index]);
-            }
+            presenter.bestaetigeZeit(index);
         }
     }
 
@@ -640,7 +569,7 @@ public class PTimeInputPlugin extends ANullPlugin {
             public JPanel getPanelI() {
                 if (main == null) {
                     initPanel();
-                    updateInputPanel();
+                    presenter.aendereZeilen();
                     dataUpdated(UpdateEvents.EVERYTHING_CHANGED);
                 }
                 return main;
@@ -653,6 +582,10 @@ public class PTimeInputPlugin extends ANullPlugin {
         this.controller = controller;
         core = (SessionPlugin) controller.getFeature("de.df.jauswertung.core", uid);
         editor = (FEditorPlugin) controller.getFeature("de.df.jauswertung.editor", uid);
+        presenter = new ZeiteingabePresenter(core::getWettkampf, core.createZeiteingabeService(this),
+                (s, disziplin) -> controller.sendDataUpdateEvent("SetPenalty", REASON_POINTS_CHANGED | REASON_PENALTY, s,
+                                                                 disziplin, this));
+        presenter.setView(new ZeiteingabePanel());
     }
 
     @Override
@@ -663,212 +596,7 @@ public class PTimeInputPlugin extends ANullPlugin {
         if (due.isSource(this)) {
             return;
         }
-        boolean byTimesNew = FormelManager.getInstance().get(core.getWettkampf().getRegelwerk().getFormelID())
-                .getDataType().equals(DataType.TIME);
-        if (byTimesNew != byTimes) {
-            updateAmount();
-        }
-        updateGUI();
-    }
-
-    void updateGUI() {
-        if (core.getWettkampf().getSchwimmeranzahl() > 0 && !core.getWettkampf().isHeatBased()) {
-            main.setEnabled(true);
-
-            Regelwerk aks = core.getWettkampf().getRegelwerk();
-            int number = aks.getMaxDisciplineCount();
-            if (number != discipline.getItemCount()) {
-                discipline.removeActionListener(disciplineListener);
-                discipline.removeAllItems();
-                for (int x = 1; x <= number; x++) {
-                    discipline.addItem(x);
-                }
-                if ((disciplineNumber >= 0) && (disciplineNumber < number)) {
-                    discipline.setSelectedIndex(disciplineNumber);
-                    discipline.addActionListener(disciplineListener);
-                } else {
-                    disciplineNumber = 0;
-                    discipline.addActionListener(disciplineListener);
-                    discipline.setSelectedIndex(disciplineNumber);
-                }
-            }
-            for (int x = 0; x < names.length; x++) {
-                updateRow(x);
-                updateTime(x);
-            }
-        } else {
-            main.setEnabled(false);
-        }
-    }
-
-    synchronized void updateRow(int index) {
-        updateRow(index, true);
-    }
-
-    synchronized void updateRow(int index, boolean updateInput) {
-        names[index].setForeground(penaltiestext[index].getForeground());
-
-        statusDN[index] = true;
-        statusSN[index] = true;
-        statusTime[index] = true;
-        statusParticipate[index] = true;
-
-        // Test for valid number
-        if (!startnumbers[index].isValidInt()) {
-            names[index].setText(I18n.get("NoNumberFormat"));
-            setInput(index, "", updateInput);
-            gliederungen[index].setText("");
-            agegroups[index].setText("");
-            disciplines[index].setText("");
-            inputs[index].setEnabled(false);
-            statusSN[index] = false;
-            swimmers[index] = null;
-            updateStatus();
-            return;
-        }
-
-        ASchwimmer s = null;
-        if (core != null) {
-            s = SearchUtils.getSchwimmer(core.getWettkampf(), startnumbers[index].getInt());
-        }
-        swimmers[index] = null;
-        if (s != null) {
-            // Search for duplicates
-            for (ASchwimmer swimmer : swimmers) {
-                if (swimmer == s) {
-                    names[index].setText(I18n.get("AlreadyShown"));
-                    names[index].setForeground(Color.RED);
-                    setInput(index, "", updateInput);
-                    penaltiestext[index].setText("");
-                    gliederungen[index].setText("");
-                    agegroups[index].setText("");
-                    disciplines[index].setText("");
-                    inputs[index].setEnabled(false);
-                    penalties[index].setEnabled(false);
-                    statusSN[index] = false;
-                    updateStatus();
-                    return;
-                }
-            }
-
-            // Setup UI
-            swimmers[index] = s;
-            names[index].setText(s.getName());
-            gliederungen[index].setText(s.getGliederung());
-            agegroups[index].setText(I18n.getAgeGroupAsString(s));
-            if (s.getAK().getDiszAnzahl() > discipline.getSelectedIndex()) {
-                disciplines[index]
-                        .setText(s.getAK().getDisziplin(discipline.getSelectedIndex(), s.isMaennlich()).getName());
-                // Swimmer has this discipline
-                if (s.isDisciplineChosen(discipline.getSelectedIndex())) {
-                    int z = s.getZeit(discipline.getSelectedIndex());
-                    if (z > 0) {
-                        setTime(index, z, updateInput);
-                    } else {
-                        setInput(index, "", updateInput);
-                    }
-                    penaltiestext[index].setText(PenaltyUtils
-                                                         .getPenaltyShortText(s.getAkkumulierteStrafe(discipline.getSelectedIndex()), s.getAK()));
-                    inputs[index].setEnabled(true);
-                    penalties[index].setEnabled(true);
-                } else {
-                    // Swimmer has not chosen this discipline
-                    setInput(index, "", updateInput);
-                    penaltiestext[index].setText("");
-                    inputs[index].setEnabled(false);
-                    penalties[index].setEnabled(false);
-                    statusParticipate[index] = false;
-                }
-            } else {
-                // Swimmer has less disciplines
-                setInput(index, "", updateInput);
-                disciplines[index].setText("");
-                penaltiestext[index].setText("");
-                inputs[index].setEnabled(false);
-                penalties[index].setEnabled(false);
-                statusDN[index] = false;
-            }
-            statusSN[index] = true;
-        } else {
-            if (startnumbers[index].getText().length() > 0) {
-                // startnumber not found
-                names[index].setText(I18n.get("NotFound"));
-                statusSN[index] = false;
-            } else {
-                // no startnumber entered
-                names[index].setText("");
-                statusSN[index] = true;
-            }
-            setInput(index, "", updateInput);
-            penaltiestext[index].setText("");
-            gliederungen[index].setText("");
-            agegroups[index].setText("");
-            disciplines[index].setText("");
-            inputs[index].setEnabled(false);
-            penalties[index].setEnabled(false);
-        }
-
-        updateStatus();
-    }
-
-    synchronized void updateTime(int index) {
-        if (byTimes) {
-            statusTime[index] = (times[index].isValidValue());
-        } else {
-            statusTime[index] = (inputs[index].isValidInt());
-        }
-        updateStatus();
-    }
-
-    private void updateStatus() {
-        int status = 0;
-        for (int x = 0; x < names.length; x++) {
-            if (!statusParticipate[x]) {
-                status = status | 8;
-            }
-            if (!statusDN[x]) {
-                status = status | 4;
-            }
-            if (!statusSN[x]) {
-                status = status | 2;
-            }
-            if (!statusTime[x]) {
-                status = status | 1;
-            }
-        }
-        if (status % 2 >= 1) {
-            messages.showMessage(0);
-        } else {
-            messages.hideMessage(0);
-        }
-        if (status % 4 >= 2) {
-            messages.showMessage(1);
-        } else {
-            messages.hideMessage(1);
-        }
-        if (status % 8 >= 4) {
-            messages.showMessage(2);
-        } else {
-            messages.hideMessage(2);
-        }
-        if (status % 16 >= 8) {
-            messages.showMessage(3);
-        } else {
-            messages.hideMessage(3);
-        }
-        more.setEnabled(status == 0);
-    }
-
-    void updatePanel() {
-        for (int x = 0; x < names.length; x++) {
-            updateRow(x);
-            updateTime(x);
-        }
-    }
-
-    void updateAmount() {
-        updateInputPanel();
-        // panel.updateUI();
+        presenter.aktualisiere();
     }
 
     private int currentRow() {
@@ -902,30 +630,7 @@ public class PTimeInputPlugin extends ANullPlugin {
         }
     }
 
-    void changeTime(int index) {
-        updateTime(index);
-        if (statusTime[index]) {
-            ASchwimmer s = swimmers[index];
-            if (s != null) {
-                if (s.getAK().getDiszAnzahl() > discipline.getSelectedIndex()) {
-                    if (byTimes) {
-                        s.setZeit(disciplineNumber, times[index].getTimeAsInt());
-                    } else {
-                        s.setZeit(disciplineNumber, inputs[index].getInt());
-                    }
-                    updateRow(index, false);
-                    controller.sendDataUpdateEvent("ChangeTime", UpdateEventConstants.REASON_POINTS_CHANGED,
-                                                   swimmers[index], disciplineNumber,
-                                                   PTimeInputPlugin.this);
-                }
-            }
-        }
-    }
-
-    private synchronized void setInput(int x, String value, boolean update) {
-        if (!update) {
-            return;
-        }
+    private void setInput(int x, String value) {
         if (!value.equals(inputs[x].getText())) {
             inputs[x].getDocument().removeDocumentListener(dl[x]);
             inputs[x].setText(value);
@@ -934,10 +639,7 @@ public class PTimeInputPlugin extends ANullPlugin {
         }
     }
 
-    private synchronized void setTime(int x, int value, boolean update) {
-        if (!update) {
-            return;
-        }
+    private void setTime(int x, int value) {
         if ((!inputs[x].isValidInt()) || (Math.abs(value - inputs[x].getDouble()) > 0.005)) {
             inputs[x].getDocument().removeDocumentListener(dl[x]);
             if (byTimes) {
@@ -947,6 +649,128 @@ public class PTimeInputPlugin extends ANullPlugin {
             }
             dl[x].updateWith(inputs[x].getText());
             inputs[x].getDocument().addDocumentListener(dl[x]);
+        }
+    }
+
+    private final class ZeiteingabePanel implements ZeiteingabeView {
+
+        @Override
+        public int getZeilenanzahl() {
+            return amount.getSelectedIndex() > -1 ? (Integer) amount.getSelectedItem() : 0;
+        }
+
+        @Override
+        public String getStartnummerText(int zeile) {
+            return startnumbers[zeile].getText();
+        }
+
+        @Override
+        public boolean isStartnummerGueltig(int zeile) {
+            return startnumbers[zeile].isValidInt();
+        }
+
+        @Override
+        public int getStartnummer(int zeile) {
+            return startnumbers[zeile].getInt();
+        }
+
+        @Override
+        public boolean isZeitGueltig(int zeile) {
+            return byTimes ? times[zeile].isValidValue() : inputs[zeile].isValidInt();
+        }
+
+        @Override
+        public int getZeit(int zeile) {
+            return byTimes ? times[zeile].getTimeAsInt() : inputs[zeile].getInt();
+        }
+
+        @Override
+        public void setAktiv(boolean aktiv) {
+            main.setEnabled(aktiv);
+        }
+
+        @Override
+        public void zeigeDisziplinen(int anzahl, int gewaehlt) {
+            discipline.removeActionListener(disciplineListener);
+            discipline.removeAllItems();
+            for (int x = 1; x <= anzahl; x++) {
+                discipline.addItem(x);
+            }
+            discipline.setSelectedIndex(gewaehlt);
+            discipline.addActionListener(disciplineListener);
+        }
+
+        @Override
+        public void zeigeZeilen(int anzahl, boolean nachZeiten) {
+            PTimeInputPlugin.this.zeigeZeilen(anzahl, nachZeiten);
+        }
+
+        @Override
+        public void zeigeZeile(int zeile, ZeiteingabeEntry inhalt, boolean mitEingabe) {
+            names[zeile].setForeground(inhalt.doppelt() ? Color.RED : penaltiestext[zeile].getForeground());
+            names[zeile].setText(inhalt.name());
+            gliederungen[zeile].setText(inhalt.gliederung());
+            agegroups[zeile].setText(inhalt.altersklasse());
+            disciplines[zeile].setText(inhalt.disziplin());
+            if (mitEingabe) {
+                if (inhalt.zeit() > 0) {
+                    setTime(zeile, inhalt.zeit());
+                } else {
+                    setInput(zeile, "");
+                }
+            }
+            inputs[zeile].setEnabled(inhalt.eingabeAktiv());
+            if (inhalt.strafe() != null) {
+                penaltiestext[zeile].setText(inhalt.strafe());
+                penalties[zeile].setEnabled(inhalt.strafeAktiv());
+            }
+        }
+
+        @Override
+        public void zeigeStatus(ZeiteingabeStatus status) {
+            zeige(0, status.zeiten());
+            zeige(1, status.startnummern());
+            zeige(2, status.disziplinen());
+            zeige(3, status.teilnahme());
+            more.setEnabled(status.fehlerfrei());
+        }
+
+        private void zeige(int meldung, boolean sichtbar) {
+            if (sichtbar) {
+                messages.showMessage(meldung);
+            } else {
+                messages.hideMessage(meldung);
+            }
+        }
+
+        @Override
+        public boolean bestaetigeZeit(ASchwimmer s, int zeit) {
+            return TimeWarnings.confirmTime(controller.getWindow(), s, zeit);
+        }
+
+        @Override
+        public void markiereZeit(int zeile) {
+            EDTUtils.requestFocus(inputs[zeile]);
+        }
+
+        @Override
+        public void oeffneStrafen(ASchwimmer s, int disziplin) {
+            editor.runPenaltyEditor(core.getWettkampf(), s, disziplin);
+        }
+
+        @Override
+        public void oeffneStrafpunkte(ASchwimmer s, int disziplin) {
+            editor.runPenaltyPoints(core.getWettkampf(), s, disziplin);
+        }
+
+        @Override
+        public void oeffneStrafcode(ASchwimmer s, int disziplin) {
+            editor.runPenaltyCode(core.getWettkampf(), s, disziplin, core.getWettkampf().getStrafen());
+        }
+
+        @Override
+        public void oeffneMittelzeit(ASchwimmer s, int disziplin) {
+            editor.runMeanTimeEditor(s, disziplin);
         }
     }
 
@@ -976,7 +800,7 @@ public class PTimeInputPlugin extends ANullPlugin {
     final class AmountActionListener implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent e) {
-            updateAmount();
+            presenter.aendereZeilen();
         }
     }
 
@@ -984,10 +808,7 @@ public class PTimeInputPlugin extends ANullPlugin {
 
         @Override
         public void actionPerformed(ActionEvent e) {
-            if (discipline.getSelectedIndex() != disciplineNumber) {
-                disciplineNumber = discipline.getSelectedIndex();
-                updatePanel();
-            }
+            presenter.disziplinGewaehlt(discipline.getSelectedIndex());
         }
     }
 
@@ -1045,7 +866,7 @@ public class PTimeInputPlugin extends ANullPlugin {
 
         @Override
         public void insertUpdate(DocumentEvent e) {
-            updateRow(index);
+            presenter.startnummerGeaendert(index);
         }
 
         @Override
@@ -1060,12 +881,10 @@ public class PTimeInputPlugin extends ANullPlugin {
 
         @Override
         public void keyPressed(KeyEvent e) {
-            // keyTyped(e);
         }
 
         @Override
         public void keyTyped(KeyEvent e) {
-            // keyTyped(e);
         }
 
         @Override
@@ -1107,16 +926,7 @@ public class PTimeInputPlugin extends ANullPlugin {
         }
 
         private void setNoPenalty() {
-            swimmers[index].setStrafen(disciplineNumber, new LinkedList<>());
-            SwingUtilities.invokeLater(new Runnable() {
-                @Override
-                public void run() {
-                    updateRow(index, false);
-                    controller.sendDataUpdateEvent("SetPenalty", REASON_POINTS_CHANGED | REASON_PENALTY,
-                                                   swimmers[index], disciplineNumber,
-                                                   PTimeInputPlugin.this);
-                }
-            });
+            presenter.entferneStrafen(index);
         }
 
         @Override
@@ -1142,7 +952,7 @@ public class PTimeInputPlugin extends ANullPlugin {
 
         @Override
         public void actionPerformed(ActionEvent arg0) {
-            editor.runPenaltyEditor(core.getWettkampf(), swimmers[index], disciplineNumber);
+            presenter.oeffneStrafen(index);
         }
     }
 }

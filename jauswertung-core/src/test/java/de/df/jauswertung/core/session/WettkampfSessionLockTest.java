@@ -57,7 +57,7 @@ class WettkampfSessionLockTest {
     }
 
     private static WettkampfSession newSession(Filemode mode) {
-        WettkampfSession created = new WettkampfSession(emptyWettkampf(), (reason, reasonBits) -> {
+        WettkampfSession created = new WettkampfSession(emptyWettkampf(), (_, _, _, _) -> {
         });
         created.setMode(mode, emptyWettkampf());
         return created;

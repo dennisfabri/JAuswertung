@@ -10,7 +10,7 @@ import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.util.StringTools;
 
 /**
- * Asks the user to confirm implausible times; the check itself is {@link SchwimmerUtils#checkTime(ASchwimmer, int)}.
+ * Asks the user to confirm implausible times; the check itself is {@link SchwimmerUtils#checkTime(ASchwimmer, int, int)}.
  */
 public final class TimeWarnings {
 
@@ -19,25 +19,26 @@ public final class TimeWarnings {
     public static boolean EnableHighTimesWarning = false;
 
     private TimeWarnings() {
-        // Not used
     }
 
-    public static boolean checkTimeAndNotify(Window parent, ASchwimmer s, int disz) {
+    /**
+     * Asks whether a time faster than the record is correct.
+     *
+     * @return true if the user confirms the time or the warning is switched off
+     */
+    public static boolean confirmTime(Window parent, ASchwimmer s, int zeit) {
         if (!EnableHighPointWarning) {
             return true;
         }
-        boolean result = SchwimmerUtils.checkTime(s, disz);
-        if (!result) {
-            Toolkit.getDefaultToolkit().beep();
-            try {
-                EnableHighPointWarning = false;
-                result = DialogUtils.askAndWarn(parent, I18n.get("PointsVeryHigh"),
-                                                I18n.get("IsTimeCorrect", s.getName(), StringTools.zeitString(s.getZeit(disz))),
-                                                I18n.get("IsTimeCorrect.Note", s.getName(), StringTools.zeitString(s.getZeit(disz))));
-            } finally {
-                EnableHighPointWarning = true;
-            }
+        Toolkit.getDefaultToolkit().beep();
+        // Off while the dialog is open: the focus change it causes would ask a second time.
+        try {
+            EnableHighPointWarning = false;
+            return DialogUtils.askAndWarn(parent, I18n.get("PointsVeryHigh"),
+                                          I18n.get("IsTimeCorrect", s.getName(), StringTools.zeitString(zeit)),
+                                          I18n.get("IsTimeCorrect.Note", s.getName(), StringTools.zeitString(zeit)));
+        } finally {
+            EnableHighPointWarning = true;
         }
-        return result;
     }
 }

@@ -117,6 +117,7 @@
         <module>jauswertung-veranstaltungswertung</module>
         <module>jteams</module>
         <module>jauswertung</module>
+        <module>jauswertung-e2e</module>
         <module>jauswertung-misc</module>
         <module>jauswertung-meldeunterlagen</module>
     </modules>

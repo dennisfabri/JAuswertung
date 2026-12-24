@@ -11,6 +11,7 @@ import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.core.events.UpdateEventConstants;
+import de.df.jauswertung.core.zeiteingabe.ZeiteingabeService;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.EinzelWettkampf;
@@ -32,12 +33,13 @@ class JMissingInputFrame extends JInfiniteProgressFrame {
 
     private final SessionPlugin core;
     private final FEditorPlugin editor;
+    private final ZeiteingabeService zeiteingabe;
     private final JFrame parent;
 
     private JInfoPanel general;
     private JZWInputPanel hlwpanel;
-    private JTimesInputPanel timespanel;
-    private JTimesInputPanel registrationtimespanel;
+    private ZeitenPrueflistePanel timespanel;
+    private ZeitenPrueflistePanel registrationtimespanel;
     private JYearInputPanel yearpanel;
     private JMembersInputPanel memberspanel;
     private JRegistrationPanel registrationpanel;
@@ -50,12 +52,13 @@ class JMissingInputFrame extends JInfiniteProgressFrame {
 
     private Consumer<JMissingInputFrame> callback;
 
-    public JMissingInputFrame(JFrame parent, SessionPlugin core, FEditorPlugin editor,
+    public JMissingInputFrame(JFrame parent, SessionPlugin core, FEditorPlugin editor, ZeiteingabeService zeiteingabe,
             Consumer<JMissingInputFrame> cb) {
         super(I18n.get("CheckInput"));
         setIconImages(IconManager.getTitleImages());
         this.core = core;
         this.editor = editor;
+        this.zeiteingabe = zeiteingabe;
         this.parent = parent;
         callback = cb;
         init();
@@ -76,7 +79,6 @@ class JMissingInputFrame extends JInfiniteProgressFrame {
             }
             registrationtimespanel.unsetChanged();
             hlwpanel.unsetChanged();
-            timespanel.unsetChanged();
             if (yearpanel != null) {
                 yearpanel.unsetChanged();
             } else {
@@ -118,8 +120,8 @@ class JMissingInputFrame extends JInfiniteProgressFrame {
         registrationpanel = new JRegistrationPanel(this, core, editor);
         general = new JInfoPanel(this, core, editor);
         hlwpanel = new JZWInputPanel(this, core, editor);
-        timespanel = new JTimesInputPanel(this, core, editor, new Ergebniszeiten());
-        registrationtimespanel = new JTimesInputPanel(this, core, editor, new Meldezeiten());
+        timespanel = new ZeitenPrueflistePanel(this, core, editor, new ErgebniszeitenStrategy(zeiteingabe));
+        registrationtimespanel = new ZeitenPrueflistePanel(this, core, editor, new MeldezeitenStrategy());
         similaritypanel = new JOrganizationSimilarityPanel(this, core, editor);
 
         if (((AWettkampf<?>) core.getWettkampf()) instanceof EinzelWettkampf) {
@@ -284,27 +286,10 @@ class JMissingInputFrame extends JInfiniteProgressFrame {
 
     public UpdateEvent getUpdateEvent(IFeature f) {
         boolean h = hlwpanel.hasChanged();
-        boolean t = timespanel.hasChanged();
         boolean y = (yearpanel != null && yearpanel.hasChanged());
         boolean m = (memberspanel != null && memberspanel.hasChanged());
         boolean r = registrationtimespanel.hasChanged();
         boolean ymrs = y || m || r;
-        if (h && t && ymrs) {
-            return new UpdateEvent("ChangeTimeAndZWAndSwimmer",
-                    UpdateEventConstants.REASON_PENALTY | UpdateEventConstants.REASON_POINTS_CHANGED
-                            | UpdateEventConstants.REASON_SWIMMER_CHANGED,
-                    f);
-        }
-        if (h && t) {
-            return new UpdateEvent("ChangeTimeAndZW",
-                    UpdateEventConstants.REASON_PENALTY | UpdateEventConstants.REASON_POINTS_CHANGED, f);
-        }
-        if (t && ymrs) {
-            return new UpdateEvent("ChangeTimeAndSwimmer",
-                    UpdateEventConstants.REASON_PENALTY | UpdateEventConstants.REASON_POINTS_CHANGED
-                            | UpdateEventConstants.REASON_SWIMMER_CHANGED,
-                    f);
-        }
         if (h && ymrs) {
             return new UpdateEvent("ChangeZWAndSwimmer",
                     UpdateEventConstants.REASON_PENALTY | UpdateEventConstants.REASON_POINTS_CHANGED
@@ -316,10 +301,6 @@ class JMissingInputFrame extends JInfiniteProgressFrame {
         }
         if (h) {
             return new UpdateEvent("ChangeZW", UpdateEventConstants.REASON_POINTS_CHANGED, f);
-        }
-        if (t) {
-            return new UpdateEvent("ChangeTime",
-                    UpdateEventConstants.REASON_PENALTY | UpdateEventConstants.REASON_POINTS_CHANGED, f);
         }
         return null;
     }

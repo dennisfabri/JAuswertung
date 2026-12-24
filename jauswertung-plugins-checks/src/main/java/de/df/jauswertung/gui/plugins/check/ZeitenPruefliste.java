@@ -19,15 +19,11 @@ final class ZeitenPruefliste {
             .thenComparing(e -> e.schwimmer().isMaennlich())
             .thenComparing(e -> e.schwimmer().getName());
 
-    private final Zeitart art;
+    private final ZeitartStrategy art;
     private final List<List<StatusDetail>> eintraege = new ArrayList<>();
 
-    ZeitenPruefliste(Zeitart art) {
+    ZeitenPruefliste(ZeitartStrategy art) {
         this.art = art;
-    }
-
-    Zeitart getArt() {
-        return art;
     }
 
     <T extends ASchwimmer> void baue(AWettkampf<T> wk) {

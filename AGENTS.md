@@ -41,6 +41,7 @@ Listed bottom-up; the order of `<modules>` in the root `pom.xml` follows this la
 | `jauswertung-veranstaltungswertung` | Event-wide scoring app (`.vs` files, uses `plugins-veranstaltung/`). |
 | `jteams` | Team-member registration app (uses `plugins-mmm/`). |
 | `jauswertung` | Aggregator: entry points (`gui.JAuswertungLauncher`, `gui.Launcher` file-association dispatcher, `AresLauncher`, …) and the German user manual (`src/site/de/markdown`). |
+| `jauswertung-e2e` | End-to-end tests only: start the whole application with all plugins, open competitions built in code and work its windows with keys and clicks. Skipped in a normal build; `./run-e2e-tests.sh` runs them. |
 | `jauswertung-misc` | Developer tools with their own `main` methods (test-data generation, anonymizer, records updater). Tests skipped. |
 | `jauswertung-meldeunterlagen` | Registration `.xlsx` templates. |
 | `jauswertung-setup` | install4j installer; only built with profile `setup`. |
@@ -48,7 +49,7 @@ Listed bottom-up; the order of `<modules>` in the root `pom.xml` follows this la
 ### Dependency Rules
 
 - `data` → `swing` → `print` → `io` → integrations → `core` → `plugins-base` → `plugins-editor` → other plugins → `jteams` /
-  `jauswertung` → `misc` / `setup`.
+  `jauswertung` → `misc` / `setup` / `e2e`.
 - Lower modules never depend on plugin or GUI-aggregator modules. The domain model in `jauswertung-data` must not depend
   on Swing panels, plugins, or I/O formats.
   Two deliberate exceptions: `I18n.getKeyStroke` may return a `javax.swing.KeyStroke` (`I18n` is UI support, and
@@ -216,6 +217,9 @@ There is no server behind the UI, so the desktop application is the only line of
 - Single module: `mvn -pl <module> -am test` (e.g. `mvn -pl jauswertung-io -am test`)
 - Single test class / method: `mvn -pl <module> -am test -Dtest=ClassName` / `-Dtest=ClassName#methodName`
   (add `-Dsurefire.failIfNoSpecifiedTests=false` when `-am` pulls in modules without that test)
+- End-to-end tests: `./run-e2e-tests.sh` (`-o` offline, `-Dtest=ZeiteingabeE2ETest` for one class). It runs on a
+  virtual display with `xvfb-run` (`E2E_DISPLAY=1` uses the real one) and keeps preferences, temporary and home
+  directory below `jauswertung-e2e/target`. `mvn verify` skips these tests.
 - Installer: `mvn -Psetup package` (needs install4j).
 - Mutation testing (PIT, profile `mutation`): `mvn -Pmutation -pl <module> test-compile
   org.pitest:pitest-maven:mutationCoverage -DtargetClasses=<classes> -DtargetTests=<tests>`; the report is in
@@ -272,6 +276,10 @@ There is no server behind the UI, so the desktop application is the only line of
   for the same concept. Basic technical concepts are named in English (session, lock, change, copy, load/save, event,
   listener, file). Names combine both, e.g. `WettkampfSession` or `copyWettkampf()`. Existing code still mixes this up
   (`InputManager.oeffneWettkampf`, `OutputManager.speichereWettkampf`); new code follows the rule, and old names are not renamed for it alone.
+- **View naming**: the interface of a Passive View is named `<Use case>View` (e.g. `LaufeingabeView`). The class that
+  implements it is named after where it appears: `<Use case>Panel` when it is part of a window, `<Use case>Window`
+  when it is a window of its own (dialog or frame). The concrete Swing type does not appear in the name. Names like
+  `View`, `Ansicht`, `SwingView` or `…Impl` are not used.
 
 ## Git Workflow
 

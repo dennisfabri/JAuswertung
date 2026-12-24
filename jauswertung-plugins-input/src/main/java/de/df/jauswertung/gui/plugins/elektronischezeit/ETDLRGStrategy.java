@@ -10,7 +10,7 @@ import java.util.Random;
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 
-import de.df.jauswertung.core.events.UpdateEventConstants;
+import de.df.jauswertung.core.zeiteingabe.ZeiteingabeService;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.PropertyConstants;
@@ -37,9 +37,12 @@ class ETDLRGStrategy<T extends ASchwimmer> implements IETStrategy {
     private final JFrame parent;
     private final IPluginManager controller;
     private final IPlugin plugin;
+    private final ZeiteingabeService zeiteingabe;
 
-    public ETDLRGStrategy(IPluginManager controller, IPlugin plugin, JFrame parent, AWettkampf<T> w) {
+    public ETDLRGStrategy(IPluginManager controller, IPlugin plugin, JFrame parent, AWettkampf<T> w,
+            ZeiteingabeService zeiteingabe) {
         wk = w;
+        this.zeiteingabe = zeiteingabe;
         this.parent = parent;
         this.controller = controller;
         this.plugin = plugin;
@@ -247,8 +250,7 @@ class ETDLRGStrategy<T extends ASchwimmer> implements IETStrategy {
         Lauf lauf = wk.getLaufliste().getLaufliste().get(heatnr);
         ASchwimmer s = lauf.getSchwimmer(row);
         int diszNummer = lauf.getDisznummer(row);
-        s.setZeit(diszNummer, timevalue);
-        controller.sendDataUpdateEvent("ChangeTime", UpdateEventConstants.REASON_POINTS_CHANGED, s, diszNummer, plugin);
+        zeiteingabe.setZeit(s, diszNummer, timevalue);
     }
 
     @Override

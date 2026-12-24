@@ -1,0 +1,106 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>de.dennisfabri.jauswertung</groupId>
+        <artifactId>jauswertung-project</artifactId>
+        <version>19.0.0</version>
+    </parent>
+    <artifactId>jauswertung-e2e</artifactId>
+    <name>JAuswertung End-to-End Tests</name>
+    <description>Drives the whole application through its windows; run with ./run-e2e-tests.sh</description>
+
+    <properties>
+        <!-- Only ./run-e2e-tests.sh (-De2e) runs them: they start the application and need a display. -->
+        <skipTests>true</skipTests>
+        <e2e.app>${project.build.directory}/app</e2e.app>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>de.dennisfabri.jauswertung</groupId>
+            <artifactId>jauswertung</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>de.dennisfabri.jauswertung</groupId>
+            <artifactId>jauswertung-io</artifactId>
+        </dependency>
+    </dependencies>
+
+    <profiles>
+        <profile>
+            <id>e2e</id>
+            <activation>
+                <property>
+                    <name>e2e</name>
+                </property>
+            </activation>
+            <properties>
+                <skipTests>false</skipTests>
+            </properties>
+        </profile>
+    </profiles>
+
+    <build>
+        <plugins>
+            <plugin>
+                <artifactId>maven-resources-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>copy-application-files</id>
+                        <phase>process-test-resources</phase>
+                        <goals>
+                            <goal>copy-resources</goal>
+                        </goals>
+                        <configuration>
+                            <outputDirectory>${e2e.app}</outputDirectory>
+                            <resources>
+                                <resource>
+                                    <directory>../jauswertung-files/src/main/resources</directory>
+                                    <includes>
+                                        <include>plugins/**</include>
+                                        <include>aks/**</include>
+                                        <include>penalties/**</include>
+                                        <include>icons/**</include>
+                                        <include>images/**</include>
+                                        <include>tips/**</include>
+                                        <include>xsl/**</include>
+                                        <include>names/**</include>
+                                        <include>referees/**</include>
+                                    </includes>
+                                </resource>
+                            </resources>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>create-test-directories</id>
+                        <phase>process-test-resources</phase>
+                        <goals>
+                            <goal>copy-resources</goal>
+                        </goals>
+                        <configuration>
+                            <outputDirectory>${project.build.directory}</outputDirectory>
+                            <resources>
+                                <resource>
+                                    <directory>src/test/directories</directory>
+                                </resource>
+                            </resources>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <!-- The application finds its plugins, icons and rulebooks relative to the working directory. -->
+                    <workingDirectory>${e2e.app}</workingDirectory>
+                    <!-- Never the user's preferences, lock files or temporary files. -->
+                    <argLine>-Djava.util.prefs.userRoot=${project.build.directory}/prefs -Djava.io.tmpdir=${project.build.directory}/tmp -Duser.home=${project.build.directory}/home -Duser.language=de -Duser.country=DE</argLine>
+                    <forkCount>1</forkCount>
+                    <reuseForks>false</reuseForks>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

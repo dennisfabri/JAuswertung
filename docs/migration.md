@@ -73,7 +73,8 @@ As of the architecture review of 2026-12-19 (`main` at 722b092d):
 | Plugin id `de.df.jauswertung.core` stays | Plugin ids are kept (48 lookups, 54 descriptors, existing installations); typed ids come with the plugin API ([architecture/plugin-api.md](architecture/plugin-api.md)) |
 | One package per use case (`core.zeiteingabe`, …) | The use case is the unit of migration and of tests |
 | Plugins reach services through the session plugin | No new plugin lookups or dependencies until the plugin API exists |
-| Services publish through the port `ChangeEvents`, implemented by the plugin adapter with `sendDataUpdateEvent` | Same reason bits as before; typed events later replace the adapter, not the services |
+| Services publish through the port `ChangeEvents`, implemented by the plugin adapter with `sendDataUpdateEvent`; data and additional information (e.g. swimmer and discipline) are passed on, and the panel that made the change is the source (`SessionPlugin.createZeiteingabeService(source)`) | Same reason bits as before; undo merges time changes per swimmer, checks read swimmer and discipline, and panels ignore their own events. Typed events later replace the adapter, not the services |
+| Panels become a Passive View before their use case moves: the view only shows values and reports user actions, a presenter without Swing holds the state and the decisions | In the pilot (2.3–2.5) nearly all of the effort went into untangling panels, not into the service; once the decisions sit in a Swing-free presenter, moving them to a service is a move between two classes that unit tests cover |
 | `UpdateEventConstants` lives in `core.events` of `jauswertung-core`; the prepared event `EVERYTHING_CHANGED` moved to `UpdateEvents` in `gui.plugins` of the plugin module | Services need the reason bits, but core must not see jutils-plugin. Keeping the old package `de.df.jauswertung.gui` was given up in step 1.7: every package belongs to one module |
 
 ## Rules for Every Step
@@ -82,10 +83,17 @@ As of the architecture review of 2026-12-19 (`main` at 722b092d):
 - Strangler: the new path wraps or delegates; the old path is removed only when its last caller has moved. Every
   intermediate state is releasable.
 - Test first (PTDD): pin today's behaviour with a test before moving logic.
+- A step that moves logic out of a panel needs that panel as a Passive View first. The conversion is a step of its own
+  and a pure refactoring: no change of behaviour, the e2e tests of the screen pass unchanged, and a presenter test
+  (plain JUnit, no Swing, no Xvfb) pins its decisions. Only the following step lets the presenter call the service.
+- Passive View: the view implements an interface with plain setters and getters for its fields and reports user
+  actions to the presenter; it decides nothing. The presenter holds the state of the screen, talks to the model or the
+  service and tells the view what to show. Dialogs it needs (such as the record warning) go through the view interface.
 - One use case at a time, in the shape of `APrinter<S>`: capture the widgets on the EDT into a record, call the service,
   render the result.
-- Each step is a commit that passes `mvn verify`; a step that moves a UI caller also gets a short manual check of that
-  screen.
+- Each step is a commit that passes `mvn verify`; a step that moves a UI caller also passes `./run-e2e-tests.sh`,
+  which works the screens under change (time input, heat input, electronic timing) like a user. A screen it does not
+  cover yet gets end-to-end tests in `jauswertung-e2e` before its caller moves.
 
 ## Steps
 
@@ -115,19 +123,33 @@ Size as in [architecture/README.md](architecture/README.md): S < 1 day, M 1–3 
 | # | Step | Size | Needs | Entries | Status |
 | --- | --- | --- | --- | --- | --- |
 | 2.1 | Tests that pin today's time entry: which value is stored, which event is sent (`PTimeInputPlugin` around line 910) | S | 1.3 | — | done |
-| 2.2 | Service `core.zeiteingabe.Zeiteingabe`: mark, set time, publish `REASON_POINTS_CHANGED` | S | 2.1 | — | open |
-| 2.3 | Move the 22 `setZeit` callers in 10 files, one file per commit (`PTimeInputPlugin`, `PHeatInputPlugin`, `JTimeEditor`, `JMeanTimeEditor`, `JTimesInputPanel`, …) | M | 2.2 | — | open |
-| 2.4 | Validation (time range, start number exists) into the service as a typed result; panels show the I18n text | M | 2.3 | — | open |
+| 2.2 | Service `core.zeiteingabe.ZeiteingabeService`: mark, set time, publish `REASON_POINTS_CHANGED` | S | 2.1 | — | done |
+| 2.3 | Move the time entries on the current competition that send `ChangeTime` right away, one file per commit: `PTimeInputPlugin`, `PHeatInputPlugin` (also per round, `setZeit(schwimmer, runde, zeit)`), `ETDLRGStrategy.setTime`. Not this use case: `ResultSelectionUtils` and `MPointGuessingPlugin` (work on copies), `VeranstaltungsUtils` (builds the event-scoring competition), `ETHeatStrategy.setTime` and `ETDLRGStrategy.setTimes` (time and penalty together, step 3.2) | M | 2.2 | `ZeiteingabeComparisonTest` | done |
+| 2.4 | Plausibility check in the service as a typed result (`ZeiteingabeService.pruefeZeit` → `ZeitpruefungResult`); the UI only asks (`TimeWarnings.confirmTime`). `JTimeEditor` and `JMeanTimeEditor` moved: they check before storing instead of setting, checking and taking back. Time and heat input ask through the service. Not moved: the digit format of a typed time (seconds below 60) stays in the input field; the start number lookup of the time input is a read for the row display and moves with that panel | M | 2.3 | `JTimeEditorTest`, `JMeanTimeEditorTest` | done |
+| 2.5 | Check list (`ZeitenPrueflistePanel` with `ErgebniszeitenStrategy`): times go through `ZeiteingabeService.setZeit` and are reported at once, one event per entry like the other inputs, instead of one event when `JMissingInputFrame` closes; the record check asks through the service. Not moved: registration times (`Meldezeiten`) are not this use case and are still reported when the window closes | S | 2.3 | `PrueflisteE2ETest` | done |
 
-### Phase 3: Further use cases
+### Phase 2b: Panels of the pilot as Passive View
+
+The three screens of the pilot are converted before any further use case moves; phase 3 starts only when all three
+are done. Each is a pure refactoring covered by its e2e tests.
 
 | # | Step | Size | Needs | Entries | Status |
 | --- | --- | --- | --- | --- | --- |
-| 3.1 | `Strafvergabe` (penalties in time/heat input and the penalty editor) | M | 2.3 | — | open |
-| 3.2 | Electronic timing (`elektronischezeit/ET*Strategy`) | M | 2.3 | [timing-adapter](architecture/timing-adapter.md) | open |
-| 3.3 | Heat input (`PHeatInputPlugin`) | L | 3.1, 3.2 | — | open |
-| 3.4 | `Laufeinteilung` (`JNewHeatsWizard`; algorithms in `Laufliste` go to data) | L | 2.3 | [domain-services](architecture/domain-services.md) | open |
-| 3.5 | `Meldung` (`addTeilnehmer`/`remove`, editor) | M | 2.3 | — | open |
+| 2.6 | Check list (`ZeitenPrueflistePanel`): `ZeitenPrueflistePresenter` holds the entries, builds the rows (`ZeitenPrueflisteEntry`) and decides with the strategy `ZeitartStrategy` how a time is taken and when it is asked about; `ZeitartStrategy` no longer shows dialogs. The panel implements `ZeitenPrueflisteView`. Learned for the next screens: every keystroke stores the time at once; the question about a too-fast time comes only when the field is left with a changed text (when to report is a detail of the field, not a decision), and coordination with the surrounding frame (check the other tabs after editing a swimmer) is passed to the presenter as a callback | M | 2.5 | `ZeitenPrueflistePresenterTest`, `PrueflisteE2ETest` | done |
+| 2.7 | Time input (`PTimeInputPlugin`): `ZeiteingabePresenter` looks up the start numbers, builds the rows (`ZeiteingabeEntry`) and the status (`ZeiteingabeStatus`), stores times through `ZeiteingabeService`, sets penalties of the selected discipline and asks about too-fast times; the plugin's inner class `ZeiteingabePanel` implements `ZeiteingabeView`, the adapter for `TimeInputListener` passes everything to the presenter. Not moved: `TimeInputListener` (shared with heat input) still sends its own penalty events (step 3.1). Removing all penalties with "#" on the penalty button now updates the row and sends the event at once instead of one EDT turn later | M | 2.6 | `ZeiteingabePresenterTest`, `ZeiteingabeE2ETest` | done |
+| 2.8 | Heat input (`PHeatInputPlugin`): `LaufeingabePresenter` offers the heats, builds the lanes (`BahnEntry`), stores times through `ZeiteingabeService` (per discipline, in competitions with heats per round), shows the time limit warning, sets penalties, opens the editors and the Zieleinlauf and asks about too-fast times; the plugin's inner class `LaufeingabePanel` implements `LaufeingabeView` and keeps the moves between lanes and heats, the adapter for `TimeInputListener` passes everything to the presenter. Electronic timing is a window of its own and does not touch the heat input; it moves in step 3.2 | L | 2.6 | `LaufeingabePresenterTest`, `LaufeingabeE2ETest`, `ElektronischeZeitE2ETest` | done |
+
+### Phase 3: Further use cases
+
+Needs all of phase 2b. A use case on a screen not converted yet starts with its own Passive View step.
+
+| # | Step | Size | Needs | Entries | Status |
+| --- | --- | --- | --- | --- | --- |
+| 3.1 | `Strafvergabe` (penalties in the presenters of time and heat input; the penalty editor gets its Passive View first) | M | 2.7, 2.8 | — | open |
+| 3.2 | Electronic timing (`elektronischezeit/ET*Strategy`) | M | 2.8 | [timing-adapter](architecture/timing-adapter.md) | open |
+| 3.3 | Heat input: the remaining model changes of the presenter (`PHeatInputPlugin`) go through services; the decision left in the view moves to `LaufeingabePresenter`: after a mean time on the last lane the Zieleinlauf follows (`LaufeingabeView.oeffneMittelzeit`) | M | 3.1, 3.2 | — | open |
+| 3.4 | `Laufeinteilung` (`JNewHeatsWizard` as Passive View first; algorithms in `Laufliste` go to data) | L | 2.8 | [domain-services](architecture/domain-services.md) | open |
+| 3.5 | `Meldung` (`addTeilnehmer`/`remove`, editor as Passive View first) | M | 2.8 | — | open |
 | 3.6 | ArchUnit: no model mutators called from `..gui.plugins..` | S | 3.1–3.5 | — | open |
 
 ### Phase 4: Typed change events
