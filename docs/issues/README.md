@@ -24,3 +24,4 @@ Every row has a severity and a size; keep the table ordered by severity (High, M
 | [A time input test pins unrelated feature lookups](time-input-test-pins-feature-lookups.md) | Low | S | The test fails when the plugins look up features differently, not when an invalid time is reported |
 | [Time input tests wait for a fixed number of EDT turns](tests-count-edt-turns.md) | Low | S | One more invokeLater in the input chain makes them fail without a clear reason |
 | [Headings of columns without values are cut off in the printed results](results-print-cut-headings.md) | Low | M | "100m R…" and "Z…" although the page has room |
+| [WettkampfSession accepts any competition for a mode, loads without marking a change and is not thread-safe](wettkampf-session-unchecked-state.md) | Low | M | No effect today; the first services that use the session from other threads can trip over it |
