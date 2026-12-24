@@ -215,9 +215,9 @@ public class PHeatInputPlugin extends ANullPlugin {
         core = (SessionPlugin) controller.getFeature("de.df.jauswertung.core", uid);
         editor = (FEditorPlugin) controller.getFeature("de.df.jauswertung.editor", uid);
         zeplugin = (MZielrichterentscheidPlugin) controller.getPlugin("de.df.jauswertung.zielrichterentscheid", uid);
-        presenter = new LaufeingabePresenter(core::getWettkampf, core.createZeiteingabe(this),
+        presenter = new LaufeingabePresenter(core::getWettkampf, core.createZeiteingabeService(this),
                 () -> zeplugin.isZielrichterentscheidEnabled());
-        presenter.setView(new Ansicht());
+        presenter.setView(new LaufeingabePanel());
     }
 
     @Override
@@ -334,7 +334,7 @@ public class PHeatInputPlugin extends ANullPlugin {
         }
     }
 
-    private final class Ansicht implements LaufeingabeView {
+    private final class LaufeingabePanel implements LaufeingabeView {
 
         @Override
         public int getLauf() {
@@ -480,7 +480,7 @@ public class PHeatInputPlugin extends ANullPlugin {
         }
 
         @Override
-        public void zeigeBahn(int bahn, Bahnzeile inhalt) {
+        public void zeigeBahn(int bahn, BahnEntry inhalt) {
             inputs[bahn].setEnabled(inhalt.aktiv());
             penalties[bahn].setEnabled(inhalt.aktiv());
             if (inhalt.zeit() == 0) {

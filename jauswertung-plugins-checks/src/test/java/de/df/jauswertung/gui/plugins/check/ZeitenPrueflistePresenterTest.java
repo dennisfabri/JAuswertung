@@ -15,8 +15,8 @@ import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import de.df.jauswertung.core.zeiteingabe.Zeiteingabe;
-import de.df.jauswertung.core.zeiteingabe.Zeitpruefung;
+import de.df.jauswertung.core.zeiteingabe.ZeiteingabeService;
+import de.df.jauswertung.core.zeiteingabe.ZeitpruefungResult;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.EinzelWettkampf;
 import de.df.jauswertung.daten.Teilnehmer;
@@ -37,7 +37,7 @@ class ZeitenPrueflistePresenterTest {
     private static final int NORMAL = 7000;
     private static final int SCHNELL = 5000;
 
-    private final Zeiteingabe zeiteingabe = mock(Zeiteingabe.class);
+    private final ZeiteingabeService zeiteingabe = mock(ZeiteingabeService.class);
     private final AufzeichnendeView view = new AufzeichnendeView();
     private final List<ASchwimmer> bearbeitet = new ArrayList<>();
     private EinzelWettkampf wk;
@@ -50,7 +50,7 @@ class ZeitenPrueflistePresenterTest {
         ak.setDisciplineChoiceAllowed(true);
         regelwerk.setAk(0, ak);
         wk = new EinzelWettkampf(regelwerk, new Strafen());
-        when(zeiteingabe.pruefeZeit(any(), anyInt(), anyInt())).thenReturn(Zeitpruefung.PLAUSIBEL);
+        when(zeiteingabe.pruefeZeit(any(), anyInt(), anyInt())).thenReturn(ZeitpruefungResult.PLAUSIBEL);
     }
 
     private Teilnehmer schwimmer(String name, int zeitA, int zeitB) {
@@ -69,7 +69,7 @@ class ZeitenPrueflistePresenterTest {
         return PenaltyUtils.getPenaltyShortText(s.getAkkumulierteStrafe(0), s.getAK());
     }
 
-    private ZeitenPrueflistePresenter presenter(Zeitart art) {
+    private ZeitenPrueflistePresenter presenter(ZeitartStrategy art) {
         ZeitenPrueflistePresenter presenter = new ZeitenPrueflistePresenter(art, () -> wk, bearbeitet::add);
         presenter.setView(view);
         presenter.aktualisiereDaten();
@@ -77,7 +77,7 @@ class ZeitenPrueflistePresenterTest {
     }
 
     private ZeitenPrueflistePresenter ergebniszeiten() {
-        return presenter(new Ergebniszeiten(zeiteingabe));
+        return presenter(new ErgebniszeitenStrategy(zeiteingabe));
     }
 
     @Test
@@ -89,9 +89,9 @@ class ZeitenPrueflistePresenterTest {
 
         assertEquals(2, view.disziplinen);
         assertTrue(view.mitStrafen);
-        assertEquals(List.of(new Zeile(StartnumberFormatManager.format(schnell), schnell.getName(), "DLRG Nord",
-                                       I18n.getAgeGroupAsString(schnell), true, "Kraul", TimeStatus.FAST, SCHNELL,
-                                       keineStrafe(schnell), StringTools.zeitString(REC))),
+        assertEquals(List.of(new ZeitenPrueflisteEntry(StartnumberFormatManager.format(schnell), schnell.getName(),
+                                       "DLRG Nord", I18n.getAgeGroupAsString(schnell), true, "Kraul", TimeStatus.FAST,
+                                       SCHNELL, keineStrafe(schnell), StringTools.zeitString(REC))),
                      view.zeilen.get(0));
         assertEquals(List.of(), view.zeilen.get(1));
     }
@@ -110,7 +110,7 @@ class ZeitenPrueflistePresenterTest {
         Teilnehmer t = schwimmer("Gemeldet", 0, NORMAL);
         t.setZeit(0, NORMAL);
 
-        presenter(new Meldezeiten()).zeige();
+        presenter(new MeldezeitenStrategy()).zeige();
 
         assertFalse(view.mitStrafen);
         assertEquals(0, view.zeilen.get(0).get(0).zeit());
@@ -129,7 +129,7 @@ class ZeitenPrueflistePresenterTest {
     @Test
     void eineEingegebeneMeldezeitWirdBeimSchliessenGemeldet() {
         Teilnehmer t = schwimmer("Fehlt", 0, NORMAL);
-        ZeitenPrueflistePresenter presenter = presenter(new Meldezeiten());
+        ZeitenPrueflistePresenter presenter = presenter(new MeldezeitenStrategy());
 
         presenter.zeitEingegeben(0, 0, NORMAL);
 
@@ -151,7 +151,7 @@ class ZeitenPrueflistePresenterTest {
     @Test
     void eineBestaetigteSchnelleZeitBleibt() {
         Teilnehmer t = schwimmer("Schnell", SCHNELL, NORMAL);
-        when(zeiteingabe.pruefeZeit(t, 0, SCHNELL)).thenReturn(Zeitpruefung.SCHNELLER_ALS_REKORD);
+        when(zeiteingabe.pruefeZeit(t, 0, SCHNELL)).thenReturn(ZeitpruefungResult.SCHNELLER_ALS_REKORD);
         view.bestaetigt = true;
 
         ergebniszeiten().zeitVerlassen(0, 0);
@@ -163,7 +163,7 @@ class ZeitenPrueflistePresenterTest {
     @Test
     void eineAbgelehnteSchnelleZeitWirdZurKorrekturMarkiert() {
         Teilnehmer t = schwimmer("Schnell", SCHNELL, NORMAL);
-        when(zeiteingabe.pruefeZeit(t, 0, SCHNELL)).thenReturn(Zeitpruefung.SCHNELLER_ALS_REKORD);
+        when(zeiteingabe.pruefeZeit(t, 0, SCHNELL)).thenReturn(ZeitpruefungResult.SCHNELLER_ALS_REKORD);
         view.bestaetigt = false;
 
         ergebniszeiten().zeitVerlassen(0, 0);
@@ -197,7 +197,7 @@ class ZeitenPrueflistePresenterTest {
         assertEquals(List.of("0/0:" + keineStrafe(wk.getSchwimmer().getFirst())), view.strafen);
 
         view.strafen.clear();
-        presenter(new Meldezeiten()).zeigeStrafen();
+        presenter(new MeldezeitenStrategy()).zeigeStrafen();
         assertEquals(List.of(), view.strafen);
     }
 
@@ -217,7 +217,7 @@ class ZeitenPrueflistePresenterTest {
 
         int disziplinen;
         boolean mitStrafen;
-        List<List<Zeile>> zeilen = List.of();
+        List<List<ZeitenPrueflisteEntry>> zeilen = List.of();
         boolean bestaetigt = true;
         final List<String> nachgefragt = new ArrayList<>();
         final List<String> markiert = new ArrayList<>();
@@ -226,7 +226,7 @@ class ZeitenPrueflistePresenterTest {
         final List<ASchwimmer> bearbeitet = new ArrayList<>();
 
         @Override
-        public void zeige(int anzahl, List<List<Zeile>> liste, boolean strafen) {
+        public void zeige(int anzahl, List<List<ZeitenPrueflisteEntry>> liste, boolean strafen) {
             disziplinen = anzahl;
             zeilen = liste;
             mitStrafen = strafen;

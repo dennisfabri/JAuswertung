@@ -18,8 +18,8 @@ import javax.swing.event.DocumentListener;
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 
-import de.df.jauswertung.core.zeiteingabe.Zeiteingabe;
-import de.df.jauswertung.core.zeiteingabe.Zeitpruefung;
+import de.df.jauswertung.core.zeiteingabe.ZeiteingabeService;
+import de.df.jauswertung.core.zeiteingabe.ZeitpruefungResult;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.gui.util.TimeWarnings;
@@ -101,9 +101,9 @@ class JMeanTimeEditor extends JDialog {
     private JButton ok = null;
     private IPluginManager controller = null;
     private BooleanConsumer cb = null;
-    private final Zeiteingabe zeiteingabe;
+    private final ZeiteingabeService zeiteingabe;
 
-    public JMeanTimeEditor(IPluginManager controller, Zeiteingabe zeiteingabe, ASchwimmer s, int disz,
+    public JMeanTimeEditor(IPluginManager controller, ZeiteingabeService zeiteingabe, ASchwimmer s, int disz,
             BooleanConsumer cb) {
         super(controller.getWindow(), I18n.get("TimeInput"), true);
         if (!s.isDisciplineChosen(disz)) {
@@ -184,7 +184,7 @@ class JMeanTimeEditor extends JDialog {
         }
 
         if (schwimmer.getZeit(disziplin) != meantime) {
-            if (zeiteingabe.pruefeZeit(schwimmer, disziplin, meantime) != Zeitpruefung.PLAUSIBEL
+            if (zeiteingabe.pruefeZeit(schwimmer, disziplin, meantime) != ZeitpruefungResult.PLAUSIBEL
                     && !TimeWarnings.confirmTime(this, schwimmer, meantime)) {
                 EDTUtils.requestFocus(integer[0]);
                 return;

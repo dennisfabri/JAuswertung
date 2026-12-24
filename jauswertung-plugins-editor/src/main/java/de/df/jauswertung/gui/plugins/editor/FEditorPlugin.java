@@ -7,7 +7,7 @@ import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 
 import de.df.jauswertung.core.events.UpdateEventConstants;
-import de.df.jauswertung.core.zeiteingabe.Zeiteingabe;
+import de.df.jauswertung.core.zeiteingabe.ZeiteingabeService;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.Mannschaft;
@@ -27,7 +27,7 @@ public class FEditorPlugin extends AFeature {
 
     private OGeneralOptionsPlugin penaltyPrint = null;
     private SessionPlugin core = null;
-    private Zeiteingabe zeiteingabe = null;
+    private ZeiteingabeService zeiteingabe = null;
 
     @Override
     public void setController(IPluginManager plugincontroller, String pluginuid) {
@@ -35,7 +35,7 @@ public class FEditorPlugin extends AFeature {
         penaltyPrint = (OGeneralOptionsPlugin) plugincontroller.getFeature("de.df.jauswertung.generaloptions",
                 pluginuid);
         core = (SessionPlugin) plugincontroller.getFeature("de.df.jauswertung.core", pluginuid);
-        zeiteingabe = core.createZeiteingabe(this);
+        zeiteingabe = core.createZeiteingabeService(this);
     }
 
     @Override

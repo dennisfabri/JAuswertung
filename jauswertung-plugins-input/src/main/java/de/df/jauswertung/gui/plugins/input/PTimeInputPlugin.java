@@ -582,10 +582,10 @@ public class PTimeInputPlugin extends ANullPlugin {
         this.controller = controller;
         core = (SessionPlugin) controller.getFeature("de.df.jauswertung.core", uid);
         editor = (FEditorPlugin) controller.getFeature("de.df.jauswertung.editor", uid);
-        presenter = new ZeiteingabePresenter(core::getWettkampf, core.createZeiteingabe(this),
+        presenter = new ZeiteingabePresenter(core::getWettkampf, core.createZeiteingabeService(this),
                 (s, disziplin) -> controller.sendDataUpdateEvent("SetPenalty", REASON_POINTS_CHANGED | REASON_PENALTY, s,
                                                                  disziplin, this));
-        presenter.setView(new Ansicht());
+        presenter.setView(new ZeiteingabePanel());
     }
 
     @Override
@@ -652,7 +652,7 @@ public class PTimeInputPlugin extends ANullPlugin {
         }
     }
 
-    private final class Ansicht implements ZeiteingabeView {
+    private final class ZeiteingabePanel implements ZeiteingabeView {
 
         @Override
         public int getZeilenanzahl() {
@@ -706,7 +706,7 @@ public class PTimeInputPlugin extends ANullPlugin {
         }
 
         @Override
-        public void zeigeZeile(int zeile, Zeiteingabezeile inhalt, boolean mitEingabe) {
+        public void zeigeZeile(int zeile, ZeiteingabeEntry inhalt, boolean mitEingabe) {
             names[zeile].setForeground(inhalt.doppelt() ? Color.RED : penaltiestext[zeile].getForeground());
             names[zeile].setText(inhalt.name());
             gliederungen[zeile].setText(inhalt.gliederung());
@@ -727,7 +727,7 @@ public class PTimeInputPlugin extends ANullPlugin {
         }
 
         @Override
-        public void zeigeStatus(Eingabestatus status) {
+        public void zeigeStatus(ZeiteingabeStatus status) {
             zeige(0, status.zeiten());
             zeige(1, status.startnummern());
             zeige(2, status.disziplinen());

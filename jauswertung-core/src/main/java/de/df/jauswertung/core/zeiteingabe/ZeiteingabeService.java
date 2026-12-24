@@ -11,12 +11,12 @@ import de.df.jauswertung.util.SchwimmerUtils;
 /**
  * Entering the time (or place) of a swimmer in a discipline of the current competition.
  */
-public class Zeiteingabe {
+public class ZeiteingabeService {
 
     private final WettkampfSession session;
     private final ChangeEvents changeEvents;
 
-    public Zeiteingabe(WettkampfSession session, ChangeEvents changeEvents) {
+    public ZeiteingabeService(WettkampfSession session, ChangeEvents changeEvents) {
         this.session = session;
         this.changeEvents = changeEvents;
     }
@@ -46,12 +46,12 @@ public class Zeiteingabe {
     /**
      * Checks a time before or after it is stored; stores nothing.
      */
-    public Zeitpruefung pruefeZeit(ASchwimmer schwimmer, int disziplin, int zeit) {
-        return SchwimmerUtils.checkTime(schwimmer, disziplin, zeit) ? Zeitpruefung.PLAUSIBEL
-                : Zeitpruefung.SCHNELLER_ALS_REKORD;
+    public ZeitpruefungResult pruefeZeit(ASchwimmer schwimmer, int disziplin, int zeit) {
+        return SchwimmerUtils.checkTime(schwimmer, disziplin, zeit) ? ZeitpruefungResult.PLAUSIBEL
+                : ZeitpruefungResult.SCHNELLER_ALS_REKORD;
     }
 
-    public Zeitpruefung pruefeZeit(ASchwimmer schwimmer, OWDisziplin<?> runde, int zeit) {
+    public ZeitpruefungResult pruefeZeit(ASchwimmer schwimmer, OWDisziplin<?> runde, int zeit) {
         return pruefeZeit(schwimmer, runde.disziplin, zeit);
     }
 }

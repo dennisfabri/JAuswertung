@@ -10,7 +10,7 @@ import java.util.Random;
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 
-import de.df.jauswertung.core.zeiteingabe.Zeiteingabe;
+import de.df.jauswertung.core.zeiteingabe.ZeiteingabeService;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.PropertyConstants;
@@ -37,10 +37,10 @@ class ETDLRGStrategy<T extends ASchwimmer> implements IETStrategy {
     private final JFrame parent;
     private final IPluginManager controller;
     private final IPlugin plugin;
-    private final Zeiteingabe zeiteingabe;
+    private final ZeiteingabeService zeiteingabe;
 
     public ETDLRGStrategy(IPluginManager controller, IPlugin plugin, JFrame parent, AWettkampf<T> w,
-            Zeiteingabe zeiteingabe) {
+            ZeiteingabeService zeiteingabe) {
         wk = w;
         this.zeiteingabe = zeiteingabe;
         this.parent = parent;

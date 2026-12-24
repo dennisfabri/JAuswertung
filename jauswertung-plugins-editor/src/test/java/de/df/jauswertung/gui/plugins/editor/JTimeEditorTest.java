@@ -25,7 +25,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.MockedStatic;
 
 import de.df.jauswertung.core.session.WettkampfSession;
-import de.df.jauswertung.core.zeiteingabe.Zeiteingabe;
+import de.df.jauswertung.core.zeiteingabe.ZeiteingabeService;
 import de.df.jauswertung.daten.EinzelWettkampf;
 import de.df.jauswertung.daten.Teilnehmer;
 import de.df.jauswertung.daten.regelwerk.Altersklasse;
@@ -51,7 +51,7 @@ class JTimeEditorTest {
     private Teilnehmer schwimmer;
     private IPluginManager controller;
     private final IFeature quelle = mock(IFeature.class);
-    private Zeiteingabe zeiteingabe;
+    private ZeiteingabeService zeiteingabe;
     private JPFrame fenster;
 
     @BeforeEach
@@ -67,7 +67,7 @@ class JTimeEditorTest {
         controller = mock(IPluginManager.class);
         SwingUtilities.invokeAndWait(() -> fenster = mainWindow());
         doReturn(fenster).when(controller).getWindow();
-        zeiteingabe = new Zeiteingabe(new WettkampfSession(wk, (_, _, _, _) -> {
+        zeiteingabe = new ZeiteingabeService(new WettkampfSession(wk, (_, _, _, _) -> {
         }), (reason, reasonBits, data, additionalInformation) -> controller.sendDataUpdateEvent(reason, reasonBits,
                 data, additionalInformation, quelle));
     }

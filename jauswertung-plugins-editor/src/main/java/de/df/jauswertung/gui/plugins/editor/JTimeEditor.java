@@ -13,8 +13,8 @@ import javax.swing.event.DocumentListener;
 import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 
-import de.df.jauswertung.core.zeiteingabe.Zeiteingabe;
-import de.df.jauswertung.core.zeiteingabe.Zeitpruefung;
+import de.df.jauswertung.core.zeiteingabe.ZeiteingabeService;
+import de.df.jauswertung.core.zeiteingabe.ZeitpruefungResult;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.gui.util.IconManager;
 import de.df.jauswertung.gui.util.TimeWarnings;
@@ -36,9 +36,9 @@ class JTimeEditor extends JDialog {
     JTimeField time = null;
     JButton ok = null;
     IPluginManager controller = null;
-    private final Zeiteingabe zeiteingabe;
+    private final ZeiteingabeService zeiteingabe;
 
-    public JTimeEditor(IPluginManager controller, Zeiteingabe zeiteingabe, ASchwimmer s, int disz) {
+    public JTimeEditor(IPluginManager controller, ZeiteingabeService zeiteingabe, ASchwimmer s, int disz) {
         super(controller.getWindow(), I18n.get("TimeInput"), true);
         if (!s.isDisciplineChosen(disz)) {
             throw new IllegalArgumentException();
@@ -71,7 +71,7 @@ class JTimeEditor extends JDialog {
         } else {
             int zeit = time.getTimeAsInt();
             if (schwimmer.getZeit(disziplin) != zeit) {
-                if (zeiteingabe.pruefeZeit(schwimmer, disziplin, zeit) == Zeitpruefung.PLAUSIBEL
+                if (zeiteingabe.pruefeZeit(schwimmer, disziplin, zeit) == ZeitpruefungResult.PLAUSIBEL
                         || TimeWarnings.confirmTime(this, schwimmer, zeit)) {
                     zeiteingabe.setZeit(schwimmer, disziplin, zeit);
                     setVisible(false);

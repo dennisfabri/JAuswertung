@@ -13,7 +13,7 @@ import javax.swing.JScrollPane;
 
 import org.junit.jupiter.api.Test;
 
-import de.df.jauswertung.gui.plugins.check.JTimesInputPanel;
+import de.df.jauswertung.gui.plugins.check.ZeitenPrueflistePanel;
 import de.df.jauswertung.i18n.I18n;
 import de.df.jutils.gui.JIntegerField;
 
@@ -35,8 +35,8 @@ class PrueflisteE2ETest extends E2ETest {
     }
 
     /** 0: registration times, 1: times. */
-    private JTimesInputPanel liste(int index) {
-        return Anwendung.find(frame, JTimesInputPanel.class).get(index);
+    private ZeitenPrueflistePanel liste(int index) {
+        return Anwendung.find(frame, ZeitenPrueflistePanel.class).get(index);
     }
 
     private JIntegerField eingabe(int liste, int startnummer) throws Exception {

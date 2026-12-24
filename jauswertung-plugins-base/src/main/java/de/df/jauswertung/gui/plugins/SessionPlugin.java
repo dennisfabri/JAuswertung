@@ -9,7 +9,7 @@ import de.df.jauswertung.core.session.ChangeEvents;
 import de.df.jauswertung.core.session.Filemode;
 import de.df.jauswertung.core.session.ModelChange;
 import de.df.jauswertung.core.session.WettkampfSession;
-import de.df.jauswertung.core.zeiteingabe.Zeiteingabe;
+import de.df.jauswertung.core.zeiteingabe.ZeiteingabeService;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.EinzelWettkampf;
@@ -89,8 +89,8 @@ public class SessionPlugin extends AFeature implements FileCore {
     /**
      * @param source the panel that enters the times; it receives its own update events marked as such
      */
-    public Zeiteingabe createZeiteingabe(IFeature source) {
-        return new Zeiteingabe(session, changeEvents(source));
+    public ZeiteingabeService createZeiteingabeService(IFeature source) {
+        return new ZeiteingabeService(session, changeEvents(source));
     }
 
     public <T extends ASchwimmer> AWettkampf<T> getWettkampf() {

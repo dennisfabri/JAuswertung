@@ -19,8 +19,8 @@ import java.util.Map;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import de.df.jauswertung.core.zeiteingabe.Zeiteingabe;
-import de.df.jauswertung.core.zeiteingabe.Zeitpruefung;
+import de.df.jauswertung.core.zeiteingabe.ZeiteingabeService;
+import de.df.jauswertung.core.zeiteingabe.ZeitpruefungResult;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.EinzelWettkampf;
 import de.df.jauswertung.daten.Teilnehmer;
@@ -39,7 +39,7 @@ class ZeiteingabePresenterTest {
 
     private static final int REC = 6000;
 
-    private final Zeiteingabe zeiteingabe = mock(Zeiteingabe.class);
+    private final ZeiteingabeService zeiteingabe = mock(ZeiteingabeService.class);
     private AufzeichnendeView view;
     private final List<String> strafenGemeldet = new ArrayList<>();
     private EinzelWettkampf wk;
@@ -66,7 +66,7 @@ class ZeiteingabePresenterTest {
         wk.addSchwimmer(max);
         kurz = wk.createTeilnehmer("", "Kurz", "Kim", 2014, true, "DLRG Süd", 1, "");
         wk.addSchwimmer(kurz);
-        when(zeiteingabe.pruefeZeit(any(), anyInt(), anyInt())).thenReturn(Zeitpruefung.PLAUSIBEL);
+        when(zeiteingabe.pruefeZeit(any(), anyInt(), anyInt())).thenReturn(ZeitpruefungResult.PLAUSIBEL);
 
         view = new AufzeichnendeView();
         presenter = new ZeiteingabePresenter(() -> wk, zeiteingabe,
@@ -87,9 +87,9 @@ class ZeiteingabePresenterTest {
 
         startnummer(0, max);
 
-        assertEquals(new Zeiteingabezeile(max.getName(), false, "DLRG Nord", I18n.getAgeGroupAsString(max), "Kraul", 7000,
-                                          true, PenaltyUtils.getPenaltyShortText(max.getAkkumulierteStrafe(0), max.getAK()),
-                                          true),
+        assertEquals(new ZeiteingabeEntry(max.getName(), false, "DLRG Nord", I18n.getAgeGroupAsString(max), "Kraul",
+                                          7000, true,
+                                          PenaltyUtils.getPenaltyShortText(max.getAkkumulierteStrafe(0), max.getAK()), true),
                      view.zeilen.get(0));
         assertTrue(view.mitEingabe.get(0));
         assertTrue(view.status.fehlerfrei());
@@ -191,7 +191,7 @@ class ZeiteingabePresenterTest {
     void eineAbgelehnteSchnelleZeitWirdZurKorrekturMarkiert() {
         max.setZeit(0, 5000);
         startnummer(0, max);
-        when(zeiteingabe.pruefeZeit(max, 0, 5000)).thenReturn(Zeitpruefung.SCHNELLER_ALS_REKORD);
+        when(zeiteingabe.pruefeZeit(max, 0, 5000)).thenReturn(ZeitpruefungResult.SCHNELLER_ALS_REKORD);
         view.bestaetigt = false;
 
         assertFalse(presenter.bestaetigeZeit(0));
@@ -203,7 +203,7 @@ class ZeiteingabePresenterTest {
     void eineBestaetigteSchnelleZeitBleibt() {
         max.setZeit(0, 5000);
         startnummer(0, max);
-        when(zeiteingabe.pruefeZeit(max, 0, 5000)).thenReturn(Zeitpruefung.SCHNELLER_ALS_REKORD);
+        when(zeiteingabe.pruefeZeit(max, 0, 5000)).thenReturn(ZeitpruefungResult.SCHNELLER_ALS_REKORD);
 
         assertTrue(presenter.bestaetigeZeit(0));
         assertEquals(List.of(), view.markiert);
@@ -313,9 +313,9 @@ class ZeiteingabePresenterTest {
         boolean aktiv;
         final List<String> disziplinen = new ArrayList<>();
         final List<String> zeilenAufgebaut = new ArrayList<>();
-        final Map<Integer, Zeiteingabezeile> zeilen = new HashMap<>();
+        final Map<Integer, ZeiteingabeEntry> zeilen = new HashMap<>();
         final Map<Integer, Boolean> mitEingabe = new HashMap<>();
-        Eingabestatus status;
+        ZeiteingabeStatus status;
         final List<String> nachgefragt = new ArrayList<>();
         final List<Integer> markiert = new ArrayList<>();
         final List<String> editoren = new ArrayList<>();
@@ -377,13 +377,13 @@ class ZeiteingabePresenterTest {
         }
 
         @Override
-        public void zeigeZeile(int zeile, Zeiteingabezeile inhalt, boolean eingabe) {
+        public void zeigeZeile(int zeile, ZeiteingabeEntry inhalt, boolean eingabe) {
             zeilen.put(zeile, inhalt);
             mitEingabe.put(zeile, eingabe);
         }
 
         @Override
-        public void zeigeStatus(Eingabestatus value) {
+        public void zeigeStatus(ZeiteingabeStatus value) {
             status = value;
         }
 

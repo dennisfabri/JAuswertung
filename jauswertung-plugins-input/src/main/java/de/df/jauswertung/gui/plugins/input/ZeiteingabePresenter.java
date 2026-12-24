@@ -6,8 +6,8 @@ import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.Supplier;
 
-import de.df.jauswertung.core.zeiteingabe.Zeiteingabe;
-import de.df.jauswertung.core.zeiteingabe.Zeitpruefung;
+import de.df.jauswertung.core.zeiteingabe.ZeiteingabeService;
+import de.df.jauswertung.core.zeiteingabe.ZeitpruefungResult;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.regelwerk.Strafe;
@@ -24,7 +24,7 @@ import de.df.jauswertung.util.ergebnis.FormelManager;
 final class ZeiteingabePresenter {
 
     private final Supplier<? extends AWettkampf<?>> wettkampf;
-    private final Zeiteingabe zeiteingabe;
+    private final ZeiteingabeService zeiteingabe;
     private final BiConsumer<ASchwimmer, Integer> strafeGeaendert;
     private ZeiteingabeView view;
 
@@ -38,7 +38,7 @@ final class ZeiteingabePresenter {
     private int disziplinen = 0;
     private boolean nachZeiten = true;
 
-    ZeiteingabePresenter(Supplier<? extends AWettkampf<?>> wettkampf, Zeiteingabe zeiteingabe,
+    ZeiteingabePresenter(Supplier<? extends AWettkampf<?>> wettkampf, ZeiteingabeService zeiteingabe,
             BiConsumer<ASchwimmer, Integer> strafeGeaendert) {
         this.wettkampf = wettkampf;
         this.zeiteingabe = zeiteingabe;
@@ -149,7 +149,8 @@ final class ZeiteingabePresenter {
             return true;
         }
         int zeit = s.getZeit(disziplin);
-        if (zeiteingabe.pruefeZeit(s, disziplin, zeit) == Zeitpruefung.PLAUSIBEL || view.bestaetigeZeit(s, zeit)) {
+        if (zeiteingabe.pruefeZeit(s, disziplin, zeit) == ZeitpruefungResult.PLAUSIBEL
+                || view.bestaetigeZeit(s, zeit)) {
             return true;
         }
         view.markiereZeit(zeile);
@@ -205,40 +206,41 @@ final class ZeiteingabePresenter {
         zeigeStatus();
     }
 
-    private Zeiteingabezeile zeile(int zeile) {
+    private ZeiteingabeEntry zeile(int zeile) {
         schwimmer[zeile] = null;
         if (!view.isStartnummerGueltig(zeile)) {
             startnummerOk[zeile] = false;
-            return new Zeiteingabezeile(I18n.get("NoNumberFormat"), false, "", "", "", 0, false, null, false);
+            return new ZeiteingabeEntry(I18n.get("NoNumberFormat"), false, "", "", "", 0, false, null, false);
         }
         ASchwimmer s = SearchUtils.getSchwimmer(wettkampf.get(), view.getStartnummer(zeile));
         if (s == null) {
             boolean leer = view.getStartnummerText(zeile).isEmpty();
             startnummerOk[zeile] = leer;
-            return new Zeiteingabezeile(leer ? "" : I18n.get("NotFound"), false, "", "", "", 0, false, "", false);
+            return new ZeiteingabeEntry(leer ? "" : I18n.get("NotFound"), false, "", "", "", 0, false, "", false);
         }
         if (Arrays.asList(schwimmer).contains(s)) {
             startnummerOk[zeile] = false;
-            return new Zeiteingabezeile(I18n.get("AlreadyShown"), true, "", "", "", 0, false, "", false);
+            return new ZeiteingabeEntry(I18n.get("AlreadyShown"), true, "", "", "", 0, false, "", false);
         }
         schwimmer[zeile] = s;
         String altersklasse = I18n.getAgeGroupAsString(s);
         if (s.getAK().getDiszAnzahl() <= disziplin) {
             disziplinOk[zeile] = false;
-            return new Zeiteingabezeile(s.getName(), false, s.getGliederung(), altersklasse, "", 0, false, "", false);
+            return new ZeiteingabeEntry(s.getName(), false, s.getGliederung(), altersklasse, "", 0, false, "", false);
         }
         String name = s.getAK().getDisziplin(disziplin, s.isMaennlich()).getName();
         if (!s.isDisciplineChosen(disziplin)) {
             teilnahmeOk[zeile] = false;
-            return new Zeiteingabezeile(s.getName(), false, s.getGliederung(), altersklasse, name, 0, false, "", false);
+            return new ZeiteingabeEntry(s.getName(), false, s.getGliederung(), altersklasse, name, 0, false, "", false);
         }
         String strafe = PenaltyUtils.getPenaltyShortText(s.getAkkumulierteStrafe(disziplin), s.getAK());
-        return new Zeiteingabezeile(s.getName(), false, s.getGliederung(), altersklasse, name,
+        return new ZeiteingabeEntry(s.getName(), false, s.getGliederung(), altersklasse, name,
                 Math.max(0, s.getZeit(disziplin)), true, strafe, true);
     }
 
     private void zeigeStatus() {
-        view.zeigeStatus(new Eingabestatus(fehlt(zeitOk), fehlt(startnummerOk), fehlt(disziplinOk), fehlt(teilnahmeOk)));
+        view.zeigeStatus(new ZeiteingabeStatus(fehlt(zeitOk), fehlt(startnummerOk), fehlt(disziplinOk),
+                fehlt(teilnahmeOk)));
     }
 
     private static boolean fehlt(boolean[] ok) {

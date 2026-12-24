@@ -10,8 +10,8 @@ import java.util.List;
 import java.util.function.BooleanSupplier;
 import java.util.function.Supplier;
 
-import de.df.jauswertung.core.zeiteingabe.Zeiteingabe;
-import de.df.jauswertung.core.zeiteingabe.Zeitpruefung;
+import de.df.jauswertung.core.zeiteingabe.ZeiteingabeService;
+import de.df.jauswertung.core.zeiteingabe.ZeitpruefungResult;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.PropertyConstants;
@@ -38,17 +38,17 @@ import de.df.jutils.util.StringTools;
 final class LaufeingabePresenter {
 
     private final Supplier<? extends AWettkampf<?>> wettkampf;
-    private final Zeiteingabe zeiteingabe;
+    private final ZeiteingabeService zeiteingabe;
     private final BooleanSupplier zielrichterentscheidMoeglich;
     private LaufeingabeView view;
 
-    private Laeufe laeufe;
+    private LauflisteStrategy strategy;
     private int bahnen = -1;
     private boolean nachZeiten = true;
     private ASchwimmer[] schwimmer = new ASchwimmer[0];
     private boolean zeigtBahnen = false;
 
-    LaufeingabePresenter(Supplier<? extends AWettkampf<?>> wettkampf, Zeiteingabe zeiteingabe,
+    LaufeingabePresenter(Supplier<? extends AWettkampf<?>> wettkampf, ZeiteingabeService zeiteingabe,
             BooleanSupplier zielrichterentscheidMoeglich) {
         this.wettkampf = wettkampf;
         this.zeiteingabe = zeiteingabe;
@@ -64,7 +64,7 @@ final class LaufeingabePresenter {
     }
 
     int getDisziplin(int bahn) {
-        return laeufe.getDisziplin(bahn);
+        return strategy.getDisziplin(bahn);
     }
 
     boolean isNachZeiten() {
@@ -88,10 +88,11 @@ final class LaufeingabePresenter {
     }
 
     private void aktualisiereBahnen(boolean laufListeGeaendert) {
-        laeufe = wettkampf.get().isHeatBased() ? new RundenLaeufe() : new DisziplinLaeufe();
-        laeufe.init();
+        strategy = wettkampf.get().isHeatBased() ? new RundenbasierteLauflisteStrategy()
+                : new DirekteLauflisteStrategy();
+        strategy.init();
 
-        boolean leer = laeufe.isEmpty();
+        boolean leer = strategy.isEmpty();
         view.setAktiv(!leer);
         if (leer) {
             return;
@@ -99,16 +100,16 @@ final class LaufeingabePresenter {
 
         boolean nachZeitenNeu = FormelManager.getInstance().get(wettkampf.get().getRegelwerk().getFormelID())
                 .getDataType().equals(DataType.TIME);
-        int anzahl = laeufe.getBahnen();
+        int anzahl = strategy.getBahnen();
         if (bahnen != anzahl || nachZeitenNeu != nachZeiten) {
             bahnen = anzahl;
             nachZeiten = nachZeitenNeu;
             schwimmer = new ASchwimmer[bahnen];
-            view.zeigeBahnen(bahnen, nachZeiten, laeufe.getSortierung());
+            view.zeigeBahnen(bahnen, nachZeiten, strategy.getSortierung());
         }
 
         if (laufListeGeaendert) {
-            laeufe.laufListeGeaendert();
+            strategy.laufListeGeaendert();
         }
         zeigeBahnen();
     }
@@ -123,25 +124,25 @@ final class LaufeingabePresenter {
         }
         try {
             zeigtBahnen = true;
-            laeufe.zeigeBahnen(gewaehlterLauf());
+            strategy.zeigeBahnen(gewaehlterLauf());
         } finally {
             zeigtBahnen = false;
         }
     }
 
     void laufGewaehlt(int lauf) {
-        laeufe.laufGewaehlt(lauf);
+        strategy.laufGewaehlt(lauf);
     }
 
     void zeitGeaendert(int bahn) {
         if (zeigtBahnen) {
             return;
         }
-        laeufe.speichereZeit(view.getLauf(), bahn);
+        strategy.speichereZeit(view.getLauf(), bahn);
     }
 
     void strafeGeaendert(int bahn) {
-        laeufe.zeigeStrafe(gewaehlterLauf(), bahn);
+        strategy.zeigeStrafe(gewaehlterLauf(), bahn);
     }
 
     /** @return false if the user wants to correct the time; the input is marked for it then */
@@ -150,9 +151,10 @@ final class LaufeingabePresenter {
         if (s == null) {
             return true;
         }
-        int disziplin = laeufe.getDisziplin(bahn);
+        int disziplin = strategy.getDisziplin(bahn);
         int zeit = s.getZeit(disziplin);
-        if (zeiteingabe.pruefeZeit(s, disziplin, zeit) == Zeitpruefung.PLAUSIBEL || view.bestaetigeZeit(s, zeit)) {
+        if (zeiteingabe.pruefeZeit(s, disziplin, zeit) == ZeitpruefungResult.PLAUSIBEL
+                || view.bestaetigeZeit(s, zeit)) {
             return true;
         }
         view.markiereZeit(bahn);
@@ -160,31 +162,31 @@ final class LaufeingabePresenter {
     }
 
     boolean setStrafen(int bahn, List<Strafe> strafen) {
-        return laeufe.setStrafen(view.getLauf(), bahn, strafen);
+        return strategy.setStrafen(view.getLauf(), bahn, strafen);
     }
 
     void addStrafe(int bahn, Strafe strafe) {
-        laeufe.addStrafe(view.getLauf(), bahn, strafe);
+        strategy.addStrafe(view.getLauf(), bahn, strafe);
     }
 
     void oeffneStrafen(int bahn) {
-        laeufe.oeffneStrafen(view.getLauf(), bahn);
+        strategy.oeffneStrafen(view.getLauf(), bahn);
     }
 
     void oeffneStrafpunkte(int bahn) {
-        laeufe.oeffneStrafpunkte(view.getLauf(), bahn);
+        strategy.oeffneStrafpunkte(view.getLauf(), bahn);
     }
 
     void oeffneStrafcode(int bahn) {
-        laeufe.oeffneStrafcode(view.getLauf(), bahn);
+        strategy.oeffneStrafcode(view.getLauf(), bahn);
     }
 
     void oeffneMittelzeit(int bahn) {
-        laeufe.oeffneMittelzeit(bahn);
+        strategy.oeffneMittelzeit(bahn);
     }
 
     void zeigeZieleinlauf() {
-        laeufe.zeigeZieleinlauf();
+        strategy.zeigeZieleinlauf();
     }
 
     private static String gliederung(ASchwimmer s) {
@@ -199,7 +201,7 @@ final class LaufeingabePresenter {
         return PenaltyUtils.getPenaltyShortText(strafe, s.getAK());
     }
 
-    private interface Laeufe {
+    private interface LauflisteStrategy {
         void init();
 
         boolean isEmpty();
@@ -236,7 +238,7 @@ final class LaufeingabePresenter {
     }
 
     /** Heats of the heat list; each lane swims its own discipline. */
-    private final class DisziplinLaeufe implements Laeufe {
+    private final class DirekteLauflisteStrategy implements LauflisteStrategy {
 
         private int[] disziplinen = new int[0];
 
@@ -301,10 +303,10 @@ final class LaufeingabePresenter {
                 disziplinen[x] = lauf.getDisznummer(x);
                 ASchwimmer s = schwimmer[x];
                 if (s == null) {
-                    view.zeigeBahn(x, Bahnzeile.leer(false));
+                    view.zeigeBahn(x, BahnEntry.leer(false));
                 } else {
                     int d = disziplinen[x];
-                    view.zeigeBahn(x, new Bahnzeile(s.getName(), gliederung(s),
+                    view.zeigeBahn(x, new BahnEntry(s.getName(), gliederung(s),
                             s.getAK().toString() + " " + I18n.geschlechtToString(s),
                             StartnumberFormatManager.format(s), s.getZeit(d), true,
                             strafe(s, s.getAkkumulierteStrafe(d)), isZeitlimitUeberschritten(x)));
@@ -400,12 +402,12 @@ final class LaufeingabePresenter {
     }
 
     /** Heats of the rounds; the time belongs to the round. */
-    private final class RundenLaeufe implements Laeufe {
+    private final class RundenbasierteLauflisteStrategy implements LauflisteStrategy {
 
-        private record Rundenlauf(String name, OWDisziplin<?> runde, OWLauf<?> lauf) {
+        private record LaufEntry(String name, OWDisziplin<?> runde, OWLauf<?> lauf) {
         }
 
-        private List<Rundenlauf> rundenlaeufe = List.of();
+        private List<LaufEntry> laufEntries = List.of();
 
         @Override
         public void init() {
@@ -420,10 +422,10 @@ final class LaufeingabePresenter {
         @Override
         public int getBahnen() {
             int index = view.getLauf();
-            if (index < 0 || index >= rundenlaeufe.size()) {
+            if (index < 0 || index >= laufEntries.size()) {
                 return 0;
             }
-            OWDisziplin<?> d = rundenlaeufe.get(index).runde();
+            OWDisziplin<?> d = laufEntries.get(index).runde();
             return d == null ? 0 : d.getBahnen();
         }
 
@@ -441,17 +443,17 @@ final class LaufeingabePresenter {
                     .thenComparingInt(d -> d.akNummer).thenComparingInt(d -> d.maennlich ? 1 : 0)
                     .thenComparingInt(d -> d.disziplin).thenComparingInt(d -> d.round));
 
-            List<Rundenlauf> neu = new ArrayList<>();
+            List<LaufEntry> neu = new ArrayList<>();
             for (OWDisziplin<?> d : runden) {
                 int rundenId = regelwerk.getRundenId(d);
                 for (OWLauf<?> l : d.getLaeufe()) {
                     String lauf = String.format("%03d-%02d%s", rundenId, l.getLaufnummer(),
                             StringTools.characterString(l.getLaufbuchstabe()));
-                    neu.add(new Rundenlauf(
+                    neu.add(new LaufEntry(
                             String.format("%s - %s", lauf, I18n.getDisciplineFullName(wk, l.getDisciplineId())), d, l));
                 }
             }
-            rundenlaeufe = neu;
+            laufEntries = neu;
 
             int index = view.getLauf();
             int gewaehlt = -1;
@@ -459,13 +461,13 @@ final class LaufeingabePresenter {
                 index = Math.min(index, neu.size() - 1);
                 gewaehlt = index != -1 ? index : 0;
             }
-            view.zeigeLaeufe(neu.stream().map(Rundenlauf::name).toList(), gewaehlt);
+            view.zeigeLaeufe(neu.stream().map(LaufEntry::name).toList(), gewaehlt);
         }
 
         @Override
         public void laufGewaehlt(int index) {
             if (index >= 0) {
-                OWDisziplin<?> d = rundenlaeufe.get(index).runde();
+                OWDisziplin<?> d = laufEntries.get(index).runde();
                 Altersklasse ak = wettkampf.get().getRegelwerk().getAk(d.akNummer);
                 view.zeigeLauf(ak.getDisziplin(d.disziplin, d.maennlich).getName(),
                         I18n.getAgeGroupAsString(wettkampf.get().getRegelwerk(), ak, d.maennlich));
@@ -480,8 +482,8 @@ final class LaufeingabePresenter {
             if (index < 0) {
                 return;
             }
-            OWLauf<?> lauf = rundenlaeufe.get(index).lauf();
-            String runde = rundenlaeufe.get(index).runde().getId();
+            OWLauf<?> lauf = laufEntries.get(index).lauf();
+            String runde = laufEntries.get(index).runde().getId();
 
             ASchwimmer[] werte;
             if (wettkampf.get().isOpenWater()) {
@@ -500,9 +502,9 @@ final class LaufeingabePresenter {
                 schwimmer[x] = x < werte.length ? werte[x] : null;
                 ASchwimmer s = schwimmer[x];
                 if (s == null) {
-                    view.zeigeBahn(x, Bahnzeile.leer(null));
+                    view.zeigeBahn(x, BahnEntry.leer(null));
                 } else {
-                    view.zeigeBahn(x, new Bahnzeile(s.getName(), gliederung(s), I18n.getAgeGroupAsString(s),
+                    view.zeigeBahn(x, new BahnEntry(s.getName(), gliederung(s), I18n.getAgeGroupAsString(s),
                             StartnumberFormatManager.format(s), s.getZeit(runde), true,
                             strafe(s, s.getAkkumulierteStrafe(runde)), isZeitlimitUeberschritten(index, x)));
                 }
@@ -515,7 +517,7 @@ final class LaufeingabePresenter {
 
         @Override
         public void zeigeStrafe(int index, int bahn) {
-            Rundenlauf info = rundenlaeufe.get(index);
+            LaufEntry info = laufEntries.get(index);
             ASchwimmer s = schwimmer[bahn];
             view.zeigeStrafe(bahn, s == null ? "" : strafe(s, s.getAkkumulierteStrafe(info.runde().getId())));
             zeigeAktionen(info.lauf());
@@ -523,14 +525,14 @@ final class LaufeingabePresenter {
 
         @Override
         public void speichereZeit(int index, int bahn) {
-            zeiteingabe.setZeit(schwimmer[bahn], rundenlaeufe.get(index).runde(), view.getZeit(bahn));
+            zeiteingabe.setZeit(schwimmer[bahn], laufEntries.get(index).runde(), view.getZeit(bahn));
             if (nachZeiten) {
                 view.zeigeZeitlimit(bahn, isZeitlimitUeberschritten(index, bahn));
             }
         }
 
         private boolean isZeitlimitUeberschritten(int index, int bahn) {
-            OWDisziplin<?> d = rundenlaeufe.get(index).runde();
+            OWDisziplin<?> d = laufEntries.get(index).runde();
             ASchwimmer s = schwimmer[bahn];
             if (s == null) {
                 return false;
@@ -546,12 +548,12 @@ final class LaufeingabePresenter {
 
         @Override
         public int getDisziplin(int bahn) {
-            return rundenlaeufe.get(view.getLauf()).runde().disziplin;
+            return laufEntries.get(view.getLauf()).runde().disziplin;
         }
 
         @Override
         public boolean setStrafen(int index, int bahn, List<Strafe> strafen) {
-            var eingabe = schwimmer[bahn].getEingabe(rundenlaeufe.get(index).runde().getId(), true);
+            var eingabe = schwimmer[bahn].getEingabe(laufEntries.get(index).runde().getId(), true);
             if (eingabe.getStrafen().isEmpty() && strafen.isEmpty()) {
                 return false;
             }
@@ -561,24 +563,24 @@ final class LaufeingabePresenter {
 
         @Override
         public void addStrafe(int index, int bahn, Strafe strafe) {
-            schwimmer[bahn].getEingabe(rundenlaeufe.get(index).runde().getId(), true).addStrafe(strafe);
+            schwimmer[bahn].getEingabe(laufEntries.get(index).runde().getId(), true).addStrafe(strafe);
         }
 
         @Override
         public void oeffneStrafen(int index, int bahn) {
-            view.oeffneStrafen(schwimmer[bahn], rundenlaeufe.get(index).runde().getId());
+            view.oeffneStrafen(schwimmer[bahn], laufEntries.get(index).runde().getId());
             view.fokussiere(bahn);
         }
 
         @Override
         public void oeffneStrafpunkte(int index, int bahn) {
-            view.oeffneStrafpunkte(schwimmer[bahn], rundenlaeufe.get(index).runde().getId());
+            view.oeffneStrafpunkte(schwimmer[bahn], laufEntries.get(index).runde().getId());
             view.fokussiere(bahn);
         }
 
         @Override
         public void oeffneStrafcode(int index, int bahn) {
-            view.oeffneStrafcode(schwimmer[bahn], rundenlaeufe.get(index).runde().getId());
+            view.oeffneStrafcode(schwimmer[bahn], laufEntries.get(index).runde().getId());
             view.fokussiere(bahn);
         }
 
@@ -589,7 +591,7 @@ final class LaufeingabePresenter {
 
         @Override
         public void zeigeZieleinlauf() {
-            OWLauf<?> lauf = rundenlaeufe.get(view.getLauf()).lauf();
+            OWLauf<?> lauf = laufEntries.get(view.getLauf()).lauf();
             if (!lauf.alleZeitenEingegeben()) {
                 view.meldeFehlendeZeiten();
                 return;

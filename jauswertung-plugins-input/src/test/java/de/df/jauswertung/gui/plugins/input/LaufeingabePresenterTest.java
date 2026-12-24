@@ -21,8 +21,8 @@ import java.util.Map;
 
 import org.junit.jupiter.api.Test;
 
-import de.df.jauswertung.core.zeiteingabe.Zeiteingabe;
-import de.df.jauswertung.core.zeiteingabe.Zeitpruefung;
+import de.df.jauswertung.core.zeiteingabe.ZeiteingabeService;
+import de.df.jauswertung.core.zeiteingabe.ZeitpruefungResult;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.EinzelWettkampf;
 import de.df.jauswertung.daten.PropertyConstants;
@@ -47,7 +47,7 @@ class LaufeingabePresenterTest {
     private static final int REC = 6000;
     private static final int BAHNEN = 4;
 
-    private final Zeiteingabe zeiteingabe = mock(Zeiteingabe.class);
+    private final ZeiteingabeService zeiteingabe = mock(ZeiteingabeService.class);
     private final AufzeichnendeView view = new AufzeichnendeView();
     private boolean zielrichterentscheidMoeglich = false;
     private EinzelWettkampf wk;
@@ -67,7 +67,7 @@ class LaufeingabePresenterTest {
         wk.addSchwimmer(max);
         kim = wk.createTeilnehmer("", "Kurz", "Kim", 2010, true, "DLRG Süd", 0, "");
         wk.addSchwimmer(kim);
-        when(zeiteingabe.pruefeZeit(any(), anyInt(), anyInt())).thenReturn(Zeitpruefung.PLAUSIBEL);
+        when(zeiteingabe.pruefeZeit(any(), anyInt(), anyInt())).thenReturn(ZeitpruefungResult.PLAUSIBEL);
     }
 
     private void zweiLaeufe(String formel) {
@@ -129,11 +129,11 @@ class LaufeingabePresenterTest {
         assertEquals(BAHNEN, view.bahnen);
         assertTrue(view.nachZeiten);
         assertEquals(I18n.get("Lane"), view.sortierung);
-        assertEquals(new Bahnzeile(max.getName(), "DLRG Nord", max.getAK() + " " + I18n.geschlechtToString(max),
+        assertEquals(new BahnEntry(max.getName(), "DLRG Nord", max.getAK() + " " + I18n.geschlechtToString(max),
                                    StartnumberFormatManager.format(max), 7000, true,
                                    PenaltyUtils.getPenaltyShortText(max.getAkkumulierteStrafe(0), max.getAK()), false),
                      view.zeilen.get(1));
-        assertEquals(Bahnzeile.leer(false), view.zeilen.get(0));
+        assertEquals(BahnEntry.leer(false), view.zeilen.get(0));
         assertSame(max, presenter.getSchwimmer(1));
         assertNull(presenter.getSchwimmer(0));
     }
@@ -218,7 +218,7 @@ class LaufeingabePresenterTest {
         zweiLaeufe(FormelDLRG2007.ID);
         max.setZeit(0, 5000);
         oeffne();
-        when(zeiteingabe.pruefeZeit(max, 0, 5000)).thenReturn(Zeitpruefung.SCHNELLER_ALS_REKORD);
+        when(zeiteingabe.pruefeZeit(max, 0, 5000)).thenReturn(ZeitpruefungResult.SCHNELLER_ALS_REKORD);
         view.bestaetigt = false;
 
         assertFalse(presenter.bestaetigeZeit(1));
@@ -231,7 +231,7 @@ class LaufeingabePresenterTest {
         zweiLaeufe(FormelDLRG2007.ID);
         max.setZeit(0, 5000);
         oeffne();
-        when(zeiteingabe.pruefeZeit(max, 0, 5000)).thenReturn(Zeitpruefung.SCHNELLER_ALS_REKORD);
+        when(zeiteingabe.pruefeZeit(max, 0, 5000)).thenReturn(ZeitpruefungResult.SCHNELLER_ALS_REKORD);
 
         assertTrue(presenter.bestaetigeZeit(1));
         assertEquals(List.of(), view.markiert);
@@ -327,7 +327,7 @@ class LaufeingabePresenterTest {
 
         assertEquals(7000, view.zeilen.get(1).zeit());
         assertEquals(I18n.getAgeGroupAsString(max), view.zeilen.get(1).altersklasse());
-        assertEquals(Bahnzeile.leer(null), view.zeilen.get(0));
+        assertEquals(BahnEntry.leer(null), view.zeilen.get(0));
     }
 
     @Test
@@ -370,7 +370,7 @@ class LaufeingabePresenterTest {
         List<String> kopf;
         List<Boolean> blaettern;
         List<Boolean> aktionen;
-        final Map<Integer, Bahnzeile> zeilen = new HashMap<>();
+        final Map<Integer, BahnEntry> zeilen = new HashMap<>();
         final Map<Integer, String> strafen = new HashMap<>();
         final Map<Integer, Boolean> zeitlimit = new HashMap<>();
         final Map<Integer, Integer> zeiten = new HashMap<>();
@@ -428,7 +428,7 @@ class LaufeingabePresenterTest {
         }
 
         @Override
-        public void zeigeBahn(int bahn, Bahnzeile inhalt) {
+        public void zeigeBahn(int bahn, BahnEntry inhalt) {
             zeilen.put(bahn, inhalt);
         }
 

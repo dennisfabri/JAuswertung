@@ -3,7 +3,7 @@ package de.df.jauswertung.gui.plugins.elektronischezeit;
 import javax.swing.JMenuItem;
 
 import de.df.jauswertung.core.events.UpdateEventConstants;
-import de.df.jauswertung.core.zeiteingabe.Zeiteingabe;
+import de.df.jauswertung.core.zeiteingabe.ZeiteingabeService;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.gui.plugins.editor.MOptionenPlugin;
@@ -21,7 +21,7 @@ import lombok.extern.slf4j.Slf4j;
 public class MElektronischeZeitPlugin extends ANullPlugin {
 
     private SessionPlugin core = null;
-    private Zeiteingabe zeiteingabe = null;
+    private ZeiteingabeService zeiteingabe = null;
     MOptionenPlugin optionen = null;
     private FEditorPlugin editor = null;
 
@@ -32,14 +32,14 @@ public class MElektronischeZeitPlugin extends ANullPlugin {
     public void setController(IPluginManager plugincontroller, String pluginuid) {
         super.setController(plugincontroller, pluginuid);
         core = (SessionPlugin) plugincontroller.getFeature("de.df.jauswertung.core", pluginuid);
-        zeiteingabe = core.createZeiteingabe(this);
+        zeiteingabe = core.createZeiteingabeService(this);
         optionen = (MOptionenPlugin) plugincontroller.getPlugin("de.df.jauswertung.options", pluginuid);
         editor = (FEditorPlugin) plugincontroller.getFeature("de.df.jauswertung.editor", pluginuid);
 
         optionen.addOptionsPlugin(new ETimeOptionsPlugin(this));
     }
 
-    Zeiteingabe getZeiteingabe() {
+    ZeiteingabeService getZeiteingabe() {
         return zeiteingabe;
     }
 

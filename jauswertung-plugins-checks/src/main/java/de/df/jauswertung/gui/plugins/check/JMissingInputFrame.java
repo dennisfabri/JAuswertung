@@ -11,7 +11,7 @@ import com.jgoodies.forms.factories.CC;
 import com.jgoodies.forms.layout.FormLayout;
 
 import de.df.jauswertung.core.events.UpdateEventConstants;
-import de.df.jauswertung.core.zeiteingabe.Zeiteingabe;
+import de.df.jauswertung.core.zeiteingabe.ZeiteingabeService;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.EinzelWettkampf;
@@ -33,13 +33,13 @@ class JMissingInputFrame extends JInfiniteProgressFrame {
 
     private final SessionPlugin core;
     private final FEditorPlugin editor;
-    private final Zeiteingabe zeiteingabe;
+    private final ZeiteingabeService zeiteingabe;
     private final JFrame parent;
 
     private JInfoPanel general;
     private JZWInputPanel hlwpanel;
-    private JTimesInputPanel timespanel;
-    private JTimesInputPanel registrationtimespanel;
+    private ZeitenPrueflistePanel timespanel;
+    private ZeitenPrueflistePanel registrationtimespanel;
     private JYearInputPanel yearpanel;
     private JMembersInputPanel memberspanel;
     private JRegistrationPanel registrationpanel;
@@ -52,7 +52,7 @@ class JMissingInputFrame extends JInfiniteProgressFrame {
 
     private Consumer<JMissingInputFrame> callback;
 
-    public JMissingInputFrame(JFrame parent, SessionPlugin core, FEditorPlugin editor, Zeiteingabe zeiteingabe,
+    public JMissingInputFrame(JFrame parent, SessionPlugin core, FEditorPlugin editor, ZeiteingabeService zeiteingabe,
             Consumer<JMissingInputFrame> cb) {
         super(I18n.get("CheckInput"));
         setIconImages(IconManager.getTitleImages());
@@ -120,8 +120,8 @@ class JMissingInputFrame extends JInfiniteProgressFrame {
         registrationpanel = new JRegistrationPanel(this, core, editor);
         general = new JInfoPanel(this, core, editor);
         hlwpanel = new JZWInputPanel(this, core, editor);
-        timespanel = new JTimesInputPanel(this, core, editor, new Ergebniszeiten(zeiteingabe));
-        registrationtimespanel = new JTimesInputPanel(this, core, editor, new Meldezeiten());
+        timespanel = new ZeitenPrueflistePanel(this, core, editor, new ErgebniszeitenStrategy(zeiteingabe));
+        registrationtimespanel = new ZeitenPrueflistePanel(this, core, editor, new MeldezeitenStrategy());
         similaritypanel = new JOrganizationSimilarityPanel(this, core, editor);
 
         if (((AWettkampf<?>) core.getWettkampf()) instanceof EinzelWettkampf) {

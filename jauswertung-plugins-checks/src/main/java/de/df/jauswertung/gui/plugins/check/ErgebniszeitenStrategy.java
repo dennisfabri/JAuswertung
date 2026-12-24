@@ -1,17 +1,17 @@
 package de.df.jauswertung.gui.plugins.check;
 
-import de.df.jauswertung.core.zeiteingabe.Zeiteingabe;
-import de.df.jauswertung.core.zeiteingabe.Zeitpruefung;
+import de.df.jauswertung.core.zeiteingabe.ZeiteingabeService;
+import de.df.jauswertung.core.zeiteingabe.ZeitpruefungResult;
 import de.df.jauswertung.daten.ASchwimmer;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.util.SchwimmerUtils;
 import de.df.jauswertung.util.valueobjects.TimeStatus;
 
-final class Ergebniszeiten implements Zeitart {
+final class ErgebniszeitenStrategy implements ZeitartStrategy {
 
-    private final Zeiteingabe zeiteingabe;
+    private final ZeiteingabeService zeiteingabe;
 
-    Ergebniszeiten(Zeiteingabe zeiteingabe) {
+    ErgebniszeitenStrategy(ZeiteingabeService zeiteingabe) {
         this.zeiteingabe = zeiteingabe;
     }
 
@@ -27,7 +27,7 @@ final class Ergebniszeiten implements Zeitart {
 
     @Override
     public boolean istPlausibel(ASchwimmer s, int disziplin) {
-        return zeiteingabe.pruefeZeit(s, disziplin, s.getZeit(disziplin)) == Zeitpruefung.PLAUSIBEL;
+        return zeiteingabe.pruefeZeit(s, disziplin, s.getZeit(disziplin)) == ZeitpruefungResult.PLAUSIBEL;
     }
 
     @Override

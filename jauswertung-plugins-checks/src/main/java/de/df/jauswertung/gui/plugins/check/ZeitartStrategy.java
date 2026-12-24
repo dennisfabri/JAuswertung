@@ -5,10 +5,10 @@ import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.util.valueobjects.TimeStatus;
 
 /**
- * Which time a check list of times shows and how it takes a corrected one: the results ({@link Ergebniszeiten}) or
- * the registration times ({@link Meldezeiten}).
+ * Which time a check list of times shows and how it takes a corrected one: the results
+ * ({@link ErgebniszeitenStrategy}) or the registration times ({@link MeldezeitenStrategy}).
  */
-interface Zeitart {
+interface ZeitartStrategy {
 
     int getZeit(ASchwimmer s, int disziplin);
 

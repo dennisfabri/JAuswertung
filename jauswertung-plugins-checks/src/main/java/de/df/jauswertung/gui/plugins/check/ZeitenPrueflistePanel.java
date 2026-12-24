@@ -27,7 +27,7 @@ import java.awt.event.*;
 import java.util.LinkedList;
 import java.util.List;
 
-public class JTimesInputPanel extends JGlassPanel<JPanel> implements ZeitenPrueflisteView {
+public class ZeitenPrueflistePanel extends JGlassPanel<JPanel> implements ZeitenPrueflisteView {
 
     private final SessionPlugin core;
     private final FEditorPlugin editor;
@@ -44,7 +44,7 @@ public class JTimesInputPanel extends JGlassPanel<JPanel> implements ZeitenPruef
 
     private final JPanel panel;
 
-    JTimesInputPanel(JMissingInputFrame parent, SessionPlugin core, FEditorPlugin editor, Zeitart art) {
+    ZeitenPrueflistePanel(JMissingInputFrame parent, SessionPlugin core, FEditorPlugin editor, ZeitartStrategy art) {
         super(new JPanel());
         panel = getComponent();
         panel.setBorder(BorderUtils.createSpaceBorder());
@@ -112,7 +112,7 @@ public class JTimesInputPanel extends JGlassPanel<JPanel> implements ZeitenPruef
 
     @Override
     @SuppressWarnings("unchecked")
-    public void zeige(int dcount, List<List<Zeile>> zeilen, boolean mitStrafen) {
+    public void zeige(int dcount, List<List<ZeitenPrueflisteEntry>> zeilen, boolean mitStrafen) {
         setEnabled(!zeilen.isEmpty());
         container.removeAll();
         if (zeilen.isEmpty()) {
@@ -135,7 +135,7 @@ public class JTimesInputPanel extends JGlassPanel<JPanel> implements ZeitenPruef
         }
 
         for (int x = 0; x < zeilen.size(); x++) {
-            List<Zeile> disziplin = zeilen.get(x);
+            List<ZeitenPrueflisteEntry> disziplin = zeilen.get(x);
             input[x] = new JIntegerField[disziplin.size()];
             penaltytext[x] = new JLabel[disziplin.size()];
 
@@ -161,7 +161,7 @@ public class JTimesInputPanel extends JGlassPanel<JPanel> implements ZeitenPruef
             }
             p.add(new JLabel(I18n.get("Rec-Value")), CC.xy(editSpalte + 2, 2, "center,center"));
             for (int y = 0; y < disziplin.size(); y++) {
-                Zeile zeile = disziplin.get(y);
+                ZeitenPrueflisteEntry zeile = disziplin.get(y);
                 input[x][y] = new JIntegerField(JTimeField.MAX_TIME, false, true);
                 input[x][y].setValidator((Validator) value -> {
                     value = value / 100;

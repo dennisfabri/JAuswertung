@@ -28,7 +28,7 @@ interface LaufeingabeView {
 
     void zeigeBlaettern(boolean zurueck, boolean weiter);
 
-    void zeigeBahn(int bahn, Bahnzeile inhalt);
+    void zeigeBahn(int bahn, BahnEntry inhalt);
 
     void zeigeStrafe(int bahn, String strafe);
 

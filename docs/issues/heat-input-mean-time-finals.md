@@ -4,9 +4,10 @@
 
 In the heat input ("Laufeingabe", `PHeatInputPlugin`, `jauswertung-plugins-input`), `m` or `+` typed into a time field
 opens the mean time editor. In competitions with heats (`isHeatBased()`, e.g. finals), nothing happens:
-`LaufeingabePresenter.RundenLaeufe.oeffneMittelzeit` is empty; the call to `FEditorPlugin.runMeanTimeEditor` had been
-commented out since the commit "Zeiteneingabe vereinheitlichen" (2023-02-05). There is no beep or message either, so the
-input looks broken. The time input ("Zeiteingabe") offers no alternative, because it is disabled for these competitions.
+`LaufeingabePresenter.RundenbasierteLauflisteStrategy.oeffneMittelzeit` is empty; the call to
+`FEditorPlugin.runMeanTimeEditor` had been commented out since the commit "Zeiteneingabe vereinheitlichen" (2023-02-05).
+There is no beep or message either, so the input looks broken. The time input ("Zeiteingabe") offers no alternative,
+because it is disabled for these competitions.
 
 Workaround: calculate the mean time by hand and type it.
 
@@ -21,7 +22,7 @@ reproduced in the application on 2026-12-22.
 ## Proposal
 
 Give `FEditorPlugin`/`JMeanTimeEditor` a variant for an `OWDisziplin` id that reads and writes the `Eingabe` of that
-round, as the penalty editor already does, and call it from `RundenLaeufe.oeffneMittelzeit` with the
+round, as the penalty editor already does, and call it from `RundenbasierteLauflisteStrategy.oeffneMittelzeit` with the
 callback, so the input moves on to the next lane as in competitions without heats.
 
 ## Acceptance criteria

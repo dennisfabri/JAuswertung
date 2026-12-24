@@ -29,7 +29,7 @@ import de.df.jauswertung.daten.regelwerk.Strafen;
 import de.df.jauswertung.util.ergebnis.FormelDLRG2007;
 import de.df.jauswertung.util.ergebnis.FormelILS;
 
-class ZeiteingabeTest {
+class ZeiteingabeServiceTest {
 
     record Event(String reason, long reasonBits, Object data, Object additionalInformation) {
     }
@@ -38,7 +38,7 @@ class ZeiteingabeTest {
     private final List<Boolean> copyPossibleWhenPublished = new ArrayList<>();
     private WettkampfSession session;
     private Teilnehmer schwimmer;
-    private Zeiteingabe zeiteingabe;
+    private ZeiteingabeService zeiteingabe;
 
     @BeforeEach
     void setUp() {
@@ -53,7 +53,7 @@ class ZeiteingabeTest {
             copyPossibleWhenPublished.add(session.copyWettkampf().isPresent());
         };
         session = new WettkampfSession(wk, changeEvents);
-        zeiteingabe = new Zeiteingabe(session, changeEvents);
+        zeiteingabe = new ZeiteingabeService(session, changeEvents);
     }
 
     @Test
@@ -149,8 +149,8 @@ class ZeiteingabeTest {
     void eineZeitSchnellerAlsDerRekordMussBestaetigtWerden() {
         Teilnehmer s = schwimmerMitRekorden(3000, 6000);
 
-        assertEquals(Zeitpruefung.SCHNELLER_ALS_REKORD, zeiteingabe.pruefeZeit(s, 1, 5999));
-        assertEquals(Zeitpruefung.PLAUSIBEL, zeiteingabe.pruefeZeit(s, 1, 6000));
+        assertEquals(ZeitpruefungResult.SCHNELLER_ALS_REKORD, zeiteingabe.pruefeZeit(s, 1, 5999));
+        assertEquals(ZeitpruefungResult.PLAUSIBEL, zeiteingabe.pruefeZeit(s, 1, 6000));
     }
 
     @Test
@@ -168,7 +168,7 @@ class ZeiteingabeTest {
         Teilnehmer s = schwimmerMitRekorden(3000, 6000);
         OWDisziplin<Teilnehmer> runde = new OWDisziplin<>(0, true, 1, 0);
 
-        assertEquals(Zeitpruefung.SCHNELLER_ALS_REKORD, zeiteingabe.pruefeZeit(s, runde, 5999));
-        assertEquals(Zeitpruefung.PLAUSIBEL, zeiteingabe.pruefeZeit(s, runde, 6000));
+        assertEquals(ZeitpruefungResult.SCHNELLER_ALS_REKORD, zeiteingabe.pruefeZeit(s, runde, 5999));
+        assertEquals(ZeitpruefungResult.PLAUSIBEL, zeiteingabe.pruefeZeit(s, runde, 6000));
     }
 }

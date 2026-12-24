@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Named;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
-import de.df.jauswertung.core.zeiteingabe.Zeiteingabe;
+import de.df.jauswertung.core.zeiteingabe.ZeiteingabeService;
 import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.EinzelWettkampf;
 import de.df.jauswertung.daten.Teilnehmer;
@@ -31,8 +31,9 @@ class ZeitenPrueflisteTest {
 
     private EinzelWettkampf wk;
 
-    static Stream<Named<Zeitart>> arten() {
-        return Stream.of(Named.of("Zeiten", new Ergebniszeiten(mock(Zeiteingabe.class))), Named.of("Meldezeiten", new Meldezeiten()));
+    static Stream<Named<ZeitartStrategy>> arten() {
+        return Stream.of(Named.of("Zeiten", new ErgebniszeitenStrategy(mock(ZeiteingabeService.class))),
+                Named.of("Meldezeiten", new MeldezeitenStrategy()));
     }
 
     @BeforeEach
@@ -49,7 +50,7 @@ class ZeitenPrueflisteTest {
         return new EinzelWettkampf(regelwerk, new Strafen());
     }
 
-    private static Teilnehmer schwimmer(EinzelWettkampf wk, Zeitart art, String name, int zeitA, int zeitB) {
+    private static Teilnehmer schwimmer(EinzelWettkampf wk, ZeitartStrategy art, String name, int zeitA, int zeitB) {
         Teilnehmer t = wk.createTeilnehmer("", name, "Vorname", 2000, false, "Gliederung", 0, "");
         t.setDisciplineChoice(0, true);
         t.setDisciplineChoice(1, true);
@@ -59,8 +60,8 @@ class ZeitenPrueflisteTest {
         return t;
     }
 
-    private static void setze(Zeitart art, Teilnehmer t, int disziplin, int zeit) {
-        if (art instanceof Ergebniszeiten) {
+    private static void setze(ZeitartStrategy art, Teilnehmer t, int disziplin, int zeit) {
+        if (art instanceof ErgebniszeitenStrategy) {
             t.setZeit(disziplin, zeit);
         } else {
             t.setMeldezeit(disziplin, zeit);
@@ -68,7 +69,7 @@ class ZeitenPrueflisteTest {
     }
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
-    private static ZeitenPruefliste gebaut(Zeitart art, AWettkampf wk) {
+    private static ZeitenPruefliste gebaut(ZeitartStrategy art, AWettkampf wk) {
         ZeitenPruefliste liste = new ZeitenPruefliste(art);
         liste.baue(wk);
         return liste;
@@ -80,7 +81,7 @@ class ZeitenPrueflisteTest {
 
     @ParameterizedTest
     @MethodSource("arten")
-    void listetFehlendeUndUnplausibleZeitenSortiertNachName(Zeitart art) {
+    void listetFehlendeUndUnplausibleZeitenSortiertNachName(ZeitartStrategy art) {
         schwimmer(wk, art, "Delta", NORMAL, NORMAL);
         schwimmer(wk, art, "Charlie", LANGSAM, NORMAL);
         schwimmer(wk, art, "Alpha", 0, NORMAL);
@@ -95,7 +96,7 @@ class ZeitenPrueflisteTest {
 
     @ParameterizedTest
     @MethodSource("arten")
-    void ohneAuffaelligeZeitenIstDieListeLeer(Zeitart art) {
+    void ohneAuffaelligeZeitenIstDieListeLeer(ZeitartStrategy art) {
         schwimmer(wk, art, "Alpha", NORMAL, NORMAL);
 
         assertEquals(0, gebaut(art, wk).getDisziplinen());
@@ -103,7 +104,7 @@ class ZeitenPrueflisteTest {
 
     @ParameterizedTest
     @MethodSource("arten")
-    void nichtGewaehlteDisziplinWirdNichtGelistet(Zeitart art) {
+    void nichtGewaehlteDisziplinWirdNichtGelistet(ZeitartStrategy art) {
         Teilnehmer t = schwimmer(wk, art, "Alpha", NORMAL, 0);
         t.setDisciplineChoice(1, false);
 
@@ -112,7 +113,7 @@ class ZeitenPrueflisteTest {
 
     @ParameterizedTest
     @MethodSource("arten")
-    void nachBearbeitungUnplausibleZeitWirdAufgenommen(Zeitart art) {
+    void nachBearbeitungUnplausibleZeitWirdAufgenommen(ZeitartStrategy art) {
         schwimmer(wk, art, "Alpha", 0, NORMAL);
         Teilnehmer t = schwimmer(wk, art, "Bravo", NORMAL, NORMAL);
         ZeitenPruefliste liste = gebaut(art, wk);
@@ -125,7 +126,7 @@ class ZeitenPrueflisteTest {
 
     @ParameterizedTest
     @MethodSource("arten")
-    void nachBearbeitungFehlendeZeitWirdAufgenommen(Zeitart art) {
+    void nachBearbeitungFehlendeZeitWirdAufgenommen(ZeitartStrategy art) {
         schwimmer(wk, art, "Alpha", 0, NORMAL);
         Teilnehmer t = schwimmer(wk, art, "Bravo", NORMAL, NORMAL);
         ZeitenPruefliste liste = gebaut(art, wk);
@@ -138,7 +139,7 @@ class ZeitenPrueflisteTest {
 
     @ParameterizedTest
     @MethodSource("arten")
-    void nachBearbeitungPlausibleZeitBleibtMitNeuemStatus(Zeitart art) {
+    void nachBearbeitungPlausibleZeitBleibtMitNeuemStatus(ZeitartStrategy art) {
         Teilnehmer t = schwimmer(wk, art, "Alpha", 0, NORMAL);
         ZeitenPruefliste liste = gebaut(art, wk);
 
@@ -150,7 +151,7 @@ class ZeitenPrueflisteTest {
 
     @ParameterizedTest
     @MethodSource("arten")
-    void nachBearbeitungGeaenderterStatusWirdUebernommen(Zeitart art) {
+    void nachBearbeitungGeaenderterStatusWirdUebernommen(ZeitartStrategy art) {
         Teilnehmer t = schwimmer(wk, art, "Alpha", 0, NORMAL);
         ZeitenPruefliste liste = gebaut(art, wk);
 
@@ -162,7 +163,7 @@ class ZeitenPrueflisteTest {
 
     @ParameterizedTest
     @MethodSource("arten")
-    void nachAbwahlDerDisziplinWirdEntfernt(Zeitart art) {
+    void nachAbwahlDerDisziplinWirdEntfernt(ZeitartStrategy art) {
         schwimmer(wk, art, "Alpha", 0, NORMAL);
         Teilnehmer t = schwimmer(wk, art, "Bravo", 0, NORMAL);
         ZeitenPruefliste liste = gebaut(art, wk);
@@ -175,12 +176,12 @@ class ZeitenPrueflisteTest {
 
     @ParameterizedTest
     @MethodSource("arten")
-    void zeitenBeiWettkaempfenMitLaeufenProRundeWerdenNichtGeprueft(Zeitart art) {
+    void zeitenBeiWettkaempfenMitLaeufenProRundeWerdenNichtGeprueft(ZeitartStrategy art) {
         EinzelWettkampf runden = wettkampf(FormelILSFinals.ID);
         schwimmer(runden, art, "Alpha", 0, NORMAL);
 
         ZeitenPruefliste liste = gebaut(art, runden);
 
-        assertEquals(art instanceof Ergebniszeiten, liste.getDisziplinen() == 0);
+        assertEquals(art instanceof ErgebniszeitenStrategy, liste.getDisziplinen() == 0);
     }
 }

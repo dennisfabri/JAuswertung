@@ -46,8 +46,8 @@ import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.plugin.IPluginManager;
 
 /**
- * Pins today's time entry before it moves into the service {@code core.zeiteingabe.Zeiteingabe}: the value that is
- * stored and the event that is sent when a time is typed into a row.
+ * Pins today's time entry before it moves into the service {@code core.zeiteingabe.ZeiteingabeService}: the value
+ * that is stored and the event that is sent when a time is typed into a row.
  */
 class PTimeInputPluginTest {
 

@@ -175,7 +175,7 @@ class SessionPluginAdapterTest {
         wk.addSchwimmer(schwimmer);
         IFeature panel = mock(IFeature.class);
 
-        core.createZeiteingabe(panel).setZeit(schwimmer, 0, 6000);
+        core.createZeiteingabeService(panel).setZeit(schwimmer, 0, 6000);
 
         verify(controller).sendDataUpdateEvent("ChangeTime", REASON_POINTS_CHANGED, schwimmer, 0, panel);
     }

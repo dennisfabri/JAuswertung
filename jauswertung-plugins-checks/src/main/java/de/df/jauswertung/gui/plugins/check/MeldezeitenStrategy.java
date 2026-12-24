@@ -5,7 +5,7 @@ import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.util.SchwimmerUtils;
 import de.df.jauswertung.util.valueobjects.TimeStatus;
 
-final class Meldezeiten implements Zeitart {
+final class MeldezeitenStrategy implements ZeitartStrategy {
 
     @Override
     public int getZeit(ASchwimmer s, int disziplin) {

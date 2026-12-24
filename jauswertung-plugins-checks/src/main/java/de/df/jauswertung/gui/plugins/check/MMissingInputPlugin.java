@@ -3,7 +3,7 @@ package de.df.jauswertung.gui.plugins.check;
 import javax.swing.JButton;
 import javax.swing.JMenuItem;
 
-import de.df.jauswertung.core.zeiteingabe.Zeiteingabe;
+import de.df.jauswertung.core.zeiteingabe.ZeiteingabeService;
 import de.df.jauswertung.gui.plugins.SessionPlugin;
 import de.df.jauswertung.gui.plugins.editor.FEditorPlugin;
 import de.df.jauswertung.gui.util.IconManager;
@@ -24,7 +24,7 @@ public class MMissingInputPlugin extends ANullPlugin {
 
     private SessionPlugin core;
     private FEditorPlugin editor;
-    private Zeiteingabe zeiteingabe;
+    private ZeiteingabeService zeiteingabe;
 
     private JMissingInputFrame frame = null;
 
@@ -68,7 +68,7 @@ public class MMissingInputPlugin extends ANullPlugin {
         super.setController(plugincontroller, pluginuid);
         core = (SessionPlugin) plugincontroller.getFeature("de.df.jauswertung.core", pluginuid);
         editor = (FEditorPlugin) plugincontroller.getFeature("de.df.jauswertung.editor", pluginuid);
-        zeiteingabe = core.createZeiteingabe(this);
+        zeiteingabe = core.createZeiteingabeService(this);
     }
 
     @Override

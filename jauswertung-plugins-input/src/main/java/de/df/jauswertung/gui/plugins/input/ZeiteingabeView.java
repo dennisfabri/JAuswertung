@@ -24,9 +24,9 @@ interface ZeiteingabeView {
     /** Keeps the existing rows with their input and adds or removes rows at the end. */
     void zeigeZeilen(int anzahl, boolean nachZeiten);
 
-    void zeigeZeile(int zeile, Zeiteingabezeile inhalt, boolean mitEingabe);
+    void zeigeZeile(int zeile, ZeiteingabeEntry inhalt, boolean mitEingabe);
 
-    void zeigeStatus(Eingabestatus status);
+    void zeigeStatus(ZeiteingabeStatus status);
 
     /** @return false if the user wants to correct the time */
     boolean bestaetigeZeit(ASchwimmer s, int zeit);

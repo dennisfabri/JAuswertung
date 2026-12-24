@@ -7,7 +7,7 @@ import de.df.jauswertung.daten.ASchwimmer;
 interface ZeitenPrueflisteView {
 
     /** An empty list of rows switches the view off. */
-    void zeige(int disziplinen, List<List<Zeile>> zeilen, boolean mitStrafen);
+    void zeige(int disziplinen, List<List<ZeitenPrueflisteEntry>> zeilen, boolean mitStrafen);
 
     void zeigeStrafe(int disziplin, int index, String strafe);
 

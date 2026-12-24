@@ -20,7 +20,7 @@ import de.df.jutils.util.StringTools;
  */
 final class ZeitenPrueflistePresenter {
 
-    private final Zeitart art;
+    private final ZeitartStrategy art;
     private final ZeitenPruefliste pruefliste;
     private final Supplier<? extends AWettkampf<?>> wettkampf;
     private final Consumer<ASchwimmer> nachBearbeitung;
@@ -29,7 +29,7 @@ final class ZeitenPrueflistePresenter {
     private List<List<StatusDetail>> eintraege = List.of();
     private boolean changed = false;
 
-    ZeitenPrueflistePresenter(Zeitart art, Supplier<? extends AWettkampf<?>> wettkampf,
+    ZeitenPrueflistePresenter(ZeitartStrategy art, Supplier<? extends AWettkampf<?>> wettkampf,
             Consumer<ASchwimmer> nachBearbeitung) {
         this.art = art;
         this.pruefliste = new ZeitenPruefliste(art);
@@ -61,9 +61,9 @@ final class ZeitenPrueflistePresenter {
     }
 
     void zeige() {
-        List<List<Zeile>> zeilen = new ArrayList<>();
+        List<List<ZeitenPrueflisteEntry>> zeilen = new ArrayList<>();
         for (int x = 0; x < eintraege.size(); x++) {
-            List<Zeile> disziplin = new ArrayList<>();
+            List<ZeitenPrueflisteEntry> disziplin = new ArrayList<>();
             for (StatusDetail eintrag : eintraege.get(x)) {
                 disziplin.add(zeile(eintrag, x));
             }
@@ -72,17 +72,18 @@ final class ZeitenPrueflistePresenter {
         view.zeige(wettkampf.get().getRegelwerk().getMaxDisciplineCount(), zeilen, art.hatStrafen());
     }
 
-    private Zeile zeile(StatusDetail eintrag, int x) {
+    private ZeitenPrueflisteEntry zeile(StatusDetail eintrag, int x) {
         ASchwimmer s = eintrag.schwimmer();
         String startnummer = StartnumberFormatManager.format(s);
         String altersklasse = I18n.getAgeGroupAsString(s);
         if (s.getAK().getDiszAnzahl() <= x) {
-            return new Zeile(startnummer, s.getName(), s.getGliederung(), altersklasse, false, "", TimeStatus.NORMAL, 0,
-                    "", "");
+            return new ZeitenPrueflisteEntry(startnummer, s.getName(), s.getGliederung(), altersklasse, false, "",
+                    TimeStatus.NORMAL, 0, "", "");
         }
         Disziplin disziplin = s.getAK().getDisziplin(x, s.isMaennlich());
-        return new Zeile(startnummer, s.getName(), s.getGliederung(), altersklasse, true, disziplin.getName(),
-                eintrag.status(), art.getZeit(s, x), strafe(s, x), StringTools.zeitString(disziplin.getRec()));
+        return new ZeitenPrueflisteEntry(startnummer, s.getName(), s.getGliederung(), altersklasse, true,
+                disziplin.getName(), eintrag.status(), art.getZeit(s, x), strafe(s, x),
+                StringTools.zeitString(disziplin.getRec()));
     }
 
     private static String strafe(ASchwimmer s, int disziplin) {

@@ -43,8 +43,8 @@ import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.plugin.IPluginManager;
 
 /**
- * Pins today's heat input before it moves into the service {@code core.zeiteingabe.Zeiteingabe}: in competitions
- * without heats the time belongs to the discipline, in competitions with heats to the round.
+ * Pins today's heat input before it moves into the service {@code core.zeiteingabe.ZeiteingabeService}: in
+ * competitions without heats the time belongs to the discipline, in competitions with heats to the round.
  */
 class PHeatInputPluginTest {
 
