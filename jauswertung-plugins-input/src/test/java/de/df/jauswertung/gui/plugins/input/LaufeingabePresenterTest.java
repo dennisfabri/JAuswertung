@@ -193,6 +193,20 @@ class LaufeingabePresenterTest {
     }
 
     @Test
+    void eineKuerzereLauflisteWaehltDenLetztenLauf() {
+        zweiLaeufe(FormelDLRG2007.ID);
+        oeffne();
+        waehle(1);
+        wk.getLaufliste().remove(1);
+
+        presenter.aktualisiere(REASON_LAUF_LIST_CHANGED);
+
+        assertEquals(0, view.lauf);
+        assertSame(max, presenter.getSchwimmer(1));
+        assertEquals(max.getName(), view.zeilen.get(1).name());
+    }
+
+    @Test
     void ohneGeaenderteLauflisteWerdenDieLaeufeNichtNeuAngeboten() {
         zweiLaeufe(FormelDLRG2007.ID);
         oeffne();
@@ -414,6 +428,9 @@ class LaufeingabePresenterTest {
         public void zeigeLaeufe(List<String> namen, int gewaehlt) {
             laeufe = List.copyOf(namen);
             laeufeGezeigt++;
+            if (gewaehlt >= namen.size()) {
+                throw new IllegalArgumentException("setSelectedIndex: " + gewaehlt + " out of bounds");
+            }
             lauf = gewaehlt >= 0 ? gewaehlt : (namen.isEmpty() ? -1 : 0);
         }
 

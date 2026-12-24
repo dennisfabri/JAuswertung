@@ -273,9 +273,9 @@ final class LaufeingabePresenter {
         public void laufListeGeaendert() {
             disziplinen = Arrays.copyOf(disziplinen, getBahnen());
             HeatsNumberingScheme scheme = wettkampf.get().getHeatsNumberingScheme();
-            int index = view.getLauf();
             List<String> namen = laufliste().getLaufliste().stream().map(l -> l.getName(scheme)).toList();
-            view.zeigeLaeufe(namen, index != -1 ? index : (namen.isEmpty() ? -1 : 0));
+            int gewaehlt = namen.isEmpty() ? -1 : Math.min(Math.max(view.getLauf(), 0), namen.size() - 1);
+            view.zeigeLaeufe(namen, gewaehlt);
         }
 
         @Override
