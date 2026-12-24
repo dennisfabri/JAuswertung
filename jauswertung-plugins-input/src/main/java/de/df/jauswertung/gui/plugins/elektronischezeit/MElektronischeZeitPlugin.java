@@ -1,5 +1,7 @@
 package de.df.jauswertung.gui.plugins.elektronischezeit;
 
+import java.util.Random;
+
 import javax.swing.JMenuItem;
 
 import de.df.jauswertung.core.events.UpdateEventConstants;
@@ -25,6 +27,8 @@ public class MElektronischeZeitPlugin extends ANullPlugin {
     MOptionenPlugin optionen = null;
     private FEditorPlugin editor = null;
 
+    private final long dummySeed = new Random().nextLong();
+
     private MenuInfo[] menu = null;
     private JMenuItem item = null;
 
@@ -41,6 +45,10 @@ public class MElektronischeZeitPlugin extends ANullPlugin {
 
     ZeiteingabeService getZeiteingabe() {
         return zeiteingabe;
+    }
+
+    long getDummySeed() {
+        return dummySeed;
     }
 
     @Override

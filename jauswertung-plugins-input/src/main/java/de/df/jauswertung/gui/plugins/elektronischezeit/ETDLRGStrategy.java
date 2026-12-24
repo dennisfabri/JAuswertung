@@ -3,9 +3,10 @@ package de.df.jauswertung.gui.plugins.elektronischezeit;
 import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_PENALTY;
 import static de.df.jauswertung.core.events.UpdateEventConstants.REASON_POINTS_CHANGED;
 
+import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.ListIterator;
-import java.util.Random;
+import java.util.SplittableRandom;
 
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
@@ -16,6 +17,7 @@ import de.df.jauswertung.daten.AWettkampf;
 import de.df.jauswertung.daten.PropertyConstants;
 import de.df.jauswertung.daten.laufliste.HeatsNumberingScheme;
 import de.df.jauswertung.daten.laufliste.Lauf;
+import de.df.jauswertung.daten.regelwerk.Disziplin;
 import de.df.jauswertung.daten.regelwerk.Strafarten;
 import de.df.jauswertung.daten.regelwerk.Strafe;
 import de.df.jauswertung.gui.plugins.elektronischezeit.layer.HeatInfo;
@@ -23,7 +25,6 @@ import de.df.jauswertung.gui.plugins.elektronischezeit.layer.LaneInfo;
 import de.df.jauswertung.i18n.I18n;
 import de.df.jauswertung.util.PenaltyUtils;
 import de.df.jauswertung.util.SchwimmerUtils;
-import de.df.jauswertung.util.RandomUtils;
 import de.df.jauswertung.util.valueobjects.TimeStatus;
 import de.df.jutils.gui.util.DialogUtils;
 import de.df.jutils.plugin.IPlugin;
@@ -38,10 +39,12 @@ class ETDLRGStrategy<T extends ASchwimmer> implements IETStrategy {
     private final IPluginManager controller;
     private final IPlugin plugin;
     private final ZeiteingabeService zeiteingabe;
+    private final long dummySeed;
 
     public ETDLRGStrategy(IPluginManager controller, IPlugin plugin, JFrame parent, AWettkampf<T> w,
-            ZeiteingabeService zeiteingabe) {
+            ZeiteingabeService zeiteingabe, long dummySeed) {
         wk = w;
+        this.dummySeed = dummySeed;
         this.zeiteingabe = zeiteingabe;
         this.parent = parent;
         this.controller = controller;
@@ -78,31 +81,58 @@ class ETDLRGStrategy<T extends ASchwimmer> implements IETStrategy {
     public Heat[] generateHeats() {
         HeatsNumberingScheme scheme = wk.getHeatsNumberingScheme();
 
-        Random rng = RandomUtils.getRandomNumberGenerator();
         Heat[] heats = new Heat[wk.getLaufliste().getLaufliste().size()];
         int x = 0;
         for (Lauf<T> lauf : wk.getLaufliste().getLaufliste()) {
             Heat h = new Heat(lauf.getName(scheme), lauf.getLaufnummer(), lauf.getLaufbuchstabe() + 1);
-
+            SplittableRandom rng = new SplittableRandom(
+                    mix(dummySeed + 0x9E3779B97F4A7C15L * (lauf.getLaufnummer() * 32L + lauf.getLaufbuchstabe())));
             for (int y = 0; y < lauf.getBahnen(); y++) {
-                // Einer von 100 erhält keine Zeiten
-                if (rng.nextInt(100) > 1) {
-                    // Der Rest enthält 1-3 Zeiten
-                    int max = rng.nextInt(2) + 1;
-                    long time = 0;
-                    for (int z = 0; z < max; z++) {
-                        // Die Zeiten erhöhen sich zwischen 0:30 und 1:00
-                        time += Math.round(rng.nextDouble() * 3000 + 3000);
-                        h.store(y, time, LaneStatus.OfficialEnd);
-                    }
-                }
+                generateLane(h, lauf, y, rng);
             }
-
             heats[x] = h;
-
             x++;
         }
         return heats;
+    }
+
+    /**
+     * Every lane draws the same random values, even an empty one, so that the times of the other lanes stay the same
+     * when a swimmer is added or removed.
+     */
+    private void generateLane(Heat h, Lauf<T> lauf, int lane, SplittableRandom rng) {
+        boolean withoutTime = rng.nextInt(100) <= 1;
+        int count = rng.nextInt(2) + 1;
+        double[] values = { rng.nextDouble(), rng.nextDouble() };
+
+        T t = lauf.getSchwimmer(lane);
+        if (t == null || withoutTime) {
+            return;
+        }
+        Disziplin disziplin = t.getAK().getDisziplin(lauf.getDisznummer(lane), t.isMaennlich());
+        int rec = disziplin == null ? 0 : disziplin.getRec();
+        long[] times = new long[count];
+        if (rec > 1) {
+            for (int z = 0; z < count; z++) {
+                times[z] = Math.round(rec * (1 + values[z])) * 10;
+            }
+            Arrays.sort(times);
+        } else {
+            long time = 0;
+            for (int z = 0; z < count; z++) {
+                time += Math.round(values[z] * 3000 + 3000);
+                times[z] = time;
+            }
+        }
+        for (long time : times) {
+            h.store(lane, time, LaneStatus.OfficialEnd);
+        }
+    }
+
+    private static long mix(long z) {
+        z = (z ^ (z >>> 30)) * 0xBF58476D1CE4E5B9L;
+        z = (z ^ (z >>> 27)) * 0x94D049BB133111EBL;
+        return z ^ (z >>> 31);
     }
 
     @Override
