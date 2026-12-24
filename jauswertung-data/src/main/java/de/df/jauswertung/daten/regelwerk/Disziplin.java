@@ -9,7 +9,7 @@ public class Disziplin {
     @XStreamAsAttribute
     private String name = "";
     @XStreamAsAttribute
-    private int rec = 1;
+    private int rec = 0;
     @XStreamAsAttribute
     private int laenge = 50;
     @XStreamAsAttribute
@@ -22,7 +22,7 @@ public class Disziplin {
     private int[] rundenIds = new int[0];
 
     public Disziplin() {
-        this("-", 1, 50, 1);
+        this("-", 0, 50, 1);
     }
 
     public Disziplin(String disziplinName, int recwert, int laenge, int runden) {
